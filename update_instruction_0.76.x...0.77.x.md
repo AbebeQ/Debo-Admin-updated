@@ -16,13 +16,13 @@ __The installer is now using nginx so please remove Apache when you use it__
 
 __Node ^18.0 and npm ^9.5 have to be installed__
 
-__Prequrequesits for the installer: jitsi-admin is installed in /var/www/jitsi-admin__
-If not then copy your old `.env.local` file into `/var/www/jitsi-admin` to save your existing settings
+__Prequrequesits for the installer: debo-admin is installed in /var/www/debo-admin__
+If not then copy your old `.env.local` file into `/var/www/debo-admin` to save your existing settings
 
 1. 
 ```bash
 cd ~
-wget https://github.com/H2-invent/jitsi-admin/raw/master/install.sh
+wget https://github.com/teamdebo/debo-admin/raw/master/install.sh
 sudo bash install.sh
 ```
 2. Start the Updater with `sudo bash install.sh` and follow the steps
@@ -33,22 +33,22 @@ LAF_WHITEBOARD_FUNCTION=1
 WHITEBOARD_URL=https://wbo.domain.de
 WHITEBOARD_SECRET=MY_SECRET
 
-### ETHERPAD If you want to inegrate Etherpad in the Jitsi-Admin
+### ETHERPAD If you want to inegrate Etherpad in the debo-Admin
 LAF_ETHERPAD_FUNCTION=1
 ETHERPAD_URL=https://etherpad.domain.de
 ### <ETHERPAD
 ```
-4. To customize the jitsi-admin to follow your CI-guidelines contact [H2-Invent GmbH](mailto:info@h2-invent.com)
-    1. Example:![Screenshot customized jitsi-admin](docs/images/screenshot_CI.png)
+4. To customize the debo-admin to follow your CI-guidelines contact [teamdebo GmbH](mailto:info@teamdebo.com)
+    1. Example:![Screenshot customized debo-admin](docs/images/screenshot_CI.png)
 
 
 ### Update Docker installation from 0.76.x ... 0.77.x
 
 1. Checkout latest Tag 
-2. go into the jitsi-admin director e.g. `cd /var/jitsi-admin/`
+2. go into the debo-admin director e.g. `cd /var/debo-admin/`
 3. Start the Docker install Script `bash installDocker.sh`
 4. All settings should be correct, just hit enter to confirm.
 5. Database is automatically upgraded
-6. To customize the jitsi-admin to follow your CI-guidelines contact [H2-Invent GmbH](mailto:info@h2-invent.com)
-   1. Example:![Screenshot customized jitsi-admin](docs/images/screenshot_CI.png)
+6. To customize the debo-admin to follow your CI-guidelines contact [teamdebo GmbH](mailto:info@teamdebo.com)
+   1. Example:![Screenshot customized debo-admin](docs/images/screenshot_CI.png)
 

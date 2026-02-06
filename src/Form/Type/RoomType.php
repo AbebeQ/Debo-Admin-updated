@@ -1,11 +1,6 @@
 <?php
 
-/**
- * Created by PhpStorm.
- * User: Emanuel
- * Date: 17.09.2019
- * Time: 20:29
- */
+
 
 namespace App\Form\Type;
 
@@ -73,7 +68,7 @@ class RoomType extends AbstractType
                         'choice_label' => 'serverName',
                         'class' => Server::class,
                         'choices' => $options['server'],
-                        'label' => 'label.serverKonferenz',
+                        'label' => 'label.ConferenceServer',
                         'translation_domain' => 'form',
                         'multiple' => false,
                         'required' => true,
@@ -81,23 +76,27 @@ class RoomType extends AbstractType
                     ]
                 );
         $tags = $this->entityManager->getRepository(Tag::class)->findBy(['disabled' => false], ['priority' => 'ASC']);
-        $organisators = [];
+        $Organizers = [];
 
         if ($options['user'] instanceof User) {
-            $organisators[] = $options['user'];
-            $organisators = array_merge($organisators, $options['user']->getManagers()->toArray());
+            $Organizers[] = $options['user'];
+            $Organizers = array_merge($Organizers, $options['user']->getManagers()->toArray());
         }
 
 
         $builder
-            ->add('name', TextType::class, ['disabled' => $during, 'required' => true, 'label' => 'label.konferenzName', 'translation_domain' => 'form'])
+            ->add('name', TextType::class, ['disabled' => $during, 'required' => true, 'label' => 'label.ConferenceName', 'translation_domain' => 'form'])
             ->add('agenda', TextareaType::class, ['disabled' => $during, 'required' => false, 'label' => 'label.agenda', 'translation_domain' => 'form'])
-            ->add('start', DateTimeType::class, ['required' => true, 'attr' => ['data-minDate' => $options['minDate'], 'class' => 'flatpickr', 'placeholder' => 'placeholder.chooseTime'], 'label' => 'label.start', 'translation_domain' => 'form', 'widget' => 'single_text'])
+            ->add('start', DateTimeType::class, ['required' => true, 'attr' => ['data-minDate' => $options['minDate'], 
+            //'class' => 'flatpickr',
+             'placeholder' => 'placeholder.chooseTime'],
+              'label' => 'label.choosedateandtimenow', 'translation_domain' => 'form', 'widget' => 'single_text',
+             ])
             ->add(
                 'duration',
                 ChoiceType::class,
                 [
-                    'label' => 'label.dauerKonferenz',
+                    'label' => 'label.Conferenceduration',
                     'translation_domain' => 'form',
                     'choices' => [
                         'option.15min' => 15,
@@ -124,7 +123,7 @@ class RoomType extends AbstractType
                     ]
                 ]
             )
-            ->add('scheduleMeeting', CheckboxType::class, ['required' => false, 'label' => 'label.scheduleMeeting', 'translation_domain' => 'form']);
+            ->add('scheduleMeeting', CheckboxType::class, ['required' => false, 'label' => 'label.createAnAppointment', 'translation_domain' => 'form']);
 
         if ($this->theme->getApplicationProperties(InputSettings::PERSISTENT_ROOMS) == 1) {
             $this->logger->debug('Add Persistant Rooms to the Form');
@@ -132,7 +131,7 @@ class RoomType extends AbstractType
         };
         if ($this->theme->getApplicationProperties(InputSettings::ONLY_REGISTERED) == 1) {
             $this->logger->debug('Add Only Registered Users to the Form');
-            $builder->add('onlyRegisteredUsers', CheckboxType::class, ['required' => false, 'label' => 'label.nurRegistriertenutzer', 'translation_domain' => 'form']);
+            $builder->add('onlyRegisteredUsers', CheckboxType::class, ['required' => false, 'label' => 'label.OnlySignedUpUsersJoin', 'translation_domain' => 'form']);
         };
         if ($this->theme->getApplicationProperties(InputSettings::SHARE_LINK) == 1) {
             $this->logger->debug('Add Share Links to the Form');
@@ -218,7 +217,7 @@ class RoomType extends AbstractType
         }
 
 
-        if (sizeof($organisators) > 1) {
+        if (sizeof($Organizers) > 1) {
             $this->logger->debug('Add the possibility to select a supervisor');
             $builder->add(
                 'moderator',
@@ -228,7 +227,7 @@ class RoomType extends AbstractType
                     'choice_label' => function (User $user) {
                         return $user->getFormatedName($this->theme->getApplicationProperties('laf_showNameFrontend'));
                     },
-                    'choices' => $organisators,
+                    'choices' => $Organizers,
                     'required' => true,
                     'label' => 'label.moderator',
                     'translation_domain' => 'form'
@@ -238,7 +237,7 @@ class RoomType extends AbstractType
         $builder->add(
             'submit',
             SubmitType::class,
-            ['label' => 'label.speichern', 'translation_domain' => 'form', 'attr' => [
+            ['label' => 'label.Save', 'translation_domain' => 'form', 'attr' => [
                 'class' => 'd-none']]
         );
         if (count($options['server']) === 1) {

@@ -209,7 +209,7 @@ class CallerControllerTest extends WebTestCase
         $status = new RoomStatus();
         $status->setRoom($room)
             ->setCreatedAt(new \DateTime())
-            ->setJitsiRoomId('test')
+            ->setdeboRoomId('test')
             ->setCreated(true)
             ->setRoomCreatedAt(new \DateTime())
             ->setUpdatedAt(new \DateTime());
@@ -328,7 +328,7 @@ class CallerControllerTest extends WebTestCase
         $status = new RoomStatus();
         $status->setRoom($room)
             ->setCreatedAt(new \DateTime())
-            ->setJitsiRoomId('test')
+            ->setdeboRoomId('test')
             ->setCreated(true)
             ->setRoomCreatedAt(new \DateTime())
             ->setUpdatedAt(new \DateTime());
@@ -387,7 +387,7 @@ class CallerControllerTest extends WebTestCase
         $status = new RoomStatus();
         $status->setRoom($room)
             ->setCreatedAt(new \DateTime())
-            ->setJitsiRoomId('test')
+            ->setdeboRoomId('test')
             ->setCreated(true)
             ->setRoomCreatedAt(new \DateTime())
             ->setUpdatedAt(new \DateTime());
@@ -455,7 +455,7 @@ class CallerControllerTest extends WebTestCase
         $status = new RoomStatus();
         $status->setRoom($room)
             ->setCreatedAt(new \DateTime())
-            ->setJitsiRoomId('test')
+            ->setdeboRoomId('test')
             ->setCreated(true)
             ->setRoomCreatedAt(new \DateTime())
             ->setUpdatedAt(new \DateTime());
@@ -522,7 +522,7 @@ class CallerControllerTest extends WebTestCase
         $status = new RoomStatus();
         $status->setRoom($room)
             ->setCreatedAt(new \DateTime())
-            ->setJitsiRoomId('test')
+            ->setdeboRoomId('test')
             ->setCreated(true)
             ->setRoomCreatedAt(new \DateTime())
             ->setUpdatedAt(new \DateTime());

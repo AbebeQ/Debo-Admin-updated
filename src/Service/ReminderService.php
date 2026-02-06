@@ -64,7 +64,7 @@ class ReminderService
                 ++$emails;
             }
         }
-        $message = ['error' => false, 'hinweis' => 'Cron ok', 'Konferenzen' => count($rooms), 'Emails' => $emails];
+        $message = ['error' => false, 'notice' => 'Cron ok', 'Conferences' => count($rooms), 'Emails' => $emails];
         return $message;
     }
 }

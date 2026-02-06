@@ -1,84 +1,286 @@
-<!-- Footer -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debo Admin</title>
+    <style>
+        :root {
+            --sidebar-width: 200px;
+            --sidebar-collapsed: 80px;
+            --header-height: 80px;
+            --footer-height: 60px;
+            --transition: .4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --border-radius: 16px;
+            --border-radius-sm: 12px;
+            --border-radius-lg: 20px;
+            
+            /* XtraTheme Business Color Palette */
+            --primary-500: #0ea5e9;
+            --primary-600: #0284c7;
+            --primary-700: #0369a1;
+            --accent-500: #7c3aed;
+            --white: #ffffff;
+            --grey-100: #f1f5f9;
+            --grey-400: #94a3b8;
+            --grey-600: #475569;
+            --grey-700: #334155;
+            --grey-800: #1e293b;
+            
+            --xtra-border: #e2e8f0;
+            --xtra-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            --xtra-shadow-lg: 0 20px 60px rgba(0,0,0,0.12);
+        }
 
+        [data-bs-theme="dark"] {
+            --primary-500: #94a3b8;
+            --primary-600: #cbd5e1;
+            --white: #0f172a;
+            --grey-100: #1f2937;
+            --grey-400: #6b7280;
+            --grey-600: #d1d5db;
+            --grey-700: #e5e7eb;
+            --grey-800: #f3f4f6;
+            --xtra-border: #334155;
+            --xtra-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            --xtra-shadow-lg: 0 20px 60px rgba(0,0,0,0.3);
+        }
 
-<li class="nav-item">
-    {% if theme %}
-        {% if theme.footerImprintEnable == true %}
-            <a class="nav-link" target="_blank" referrerpolicy="no-referrer"
-               href="{{ getApplicationProperties('imprint') }}">{{ theme.footerImprintText }}</a>
-        {% endif %}
-    {% else %}
-        <a class="nav-link" target="_blank" referrerpolicy="no-referrer"
-           href="{{ imprint }}">{{ 'Impressum'|trans }}</a>
-    {% endif %}
+        /* Fixed Footer Styles */
+        .app-footer {
+            height: var(--footer-height);
+            background: linear-gradient(135deg, rgba(2, 132, 199, 0.95) 0%, rgba(14, 165, 233, 0.85) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            position: fixed;
+            bottom: 0;
+            left: var(--sidebar-width);
+            right: 0;
+            z-index: 900;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all var(--transition);
+        }
 
-</li>
-<li class="nav-item">
-    {% if theme %}
-        {% if theme.footerGdprEnable == true %}
-            <a class="nav-link" target="_blank" referrerpolicy="no-referrer"
-               href="{{ getApplicationProperties('dataPrivacy') }}">{{ theme.footerGdprText }}</a>
-        {% endif %}
-    {% else %}
-        <a class="nav-link" target="_blank" referrerpolicy="no-referrer"
-           href="{{ dataPrivacy }}">{{ 'Datenschutzhinweis'|trans }}</a>
-    {% endif %}
+        [data-bs-theme="dark"] .app-footer {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.95) 100%);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
 
-</li>
+        /* When sidebar is collapsed */
+        .sidebar.collapsed ~ .app-footer {
+            left: var(--sidebar-collapsed);
+        }
 
-<li class="nav-item d-none d-md-block">
-    {% if theme %}
-        {% if theme.footerReportIssueEnable == true %}
-            <a class="nav-link d-none d-md-block" target="_blank" referrerpolicy="no-referrer"
-               href="{{ getApplicationProperties('footerReportIssueUrl') }}">{{ getApplicationProperties('footerReportIssueText') }}</a>
-        {% endif %}
-    {% else %}
-        <a class="nav-link d-none d-md-block" target="_blank" referrerpolicy="no-referrer"
-           href="https://github.com/H2-invent/jitsi-admin/issues">{{ 'Fehler oder neue Idee melden'|trans }}</a>
-    {% endif %}
+        /* Footer Content Styles */
+        .footer-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
 
-</li>
-<li class="nav-item d-none d-xl-block ">
+        .footer-text {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
 
-    {% if theme %}
-        {% if theme.footerContributionEnable == true %}
-            {{ theme.footerContributionText|raw }}
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
 
-        {% endif %}
-    {% else %}
-        <a class="nav-link float-left" target="_blank" referrerpolicy="no-referrer"
-           href="https://h2-invent.com/">Made with ❤ by H2 invent</a>
-    {% endif %}
+        .footer-link {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all var(--transition);
+            padding: 0.5rem 0;
+            position: relative;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
 
+        .footer-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: white;
+            transition: width var(--transition);
+        }
 
-</li>
-<li class="nav-item d-none d-xl-block ">
+        .footer-link:hover {
+            color: white;
+            transform: translateY(-1px);
+        }
 
-    <a class="nav-link"
-       target="_blank"
-       href="
-{% if getApplicationProperties('LAF_HIDE_CHANGELOG') == 0 %}
-            {{ path('app_changelog') }}
-            {% else %}
-            #
-        {% endif %}
-        "
-        {% if time is defined %}
-         data-mdb-toggle=" tooltip" title="{{ 'common.loadingTime'|trans }}: {{ time/1000 }}s"
-        {% endif %}>
+        .footer-link:hover::after {
+            width: 100%;
+        }
 
-    {{ 'now'|date('Y') }} • v{{ laf_version }}
+        /* Footer social/action buttons */
+        .footer-actions {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
 
-    </a>
-</li>
-{% if matomo_enable == '1' %}
-    <li class="nav-item">
-        <!-- Button trigger modal -->
-        <a class="nav-link" href="#" data-mdb-toggle="modal" data-mdb-target="#exampleModal">
-            Matomo Opt-out
-        </a>
-    </li>
-{% endif %}
+        .footer-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius-sm);
+            cursor: pointer;
+            transition: all var(--transition);
+            font-size: 0.85rem;
+            font-weight: 500;
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
 
+        .footer-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
 
-<!-- Footer -->
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .app-footer {
+                left: 0 !important;
+                padding: 1rem;
+                height: auto;
+                min-height: var(--footer-height);
+            }
+
+            .footer-content {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 1rem;
+            }
+
+            .footer-links {
+                justify-content: center;
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+
+            .footer-actions {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .footer-content {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .footer-link {
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Scrollbar styling for consistency */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--grey-100);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-500);
+            border-radius: 4px;
+            border: 2px solid var(--grey-100);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-600);
+        }
+
+        /* Body padding adjustment for fixed footer */
+        body {
+            padding-bottom: var(--footer-height);
+        }
+    </style>
+</head>
+<body>
+    <!-- Footer -->
+    <footer class="app-footer">
+        <div class="footer-content">
+            <div class="footer-text">
+                &copy; {{ "now"|date("Y") }} Debo Admin. {% trans %}All rights reserved.{% endtrans %}
+            </div>
+            
+            <div class="footer-links">
+                <a href="#" class="footer-link">{% trans %}Privacy Policy{% endtrans %}</a>
+                <a href="#" class="footer-link">{% trans %}Terms of Service{% endtrans %}</a>
+                <a href="#" class="footer-link">{% trans %}Support{% endtrans %}</a>
+            </div>
+            
+            <div class="footer-actions">
+                <button class="footer-btn">
+                    <i class="fas fa-question-circle"></i>
+                    {% trans %}Help{% endtrans %}
+                </button>
+                <button class="footer-btn">
+                    <i class="fas fa-bug"></i>
+                    {% trans %}Report Issue{% endtrans %}
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Example for demonstration -->
+    <script>
+        // Handle sidebar collapse/expand for footer positioning
+        document.addEventListener('DOMContentLoaded', function() {
+            const sidebar = document.querySelector('.sidebar');
+            const footer = document.querySelector('.app-footer');
+            
+            // If you have a sidebar toggle in your actual implementation
+            const toggleBtn = document.querySelector('[data-sidebar-toggle]');
+            
+            if (toggleBtn) {
+                toggleBtn.addEventListener('click', function() {
+                    sidebar.classList.toggle('collapsed');
+                });
+            }
+            
+            // Theme toggle example
+            const themeToggle = document.querySelector('[data-theme-toggle]');
+            if (themeToggle) {
+                themeToggle.addEventListener('click', function() {
+                    const html = document.documentElement;
+                    const currentTheme = html.getAttribute('data-bs-theme');
+                    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                    html.setAttribute('data-bs-theme', newTheme);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

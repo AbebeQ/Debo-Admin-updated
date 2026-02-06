@@ -1,68 +1,57 @@
+{% if app.user %}
 <div class="profile">
-    <div class="profileLine" id="profilLine" data-status="{{ getOnlineStatus(app.user) }}">
-        <div class="icons" id="profileIcons">
-            <a
-                    data-mdb-toggle="modal"
-                    data-mdb-target="#sideModalTR"
-                    id="toggleProfile"
-                    href="#"
-            >
-                {{ 'Einstellungen'|trans }} <i class="fa-solid fa-gear"></i></a>
-            <a
-                    data-mdb-toggle="modal"
-                    data-mdb-target="#modalAdressbook"
-                    id="toggleAdressbook"
-                    href="#"
-            >
-                {% if theme != false %}
-                    {{ 'Adressbuch'|trans }} <i class="fa fa-address-book"></i>
-                {% else %}
-                    {{ 'Adressbuch'|trans }}  <i class="fa fa-address-book"></i>
-                {% endif %}
-            </a>
-
+    <div class="profileLine" data-status="{{ getOnlineStatus(app.user) }}">
+        <div class="icons">
             {% if getApplicationProperties('allowTimeZoneSwitch') == 1 %}
-                <b id="actualTime">{{ getTime(app.user)|date('d.m.y H:i',false) }} <i
+                <b class="actualTime">{{ getTime(app.user)|date('d.m.y H:i',false) }} <i
                             class="fa-regular fa-clock"></i></b>
             {% endif %}
-
         </div>
         <div class="picture">
-
-            {% if getApplicationProperties('LAF_HIDE_PROFILEPICTURE') == 0 %}
-            <a href="{{ path('profile_image_change') }}" class="loadContent">
-                {% if app.user.profilePicture %}
-
-                    <img src="{{ vich_uploader_asset(app.user.profilePicture,'documentFile') }}" class="pic-content">
-
-                {% else %}
-
-                    <div class="d-flex justify-content-center align-items-center w-100 h-100 pic-content no-picture"
-                         style="background-color: #{{ app.user.username|colorFromString }}; color: white; font-size: 2em">
-                        {{ app.user|nameOfUserNoSymbol[:2]|upper }}
+            {% if getApplicationProperties('LAF_HIDE_ProfilePICTURE') == 0 %}
+                <div class="profile-image-wrapper">
+                    {% if app.user.profilePicture %}
+                        {% set picUrl = vich_uploader_asset(app.user.profilePicture,'documentFile') %}
+                        {% if app.user.getUpdatedAt() is not null %}
+                            {% set picUrl = picUrl ~ '?v=' ~ app.user.getUpdatedAt().getTimestamp() %}
+                        {% endif %}
+                        <img src="{{ picUrl }}" class="pic-content profile-image-clickable" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="d-flex justify-content-center align-items-center w-100 h-100 pic-content no-picture profile-image-clickable"
+                             style="background-color: #{{ app.user.username|colorFromString }}; color: white; font-size: 2em; display: none;">
+                            {{ app.user|nameOfUserNoSymbol[:2]|upper }}
+                        </div>
+                    {% else %}
+                        <div class="d-flex justify-content-center align-items-center w-100 h-100 pic-content no-picture profile-image-clickable"
+                             style="background-color: #{{ app.user.username|colorFromString }}; color: white; font-size: 2em">
+                            {{ app.user|nameOfUserNoSymbol[:2]|upper }}
+                        </div>
+                    {% endif %}
+                    
+                    <!-- Profile options popup -->
+                    <div class="profile-options-popup">
+                        <a href="#" class="profile-option-item" data-mdb-toggle="modal" data-mdb-target="#sideModalTR">
+                            <i class="fa-solid fa-cog"></i> {{ 'Settings'|trans }}
+                        </a>
+                        <a href="{{ path('second_email_change') }}" class="profile-option-item loadContent" data-mdb-toggle="modal" data-mdb-target="#sideModalTR">
+                            <i class="fa-solid fa-upload"></i> {{ 'Upload Photo'|trans }}
+                        </a>
                     </div>
-
-                {% endif %}
-
-            </a>
-                {% else %}
-                    <div class="d-flex justify-content-center align-items-center w-100 h-100 pic-content"
-                         style="background-color: #{{ app.user.username|colorFromString }}; color: white; font-size: 2em">
-                        {{ app.user|nameOfUserNoSymbol[:2]|upper }}
-                    </div>
-
+                </div>
+            {% else %}
+                <div class="d-flex justify-content-center align-items-center w-100 h-100 pic-content"
+                     style="background-color: #{{ app.user.username|colorFromString }}; color: white; font-size: 2em">
+                    {{ app.user|nameOfUserNoSymbol[:2]|upper }}
+                </div>
             {% endif %}
             <div class="dot with-icon"></div>
         </div>
-
     </div>
     <div class="statusLine">
         <div class="dropdown onlineSelector">
             <a
-
                     data-uid="{{ app.user.uid }}"
                     type="button"
-                    id="onlineSelector"
+                    class="onlineSelector-btn"
                     data-mdb-toggle="dropdown"
                     aria-expanded="false"
             >
@@ -74,7 +63,7 @@
                         <div class="dot"></div>{{ 'status.online'|trans }}</a></li>
                 <li><a class="dropdown-item changeStatus" data-status="away"
                        href="{{ path('app_online_status',{'status':1}) }}">
-                        <div class="dot"></div>{{ 'status.away'|trans }}</a>
+                        <div class="dot Redot"></div>{{ 'status.away'|trans }}</a>
                 </li>
                 <li><a class="dropdown-item changeStatus" data-status="offline"
                        href="{{ path('app_online_status',{'status':0}) }}">
@@ -86,3 +75,151 @@
         </div>
     </div>
 </div>
+{% endif %}
+
+<style>
+.profile-image-clickable {
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.profile-image-clickable:hover {
+    opacity: 0.9;
+}
+
+.profile-image-wrapper {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    height: 100%;
+}
+
+.profile-options-popup {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    min-width: 180px;
+    z-index: 1000;
+    margin-top: 5px;
+}
+
+.profile-options-popup.show {
+    display: block;
+}
+
+.profile-options-popup::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-bottom: 5px solid white;
+}
+
+.profile-option-item {
+    display: block;
+    padding: 10px 15px;
+    color: #333;
+    text-decoration: none;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background-color 0.2s;
+}
+
+.profile-option-item:last-child {
+    border-bottom: none;
+}
+
+.profile-option-item:hover {
+    background-color: #f5f5f5;
+    color: #333;
+    text-decoration: none;
+}
+
+.profile-option-item i {
+    width: 20px;
+    margin-right: 8px;
+    text-align: center;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const profileContainers = document.querySelectorAll('.profile');
+    
+    profileContainers.forEach(container => {
+        const clickableElements = container.querySelectorAll('.profile-image-clickable');
+        const profileOptionsPopup = container.querySelector('.profile-options-popup');
+        const profileImageWrapper = container.querySelector('.profile-image-wrapper');
+        
+        if (clickableElements.length > 0 && profileOptionsPopup) {
+            clickableElements.forEach(el => {
+                // Toggle popup when clicking profile image or placeholder
+                el.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    // Close other popups first
+                    document.querySelectorAll('.profile-options-popup.show').forEach(p => {
+                        if (p !== profileOptionsPopup) p.classList.remove('show');
+                    });
+                    
+                    profileOptionsPopup.classList.toggle('show');
+                });
+            });
+            
+            // Handle click on popup options
+            profileOptionsPopup.addEventListener('click', function(e) {
+                e.stopPropagation();
+                
+                // If it's a modal trigger, let MDB handle it
+                if (e.target.closest('[data-mdb-toggle="modal"]')) {
+                    profileOptionsPopup.classList.remove('show');
+                    return;
+                }
+                
+                // If it's a loadContent link
+                if (e.target.closest('.loadContent')) {
+                    e.preventDefault();
+                    const link = e.target.closest('.loadContent');
+                    const url = link.getAttribute('href');
+                    
+                    profileOptionsPopup.classList.remove('show');
+                    
+                    // Use existing loadContent function or navigate
+                    if (typeof loadContent === 'function') {
+                        loadContent(url);
+                    } else {
+                        window.location.href = url;
+                    }
+                }
+            });
+        }
+    });
+
+    // Global listeners for closing popups
+    document.addEventListener('click', function(e) {
+        document.querySelectorAll('.profile-options-popup.show').forEach(popup => {
+            const wrapper = popup.closest('.profile-image-wrapper');
+            if (wrapper && !wrapper.contains(e.target)) {
+                popup.classList.remove('show');
+            }
+        });
+    });
+    
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            document.querySelectorAll('.profile-options-popup.show').forEach(popup => {
+                popup.classList.remove('show');
+            });
+        }
+    });
+});
+</script>

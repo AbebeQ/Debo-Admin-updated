@@ -17,7 +17,7 @@ parameters:
     KEYCLOAK_ID: '%env(OAUTH_KEYCLOAK_CLIENT_ID)%'
     registerEmailName: '%env(registerEmailName)%'
     registerEmailAdress: '%env(DEFAULT_EMAIL)%'
-    default_jitsi_server_id: '%env(default_jitsi_server_id)%'
+    default_debo_server_id: '%env(default_debo_server_id)%'
 
 
     laF_startpage: '%env(laF_startpage)%'
@@ -45,7 +45,7 @@ parameters:
     DROPDOWN_SETTINGS_DOWNLOAD_PDF : '%env(DROPDOWN_SETTINGS_DOWNLOAD_PDF)%'
     DROPDOWN_SETTINGS_SEND_PROTOCOLL: '%env(DROPDOWN_SETTINGS_SEND_PROTOCOLL)%'
     LAF_USE_MULTIFRAME: '%env(LAF_USE_MULTIFRAME)%'
-    LAF_HIDE_PROFILEPICTURE: '%env(LAF_HIDE_PROFILEPICTURE)%'
+    LAF_HIDE_ProfilePICTURE: '%env(LAF_HIDE_ProfilePICTURE)%'
     LAF_DEFAULT_ONLINE_STATUS: '%env(LAF_DEFAULT_ONLINE_STATUS)%'
     LAF_FLOATING_TAG_FORCE_SHOW: '%env(LAF_FLOATING_TAG_FORCE_SHOW)%'
 
@@ -106,8 +106,8 @@ parameters:
     input_settings_allowLobby_default: '%env(input_settings_allowLobby_default)%'
     INPUT_ALLOW_SET_MAX_USERS: '%env(INPUT_ALLOW_SET_MAX_USERS)%'
     INPUT_ALLOW_SET_MAX_USERS_DEFAULT: '%env(INPUT_ALLOW_SET_MAX_USERS_DEFAULT)%'
-    JITSI_EVENTS_TOKEN: '%env(JITSI_EVENTS_TOKEN)%'
-    JITSI_EVENTS_HISTORY: '%env(JITSI_EVENTS_HISTORY)%'
+    debo_EVENTS_TOKEN: '%env(debo_EVENTS_TOKEN)%'
+    debo_EVENTS_HISTORY: '%env(debo_EVENTS_HISTORY)%'
     SIP_CALLER_SECRET: '%env(SIP_CALLER_SECRET)%'
     SIP_CALLER_VERIVY_SPEZIAL_FIELD: '%env(SIP_CALLER_VERIVY_SPEZIAL_FIELD)%'
     SIP_SHOW_ROOMNUMBER_IN_DETAILS: '%env(SIP_SHOW_ROOMNUMBER_IN_DETAILS)%'

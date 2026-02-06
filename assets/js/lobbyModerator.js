@@ -14,7 +14,7 @@ import {masterNotify, initNotofication} from './lobbyNotification'
 import {initCircle} from './initCircle'
 import {initWebcam, choosenId, stopWebcam, toggle, webcamArr} from './cameraUtils'
 import {initAUdio, micId, audioId, echoOff, micArr} from './audioUtils'
-import {initJitsi, hangup, askHangup} from './jitsiUtils'
+import {initdebo, hangup, askHangup} from './deboUtils'
 import {initAjaxSend} from './confirmation'
 import {initGenerell} from './init';
 import {leaveMeeting, socket} from "./websocket";
@@ -24,7 +24,7 @@ import {initSendMessage} from "./sendMessageToWaitingUser";
 import {moveTag} from "./moveTag";
 
 
-var jitsiApi;
+var deboApi;
 
 try {
     navigator.mediaDevices.getUserMedia({audio: true, video: true})
@@ -40,12 +40,12 @@ initSearchCallOut();
 initSendMessage();
 
 function checkCloseModerator() {
-    echoOff();//echo ausschalten wenn ncoh an
-    stopWebcam();//Webcam auschalten
+    echoOff();//turn off echo if ncoh on
+    stopWebcam();//Turn off webcam
 
-    var res = askHangup();//prüfen ob der Teilenhmer in einer Konferenz ist, und wenn, dann fragen ob die Konferenz beendet werden soll
-    if (!res) {//wenn nciht neachgefragt werden muss (Der Teilnehmer ist noch nicht in der Konferenz, sondern erst in der lobby)
-        closeIframe(); // sende ein LEavmeeting an den Websocket und sende ein CloaseMe an das Parent
+    var res = askHangup();//check whether the participant is in a conference, and if so, then ask whether the conference should be finished
+    if (!res) {//if there is no need to ask (the participant is still not in the conference, but in the lobby)
+        closeIframe();// send a LEavmeeting to the websocket and send a CloaseMe to the parent
     }
 }
 
@@ -67,7 +67,7 @@ function initMercure() {
 }
 
 
-$('.startJitsiIframe').click(function (e) {
+$('.startdeboIframe').click(function (e) {
     e.preventDefault();
     echoOff();
     document.title = conferenzeName;
@@ -84,8 +84,8 @@ $('.startJitsiIframe').click(function (e) {
     window.onbeforeunload = function () {
         return '';
     }
-    initJitsi(options, domain, confirmTitle, confirmOk, confirmCancel, toggle, webcamArr[choosenId], micArr[micId]);
-    $('#jitsiWindow').find('iframe').css('height', '100%');
+    initdebo(options, domain, confirmTitle, confirmOk, confirmCancel, toggle, webcamArr[choosenId], micArr[micId]);
+    $('#deboWindow').find('iframe').css('height', '100%');
     window.scrollTo(0, 1)
     initDragDragger();
     document.querySelector('body').classList.add('touchactionNone');
@@ -103,9 +103,9 @@ function moveWrapper() {
     $('body').prepend('<div id="frame"></div>');
 
     var frameDIv = $('#frame');
-    frameDIv.prepend($('#jitsiWindow').addClass('inMeeting'));
-    $('#logo_image').prop('href', '#').addClass('stick').prependTo('#jitsiWindow').removeClass('d-none');
-    frameDIv.prepend($('#jitsiWrapper'));
+    frameDIv.prepend($('#deboWindow').addClass('inMeeting'));
+    $('#logo_image').prop('href', '#').addClass('stick').prependTo('#deboWindow').removeClass('d-none');
+    frameDIv.prepend($('#deboWrapper'));
     moveTag(frameDIv);
     frameDIv.append($('#snackbar'))
     $('#mainContent').remove();

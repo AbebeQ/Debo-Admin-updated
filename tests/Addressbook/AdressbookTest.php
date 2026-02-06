@@ -26,10 +26,10 @@ class AdressbookTest extends KernelTestCase
 
         $this->assertSame('test', $kernel->getEnvironment());
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $userfind = $userRepo->findOneBy(['email' => 'test@local2.de']);
         $groupRepo = $this->getContainer()->get(AddressGroupRepository::class);
-        $groupFind = $groupRepo->findOneBy(['name' => 'Testgruppe']);
+        $groupFind = $groupRepo->findOneBy(['name' => 'testgroup']);
         $userRepo->findMyUserByIndex('test@local2.de', $user);
         foreach (self::SEARCHUSERPOSITIVE as $data) {
             self::assertEquals($userfind, $userRepo->findMyUserByIndex($data, $user)[0]);
@@ -46,18 +46,18 @@ class AdressbookTest extends KernelTestCase
         $searchService = $this->getContainer()->get(ParticipantSearchService::class);
         $this->assertSame('test', $kernel->getEnvironment());
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $userfind = $userRepo->findOneBy(['email' => 'test@local2.de']);
         $groupRepo = $this->getContainer()->get(AddressGroupRepository::class);
-        $groupFind = $groupRepo->findOneBy(['name' => 'Testgruppe']);
+        $groupFind = $groupRepo->findOneBy(['name' => 'testgroup']);
         $userRepo->findMyUserByIndex('test@local2.de', $user);
         $string = 'test';
         $userArr = $userRepo->findMyUserByIndex($string, $user);
         $res = $searchService->generateUserwithEmptyUser($userArr, $string);
         $this->assertEquals(
             [
-                ['name' => '<i class="fa fa-phone" title="9876543210" data-toggle="tooltip"></i> Test2, 1234, User2, Test2', 'nameNoIcon' => 'Test2, 1234, User2, Test2', 'uid' => 'kljlsdkjflkjddfgslfjsdlkjsdflkj', 'id' => "test2@local.de", 'roles' => ['participant', 'moderator']],
-                ['name' => 'test@local3.de', 'nameNoIcon' => 'test@local3.de', 'id' => "test@local3.de", 'uid' => 'kjsdfhkjds', 'roles' => ['participant', 'moderator']]
+                ['name' => '<i class="fa fa-phone" title="9876543210" data-toggle="tooltip"></i> Test2, 1234, User2, Test2', 'nameNoIcon' => 'Test2, 1234, User2, Test2', 'uid' => 'mnopqrstuvwxyzabcdefghijklmnop', 'id' => "debo2@local.com", 'roles' => ['participant', 'moderator']],
+                ['name' => 'debo@local3.com', 'nameNoIcon' => 'debo@local3.com', 'id' => "debo@local3.com", 'uid' => 'opqrstuvw', 'roles' => ['participant', 'moderator']]
             ],
             $res
         );
@@ -66,7 +66,7 @@ class AdressbookTest extends KernelTestCase
         $res = $searchService->generateUserwithEmptyUser($userArr, $string);
         $this->assertEquals(
             [
-                ['name' => '<i class="fa fa-phone" title="9876543210" data-toggle="tooltip"></i> Test2, 1234, User2, Test2', 'nameNoIcon' => 'Test2, 1234, User2, Test2', 'uid' => 'kljlsdkjflkjddfgslfjsdlkjsdflkj', 'id' => "test2@local.de", 'roles' => ['participant', 'moderator']],
+                ['name' => '<i class="fa fa-phone" title="9876543210" data-toggle="tooltip"></i> Test2, 1234, User2, Test2', 'nameNoIcon' => 'Test2, 1234, User2, Test2', 'uid' => 'mnopqrstuvwxyzabcdefghijklmnop', 'id' => "debo2@local.com", 'roles' => ['participant', 'moderator']],
             ],
             $res
         );
@@ -84,7 +84,7 @@ class AdressbookTest extends KernelTestCase
         $res = $searchService->generateUserwithEmptyUser($userArr, $string);
         $this->assertEquals(
             [
-                ['name' => '<i class="fa fa-phone" title="9876543210" data-toggle="tooltip"></i> Test2, 1234, User2, Test2', 'nameNoIcon' => 'Test2, 1234, User2, Test2', 'uid' => 'kljlsdkjflkjddfgslfjsdlkjsdflkj', 'id' => "test2@local.de", 'roles' => ['participant', 'moderator']],
+                ['name' => '<i class="fa fa-phone" title="9876543210" data-toggle="tooltip"></i> Test2, 1234, User2, Test2', 'nameNoIcon' => 'Test2, 1234, User2, Test2', 'uid' => 'mnopqrstuvwxyzabcdefghijklmnop', 'id' => "debo2@local.com", 'roles' => ['participant', 'moderator']],
             ],
             $res
         );
@@ -95,10 +95,10 @@ class AdressbookTest extends KernelTestCase
         $searchService = $this->getContainer()->get(ParticipantSearchService::class);
         $this->assertSame('test', $kernel->getEnvironment());
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $userfind = $userRepo->findOneBy(['email' => 'test@local2.de']);
         $groupRepo = $this->getContainer()->get(AddressGroupRepository::class);
-        $groupFind = $groupRepo->findOneBy(['name' => 'Testgruppe']);
+        $groupFind = $groupRepo->findOneBy(['name' => 'testgroup']);
         $userRepo->findMyUserByIndex('test@local2.de', $user);
         $string = 'asdf';
         $userArr = $userRepo->findMyUserByIndex($string, $user);
@@ -116,15 +116,15 @@ class AdressbookTest extends KernelTestCase
         $searchService = $this->getContainer()->get(ParticipantSearchService::class);
         $this->assertSame('test', $kernel->getEnvironment());
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $userRepo->findMyUserByIndex('test@local2.de', $user);
         $string = 'test';
         $userArr = $userRepo->findMyUserByIndex($string, $user);
         $res = $searchService->generateUserwithoutEmptyUser($userArr);
         $this->assertEquals(
             [
-                ['name' => '<i class="fa fa-phone" title="9876543210" data-toggle="tooltip"></i> Test2, 1234, User2, Test2', 'nameNoIcon' => 'Test2, 1234, User2, Test2', 'uid' => 'kljlsdkjflkjddfgslfjsdlkjsdflkj', 'id' => "test2@local.de", 'roles' => ['participant', 'moderator']],
-                ['name' => 'test@local3.de', 'nameNoIcon' => 'test@local3.de', 'id' => "test@local3.de", 'uid' => 'kjsdfhkjds', 'roles' => ['participant', 'moderator']]
+                ['name' => '<i class="fa fa-phone" title="9876543210" data-toggle="tooltip"></i> Test2, 1234, User2, Test2', 'nameNoIcon' => 'Test2, 1234, User2, Test2', 'uid' => 'mnopqrstuvwxyzabcdefghijklmnop', 'id' => "debo2@local.com", 'roles' => ['participant', 'moderator']],
+                ['name' => 'debo@local3.com', 'nameNoIcon' => 'debo@local3.com', 'id' => "debo@local3.com", 'uid' => 'opqrstuvw', 'roles' => ['participant', 'moderator']]
             ],
             $res
         );
@@ -133,7 +133,7 @@ class AdressbookTest extends KernelTestCase
         $res = $searchService->generateUserwithoutEmptyUser($userArr);
         $this->assertEquals(
             [
-                ['name' => '<i class="fa fa-phone" title="9876543210" data-toggle="tooltip"></i> Test2, 1234, User2, Test2', 'nameNoIcon' => 'Test2, 1234, User2, Test2', 'uid' => 'kljlsdkjflkjddfgslfjsdlkjsdflkj', 'id' => "test2@local.de", 'roles' => ['participant', 'moderator']],
+                ['name' => '<i class="fa fa-phone" title="9876543210" data-toggle="tooltip"></i> Test2, 1234, User2, Test2', 'nameNoIcon' => 'Test2, 1234, User2, Test2', 'uid' => 'mnopqrstuvwxyzabcdefghijklmnop', 'id' => "debo2@local.com", 'roles' => ['participant', 'moderator']],
             ],
             $res
         );
@@ -144,7 +144,7 @@ class AdressbookTest extends KernelTestCase
         $searchService = $this->getContainer()->get(ParticipantSearchService::class);
         $this->assertSame('test', $kernel->getEnvironment());
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $userRepo->findMyUserByIndex('test@local2.de', $user);
         $string = 'asdf';
         $userArr = $userRepo->findMyUserByIndex($string, $user);
@@ -161,7 +161,7 @@ class AdressbookTest extends KernelTestCase
         $searchService = $this->getContainer()->get(ParticipantSearchService::class);
         $this->assertSame('test', $kernel->getEnvironment());
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $userLdap = $userRepo->findOneBy(['email' => 'ldapUser@local.de']);
         $user->addAddressbook($userLdap);
         $manager = self::getContainer()->get(EntityManagerInterface::class);
@@ -176,7 +176,7 @@ class AdressbookTest extends KernelTestCase
                 ['name' => '<i class="fa fa-phone" title="987654321012" data-toggle="tooltip"></i> AA, 45689, Ldap, LdapUSer',
                     'nameNoIcon' => 'AA, 45689, Ldap, LdapUSer',
                     'id' => 'ldapUser@local.de',
-                    'uid' => 'kljlsdkjflkjxcvvxcxcvddfgslfjsdlkjsdflkj',
+                    'uid' => 'zabcdefghijklmnopqrstuvwxyzabcdefghijklmn',
                     'roles' => ['participant']]
             ],
             $res
@@ -188,18 +188,18 @@ class AdressbookTest extends KernelTestCase
         $searchService = $this->getContainer()->get(ParticipantSearchService::class);
         $this->assertSame('test', $kernel->getEnvironment());
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $userfind = $userRepo->findOneBy(['email' => 'test@local2.de']);
         $groupRepo = $this->getContainer()->get(AddressGroupRepository::class);
-        $groupFind = $groupRepo->findOneBy(['name' => 'Testgruppe']);
+        $groupFind = $groupRepo->findOneBy(['name' => 'testgroup']);
         $userRepo->findMyUserByIndex('test@local2.de', $user);
         $string = 'test';
         $userArr = $userRepo->findMyUserByIndex($string, $user);
         $res = $searchService->generateUserwithoutEmptyUser($userArr);
         $this->assertEquals(
             [
-                ['name' => '<i class="fa fa-phone" title="9876543210" data-toggle="tooltip"></i> Test2, 1234, User2, Test2', 'nameNoIcon' => 'Test2, 1234, User2, Test2', 'id' => "test2@local.de", 'uid' => 'kljlsdkjflkjddfgslfjsdlkjsdflkj', 'roles' => ['participant', 'moderator']],
-                ['name' => 'test@local3.de', 'id' => "test@local3.de", 'nameNoIcon' => 'test@local3.de', 'uid' => 'kjsdfhkjds', 'roles' => ['participant', 'moderator']]
+                ['name' => '<i class="fa fa-phone" title="9876543210" data-toggle="tooltip"></i> Test2, 1234, User2, Test2', 'nameNoIcon' => 'Test2, 1234, User2, Test2', 'id' => "debo2@local.com", 'uid' => 'mnopqrstuvwxyzabcdefghijklmnop', 'roles' => ['participant', 'moderator']],
+                ['name' => 'debo@local3.com', 'id' => "debo@local3.com", 'nameNoIcon' => 'debo@local3.com', 'uid' => 'opqrstuvw', 'roles' => ['participant', 'moderator']]
             ],
             $res
         );
@@ -208,7 +208,7 @@ class AdressbookTest extends KernelTestCase
         $res = $searchService->generateUserwithoutEmptyUser($userArr);
         $this->assertEquals(
             [
-                ['name' => '<i class="fa fa-phone" title="9876543210" data-toggle="tooltip"></i> Test2, 1234, User2, Test2', 'nameNoIcon' => 'Test2, 1234, User2, Test2', 'id' => "test2@local.de", 'uid' => 'kljlsdkjflkjddfgslfjsdlkjsdflkj', 'roles' => ['participant', 'moderator']],
+                ['name' => '<i class="fa fa-phone" title="9876543210" data-toggle="tooltip"></i> Test2, 1234, User2, Test2', 'nameNoIcon' => 'Test2, 1234, User2, Test2', 'id' => "debo2@local.com", 'uid' => 'mnopqrstuvwxyzabcdefghijklmnop', 'roles' => ['participant', 'moderator']],
             ],
             $res
         );
@@ -220,7 +220,7 @@ class AdressbookTest extends KernelTestCase
         $searchService = $this->getContainer()->get(ParticipantSearchService::class);
         $this->assertSame('test', $kernel->getEnvironment());
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $groupRepo = $this->getContainer()->get(AddressGroupRepository::class);
         $userRepo->findMyUserByIndex('test@local2.de', $user);
         $string = 'test';
@@ -228,16 +228,16 @@ class AdressbookTest extends KernelTestCase
         $res = $searchService->generateGroup($userGroup);
         $this->assertEquals(
             [
-                ['name' => "Testgruppe", 'user' => "test2@local.de\ntest@local3.de"],
+                ['name' => "testgroup", 'user' => "debo2@local.com\ndebo@local3.com"],
             ],
             $res
         );
-        $string = 'Testgruppe';
+        $string = 'testgroup';
         $userGroup = $groupRepo->findMyAddressBookGroupsByName($string, $user);
         $res = $searchService->generateGroup($userGroup);
         $this->assertEquals(
             [
-                ['name' => "Testgruppe", 'user' => "test2@local.de\ntest@local3.de"],
+                ['name' => "testgroup", 'user' => "debo2@local.com\ndebo@local3.com"],
             ],
             $res
         );
@@ -253,7 +253,7 @@ class AdressbookTest extends KernelTestCase
         $searchService = $this->getContainer()->get(ParticipantSearchService::class);
         $this->assertSame('test', $kernel->getEnvironment());
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $groupRepo = $this->getContainer()->get(AddressGroupRepository::class);
         $userRepo->findMyUserByIndex('test@local2.de', $user);
         $string = 'test';
@@ -273,7 +273,7 @@ class AdressbookTest extends KernelTestCase
         $kernel = self::bootKernel();
         $searchService = $this->getContainer()->get(ParticipantSearchService::class);
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $res = $searchService->buildShowInFrontendString($user);
         self::assertEquals('<i class="fa fa-phone" title="0123456789" data-toggle="tooltip"></i> Test1, 1234, User, Test', $res);
     }
@@ -283,7 +283,7 @@ class AdressbookTest extends KernelTestCase
         $kernel = self::bootKernel();
         $searchService = $this->getContainer()->get(ParticipantSearchService::class);
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $res = $searchService->buildShowInFrontendStringNoString($user);
         self::assertEquals('Test1, 1234, User, Test', $res);
     }

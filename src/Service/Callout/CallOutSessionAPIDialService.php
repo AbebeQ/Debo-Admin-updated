@@ -72,11 +72,11 @@ class CallOutSessionAPIDialService
         $this->entityManager->flush();
         $this->toModeratorWebsocketService->refreshLobbyByRoom($calloutSession->getRoom());
         $pin = $this->entityManager->getRepository(CallerId::class)->findOneBy(['room' => $calloutSession->getRoom(), 'user' => $calloutSession->getUser()]);
-        $sipRaumnummer = $calloutSession->getRoom()->getCallerRoom();
+        $sipRoomnumber = $calloutSession->getRoom()->getCallerRoom();
         return [
             'status' => 'RINGING',
             'pin' => $pin->getCallerId(),
-            'room_number' => $sipRaumnummer->getCallerId(),
+            'room_number' => $sipRoomnumber->getCallerId(),
             'links' => $this->generateLinkList(calloutSession: $calloutSession, pin: $pin),
         ];
     }

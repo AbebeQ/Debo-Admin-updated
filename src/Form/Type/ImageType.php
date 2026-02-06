@@ -1,11 +1,6 @@
 <?php
 
-/**
- * Created by PhpStorm.
- * User: Emanuel
- * Date: 17.09.2019
- * Time: 20:29
- */
+
 
 namespace App\Form\Type;
 
@@ -27,7 +22,7 @@ class ImageType extends AbstractType
                 [
                     'required' => false,
                     'allow_delete' => true,
-                    'delete_label' => 'Löschen',
+                    'delete_label' => 'Delete',
                     'label' => false,
                     'translation_domain' => 'form'
                 ]

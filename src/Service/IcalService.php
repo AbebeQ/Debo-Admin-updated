@@ -112,12 +112,12 @@ class IcalService
                     )
                 )
                 ->setSummary($event->getName())
-                ->setLocation(new Location('Jitsi Meet-Konferenz'));;
+                ->setLocation(new Location('meet debo-Conference'));;
             $description =
                 $event->getName() .
                 "\n" . $event->getAgenda() .
-                "\n" . $this->translator->trans('Hier beitreten') . ': ' . $url .
-                "\n" . $this->translator->trans('Organisator') . ': ' . $event->getModerator()->getFirstName() . ' ' . $event->getModerator()->getLastName();
+                "\n" . $this->translator->trans('Enter here') . ': ' . $url .
+                "\n" . $this->translator->trans('Organizer') . ': ' . $event->getModerator()->getFirstName() . ' ' . $event->getModerator()->getLastName();
 
             if ($this->jigasiService->getRoomPin($event) && $this->jigasiService->getNumber($event)) {
                 $description = $description . "\n\n\n" . $this->translator->trans('email.sip.text') . "\n";

@@ -18,7 +18,7 @@ class AdhocControllerConfirmationTest extends WebTestCase
         $client = static::createClient();
         $userRepo = self::getContainer()->get(UserRepository::class);
 
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $user2 = $userRepo->findOneBy(['email' => 'test@local2.de']);
         $client->loginUser($user);
 
@@ -56,7 +56,7 @@ class AdhocControllerConfirmationTest extends WebTestCase
         $client = static::createClient();
 
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $user2 = $userRepo->findOneBy(['email' => 'test@local2.de']);
         $client->loginUser($user);
         $em = self::getContainer()->get(EntityManagerInterface::class);
@@ -99,7 +99,7 @@ class AdhocControllerConfirmationTest extends WebTestCase
 
 
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $user2 = $userRepo->findOneBy(['email' => 'test@local2.de']);
         $client->loginUser($user);
         $crawler = $client->request('GET', '/room/adhoc/confirmation/' . $user2->getId() . '/' . $user->getServers()[0]->getId());
@@ -125,7 +125,7 @@ class AdhocControllerConfirmationTest extends WebTestCase
 
 
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $user2 = $userRepo->findOneBy(['email' => 'test@local2.de']);
         $client->loginUser($user);
 

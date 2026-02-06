@@ -1,11 +1,6 @@
 <?php
 
-/**
- * Created by PhpStorm.
- * User: Emanuel
- * Date: 17.09.2019
- * Time: 20:29
- */
+
 
 namespace App\Form\Type;
 
@@ -22,7 +17,7 @@ class TimeZoneType extends AbstractType
 
         $builder
             ->add('timeZone', \Symfony\Component\Form\Extension\Core\Type\TimezoneType::class, ['required' => false, 'label' => 'label.timezone', 'translation_domain' => 'form'])
-            ->add('submit', SubmitType::class, ['attr' => ['class' => 'btn btn-outline-primary'], 'label' => 'label.speichern', 'translation_domain' => 'form']);
+            ->add('submit', SubmitType::class, ['attr' => ['class' => 'btn btn-outline-primary'], 'label' => 'label.Save', 'translation_domain' => 'form']);
     }
 
     public function configureOptions(OptionsResolver $resolver)

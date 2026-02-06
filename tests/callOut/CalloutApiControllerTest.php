@@ -45,7 +45,7 @@ class CalloutApiControllerTest extends WebTestCase
         $userRepo = self::getContainer()->get(UserRepository::class);
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
         $room = $roomRepo->findOneBy(['uidReal' => '561ghj984ssdfdf']);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $client->loginUser($user);
         $invite = $userRepo->findOneBy(['email' => 'ldapUser@local.de']);
         $crawler = $client->request('POST', '/room/callout/invite/' . $room->getUidReal(), ['uid' => $invite->getEmail()]);
@@ -65,9 +65,9 @@ class CalloutApiControllerTest extends WebTestCase
                         'call_number' => '987654321012',
                         'sip_room_number' => '12341232',
                         'sip_pin' => $callerId->getCallerId(),
-                        "display_name" => "Sie wurden von Test1, 1234, User, Test eingeladen",
+                        "display_name" => "You were invited by Test1, 1234, User, Test",
                         "tag" => null,
-                        "organisator" => "Test1, 1234, User, Test",
+                        "Organizer" => "Test1, 1234, User, Test",
                         "title" => "This is a room with Lobby",
                         "links" => [
                             "dial" => "/api/v1/call/out/dial/" . $calloutRepo->findAll()[0]->getUid()

@@ -5,7 +5,7 @@ if [ -f "$FILE" ]; then
 else
   touch $FILE
     KEYCLOAK_PW=$(date +%s | sha256sum | base64 | head -c 32)
-    JITSI_ADMIN_PW=$(date +%s | sha256sum | base64 | head -c 32)
+    debo_ADMIN_PW=$(date +%s | sha256sum | base64 | head -c 32)
     MERCURE_JWT_SECRET=$(date +%s | sha256sum | base64 | head -c 32)
     KEYCLOAK_ADMIN_PW=$(date +%s | sha256sum | base64 | head -c 32)
     NEW_UUID=$(date +%s | sha256sum | base64 | head -c 32)
@@ -13,7 +13,7 @@ else
     echo "MERCURE_JWT_SECRET=$MERCURE_JWT_SECRET" >> $FILE
     echo "KEYCLOAK_ADMIN_PW=$KEYCLOAK_ADMIN_PW" >> $FILE
     echo "NEW_UUID=$NEW_UUID" >> $FILE
-    echo "JITSI_ADMIN_PW=$JITSI_ADMIN_PW" >> $FILE
+    echo "debo_ADMIN_PW=$debo_ADMIN_PW" >> $FILE
   source $FILE
 fi
   ENVIRONMENT=${ENVIRONMENT:=prod}
@@ -29,7 +29,7 @@ fi
   echo "HTTP_METHOD=$HTTP_METHOD" >> $FILE
 
   PUBLIC_URL=${PUBLIC_URL:=dev.domain.de}
-  read -p "Enter the url you want to enter the jitsi-admin with no protocoll (no https/http) [$PUBLIC_URL]: " input
+  read -p "Enter the url you want to enter the debo-admin with no protocoll (no https/http) [$PUBLIC_URL]: " input
   PUBLIC_URL=${input:=$PUBLIC_URL}
   sed -i '/PUBLIC_URL/d' $FILE
   echo "PUBLIC_URL=$PUBLIC_URL" >> $FILE
@@ -72,7 +72,7 @@ fi
   sed -i '/smtpEncryption/d' $FILE
   echo "smtpEncryption=$smtpEncryption" >> $FILE
 
-  smtpFrom=${smtpFrom:=test@local.de}
+  smtpFrom=${smtpFrom:=debo@local.com}
   read -p "Enter smtp FROM mail:[$smtpFrom] " input
   smtpFrom=${input:=$smtpFrom}
   sed -i '/smtpFrom/d' $FILE
@@ -103,7 +103,7 @@ fi
   echo -------------------------------------------------------------
   echo -----------------we build the Database-----------------------
   echo -------------------------------------------------------------
-sed -i "s|<jitsi-admin-pw>|$JITSI_ADMIN_PW|g" docker/docker-entrypoint-initdb.d/init-userdb.sql
+sed -i "s|<debo-admin-pw>|$debo_ADMIN_PW|g" docker/docker-entrypoint-initdb.d/init-userdb.sql
 sed -i "s|<keycloak-pw>|$KEYCLOAK_PW|g" docker/docker-entrypoint-initdb.d/init-userdb.sql
 
 
@@ -116,7 +116,7 @@ export PUBLIC_URL=$PUBLIC_URL
 export OAUTH_KEYCLOAK_CLIENT_SECRET=$NEW_UUID
 export HTTP_METHOD=$HTTP_METHOD
 export KEYCLOAK_PW=$KEYCLOAK_PW
-export JITSI_ADMIN_PW=$JITSI_ADMIN_PW
+export debo_ADMIN_PW=$debo_ADMIN_PW
 export KEYCLOAK_ADMIN_PW=$KEYCLOAK_ADMIN_PW
 export registerEmailAdress=$smtpFrom
 RANDOMTAG=$(date +%s | sha256sum | base64 | head -c 10);
@@ -136,8 +136,8 @@ else
 fi
 RED='\033[0;31m'
 NC='\033[0m' # No Color
-printf "Browse to ${RED}%s://%s${NC} and visit your own jitsi-admin\n" $HTTP_METHOD $PUBLIC_URL
+printf "Browse to ${RED}%s://%s${NC} and visit your own debo-admin\n" $HTTP_METHOD $PUBLIC_URL
 printf "To change any keycloak setting browse to${RED} %s://%s${NC}/keycloak and there the username is: admin and the password: %s\n" $HTTP_METHOD $PUBLIC_URL $KEYCLOAK_ADMIN_PW
 printf "Any settings and password can be found in the ${RED}docker.conf${NC} file\n"
 printf "To find your loadbalancer go to ${RED}%s://%s${NC}/traefik and enter the user: test and the password: test\n" $HTTP_METHOD $PUBLIC_URL
-printf "Have fun with your jitsi-admin and give us a star on github. https://github.com/H2-invent/jitsi-admin\n"
+printf "Have fun with your debo-admin and give us a star on github. https://github.com/teamdebo/debo-admin\n"

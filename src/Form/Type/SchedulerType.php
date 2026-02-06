@@ -67,7 +67,7 @@ class SchedulerType extends AbstractType
                     EntityType::class,
                     $this->getOptions(
                         true,
-                        'label.serverKonferenz',
+                        'label.ConferenceServer',
                         [
                             'choice_label' => 'serverName',
                             'class' => Server::class,
@@ -79,11 +79,11 @@ class SchedulerType extends AbstractType
                 );
 
 
-        $organisators = [];
+        $Organizers = [];
 
         if ($options['user'] instanceof User) {
-            $organisators[] = $options['user'];
-            $organisators = array_merge($organisators, $options['user']->getManagers()->toArray());
+            $Organizers[] = $options['user'];
+            $Organizers = array_merge($Organizers, $options['user']->getManagers()->toArray());
         }
 
         $builder
@@ -92,7 +92,7 @@ class SchedulerType extends AbstractType
                 TextType::class,
                 $this->getOptions(
                     true,
-                    'label.konferenzName',
+                    'label.ConferenceName',
                     ['disabled' => $during],
                 ),
             )
@@ -110,7 +110,7 @@ class SchedulerType extends AbstractType
                 ChoiceType::class,
                 $this->getOptions(
                     true,
-                    'label.dauerKonferenz',
+                    'label.Conferenceduration',
                     ['choices' => $durations],
                 ),
             );
@@ -120,7 +120,7 @@ class SchedulerType extends AbstractType
             $builder->add(
                 'onlyRegisteredUsers',
                 CheckboxType::class,
-                $this->getOptions(false, 'label.nurRegistriertenutzer')
+                $this->getOptions(false, 'label.OnlySignedUpUsersJoin')
             );
         };
         if ($this->checkAppProperty(InputSettings::SHARE_LINK)) {
@@ -192,7 +192,7 @@ class SchedulerType extends AbstractType
             $builder->add(
                 'allowMaybeOption',
                 CheckboxType::class,
-                $this->getOptions(true, 'label.allowMaybeOption'),
+                $this->getOptions(true, 'label.allowNotShureOption'),
             );
         }
 
@@ -241,7 +241,7 @@ class SchedulerType extends AbstractType
             );
         }
 
-        if (count($organisators) > 1) {
+        if (count($Organizers) > 1) {
             $this->logger->debug('Add the possibility to select a supervisor');
             $builder->add(
                 'moderator',
@@ -256,7 +256,7 @@ class SchedulerType extends AbstractType
                                 $this->themeService->getApplicationProperties('laf_showNameFrontend')
                             );
                         },
-                        'choices' => $organisators,
+                        'choices' => $Organizers,
                     ],
                 ),
             );
@@ -265,7 +265,7 @@ class SchedulerType extends AbstractType
             'submit',
             SubmitType::class,
             [
-                'label' => 'label.speichern',
+                'label' => 'label.Save',
                 'translation_domain' => 'form',
                 'attr' => ['class' => 'd-none'],
             ],

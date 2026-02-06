@@ -13,7 +13,7 @@ class DownloadSummaryControllerTest extends WebTestCase
         $client = static::createClient();
 
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $client->loginUser($user);
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
         $room = $roomRepo->findOneBy(['name' => 'TestMeeting: 0']);

@@ -3,14 +3,14 @@
 namespace App\Controller;
 
 use App\Entity\User;
-use App\Helper\JitsiAdminController;
+use App\Helper\deboAdminController;
 use App\Service\TermsAndConditions\TermsAndConditionsService;
 use App\Service\ThemeService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 
-class TermsAndConditionsController extends JitsiAdminController
+class TermsAndConditionsController extends deboAdminController
 {
     #[Route('/room/terms/and/conditions', name: 'app_terms_and_conditions')]
     public function index(ThemeService $themeService, TermsAndConditionsService $termsAndConditionsService): Response

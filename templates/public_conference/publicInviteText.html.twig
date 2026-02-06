@@ -1,12 +1,12 @@
 
-{{ 'Sie wurden zur Teilnahme an einem Meeting eingeladen.'|trans }}
-{{ 'Am Meeting teilnehmen'|trans }}:
+{{ 'You have been invited to attend a meeting.'|trans }}
+{{ 'Join the meeting'|trans }}:
 {{ httpsAbolutUrl(url,room is defined?room:null) }}
 
 
 {% if getJigasiNumber(room) %}
    {{ 'email.sip.text'|trans }}
-{{'Wenn Sie stattdessen per Telefon beitreten möchten, wählen sie'|trans}}:
+{{'Select if you would like to join by phone instead'|trans}}:
 
 
   {{ 'email.sip.number'|trans }}:
@@ -25,4 +25,4 @@
 {% endif %}
 
 
-{{'Wenn Sie sich auch über ein Raumtelefon einwählen, nehmen Sie teil, ohne sich mit dem Ton zu verbinden'|trans}}: {{ httpsAbolutUrl(path('app_public_conference',{'confId':room.uid}),room is defined?room:null) }}#config.startSilent=true
+{{'If you are also dialing in from a room phone, join without connecting to audio'|trans}}: {{ httpsAbolutUrl(path('app_public_conference',{'confId':room.uid}),room is defined?room:null) }}#config.startSilent=true

@@ -8,10 +8,10 @@
             {% if room.server.starServerId is not same as 0 %}
             <div id="remove" class="main">
                 <h1 class="remove">
-                    {{ 'Wie war die Gesprächsqualität?'|trans }}
+                    {{ 'How was the quality of the conversation?'|trans }}
                 </h1>
                 <textarea class="remove w-100" id="comment" name="comment" rows="2" cols="50"
-                          placeholder="{{ ' Schreibe uns einen Kommentar'|trans }}"></textarea>
+                          placeholder="{{ ' Leave a comment'|trans }}"></textarea>
                 <div class="star-wrapper remove">
                     <a href="#" class="s1 starSend"
                        data-server="{{ room.server.starUrl?room.server.starUrl:path('app_star') }}"

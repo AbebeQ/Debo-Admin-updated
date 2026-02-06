@@ -1,6 +1,6 @@
 {% extends 'email/base.html.twig' %}
 {% block header %}
-    {{ 'Videokonferenz abgesagt'|trans }}
+    {{ 'Video conference has been cancelled'|trans }}
 {% endblock %}
 
 {% block content %}
@@ -8,19 +8,19 @@
         {{ room.name }}
     </h4>
     <b>
-        {{'Hallo!'|trans}}
+        {{'Hello!'|trans}}
     </b>
     <p>
         {% trans with {'{name}': room.name|escape} %}
-            Die Veranstaltung {name} wurde abgesagt und kann aus dem Kalender entfernt werden.
+            The event {name} has been canceled and can be removed from your calendar.
         {% endtrans %}
     </p>
     <b>
         {{ 'Name'|trans }}: {{ room.name }}
     </b>
     <p>{{ 'Moderator'|trans }}: {{ room.moderator.firstName }} {{ room.moderator.lastName }}<br>
-        {{ 'Datum'|trans }}: {{ room.start|date('d.m.Y') }}<br>
-        {{ 'Startzeit'|trans }}: {{ room.start|date('H:i') }}<br>
-        {{ 'Geplante Dauer'|trans }}: {{ room.duration }} {{ 'Minuten'|trans }}</p>
+        {{ 'Date'|trans }}: {{ room.start|date('d.m.Y') }}<br>
+        {{ 'Start time'|trans }}: {{ room.start|date('H:i') }}<br>
+        {{ 'Estimated duration'|trans }}: {{ room.duration }} {{ 'Minutes'|trans }}</p>
 
 {% endblock %}

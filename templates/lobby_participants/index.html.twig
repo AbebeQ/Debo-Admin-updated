@@ -13,7 +13,7 @@
                 <div class="messageContainer"></div>
                 <div class="card webcamArea" id="webcamArea">
                     <div class="accessAllowed d-none">
-                        <p class="small textAllow">{{ 'lobby.participants.noch'|trans }}</p>
+                        <p class="small textAllow">{{ 'lobby.participants.still'|trans }}</p>
                         <div id="lobby_participant_counter" class="textAllow"></div>
                         <p class="small textAllow">{{ 'lobby.participants.seconds'|trans }}</p>
                         <a id="stopEntry"
@@ -41,7 +41,7 @@
             {% if getApplicationProperties('LAF_SHOW_PARTICIPANTS_ON_PARTICIPANTS') %}
                 <div class="col-lg-6 col-xl-5 d-none d-lg-block lobbyPartList">
                     <div class=" card card-body h-100">
-                        <h5><b>{{ 'Teilnehmer'|trans }}</b></h5>
+                        <h5><b>{{ 'Participants'|trans }}</b></h5>
                         <ul class="list-group overflow-y-scroll border-none">
                             {% set inRoom= [] %}
                             {% for u in RoomStatusOccupats(room) |sort((a, b) => a.participantName <=> b.participantName) %}
@@ -111,7 +111,7 @@
 
     </div>
 
-    <div class="w-100" id="jitsiWindow">
+    <div class="w-100" id="deboWindow">
         {% block sidebar %}
             {% embed('conference_modules/conferenceSidebar.html.twig') with {'room': room} %}
                 {% block extension %}
@@ -147,9 +147,9 @@
         {% endif %}
         var topic ={{ mercure(topics)|json_encode(constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_HEX_TAG'))|raw }};
         var websocketTopics = "{{ getJwtforWebsocket(topics,app.user) }}";
-        var hangupText = "{{ 'Ja'|trans }}";
+        var hangupText = "{{ 'Yes'|trans }}";
         var hangupQuestion = "{{ 'lobby.endMeeting.ask.participant'|trans }}";
-        var cancel = "{{ "Abbrechen"|trans }}";
+        var cancel = "{{ 'Cancel'|trans }}";
         var removeUrl = '{{ path('lobby_participants_leave',{'roomUid':room.uidReal,'userUid':user.uid}) }}';
         {% set content %}{% include 'lobby_participants/endMeeting.html.twig' with {'url':'/'} %}{% endset %}
         var endModal = '{{ content|replace({"\n":'',})|escape('js') }}';

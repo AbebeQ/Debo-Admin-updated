@@ -26,13 +26,13 @@ class RoomAddServiceTest extends KernelTestCase
         foreach ($room->getUser() as $data) {
             switch ($count) {
                 case 0:
-                    self::assertEquals('test@local.de', $data->getEmail());
+                    self::assertEquals('debo@local.com', $data->getEmail());
                     break;
                 case 1:
                     self::assertEquals('test@local2.de', $data->getEmail());
                     break;
                 case 2:
-                    self::assertEquals('test@local3.de', $data->getEmail());
+                    self::assertEquals('debo@local3.com', $data->getEmail());
                     break;
                 case 3:
                     self::assertEquals('test@local5.de', $data->getEmail());
@@ -62,13 +62,13 @@ class RoomAddServiceTest extends KernelTestCase
         foreach ($room->getUser() as $data) {
             switch ($count) {
                 case 0:
-                    self::assertEquals('test@local.de', $data->getEmail());
+                    self::assertEquals('debo@local.com', $data->getEmail());
                     break;
                 case 1:
                     self::assertEquals('test@local2.de', $data->getEmail());
                     break;
                 case 2:
-                    self::assertEquals('test@local3.de', $data->getEmail());
+                    self::assertEquals('debo@local3.com', $data->getEmail());
                     break;
                 case 3:
                     self::assertEquals('test@local5.de', $data->getEmail());
@@ -95,13 +95,13 @@ class RoomAddServiceTest extends KernelTestCase
         foreach ($room->getUser() as $data) {
             switch ($count) {
                 case 0:
-                    self::assertEquals('test@local.de', $data->getEmail());
+                    self::assertEquals('debo@local.com', $data->getEmail());
                     break;
                 case 1:
                     self::assertEquals('test@local2.de', $data->getEmail());
                     break;
                 case 2:
-                    self::assertEquals('test@local3.de', $data->getEmail());
+                    self::assertEquals('debo@local3.com', $data->getEmail());
                     break;
                 case 3:
                     self::assertEquals('test@local4.de', $data->getEmail());
@@ -129,13 +129,13 @@ class RoomAddServiceTest extends KernelTestCase
         foreach ($room->getUser() as $data) {
             switch ($count) {
                 case 0:
-                    self::assertEquals('test@local.de', $data->getEmail());
+                    self::assertEquals('debo@local.com', $data->getEmail());
                     break;
                 case 1:
                     self::assertEquals('test@local2.de', $data->getEmail());
                     break;
                 case 2:
-                    self::assertEquals('test@local3.de', $data->getEmail());
+                    self::assertEquals('debo@local3.com', $data->getEmail());
                     break;
                 case 3:
                     self::assertEquals('test@local4.de', $data->getEmail());
@@ -162,13 +162,13 @@ class RoomAddServiceTest extends KernelTestCase
         foreach ($room->getUser() as $data) {
             switch ($count) {
                 case 0:
-                    self::assertEquals('test@local.de', $data->getEmail());
+                    self::assertEquals('debo@local.com', $data->getEmail());
                     break;
                 case 1:
                     self::assertEquals('test@local2.de', $data->getEmail());
                     break;
                 case 2:
-                    self::assertEquals('test@local3.de', $data->getEmail());
+                    self::assertEquals('debo@local3.com', $data->getEmail());
                     break;
                 case 3:
                     self::assertEquals('test@local5.de', $data->getEmail());
@@ -220,13 +220,13 @@ class RoomAddServiceTest extends KernelTestCase
         foreach ($room->getUser() as $data) {
             switch ($count) {
                 case 0:
-                    self::assertEquals('test@local.de', $data->getEmail());
+                    self::assertEquals('debo@local.com', $data->getEmail());
                     break;
                 case 1:
                     self::assertEquals('test@local2.de', $data->getEmail());
                     break;
                 case 2:
-                    self::assertEquals('test@local3.de', $data->getEmail());
+                    self::assertEquals('debo@local3.com', $data->getEmail());
                     break;
                 case 3:
                     self::assertEquals('test@local5.de', $data->getEmail());
@@ -266,13 +266,13 @@ class RoomAddServiceTest extends KernelTestCase
         foreach ($room->getUser() as $data) {
             switch ($count) {
                 case 0:
-                    self::assertEquals('test@local.de', $data->getEmail());
+                    self::assertEquals('debo@local.com', $data->getEmail());
                     break;
                 case 1:
                     self::assertEquals('test@local2.de', $data->getEmail());
                     break;
                 case 2:
-                    self::assertEquals('test@local3.de', $data->getEmail());
+                    self::assertEquals('debo@local3.com', $data->getEmail());
                     break;
                 case 3:
                     self::assertEquals('test@local4.de', $data->getEmail());
@@ -315,13 +315,13 @@ class RoomAddServiceTest extends KernelTestCase
         foreach ($room->getUser() as $data) {
             switch ($count) {
                 case 0:
-                    self::assertEquals('test@local.de', $data->getEmail());
+                    self::assertEquals('debo@local.com', $data->getEmail());
                     break;
                 case 1:
                     self::assertEquals('test@local2.de', $data->getEmail());
                     break;
                 case 2:
-                    self::assertEquals('test@local3.de', $data->getEmail());
+                    self::assertEquals('debo@local3.com', $data->getEmail());
                     break;
             }
             $count++;
@@ -344,13 +344,13 @@ class RoomAddServiceTest extends KernelTestCase
         foreach ($room->getUser() as $data) {
             switch ($count) {
                 case 0:
-                    self::assertEquals('test@local.de', $data->getEmail());
+                    self::assertEquals('debo@local.com', $data->getEmail());
                     break;
                 case 1:
                     self::assertEquals('test@local2.de', $data->getEmail());
                     break;
                 case 2:
-                    self::assertEquals('test@local3.de', $data->getEmail());
+                    self::assertEquals('debo@local3.com', $data->getEmail());
                     break;
             }
             $count++;
@@ -376,13 +376,13 @@ class RoomAddServiceTest extends KernelTestCase
         foreach ($room->getUser() as $data) {
             switch ($count) {
                 case 0:
-                    self::assertEquals('test@local.de', $data->getEmail());
+                    self::assertEquals('debo@local.com', $data->getEmail());
                     break;
                 case 1:
                     self::assertEquals('test@local2.de', $data->getEmail());
                     break;
                 case 2:
-                    self::assertEquals('test@local3.de', $data->getEmail());
+                    self::assertEquals('debo@local3.com', $data->getEmail());
                     break;
             }
             $count++;
@@ -406,13 +406,13 @@ class RoomAddServiceTest extends KernelTestCase
         foreach ($room->getUser() as $data) {
             switch ($count) {
                 case 0:
-                    self::assertEquals('test@local.de', $data->getEmail());
+                    self::assertEquals('debo@local.com', $data->getEmail());
                     break;
                 case 1:
                     self::assertEquals('test@local2.de', $data->getEmail());
                     break;
                 case 2:
-                    self::assertEquals('test@local3.de', $data->getEmail());
+                    self::assertEquals('debo@local3.com', $data->getEmail());
                     break;
             }
             $count++;

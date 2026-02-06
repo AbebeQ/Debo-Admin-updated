@@ -8,8 +8,8 @@ import {createIframe} from "./createConference";
 
 global.$ = global.jQuery = $;
 import ('jquery-confirm');
-let title = "Bestätigung";
-let cancel = "Abbrechen";
+let title = "Confirmation";
+let cancel = "Cancel";
 let ok = "OK";
 
 
@@ -22,7 +22,7 @@ function initconfirmLoadOpenPopUp() {
         var text = $(this).data('text');
         if (typeof text === 'undefined') {
 
-            text = 'Wollen Sie die Aktion durchführen?'
+            text = 'Do you want to carry out the action?'
         }
         $.confirm({
             title: title,

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+    <style>
+        {% if fontData %}
+        @font-face {
+            font-family: 'Abyssinica SIL';
+            src: url('file://{{ fontData }}') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+        {% endif %}
+        body { font-family: sans-serif, 'Abyssinica SIL', 'DejaVu Sans'; font-size: 12px; color: #333; }
+        h1 { font-size: 20px; border-bottom: 2px solid #0056b3; padding-bottom: 10px; margin-bottom: 20px; color: #0056b3; }
+        h2 { font-size: 16px; margin-top: 20px; margin-bottom: 10px; background: #f2f2f2; padding: 5px; }
+        
+        .meta { margin-bottom: 20px; color: #666; font-size: 11px; }
+        .meta p { margin: 2px 0; }
+        
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f9f9f9; font-weight: bold; }
+        
+        .badge { padding: 3px 6px; border-radius: 4px; font-size: 10px; color: white; }
+        .bg-running { background-color: #28a745; }
+        .bg-scheduled { background-color: #17a2b8; }
+        
+        .summary-box { border: 1px solid #ccc; padding: 10px; margin-bottom: 20px; background: #fff; display: block; }
+        .summary-item { display: inline-block; width: 30%; text-align: center; }
+        .summary-val { font-size: 24px; font-weight: bold; display: block; }
+        .summary-lbl { font-size: 12px; color: #666; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+    {% if logoData %}
+    <div style="text-align: center; margin-bottom: 20px;">
+        <img src="{{ logoData }}" alt="Logo" style="width: 100px; height: auto;">
+    </div>
+    {% endif %}
+    {% if faviconData %}
+    <link rel="shortcut icon" type="image/x-icon" href="{{ faviconData }}">
+    {% endif %}
+    <h1>{{ title }}</h1>
+    
+    <div class="meta">
+        <p><strong>{% trans %}Prepared By:{% endtrans %}</strong> {{ user.firstName }} {{ user.lastName }} ({{ user.email }})</p>
+        <p><strong>{% trans %}Date:{% endtrans %} </strong> {{ generatedAt|date('d.m.Y H:i') }} ({{ timezone }})</p>
+    </div>
+
+    <!-- Executive Summary -->
+    <div class="summary-box">
+        <div class="summary-item" style="width: 24%">
+            <span class="summary-val">{{ servers|length }}</span>
+            <span class="summary-lbl">{% trans %}Servers{% endtrans %}</span>
+        </div>
+        <div class="summary-item" style="width: 24%">
+            <span class="summary-val">{{ totalConferences }}</span>
+            <span class="summary-lbl">{% trans %}Conferences{% endtrans %}</span>
+        </div>
+        <div class="summary-item" style="width: 24%">
+            <span class="summary-val">{{ runningRooms|length }}</span>
+            <span class="summary-lbl">{% trans %}running now{% endtrans %}</span>
+        </div>
+        <div class="summary-item" style="width: 24%">
+            <span class="summary-val">{{ todayRooms|length }}</span>
+            <span class="summary-lbl">{% trans %}Today{% endtrans %}</span>
+        </div>
+        <div class="summary-item" style="width: 24%">
+            <span class="summary-val">{{ futureRooms|length }}</span>
+            <span class="summary-lbl">{% trans %}Upcoming{% endtrans %}</span>
+        </div>
+        <div class="summary-item" style="width: 24%">
+            <span class="summary-val">{{ persistantRooms|length }}</span>
+            <span class="summary-lbl">{% trans %}Permanent{% endtrans %}</span>
+        </div>
+        <div class="summary-item" style="width: 24%">
+            <span class="summary-val">{{ pastRooms|length }}</span>
+            <span class="summary-lbl">{% trans %}Past{% endtrans %}</span>
+        </div>
+        <div class="summary-item" style="width: 24%">
+            <span class="summary-val">{{ totalParticipants }}</span>
+            <span class="summary-lbl">{% trans %}participants{% endtrans %}</span>
+        </div>
+    </div>
+
+
+    <!-- Servers -->
+    {% if servers|length > 0 %}
+    <h2>{% trans %}Servers{% endtrans %} ({{ servers|length }})</h2>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 5%">#</th>
+                <th style="width: 30%">{% trans %}Name{% endtrans %}</th>
+                <th style="width: 45%">{% trans %}URL{% endtrans %}</th>
+                <th style="width: 20%">{% trans %}Status{% endtrans %}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for server in servers %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ server.serverName }}</td>
+                <td>{{ server.url }}</td>
+                <td>{% trans %}Active{% endtrans %}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+
+    <!-- Running Rooms -->
+    {% if runningRooms|length > 0 %}
+    <h2>{% trans %}Active Sessions{% endtrans %} ({{ runningRooms|length }})</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>No.</th>
+                <th>{% trans %}Room Name{% endtrans %}</th>
+                <th>{% trans %}Moderator{% endtrans %}</th>
+                <th>{% trans %}Started At{% endtrans %}</th>
+                <th>{% trans %}Participants{% endtrans %}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for room in runningRooms %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ room.name }}</td>
+                <td>{{ room.moderator ? (room.moderator.firstName ~ ' ' ~ room.moderator.lastName) : '-' }}</td>
+                <td>{{ room.start|date('H:i') }}</td>
+                <td>{{ room.participants|length }}</td> 
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+
+    <!-- Today's Rooms -->
+    {% if todayRooms|length > 0 %}
+    <h2>{% trans %}Today's Schedule{% endtrans %} ({{ todayRooms|length }})</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>No.</th>
+                <th>{% trans %}Room Name{% endtrans %}</th>
+                <th>{% trans %}Time{% endtrans %}</th>
+                <th>{% trans %}Moderator{% endtrans %}</th>
+                <th>{% trans %}Type{% endtrans %}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for room in todayRooms %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ room.name }}</td>
+                <td>{{ room.start|date('H:i') }} - {{ room.enddate|date('H:i') }}</td>
+                <td>{{ room.moderator ? (room.moderator.firstName ~ ' ' ~ room.moderator.lastName) : '-' }}</td>
+                <td>
+                    {% if room.scheduleMeeting %}
+                    <span class="badge bg-scheduled">{% trans %}Scheduled{% endtrans %}</span>
+                    {% else %}
+                    {% trans %}Ad-hoc{% endtrans %}
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+
+    <!-- Permanent Conferences -->
+    {% if persistantRooms|length > 0 %}
+    <h2>{% trans %}Permanent Conferences {% endtrans %} ({{ persistantRooms|length }})</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>No.</th>
+                <th>{% trans %}Room Name{% endtrans %}</th>
+                <th>{% trans %}URL Path{% endtrans %}</th>
+                <th>{% trans %}Created{% endtrans %}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for room in persistantRooms %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ room.name }}</td>
+                <td>/{{ room.uid }}</td>
+                <td>{{ room.createdAt ? room.createdAt|date('d.m.Y') : '-' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+    
+    <!-- Future Conferences -->
+    {% if futureRooms|length > 0 %}
+    <h2>{% trans %}Future Conferences {% endtrans %} ({{ futureRooms|length }})</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>No.</th>
+                <th>{% trans %}Date{% endtrans %}</th>
+                <th>{% trans %}Room Name{% endtrans %}</th>
+                <th>{% trans %}Start Time{% endtrans %}</th>
+                <th>{% trans %}Moderator{% endtrans %}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for room in futureRooms %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ room.start|date('d.m.Y') }}</td>
+                <td>{{ room.name }}</td>
+                <td>{{ room.start|date('H:i') }}</td>
+                <td>{{ room.moderator ? (room.moderator.firstName ~ ' ' ~ room.moderator.lastName) : '-' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+
+    <!-- Past Conferences -->
+    {% if pastRooms|length > 0 %}
+    <h2>{% trans %}Recent History{% endtrans %} ({{ pastRooms|length }} past 50 Conferences)</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>No.</th>
+                <th>{% trans %}Date{% endtrans %}</th>
+                <th>{% trans %}Room Name{% endtrans %}</th>
+                <th>{% trans %}Duration{% endtrans %}</th>
+                <th>{% trans %}Moderator{% endtrans %}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for room in pastRooms|slice(0, 50) %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ room.start|date('d.m.Y') }}</td>
+                <td>{{ room.name }}</td>
+                <td>
+                    {% if room.enddate %}
+                        {{ ((room.enddate.timestamp - room.start.timestamp) / 60)|round }} min
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+                <td>{{ room.moderator ? (room.moderator.firstName ~ ' ' ~ room.moderator.lastName) : '-' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+    <!-- participants -->
+    {% if participantList|length > 0 %}
+    <h2>{% trans %}Top Participants{% endtrans %} ({{ participantList|length }})</h2>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 10%">No.</th>
+                <th style="width: 40%">{% trans %}Participant Name{% endtrans %}</th>
+                <th style="width: 50%">{% trans %}Email{% endtrans %}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for participant in participantList %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ participant.username }}</td>
+                <td>{{ participant.email }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+
+</body>
+</html>

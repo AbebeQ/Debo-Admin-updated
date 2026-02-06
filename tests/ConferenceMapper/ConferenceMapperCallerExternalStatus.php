@@ -16,31 +16,31 @@ class ConferenceMapperCallerExternalStatus extends KernelTestCase
 {
     public function testFindRoomStatusFromOtherServer()
     {
-        // Mock für den HttpClient
+        // Mock for the HttpClient
         $httpClientMock = $this->createMock(HttpClientInterface::class);
 
-        // Beispiel Room und Token
+        // Example Room and Token
         $room = new Rooms();
         $room->setServer(new Server());
-        $room->getServer()->setJitsiEventSyncUrl('http://example.com');
+        $room->getServer()->setdeboEventSyncUrl('http://example.com');
         $room->setUid('example_uid');
         $token = 'example_token';
 
-        // Beispiel Response
+        // Example response
         $responseMock = $this->createMock(ResponseInterface::class);
         $responseMock->method('toArray')->willReturn(['status' => 'ROOM_STARTED']);
 
-        // Konfiguriere den HttpClientMock, um die Response zurückzugeben
+        // Configure the HttpClientMock to return the response
         $httpClientMock->method('request')->willReturn($responseMock);
 
-        // Erstelle das Service-Objekt mit dem HttpClientMock
+        // Create the service object with the HttpClientMock
         $conferenceMapperService = self::getContainer()->get(ConferenceMapperService::class);
         $conferenceMapperService->setHttpClient($httpClientMock);
 
-        // Aufruf der Funktion
+        // Call the function
         $result = $conferenceMapperService->findRoomStatusFromOtherServer($room, $token);
 
-        // Erwartung: Der Status ist 'ROOM_STARTED', also sollte das Ergebnis true sein
+        // Expectation: The status is 'ROOM_STARTED', so the result should be true
         $this->assertTrue($result);
     }
 
@@ -48,28 +48,28 @@ class ConferenceMapperCallerExternalStatus extends KernelTestCase
 
     public function testFindRoomStatusFromOtherServerCLosed()
     {
-        // Mock für den HttpClient
+        // Mock for the HttpClient
         $httpClientMock = $this->createMock(HttpClientInterface::class);
 
-        // Beispiel Room und Token
+        // Example Room and Token
         $room = new Rooms();
         $room->setServer(new Server());
-        $room->getServer()->setJitsiEventSyncUrl('http://example.com');
+        $room->getServer()->setdeboEventSyncUrl('http://example.com');
         $room->setUid('example_uid');
         $token = 'example_token';
 
-        // Beispiel Response
+        // Example response
         $responseMock = $this->createMock(ResponseInterface::class);
         $responseMock->method('toArray')->willReturn(['status' => 'ROOM_CLOSED']);
 
-        // Konfiguriere den HttpClientMock, um die Response zurückzugeben
+        // Configure the HttpClientMock to return the response
         $httpClientMock->method('request')->willReturn($responseMock);
 
-        // Erstelle das Service-Objekt mit dem HttpClientMock
+        // Create the service object with the HttpClientMock
         $conferenceMapperService = self::getContainer()->get(ConferenceMapperService::class);
         $conferenceMapperService->setHttpClient($httpClientMock);
 
-        // Aufruf der Funktion
+        // Call the function
         $result = $conferenceMapperService->findRoomStatusFromOtherServer($room, $token);
 
         $this->assertFalse($result);

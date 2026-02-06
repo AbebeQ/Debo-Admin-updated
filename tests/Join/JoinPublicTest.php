@@ -18,7 +18,7 @@ class JoinPublicTest extends WebTestCase
         $client = static::createClient();
         $client->request('GET', '/join');
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('.joinPageHeader', 'Konferenz beitreten');
+        $this->assertSelectorTextContains('.joinPageHeader', 'Join conference');
         $this->assertStringNotContainsString('https://privacy.dev', $client->getResponse()->getContent());
         $this->assertStringNotContainsString('https://test.img', $client->getResponse()->getContent());
     }
@@ -27,7 +27,7 @@ class JoinPublicTest extends WebTestCase
     {
         $client = static::createClient();
         $serverRepo = $this->getContainer()->get(ServerRepository::class);
-        $server = $serverRepo->findOneBy(['url' => 'meet.jit.si2']);
+        $server = $serverRepo->findOneBy(['url' => 'debo.com2']);
         $client->request('GET', '/join/' . $server->getSlug());
         $this->assertResponseIsSuccessful();
         $this->assertStringContainsString('https://test.img', $client->getResponse()->getContent());
@@ -37,7 +37,7 @@ class JoinPublicTest extends WebTestCase
     {
         $client = static::createClient();
         $serverRepo = $this->getContainer()->get(ServerRepository::class);
-        $server = $serverRepo->findOneBy(['url' => 'meet.jit.si']);
+        $server = $serverRepo->findOneBy(['url' => 'debo.com']);
         $client->request('GET', '/join/' . $server->getSlug());
         $this->assertResponseIsSuccessful();
         $this->assertStringContainsString('https://privacy.dev', $client->getResponse()->getContent());
@@ -48,8 +48,8 @@ class JoinPublicTest extends WebTestCase
         $client = static::createClient();
         $crawler = $client->request('GET', '/join');
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('.joinPageHeader', 'Konferenz beitreten');
-        $buttonCrawlerNode = $crawler->selectButton('Beitreten');
+        $this->assertSelectorTextContains('.joinPageHeader', 'Join conference');
+        $buttonCrawlerNode = $crawler->selectButton('Join with browser');
         $form = $buttonCrawlerNode->form();
         $roomRepo = $this->getContainer()->get(RoomsRepository::class);
         $userRepo = $this->getContainer()->get(UserRepository::class);
@@ -61,7 +61,7 @@ class JoinPublicTest extends WebTestCase
         $client->submit($form);
         $this->assertTrue($client->getResponse()->isRedirect('/room/join/b/' . $room->getId()));
         $this->assertEquals(302, $client->getResponse()->getStatusCode());
-        $buttonCrawlerNode = $crawler->selectButton('Mit der Elektron-App beitreten');
+        $buttonCrawlerNode = $crawler->selectButton('Join with the desktop app');
         $form = $buttonCrawlerNode->form();
         $form['join_view[uid]'] = $room->getUid();
         $form['join_view[email]'] = $user->getEmail();
@@ -78,12 +78,12 @@ class JoinPublicTest extends WebTestCase
         $client = static::createClient();
         $crawler = $client->request('GET', '/join');
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('.joinPageHeader', 'Konferenz beitreten');
-        $buttonCrawlerNode = $crawler->selectButton('Beitreten');
+        $this->assertSelectorTextContains('.joinPageHeader', 'Join conference');
+        $buttonCrawlerNode = $crawler->selectButton('Join with browser');
         $form = $buttonCrawlerNode->form();
         $roomRepo = $this->getContainer()->get(RoomsRepository::class);
         $userRepo = $this->getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local3.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local3.com']);
         $room = $roomRepo->findOneBy(['name' => 'TestMeeting: 1']);
         $form['join_view[uid]'] = $room->getUid();
         $form['join_view[email]'] = $user->getEmail();
@@ -92,7 +92,7 @@ class JoinPublicTest extends WebTestCase
         $this->assertSelectorTextContains('title', 'TestMeeting: 1');
         $this->assertStringContainsString('<title>TestMeeting: 1</title>', $client->getResponse()->getContent());
         $this->assertEquals(200, $client->getResponse()->getStatusCode());
-        $buttonCrawlerNode = $crawler->selectButton('Mit der Elektron-App beitreten');
+        $buttonCrawlerNode = $crawler->selectButton('Join with the desktop app');
         $form = $buttonCrawlerNode->form();
         $form['join_view[uid]'] = $room->getUid();
         $form['join_view[email]'] = $user->getEmail();
@@ -110,22 +110,22 @@ class JoinPublicTest extends WebTestCase
         $app['session.storage'] = new MockArraySessionStorage();
         $crawler = $client->request('GET', '/join');
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('.joinPageHeader', 'Konferenz beitreten');
-        $buttonCrawlerNode = $crawler->selectButton('Beitreten');
+        $this->assertSelectorTextContains('.joinPageHeader', 'Join conference');
+        $buttonCrawlerNode = $crawler->selectButton('Join with browser');
         $form = $buttonCrawlerNode->form();
         $roomRepo = $this->getContainer()->get(RoomsRepository::class);
         $userRepo = $this->getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local3.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local3.com']);
         $room = $roomRepo->findOneBy(['name' => 'TestMeeting: 19']);
         $form['join_view[uid]'] = $room->getUid();
         $form['join_view[email]'] = $user->getEmail();
         $form['join_view[name]'] = 'Test User 123';
         $client->submit($form);
-        $res = 'Der Beitritt ist nur von ' .
+        $res = 'Entry possible from {from} to {to} ' .
             ($room->getStart())->modify('-30min')->format('d.m.Y H:i T') .
-            ' bis ' .
+            ' until ' .
             ($room->getEnddate())->format('d.m.Y H:i T') .
-            ' möglich';
+            ' possible';
         $this->assertSelectorTextContains('.innerOnce', $res);
     }
 
@@ -134,8 +134,8 @@ class JoinPublicTest extends WebTestCase
         $client = static::createClient();
         $crawler = $client->request('GET', '/join');
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('.joinPageHeader', 'Konferenz beitreten');
-        $buttonCrawlerNode = $crawler->selectButton('Beitreten');
+        $this->assertSelectorTextContains('.joinPageHeader', 'Join conference');
+        $buttonCrawlerNode = $crawler->selectButton('Join with browser');
         $form = $buttonCrawlerNode->form();
         $roomRepo = $this->getContainer()->get(RoomsRepository::class);
         $userRepo = $this->getContainer()->get(UserRepository::class);
@@ -153,12 +153,12 @@ class JoinPublicTest extends WebTestCase
         $client = static::createClient();
         $crawler = $client->request('GET', '/join');
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('.joinPageHeader', 'Konferenz beitreten');
-        $buttonCrawlerNode = $crawler->selectButton('Beitreten');
+        $this->assertSelectorTextContains('.joinPageHeader', 'Join conference');
+        $buttonCrawlerNode = $crawler->selectButton('Join with browser');
         $form = $buttonCrawlerNode->form();
         $roomRepo = $this->getContainer()->get(RoomsRepository::class);
         $userRepo = $this->getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $room = $roomRepo->findOneBy(['name' => 'TestMeeting: 19']);
         $form['join_view[uid]'] = $room->getUid();
         $form['join_view[email]'] = $user->getEmail();
@@ -166,7 +166,7 @@ class JoinPublicTest extends WebTestCase
         $client->submit($form);
         $this->assertTrue($client->getResponse()->isRedirect('/room/join/b/' . $room->getId()));
 
-        $buttonCrawlerNode = $crawler->selectButton('Mit der Elektron-App beitreten');
+        $buttonCrawlerNode = $crawler->selectButton('Join with the desktop app');
         $form = $buttonCrawlerNode->form();
         $form['join_view[uid]'] = $room->getUid();
         $form['join_view[email]'] = $user->getEmail();
@@ -180,19 +180,19 @@ class JoinPublicTest extends WebTestCase
         $client = static::createClient();
         $crawler = $client->request('GET', '/join');
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('.joinPageHeader', 'Konferenz beitreten');
-        $buttonCrawlerNode = $crawler->selectButton('Beitreten');
+        $this->assertSelectorTextContains('.joinPageHeader', 'Join conference');
+        $buttonCrawlerNode = $crawler->selectButton('Join with browser');
         $form = $buttonCrawlerNode->form();
         $roomRepo = $this->getContainer()->get(RoomsRepository::class);
         $userRepo = $this->getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $room = $roomRepo->findOneBy(['name' => 'TestMeeting: 1']);
         $form['join_view[uid]'] = $room->getUid();
         $form['join_view[email]'] = $user->getEmail();
         $form['join_view[name]'] = 'Test User 123';
         $client->submit($form);
         $this->assertTrue($client->getResponse()->isRedirect('/room/join/b/' . $room->getId()));
-        $buttonCrawlerNode = $crawler->selectButton('Mit der Elektron-App beitreten');
+        $buttonCrawlerNode = $crawler->selectButton('Join with the desktop app');
         $form = $buttonCrawlerNode->form();
         $form['join_view[uid]'] = $room->getUid();
         $form['join_view[email]'] = $user->getEmail();
@@ -206,12 +206,12 @@ class JoinPublicTest extends WebTestCase
         $client = static::createClient();
         $crawler = $client->request('GET', '/join');
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('.joinPageHeader', 'Konferenz beitreten');
-        $buttonCrawlerNode = $crawler->selectButton('Beitreten');
+        $this->assertSelectorTextContains('.joinPageHeader', 'Join conference');
+        $buttonCrawlerNode = $crawler->selectButton('Join with browser');
         $form = $buttonCrawlerNode->form();
         $roomRepo = $this->getContainer()->get(RoomsRepository::class);
         $userRepo = $this->getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local4.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local4.com']);
         $room = $roomRepo->findOneBy(['name' => 'TestMeeting: 1']);
         $form['join_view[uid]'] = $room->getUid();
         $form['join_view[email]'] = $user->getEmail();
@@ -219,7 +219,7 @@ class JoinPublicTest extends WebTestCase
         $client->submit($form);
         $this->assertSelectorTextContains(
             '.innerOnce',
-            'Fehler: Ihre E-Mail-Adresse ist nicht in der Teilnehmendenliste! Bitte kontaktieren Sie den Moderator, damit dieser Sie zu der Konferenz einlädt.'
+            'Error: Your email address is not in participants list. Please contact the moderator so you can be invited to the conference.'
         );
     }
 
@@ -228,12 +228,12 @@ class JoinPublicTest extends WebTestCase
         $client = static::createClient();
         $crawler = $client->request('GET', '/join');
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('.joinPageHeader', 'Konferenz beitreten');
-        $buttonCrawlerNode = $crawler->selectButton('Beitreten');
+        $this->assertSelectorTextContains('.joinPageHeader', 'Join conference');
+        $buttonCrawlerNode = $crawler->selectButton('Join with browser');
         $form = $buttonCrawlerNode->form();
         $roomRepo = $this->getContainer()->get(RoomsRepository::class);
         $userRepo = $this->getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local4.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local4.com']);
         $room = $roomRepo->findOneBy(['name' => 'TestMeeting: 1']);
         $form['join_view[uid]'] = 'wrongId123';
         $form['join_view[email]'] = $user->getEmail();
@@ -241,7 +241,7 @@ class JoinPublicTest extends WebTestCase
         $client->submit($form);
         $this->assertSelectorTextContains(
             '.snackbar',
-            'Fehler: Ihre E-Mail-Adresse ist nicht in der Teilnehmendenliste! Bitte kontaktieren Sie den Moderator, damit dieser Sie zu der Konferenz einlädt.'
+            'Error: Your email address is not in participants list. Please contact the moderator so you can be invited to the conference.'
         );
     }
 
@@ -250,8 +250,8 @@ class JoinPublicTest extends WebTestCase
         $client = static::createClient();
         $crawler = $client->request('GET', '/join');
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('.joinPageHeader', 'Konferenz beitreten');
-        $buttonCrawlerNode = $crawler->selectButton('Beitreten');
+        $this->assertSelectorTextContains('.joinPageHeader', 'Join conference');
+        $buttonCrawlerNode = $crawler->selectButton('Join with browser');
         $form = $buttonCrawlerNode->form();
         $roomRepo = $this->getContainer()->get(RoomsRepository::class);
         $userRepo = $this->getContainer()->get(UserRepository::class);
@@ -263,7 +263,7 @@ class JoinPublicTest extends WebTestCase
         $client->submit($form);
         $this->assertSelectorTextContains(
             '.snackbar',
-            'Fehler: Ihre E-Mail-Adresse ist nicht in der Teilnehmendenliste! Bitte kontaktieren Sie den Moderator, damit dieser Sie zu der Konferenz einlädt.'
+            'Error: Your email address is not in participants list. Please contact the moderator so you can be invited to the conference.'
         );
     }
 
@@ -272,19 +272,19 @@ class JoinPublicTest extends WebTestCase
         $client = static::createClient();
         $crawler = $client->request('GET', '/join');
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('.joinPageHeader', 'Konferenz beitreten');
-        $buttonCrawlerNode = $crawler->selectButton('Beitreten');
+        $this->assertSelectorTextContains('.joinPageHeader', 'Join conference');
+        $buttonCrawlerNode = $crawler->selectButton('Join with browser');
         $form = $buttonCrawlerNode->form();
         $roomRepo = $this->getContainer()->get(RoomsRepository::class);
         $userRepo = $this->getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $room = $roomRepo->findOneBy(['name' => 'This is a fixed room']);
         $form['join_view[uid]'] = $room->getUid();
         $form['join_view[email]'] = $user->getEmail();
         $form['join_view[name]'] = 'Test User 123';
         $client->submit($form);
         $this->assertTrue($client->getResponse()->isRedirect('/room/join/b/' . $room->getId()));
-        $buttonCrawlerNode = $crawler->selectButton('Mit der Elektron-App beitreten');
+        $buttonCrawlerNode = $crawler->selectButton('Join with the desktop app');
         $form = $buttonCrawlerNode->form();
         $form['join_view[uid]'] = $room->getUid();
         $form['join_view[email]'] = $user->getEmail();
@@ -298,8 +298,8 @@ class JoinPublicTest extends WebTestCase
         $client = static::createClient();
         $crawler = $client->request('GET', '/join');
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('.joinPageHeader', 'Konferenz beitreten');
-        $buttonCrawlerNode = $crawler->selectButton('Beitreten');
+        $this->assertSelectorTextContains('.joinPageHeader', 'Join conference');
+        $buttonCrawlerNode = $crawler->selectButton('Join with browser');
         $form = $buttonCrawlerNode->form();
         $roomRepo = $this->getContainer()->get(RoomsRepository::class);
         $userRepo = $this->getContainer()->get(UserRepository::class);
@@ -311,7 +311,7 @@ class JoinPublicTest extends WebTestCase
         $client->submit($form);
 
         $this->assertTrue($client->getResponse()->isRedirect('/room/join/b/' . $room->getId()));
-        $buttonCrawlerNode = $crawler->selectButton('Mit der Elektron-App beitreten');
+        $buttonCrawlerNode = $crawler->selectButton('Join with the desktop app');
         $form = $buttonCrawlerNode->form();
         $form['join_view[uid]'] = $room->getUid();
         $form['join_view[email]'] = $user->getEmail();
@@ -325,12 +325,12 @@ class JoinPublicTest extends WebTestCase
         $client = static::createClient();
         $crawler = $client->request('GET', '/join');
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('.joinPageHeader', 'Konferenz beitreten');
-        $buttonCrawlerNode = $crawler->selectButton('Beitreten');
+        $this->assertSelectorTextContains('.joinPageHeader', 'Join conference');
+        $buttonCrawlerNode = $crawler->selectButton('Join with browser');
         $form = $buttonCrawlerNode->form();
         $roomRepo = $this->getContainer()->get(RoomsRepository::class);
         $userRepo = $this->getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local3.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local3.com']);
         $room = $roomRepo->findOneBy(['name' => 'This is a fixed room']);
         $roomService = $this->getContainer()->get(RoomService::class);
         $form['join_view[uid]'] = $room->getUid();
@@ -346,7 +346,7 @@ class JoinPublicTest extends WebTestCase
         $this->assertStringContainsString(
             "jwt: '" . $roomService->generateJwt($room, $user, 'Test User 123') . "',", $client->getResponse()->getContent()
         );
-        $buttonCrawlerNode = $crawler->selectButton('Mit der Elektron-App beitreten');
+        $buttonCrawlerNode = $crawler->selectButton('Join with the desktop app');
         $form = $buttonCrawlerNode->form();
         $form['join_view[uid]'] = $room->getUid();
         $form['join_view[email]'] = $user->getEmail();
@@ -360,12 +360,12 @@ class JoinPublicTest extends WebTestCase
         $manager = self::getContainer()->get(EntityManagerInterface::class);
         $crawler = $client->request('GET', '/join');
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('.joinPageHeader', 'Konferenz beitreten');
-        $buttonCrawlerNode = $crawler->selectButton('Beitreten');
+        $this->assertSelectorTextContains('.joinPageHeader', 'Join conference');
+        $buttonCrawlerNode = $crawler->selectButton('Join with browser');
         $form = $buttonCrawlerNode->form();
         $roomRepo = $this->getContainer()->get(RoomsRepository::class);
         $userRepo = $this->getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local3.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local3.com']);
         $room = $roomRepo->findOneBy(['name' => 'This is a fixed room']);
         $room->getServer()->setPrefixRoomUidWithHash(true);
         $manager->persist($room);
@@ -384,7 +384,7 @@ class JoinPublicTest extends WebTestCase
         $this->assertStringContainsString(
             "jwt: '" . $roomService->generateJwt($room, $user, 'Test User 123') . "',", $client->getResponse()->getContent()
         );
-        $buttonCrawlerNode = $crawler->selectButton('Mit der Elektron-App beitreten');
+        $buttonCrawlerNode = $crawler->selectButton('Join with the desktop app');
         $form = $buttonCrawlerNode->form();
         $form['join_view[uid]'] = $room->getUid();
         $form['join_view[email]'] = $user->getEmail();
@@ -398,12 +398,12 @@ class JoinPublicTest extends WebTestCase
         $client = static::createClient();
         $crawler = $client->request('GET', '/join');
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('.joinPageHeader', 'Konferenz beitreten');
-        $buttonCrawlerNode = $crawler->selectButton('Beitreten');
+        $this->assertSelectorTextContains('.joinPageHeader', 'Join conference');
+        $buttonCrawlerNode = $crawler->selectButton('Join with browser');
         $form = $buttonCrawlerNode->form();
         $roomRepo = $this->getContainer()->get(RoomsRepository::class);
         $userRepo = $this->getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local4.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local4.com']);
         $room = $roomRepo->findOneBy(['name' => 'This is a fixed room']);
         $roomService = $this->getContainer()->get(RoomService::class);
         $form['join_view[uid]'] = $room->getUid();
@@ -412,7 +412,7 @@ class JoinPublicTest extends WebTestCase
         $client->submit($form);
         $this->assertSelectorTextContains(
             '.snackbar',
-            'Fehler: Ihre E-Mail-Adresse ist nicht in der Teilnehmendenliste! Bitte kontaktieren Sie den Moderator, damit dieser Sie zu der Konferenz einlädt.'
+            'Error: Your email address is not in participants list. Please contact the moderator so you can be invited to the conference.'
         );
     }
 }

@@ -12,7 +12,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 class MigrateEmailToUsernameCommand extends Command
 {
     protected static $defaultName = 'app:migrate:emailToUsername';
-    protected static $defaultDescription = 'This command migrates emails to username. This is important when the email should be used in the JItsi-admin as usernmae but the prefered_username in the keycloak was not set and the emails are different to the username (F.ex. in LDAP)';
+    protected static $defaultDescription = 'This command migrates emails to username. This is important when the email should be used in the debo-admin as usernmae but the prefered_username in the keycloak was not set and the emails are different to the username (F.ex. in LDAP)';
     private $em;
     public function __construct(EntityManagerInterface $entityManager, string $name = null)
     {

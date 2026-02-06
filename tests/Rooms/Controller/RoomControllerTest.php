@@ -14,7 +14,7 @@ class RoomControllerTest extends WebTestCase
         $userRepository = static::getContainer()->get(UserRepository::class);
 
         // retrieve the test user
-        $testUser = $userRepository->findOneByUsername('test@local.de');
+        $testUser = $userRepository->findOneByUsername('debo@local.com');
 
         // simulate $testUser being logged in
         $client->loginUser($testUser);
@@ -22,7 +22,7 @@ class RoomControllerTest extends WebTestCase
         $client->request('GET', '/room/new');
 
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('h5', 'Bitte neue Konferenz erstellen');
+        $this->assertSelectorTextContains('h5', 'Please create new conference');
     }
 
 
@@ -32,7 +32,7 @@ class RoomControllerTest extends WebTestCase
         $userRepository = static::getContainer()->get(UserRepository::class);
 
         // retrieve the test user
-        $testUser = $userRepository->findOneByUsername('test@local.de');
+        $testUser = $userRepository->findOneByUsername('debo@local.com');
 
         // simulate $testUser being logged in
         $client->loginUser($testUser);
@@ -47,7 +47,7 @@ class RoomControllerTest extends WebTestCase
         $userRepository = static::getContainer()->get(UserRepository::class);
 
         // retrieve the test user
-        $testUser = $userRepository->findOneByUsername('test@local.de');
+        $testUser = $userRepository->findOneByUsername('debo@local.com');
 
         // simulate $testUser being logged in
         $client->loginUser($testUser);
@@ -55,7 +55,7 @@ class RoomControllerTest extends WebTestCase
         $room = $roomRepo->findOneBy(['name' => 'TestMeeting: 1']);
         $client->request('GET', '/room/new?id=' . $room->getId());
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('h5', 'Konferenz bearbeiten');
+        $this->assertSelectorTextContains('h5', 'Edit conference');
     }
     public function testnoRoom()
     {
@@ -63,7 +63,7 @@ class RoomControllerTest extends WebTestCase
         $userRepository = static::getContainer()->get(UserRepository::class);
 
         // retrieve the test user
-        $testUser = $userRepository->findOneByUsername('test@local.de');
+        $testUser = $userRepository->findOneByUsername('debo@local.com');
 
         // simulate $testUser being logged in
         $client->loginUser($testUser);

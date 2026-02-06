@@ -19,7 +19,7 @@ class LobbyMessageCommandTest extends KernelTestCase
         $command = $application->find('app:lobby:message:create');
         $commandTester = new CommandTester($command);
         $commandTester->setInputs([10, 'yes']);
-        $commandTester->execute(['text' => 'Neue Nachricht']);
+        $commandTester->execute(['text' => 'New message']);
         $commandTester->assertCommandIsSuccessful();
         $em = self::getContainer()->get(EntityManagerInterface::class);
         $messageRepo = self::getContainer()->get(PredefinedLobbyMessagesRepository::class);
@@ -38,7 +38,7 @@ class LobbyMessageCommandTest extends KernelTestCase
         $application = new Application($kernel);
         $command = $application->find('app:lobby:message:create');
         $commandTester = new CommandTester($command);
-        $commandTester->setInputs(['neue Nachricht', 10, 'no']);
+        $commandTester->setInputs(['New message', 10, 'no']);
         $commandTester->execute([]);
         $commandTester->assertCommandIsSuccessful();
         $em = self::getContainer()->get(EntityManagerInterface::class);
@@ -59,17 +59,17 @@ class LobbyMessageCommandTest extends KernelTestCase
         $application = new Application($kernel);
         $command = $application->find('app:lobby:message:change');
         $commandTester = new CommandTester($command);
-        $commandTester->setInputs(['neue Nachricht']);
+        $commandTester->setInputs(['New message']);
         $commandTester->execute(['id' => $messageRepo->findAll()[0]->getId()]);
         $commandTester->assertCommandIsSuccessful();
         $em = self::getContainer()->get(EntityManagerInterface::class);
 
         $output = $commandTester->getDisplay();
         $tagRepo = self::getContainer()->get(TagRepository::class);
-        $this->assertStringContainsString('[OK] You have changed the message to neue Nachricht', $output);
+        $this->assertStringContainsString('[OK] You have changed the message to New message', $output);
         self::assertEquals(3, sizeof($messageRepo->findAll()));
         self::assertEquals(true, $messageRepo->findAll()[0]->isActive());
-        self::assertEquals('neue Nachricht', $messageRepo->findAll()[0]->getText());
+        self::assertEquals('New message', $messageRepo->findAll()[0]->getText());
     }
 
     public function testChangeEnableLobbyMessage(): void
@@ -123,7 +123,7 @@ class LobbyMessageCommandTest extends KernelTestCase
 
         $output = $commandTester->getDisplay();
         $tagRepo = self::getContainer()->get(TagRepository::class);
-        $this->assertStringContainsString('[OK] We delete the message: Bitte warten/Disabled!', $output);
+        $this->assertStringContainsString('[OK] We delete the message: Please wait/Disabled!', $output);
         self::assertEquals(2, sizeof($messageRepo->findAll()));
     }
 }

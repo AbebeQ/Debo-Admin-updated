@@ -45,8 +45,8 @@ class CheckThemeValidDateCommand extends Command
             $theme = json_decode($path->getContents(), true)['entry'];
             $validUntil = $theme['validUntil'];
             $contact = [
-                'entwicklung@h2-invent.com',
-                'buchhaltung@h2-invent.com'
+                'debo@admin.et',
+                'debo@admin.et'
             ];
             $contactEmail = 'Not in Theme';
 
@@ -62,8 +62,8 @@ class CheckThemeValidDateCommand extends Command
                 if ($daysDifff < $maxTime && $daysDifff > 0) {
 
                     $filename = $path->getFileName();
-                    $subject = sprintf('[Jitsi-admin theme expiring] Expiring Theme for URL: %s', $filename);
-                    $message = sprintf('Your Theme for your jitsi-admin is expiring in %d days.<br> Your Theme file is named: %s<br>Your contact mail address is: %s', $daysDifff, $filename, $contactEmail);
+                    $subject = sprintf('[debo-admin theme expiring] Expiring Theme for URL: %s', $filename);
+                    $message = sprintf('Your Theme for your debo-admin is expiring in %d days.<br> Your Theme file is named: %s<br>Your contact mail address is: %s', $daysDifff, $filename, $contactEmail);
                     $this->mailerService->sendPlainMail(implode(',', $contact), $subject, $message);
                     $count++;
                 }

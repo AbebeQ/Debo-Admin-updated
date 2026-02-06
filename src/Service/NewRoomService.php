@@ -49,16 +49,16 @@ class NewRoomService
         if ($edit) {
             $room = $this->roomsRepository->findOneBy(['id' => $id]);
             if (!UtilsHelper::isAllowedToOrganizeRoom($myUser, $room)) {
-                $this->requestStack->getSession()->getBag('flashes')->add('danger', $this->translator->trans('Keine Berechtigung'));
+                $this->requestStack->getSession()->getBag('flashes')->add('danger', $this->translator->trans('No Permission'));
                 return new RedirectResponse($this->urlGenerator->generate('dashboard'));
             }
             $sequence = $room->getSequence() + 1;
             $room->setSequence($sequence);
             if (!$room->getUidModerator()) {
-                $room->setUidModerator(md5(uniqid('h2-invent', true)));
+                $room->setUidModerator(md5(uniqid('teamdebo', true)));
             }
             if (!$room->getUidParticipant()) {
-                $room->setUidParticipant(md5(uniqid('h2-invent', true)));
+                $room->setUidParticipant(md5(uniqid('teamdebo', true)));
             }
             $serverChoose = $room->getServer();
         } else {

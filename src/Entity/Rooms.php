@@ -145,6 +145,8 @@ class Rooms
 
     #[ORM\Column(nullable: true)]
     private ?int $maxUser = null;
+    #[ORM\Column(type: 'datetime')]
+    private \DateTimeInterface $createdAt;
 
 
     public function __construct()
@@ -161,6 +163,7 @@ class Rooms
         $this->callerIds = new ArrayCollection();
         $this->calloutSessions = new ArrayCollection();
         $this->logs = new ArrayCollection();
+        $this->createdAt = new \DateTimeImmutable();
     }
 
     public function normalize(string $propertyName): string
@@ -1055,5 +1058,28 @@ class Rooms
         $this->maxUser = $maxUser;
 
         return $this;
+    }
+    public function getCreatedAt(): \DateTimeInterface
+    {
+        return $this->createdAt;
+    }
+    public function setCreatedAt(\DateTimeInterface $createdAt): self
+    {
+        $this->createdAt = $createdAt;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection|User[]
+     */
+    public function getParticipants(): Collection
+    {
+        return $this->user;
+    }
+
+    public function getTotalParticipants(): int
+    {
+        return $this->user->count();
     }
 }

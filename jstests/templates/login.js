@@ -17,7 +17,7 @@ describe('The Login Page', () => {
      * 
      *   - <LOGIN-PAGE-URL> is a placeholder. Replace it with the actual URL, which you wanted to navigate and login
      * 
-     * Eg: browser.navigateTo('https://the-internet.herokuapp.com/login');
+     * Eg: browser.navigateTo('https://the-Internalet.herokuapp.com/login');
      */
 
     browser.navigateTo('<LOGIN-PAGE-URL>');

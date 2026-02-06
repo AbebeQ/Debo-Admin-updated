@@ -16,7 +16,7 @@ class PublicConferenceTest extends KernelTestCase
         $this->assertSame('test', $kernel->getEnvironment());
         $publicConference = self::getContainer()->get(PublicConferenceService::class);
         $serverRepo = self::getContainer()->get(ServerRepository::class);
-        $server = $serverRepo->findOneBy(['url' => 'meet.jit.si']);
+        $server = $serverRepo->findOneBy(['url' => 'debo.com']);
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
         $rooms = $roomRepo->findAll();
         self::assertEquals(70, sizeof($rooms));

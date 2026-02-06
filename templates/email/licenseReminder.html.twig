@@ -6,19 +6,19 @@
 {% block content %}
     <h4 class="text-center">
         {% trans with {'{url}':server.url,'{date}':license.validUntil|date('d.m.Y') } %}
-            Ihre Lizenz für den Jitsi-Meet-Server mit der Url: {url} läuft am {date} aus
+            Your license for the meet-debo server with the url: {url} expires on {date}
         {% endtrans %}
     </h4>
     <b>
-        {{'Hallo!'|trans}}
+        {{'Hello!'|trans}}
     </b>
     <p>
         {% trans %}
-        Ihre Jitsi-Admin-Enterprise Lizenz läuft bald aus. <br>
-            Verlängern Sie Ihre Lizenz jetzt gleich um weiterhin alle Features wie gewohnt nutzen zu können.
+        Your debo Admin Enterprise license is about to expire. <br>
+            Renew your license right now to continue using all features as usual.
         {% endtrans %}
     </p>
-    <a href="https://h2-invent.com/produkte/jitsi-admin-enterprise">{{ 'Hier verlängern'|trans }}</a>
+    <a href="https://teamdebo.com/produkte/debo-admin-enterprise">{{ 'Renew here'|trans }}</a>
 
 
 {% endblock %}

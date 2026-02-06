@@ -44,7 +44,7 @@ class SendSummaryServiceTest extends KernelTestCase
 
         $email = $this->getMailerMessage();
 
-        $this->assertEmailHtmlBodyContains($email, 'Konferenz Abgeschlossen');
+        $this->assertEmailHtmlBodyContains($email, 'Conference ended');
         $this->assertEmailHtmlBodyContains($email, $room->getName());
         self::assertEmailAttachmentCount($email, 1);
     }

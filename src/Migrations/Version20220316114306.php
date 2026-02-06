@@ -21,7 +21,7 @@ final class Version20220316114306 extends AbstractMigration
     {
         if ($this->connection->getDatabasePlatform()->getName() !== 'postgresql') {
             // this up() migration is auto-generated, please modify it to your needs
-            $this->addSql('ALTER TABLE room_status ADD jitsi_room_id LONGTEXT NOT NULL');
+            $this->addSql('ALTER TABLE room_status ADD debo_room_id LONGTEXT NOT NULL');
         }
     }
 
@@ -29,7 +29,7 @@ final class Version20220316114306 extends AbstractMigration
     {
         if ($this->connection->getDatabasePlatform()->getName() !== 'postgresql') {
             // this down() migration is auto-generated, please modify it to your needs
-            $this->addSql('ALTER TABLE room_status DROP jitsi_room_id');
+            $this->addSql('ALTER TABLE room_status DROP debo_room_id');
         }
     }
 }

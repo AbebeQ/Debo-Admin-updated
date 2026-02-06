@@ -86,7 +86,7 @@ class ToParticipantWebsocketService
                 ],
                 'roomName' => $lobbyWaitungUser->getRoom()->getName(),
                 'domain' => $lobbyWaitungUser->getRoom()->getServer()->getUrl(),
-                'parentNode' => '#jitsiWindow',
+                'parentNode' => '#deboWindow',
             ];
 
             if ($lobbyWaitungUser->getRoom()->getServer()->getAppId()) {
@@ -106,7 +106,7 @@ class ToParticipantWebsocketService
                 $this->directSend->sendRedirect($topic, $browserUrl, 5000);
                 $this->directSend->sendRedirect($topic, '/', 6000);
             } else {
-                $this->directSend->sendNewJitsiMeeting($topic, $options, 5000);
+                $this->directSend->sendNewdeboMeeting($topic, $options, 5000);
             }
         } elseif ($lobbyWaitungUser->getType() === 'a') {
             $this->directSend->sendRedirect($topic, $appUrl, 5000);

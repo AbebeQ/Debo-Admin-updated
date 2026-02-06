@@ -31,10 +31,10 @@ class AdhocMeetingServiceTest extends KernelTestCase
                 if ($tmp['type'] === "call") {
                     self::assertStringContainsString('{"type":"call","title":"Ad Hoc Meeting"', $update->getData());
                     self::assertEquals('Ad Hoc Meeting', $tmp['title']);
-                    self::assertEquals(['personal/kljlsdkjflkjddfgslfjsdlkjsdflkj'], $update->getTopics());
+                    self::assertEquals(['personal/mnopqrstuvwxyzabcdefghijklmnop'], $update->getTopics());
                 } elseif (str_contains($data, '"type":"notification"')) {
-                    self::assertEquals('[Videokonferenz] Es gibt eine neue Einladung zur Videokonferenz Konferenz mit Test1, 1234, User, Test.', $tmp['title']);
-                    self::assertEquals(['personal/kljlsdkjflkjddfgslfjsdlkjsdflkj'], $update->getTopics());
+                    self::assertEquals('[Video conference] There is a new invitation to the video conference conference Test1, 1234, User, Test.', $tmp['title']);
+                    self::assertEquals(['personal/mnopqrstuvwxyzabcdefghijklmnop'], $update->getTopics());
                 }
                 return 'id';
             }
@@ -43,11 +43,11 @@ class AdhocMeetingServiceTest extends KernelTestCase
         $directSend->setMercurePublisher($hub);
 
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $user2 = $userRepo->findOneBy(['email' => 'test@local2.de']);
         $room = $adhockservice->createAdhocMeeting($user, $user2, $user->getServers()[0]);
-        self::assertEquals('Konferenz mit Test1, 1234, User, Test', $room->getName());
-        self::assertEquals('Konferenz mit Test2, 1234, User2, Test2', $room->getSecondaryName());
+        self::assertEquals('Conference with Test1, 1234, User, Test', $room->getName());
+        self::assertEquals('Conference with Test2, 1234, User2, Test2', $room->getSecondaryName());
         self::assertNull($room->getTag());
     }
 
@@ -69,10 +69,10 @@ class AdhocMeetingServiceTest extends KernelTestCase
                 if ($tmp['type'] === "call") {
                     self::assertStringContainsString('{"type":"call","title":"Ad Hoc Meeting"', $update->getData());
                     self::assertEquals('Ad Hoc Meeting', $tmp['title']);
-                    self::assertEquals(['personal/kljlsdkjflkjddfgslfjsdlkjsdflkj'], $update->getTopics());
+                    self::assertEquals(['personal/mnopqrstuvwxyzabcdefghijklmnop'], $update->getTopics());
                 } elseif (str_contains($data, '"type":"notification"')) {
-                    self::assertEquals('[Videokonferenz] Es gibt eine neue Einladung zur Videokonferenz Konferenz mit Test1, 1234, User, Test.', $tmp['title']);
-                    self::assertEquals(['personal/kljlsdkjflkjddfgslfjsdlkjsdflkj'], $update->getTopics());
+                    self::assertEquals('[Video conference] There is a new invitation to the video conference conference Test1, 1234, User, Test.', $tmp['title']);
+                    self::assertEquals(['personal/mnopqrstuvwxyzabcdefghijklmnop'], $update->getTopics());
                 }
                 return 'id';
             }
@@ -81,7 +81,7 @@ class AdhocMeetingServiceTest extends KernelTestCase
         $directSend->setMercurePublisher($hub);
 
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $user2 = $userRepo->findOneBy(['email' => 'test@local2.de']);
         $tagRepo = self::getContainer()->get(TagRepository::class);
         $tag = $tagRepo->findOneBy(['title' => 'Test Tag Enabled']);

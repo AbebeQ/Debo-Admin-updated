@@ -3,7 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\User;
-use App\Helper\JitsiAdminController;
+use App\Helper\deboAdminController;
 use App\Service\adressbookFavoriteService\AdressbookFavoriteService;
 use App\Service\Deputy\DeputyService;
 use Doctrine\Persistence\ManagerRegistry;
@@ -14,7 +14,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-class AdressbookController extends JitsiAdminController
+class AdressbookController extends deboAdminController
 {
     public function __construct(
         ManagerRegistry                   $managerRegistry,

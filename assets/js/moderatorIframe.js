@@ -1,14 +1,14 @@
 global.frameId = null;
 var blockPause = null;
 var showBlockPause = false;
-var jitsiC = null;
+var deboC = null;
 
-function initModeratorIframe(closeFkt, jitsiController = null) {
-    jitsiC = jitsiController;
+function initModeratorIframe(closeFkt, deboController = null) {
+    deboC = deboController;
     window.addEventListener('message', function (e) {
 
         const decoded = JSON.parse(e.data);
-        if (typeof decoded.scope !== 'undefined' && decoded.scope == "jitsi-admin-iframe") {
+        if (typeof decoded.scope !== 'undefined' && decoded.scope == "debo-admin-iframe") {
             window.parent.postMessage(JSON.stringify({type: 'ack', messageId: decoded.messageId}), '*');
             if (decoded.type === 'init') {
                 frameId = decoded.frameId;

@@ -4,6 +4,7 @@ namespace App\Service;
 
 use App\Entity\Rooms;
 use App\Entity\User;
+use App\Service\PushService;
 use App\Repository\RoomsUserRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
@@ -14,6 +15,7 @@ class TransferOwnershipService
         private EntityManagerInterface  $entityManager,
         private PermissionChangeService $permissionChangeService,
         private RoomsUserRepository     $roomsUserRepository,
+        private PushService             $pushService,
     )
     {
     }
@@ -34,6 +36,7 @@ class TransferOwnershipService
         $room->setModerator($newOwner);
         $this->entityManager->persist($room);
         $this->entityManager->flush();
+        $this->pushService->createOwnershipTransferredNotification($newOwner, $room->getName(), $room->getId());
         return $room;
     }
 }

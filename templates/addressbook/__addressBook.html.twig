@@ -16,7 +16,7 @@
     <div class="textarea">
         <div class="topbar">
             <div class="form-grou mt-2 mb-2">
-                <input type="text" placeholder="{{ 'Suche'|trans }}" class="form-control searchListInput">
+                <input type="text" placeholder="{{ 'Search'|trans }}" class="form-control searchListInput">
             </div>
             <div class="filterbar d-flex justify-content-end mt-4">
 
@@ -66,22 +66,22 @@
                 </ul>
             </div>
 
-{#                <div class="dropdown">#}
-{#                    <a href="#"#}
-{#                       type="button"#}
-{#                       id="dropdownMenuButton"#}
-{#                       data-mdb-toggle="dropdown"#}
-{#                       aria-expanded="false"#}
-{#                    >#}
-{#                        {{ 'Sortieren'|trans }} <i class="fa-solid fa-arrow-down-wide-short"></i>#}
-{#                    </a>#}
-{#                    <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">#}
+               <div class="dropdown">
+                   <a href="#"
+                      type="button"
+                      id="dropdownMenuButton"
+                      data-mdb-toggle="dropdown"
+                      aria-expanded="false"
+                   >
+                       {{ 'Sort by'|trans }} <i class="fa-solid fa-arrow-down-wide-short"></i>
+                   </a>
+                   <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
 
-{#                        <li><a class="dropdown-item" href="#">{{ 'Alphabetisch'|trans }}</a></li>#}
-{#                        <li><a class="dropdown-item" href="#">{{ 'Zuletzt Kontaktiert'|trans }}</a></li>#}
-{#                        <li><a class="dropdown-item" href="#">{{ 'Häufig kontaktiert'|trans }}</a></li>#}
-{#                    </ul>#}
-{#                </div>#}
+                       <li><a class="dropdown-item" href="#">{{ 'by Alphabet'|trans }}</a></li>
+                       <li><a class="dropdown-item" href="#">{{ 'Last Contacted'|trans }}</a></li>
+                       <li><a class="dropdown-item" href="#">{{ 'Frequently contacted'|trans }}</a></li>
+                   </ul>
+               </div>
             </div>
 
 

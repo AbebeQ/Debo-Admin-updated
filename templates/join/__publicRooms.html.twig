@@ -3,7 +3,7 @@
         <div class="card frozenGlas">
             <div class="glossy"></div>
             <div class="card-body">
-                <h3 class="h3-responsive text-center">{{ 'Öffentliche Konferenzen'|trans }}</h3>
+                <h3 class="h3-responsive text-center">{{ 'Public Conferences'|trans }}</h3>
                 <div class="max-vh60">
                     <ul class="list-group">
 
@@ -13,12 +13,12 @@
                                 <h5>{{ r.name }} <a tabindex="0" data-mdb-toggle="popover" data-mdb-html="true"
                                                     data-mdb-trigger="focus"
                                                     title="{{ 'Agenda'|trans }}"
-                                                    data-mdb-content="{% if r.agenda is not null %}{{ r.agenda|markdown_to_html|escape }}{% else %}{{ 'Keine Angabe'|trans }}{% endif %}"><i
+                                                    data-mdb-content="{% if r.agenda is not null %}{{ r.agenda|markdown_to_html|escape }}{% else %}{{ 'Not Specified'|trans }}{% endif %}"><i
                                                 class="fa fa-info-circle"></i></a></h5>
 
                                 {% if r.public %}
                                     <a href="{{ path('public_subscribe_participant',{'uid':r.uidParticipant}) }}"
-                                       class="btn btn-sm btn-outline-primary">{{ 'Anmelden'|trans }}</a>
+                                       class="btn btn-sm btn-outline-primary">{{ 'Subscribe'|trans }}</a>
                                 {% endif %}
                             </li>
 

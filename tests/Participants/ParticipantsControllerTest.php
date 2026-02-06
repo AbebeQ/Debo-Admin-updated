@@ -24,18 +24,18 @@ class ParticipantsControllerTest extends WebTestCase
 // retrieve the Form object for the form belonging to this button
         $form = $buttonCrawlerNode->form();
         $form['new_member[member]'] = "test@local4.de\ntestNeu@local.de";
-        $form['new_member[moderator]'] = "test@australia.de\ntestNeuModerator@local.de";
+        $form['new_member[moderator]'] = "debo@foreign.com\ntestNeuModerator@local.de";
         $client->submit($form);
 
         self::assertResponseRedirects('/room/dashboard');
         $client->request('GET', '/room/dashboard');
-        self::assertSelectorTextContains('.snackbar', 'Die Teilnehmenden wurden eingeladen.');
+        self::assertSelectorTextContains('.snackbar', 'The participants were invited.');
         $room = $roomRepo->findOneBy(['name' => 'TestMeeting: 0']);
         self::assertEquals(7, $room->getUser()->count());
         $userRoomRepo = self::getContainer()->get(RoomsUserRepository::class);
         foreach ($room->getUser() as $data) {
             $roomUSer = $userRoomRepo->findOneBy(['room' => $room, 'user' => $data]);
-            if ($data->getEmail() === 'test@australia.de') {
+            if ($data->getEmail() === 'debo@foreign.com') {
                 self::assertTrue($roomUSer->getModerator());
             }
             if ($data->getEmail() === 'testNeuModerator@local.de') {
@@ -63,13 +63,13 @@ class ParticipantsControllerTest extends WebTestCase
 
 // retrieve the Form object for the form belonging to this button
         $form = $buttonCrawlerNode->form();
-        $form['new_member[member]'] = "falschTeilnehmer";
+        $form['new_member[member]'] = "falschParticipants";
         $form['new_member[moderator]'] = "falschModerator";
         $client->submit($form);
 
         self::assertResponseRedirects('/room/dashboard');
         $client->request('GET', '/room/dashboard');
-        self::assertSelectorTextContains('.snackbar', 'Einige Teilnehmende wurden eingeladen. falschTeilnehmer, falschModerator ist/sind nicht korrekt und können nicht eingeladen werden.');
+        self::assertSelectorTextContains('.snackbar', 'Some participants were invited. incorrectParticipants, incorrectModerator is/are incorrect and cannot be invited.');
         $room = $roomRepo->findOneBy(['name' => 'TestMeeting: 0']);
         self::assertEquals(3, $room->getUser()->count());
     }
@@ -84,7 +84,7 @@ class ParticipantsControllerTest extends WebTestCase
         $crawler = $client->request('GET', '/room/participant/add?room=' . $room->getId());
         self::assertResponseRedirects('/room/dashboard');
         $client->request('GET', '/room/dashboard');
-        self::assertSelectorTextContains('.snackbar', 'Keine Berechtigung');
+        self::assertSelectorTextContains('.snackbar', 'No Permission');
     }
     public function testParticipantPast(): void
     {
@@ -138,7 +138,7 @@ class ParticipantsControllerTest extends WebTestCase
         $crawler = $client->request('GET', '/room/participant/remove?room=' . $room->getId() . '&user=' . $userTodelete->getId());
         self::assertResponseRedirects('/room/dashboard');
         $client->request('GET', '/room/dashboard');
-        self::assertSelectorTextContains('.snackbar', 'Keine Berechtigung');
+        self::assertSelectorTextContains('.snackbar', 'No Permission');
         $room = $roomRepo->findOneBy(['name' => 'TestMeeting: 0']);
         self::assertEquals(3, $room->getUser()->count());
     }
@@ -156,7 +156,7 @@ class ParticipantsControllerTest extends WebTestCase
         $crawler = $client->request('GET', '/room/participant/resend?room=' . $room->getUidReal() . '&user=' . $userToResend->getId());
         self::assertResponseRedirects('/room/dashboard');
         $client->request('GET', '/room/dashboard');
-        self::assertSelectorTextContains('.snackbar', 'Die Einladung wurde erfolgreich versandt.');
+        self::assertSelectorTextContains('.snackbar', 'The invitation has been successfully sent.');
     }
     public function testResendInvitationWrongPermission(): void
     {
@@ -172,7 +172,7 @@ class ParticipantsControllerTest extends WebTestCase
         $crawler = $client->request('GET', '/room/participant/resend?room=' . $room->getUidReal() . '&user=' . $userToResend->getId());
         self::assertResponseRedirects('/room/dashboard');
         $client->request('GET', '/room/dashboard');
-        self::assertSelectorTextContains('.snackbar', 'Keine Berechtigung');
+        self::assertSelectorTextContains('.snackbar', 'No Permission');
     }
     public function testResendInvitationWrongUser(): void
     {
@@ -184,11 +184,11 @@ class ParticipantsControllerTest extends WebTestCase
         $client->loginUser($user);
         $userrepo = self::getContainer()->get(UserRepository::class);
 
-        $userToResend = $userrepo->findOneBy(['email' => 'test@australia.de']);
+        $userToResend = $userrepo->findOneBy(['email' => 'debo@foreign.com']);
 
         $crawler = $client->request('GET', '/room/participant/resend?room=' . $room->getUidReal() . '&user=' . $userToResend->getId());
         self::assertResponseRedirects('/room/dashboard');
         $client->request('GET', '/room/dashboard');
-        self::assertSelectorTextContains('.snackbar', 'Keine Berechtigung');
+        self::assertSelectorTextContains('.snackbar', 'No Permission');
     }
 }

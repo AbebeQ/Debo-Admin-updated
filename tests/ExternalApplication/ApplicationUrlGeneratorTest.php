@@ -21,10 +21,10 @@ class ApplicationUrlGeneratorTest extends KernelTestCase
         $applicationUrlGen = self::getContainer()->get(ApplicationUrlGenerator::class);
         self::assertEquals('http://etherpadurl.com/p/test123?showChat=false&userName=%name%', $applicationUrlGen->createEtherpadLink($room));
         $user = new User();
-        $user->setFirstName('Vorname')
-            ->setLastName('nachname')
+        $user->setFirstName('firstname')
+            ->setLastName('lastname')
             ->setUsername('username');
-        self::assertEquals('http://etherpadurl.com/p/test123?showChat=false&userName=nachname%2C+Vorname', $applicationUrlGen->createEtherpadLink($room, $user));
+        self::assertEquals('http://etherpadurl.com/p/test123?showChat=false&userName=lastname%2C+firstname', $applicationUrlGen->createEtherpadLink($room, $user));
         $lobbyUser = new LobbyWaitungUser();
         $lobbyUser->setShowName('test user name');
         self::assertEquals('http://etherpadurl.com/p/test123?showChat=false&userName=test+user+name', $applicationUrlGen->createEtherpadLink($room, $lobbyUser));
@@ -47,8 +47,8 @@ class ApplicationUrlGeneratorTest extends KernelTestCase
         $token = $tokenService->createJwt($room, true);
         self::assertEquals('http://whiteboardurl.com/boards/test123?token=' . $token, $applicationUrlGen->createWhitebophirLink($room, true));
         $user = new User();
-        $user->setFirstName('Vorname')
-            ->setLastName('nachname')
+        $user->setFirstName('firstname')
+            ->setLastName('lastname')
             ->setUsername('username');
         $repeater = new Repeat();
         $repeater->setUid('testrepeater');

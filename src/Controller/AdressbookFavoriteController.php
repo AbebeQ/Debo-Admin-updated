@@ -26,7 +26,7 @@ class AdressbookFavoriteController extends AbstractController
         $userToAdd = $this->entityManager->getRepository(User::class)->findOneBy(['uid' => $userId]);
 
         if (!$userToAdd) {
-            $this->addFlash('danger', $this->translator->trans('Fehler, Der User wurde nicht gefunden'));
+            $this->addFlash('danger', $this->translator->trans('Error. User not found'));
             return $this->redirectToRoute('dashboard');
         }
         $res = $this->adressbookFavoriteService->userFavorite($this->getUser(), $userToAdd);

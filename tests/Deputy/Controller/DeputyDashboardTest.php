@@ -14,16 +14,16 @@ class DeputyDashboardTest extends WebTestCase
     {
         $client = static::createClient();
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $master = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $master = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $deputy = $userRepo->findOneBy(['email' => 'test@local2.de']);
-        $deputy2 = $userRepo->findOneBy(['email' => 'test@local3.de']);
+        $deputy2 = $userRepo->findOneBy(['email' => 'debo@local3.com']);
         $client->loginUser($master);
 
         $client->loginUser($master);
         $server = $master->getServers()->toArray()[0];
 
         $crawler = $client->request('GET', '/room/new');
-        $buttonCrawlerNode = $crawler->selectButton('Speichern');
+        $buttonCrawlerNode = $crawler->selectButton('Save');
         $form = $buttonCrawlerNode->form();
         $form['room[server]'] = $server->getId();
         $form['room[name]'] = 'test von deputy';
@@ -35,7 +35,7 @@ class DeputyDashboardTest extends WebTestCase
         $crawler = $client->request('GET', '/room/dashboard');
         self::assertResponseIsSuccessful();
         $flashMessage = $crawler->filter('.snackbar .bg-success')->text();
-        self::assertEquals($flashMessage, 'Die Konferenz wurde erfolgreich erstellt.');
+        self::assertEquals($flashMessage, 'Conference created successfully.');
         $rooomRepo = self::getContainer()->get(RoomsRepository::class);
         $room = $rooomRepo->findOneBy(['name' => 'test von deputy']);
         $conf = $crawler->filter('#room_card' . $room->getUidReal())->count();
@@ -57,7 +57,7 @@ class DeputyDashboardTest extends WebTestCase
         self::assertResponseIsSuccessful();
         $conf = $crawler->filter('#room_card' . $room->getUidReal())->count();
         self::assertEquals($conf, 1);
-        self::assertStringContainsString('Private Konferenz', $crawler->filter('#room_card' . $room->getUidReal())->text());
+        self::assertStringContainsString('Private conference', $crawler->filter('#room_card' . $room->getUidReal())->text());
         $conf = $crawler->filter('#room_card' . $room->getUidReal() . ' .startDropdown')->count();
         self::assertEquals($conf, 0);
         $conf = $crawler->filter('#room_card' . $room->getUidReal() . ' .moderator-edit')->count();
@@ -78,8 +78,8 @@ class DeputyDashboardTest extends WebTestCase
         $client = static::createClient();
         $userRepo = self::getContainer()->get(UserRepository::class);
         $master = $userRepo->findOneBy(['email' => 'test@local2.de']);
-        $deputy = $userRepo->findOneBy(['email' => 'test@local.de']);
-        $deputy2 = $userRepo->findOneBy(['email' => 'test@local3.de']);
+        $deputy = $userRepo->findOneBy(['email' => 'debo@local.com']);
+        $deputy2 = $userRepo->findOneBy(['email' => 'debo@local3.com']);
         $client->loginUser($master);
         $deputyService = self::getContainer()->get(DeputyService::class);
         $deputyService->toggleDeputy($master, $deputy);
@@ -89,7 +89,7 @@ class DeputyDashboardTest extends WebTestCase
         $server = $deputy->getServers()[0];
 
         $crawler = $client->request('GET', '/room/new');
-        $buttonCrawlerNode = $crawler->selectButton('Speichern');
+        $buttonCrawlerNode = $crawler->selectButton('Save');
         $form = $buttonCrawlerNode->form();
         $form['room[server]'] = $server->getId();
         $form['room[moderator]'] = $master->getId();
@@ -102,7 +102,7 @@ class DeputyDashboardTest extends WebTestCase
         $crawler = $client->request('GET', '/room/dashboard');
         self::assertResponseIsSuccessful();
         $flashMessage = $crawler->filter('.snackbar .bg-success')->text();
-        self::assertEquals($flashMessage, 'Die Konferenz wurde erfolgreich erstellt.');
+        self::assertEquals($flashMessage, 'Conference created successfully.');
         $rooomRepo = self::getContainer()->get(RoomsRepository::class);
         $room = $rooomRepo->findOneBy(['name' => 'test von deputy']);
         $conf = $crawler->filter('#room_card' . $room->getUidReal());
@@ -137,8 +137,8 @@ class DeputyDashboardTest extends WebTestCase
         $client = static::createClient();
         $userRepo = self::getContainer()->get(UserRepository::class);
         $master = $userRepo->findOneBy(['email' => 'test@local2.de']);
-        $deputy = $userRepo->findOneBy(['email' => 'test@local.de']);
-        $deputy2 = $userRepo->findOneBy(['email' => 'test@local3.de']);
+        $deputy = $userRepo->findOneBy(['email' => 'debo@local.com']);
+        $deputy2 = $userRepo->findOneBy(['email' => 'debo@local3.com']);
         $client->loginUser($master);
         $deputyService = self::getContainer()->get(DeputyService::class);
         $deputyService->toggleDeputy($master, $deputy);
@@ -148,7 +148,7 @@ class DeputyDashboardTest extends WebTestCase
         $server = $deputy->getServers()[0];
 
         $crawler = $client->request('GET', '/room/new');
-        $buttonCrawlerNode = $crawler->selectButton('Speichern');
+        $buttonCrawlerNode = $crawler->selectButton('Save');
         $form = $buttonCrawlerNode->form();
         $form['room[server]'] = $server->getId();
         $form['room[moderator]'] = $master->getId();
@@ -160,7 +160,7 @@ class DeputyDashboardTest extends WebTestCase
         $crawler = $client->request('GET', '/room/dashboard');
         self::assertResponseIsSuccessful();
         $flashMessage = $crawler->filter('.snackbar .bg-success')->text();
-        self::assertEquals($flashMessage, 'Die Konferenz wurde erfolgreich erstellt.');
+        self::assertEquals($flashMessage, 'Conference created successfully.');
         $rooomRepo = self::getContainer()->get(RoomsRepository::class);
         $room = $rooomRepo->findOneBy(['name' => 'test von deputy']);
         $conf = $crawler->filter('#room_card' . $room->getUidReal());
@@ -194,9 +194,9 @@ class DeputyDashboardTest extends WebTestCase
     {
         $client = static::createClient();
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $master = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $master = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $deputy = $userRepo->findOneBy(['email' => 'test@local2.de']);
-        $deputy2 = $userRepo->findOneBy(['email' => 'test@local3.de']);
+        $deputy2 = $userRepo->findOneBy(['email' => 'debo@local3.com']);
         $client->loginUser($master);
         $deputyService = self::getContainer()->get(DeputyService::class);
         $deputyService->toggleDeputy($master, $deputy);
@@ -206,7 +206,7 @@ class DeputyDashboardTest extends WebTestCase
         $server = $master->getServers()[0];
 
         $crawler = $client->request('GET', '/room/new');
-        $buttonCrawlerNode = $crawler->selectButton('Speichern');
+        $buttonCrawlerNode = $crawler->selectButton('Save');
         $form = $buttonCrawlerNode->form();
         $form['room[server]'] = $server->getId();
         $form['room[name]'] = 'test von deputy';
@@ -217,7 +217,7 @@ class DeputyDashboardTest extends WebTestCase
         $crawler = $client->request('GET', '/room/dashboard');
         self::assertResponseIsSuccessful();
         $flashMessage = $crawler->filter('.snackbar .bg-success')->text();
-        self::assertEquals($flashMessage, 'Die Konferenz wurde erfolgreich erstellt.');
+        self::assertEquals($flashMessage, 'Conference created successfully.');
         $rooomRepo = self::getContainer()->get(RoomsRepository::class);
         $room = $rooomRepo->findOneBy(['name' => 'test von deputy']);
         $conf = $crawler->filter('#room_card' . $room->getUidReal());
@@ -245,9 +245,9 @@ class DeputyDashboardTest extends WebTestCase
     {
         $client = static::createClient();
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $master = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $master = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $deputy = $userRepo->findOneBy(['email' => 'test@local2.de']);
-        $deputy2 = $userRepo->findOneBy(['email' => 'test@local3.de']);
+        $deputy2 = $userRepo->findOneBy(['email' => 'debo@local3.com']);
         $client->loginUser($master);
         $deputyService = self::getContainer()->get(DeputyService::class);
         $deputyService->toggleDeputy($master, $deputy);
@@ -257,7 +257,7 @@ class DeputyDashboardTest extends WebTestCase
         $server = $master->getServers()[0];
 
         $crawler = $client->request('GET', '/room/schedule/new');
-        $buttonCrawlerNode = $crawler->selectButton('Speichern');
+        $buttonCrawlerNode = $crawler->selectButton('Save');
         $form = $buttonCrawlerNode->form();
         $form['scheduler[server]'] = $server->getId();
         $form['scheduler[name]'] = 'test von deputy';
@@ -268,7 +268,7 @@ class DeputyDashboardTest extends WebTestCase
         $crawler = $client->request('GET', '/room/dashboard');
         self::assertResponseIsSuccessful();
         $flashMessage = $crawler->filter('.snackbar .bg-success')->text();
-        self::assertEquals($flashMessage, 'Terminplanung erfolgreich erstellt');
+        self::assertEquals($flashMessage, 'Appointment poll successfully created');
         $rooomRepo = self::getContainer()->get(RoomsRepository::class);
         $room = $rooomRepo->findOneBy(['name' => 'test von deputy']);
         $conf = $crawler->filter('#room_card' . $room->getUidReal());
@@ -297,8 +297,8 @@ class DeputyDashboardTest extends WebTestCase
         $client = static::createClient();
         $userRepo = self::getContainer()->get(UserRepository::class);
         $master = $userRepo->findOneBy(['email' => 'test@local2.de']);
-        $deputy = $userRepo->findOneBy(['email' => 'test@local.de']);
-        $deputy2 = $userRepo->findOneBy(['email' => 'test@local3.de']);
+        $deputy = $userRepo->findOneBy(['email' => 'debo@local.com']);
+        $deputy2 = $userRepo->findOneBy(['email' => 'debo@local3.com']);
         $client->loginUser($master);
         $deputyService = self::getContainer()->get(DeputyService::class);
         $deputyService->toggleDeputy($master, $deputy);
@@ -308,7 +308,7 @@ class DeputyDashboardTest extends WebTestCase
         $server = $deputy->getServers()[0];
 
         $crawler = $client->request('GET', '/room/schedule/new');
-        $buttonCrawlerNode = $crawler->selectButton('Speichern');
+        $buttonCrawlerNode = $crawler->selectButton('Save');
         $form = $buttonCrawlerNode->form();
         $form['scheduler[server]'] = $server->getId();
         $form['scheduler[name]'] = 'test von deputy';
@@ -320,7 +320,7 @@ class DeputyDashboardTest extends WebTestCase
         $crawler = $client->request('GET', '/room/dashboard');
         self::assertResponseIsSuccessful();
         $flashMessage = $crawler->filter('.snackbar .bg-success')->text();
-        self::assertEquals($flashMessage, 'Terminplanung erfolgreich erstellt');
+        self::assertEquals($flashMessage, 'Appointment poll successfully created');
         $rooomRepo = self::getContainer()->get(RoomsRepository::class);
         $room = $rooomRepo->findOneBy(['name' => 'test von deputy']);
         $conf = $crawler->filter('#room_card' . $room->getUidReal());

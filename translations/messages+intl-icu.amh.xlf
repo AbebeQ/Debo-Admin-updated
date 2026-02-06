@@ -1,0 +1,2827 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="amh" datatype="plaintext" original="file.ext">
+    <header>
+      <tool tool-id="symfony" tool-name="Symfony"/>
+    </header>
+    <body>
+            <trans-unit id="lpzL089" resname="Email">
+        <source>Email</source>
+        <target state="translated">የ ኢሜል አድራሻ</target>
+      </trans-unit>
+      <trans-unit id="34R6VMk" resname="No Permission">
+        <source>No Permission</source>
+        <target>በቂ ፍቃድ የለዎትም</target>
+      </trans-unit>
+      <trans-unit id="XCUHFQy" resname="Conference edited successfully">
+        <source>Conference edited successfully</source>
+        <target state="translated">ስብሰባው በተሳካ ሁኔታ ተስተካክሏል::</target>
+      </trans-unit>
+      <trans-unit id="I3TJoB4" resname="Edit conference">
+        <source>Edit conference</source>
+        <target state="translated">ስብሰባውን ያሻሽሉ</target>
+      </trans-unit>
+      <trans-unit id="bJSm8Ow" resname="Conference created successfully">
+        <source>Conference created successfully</source>
+        <target state="translated">ስብሰባው በተሳካ ሁኔታ ተፈጥሯል</target>
+      </trans-unit>
+      <trans-unit id="bwGkw_c" resname="Create new conference">
+        <source>Create new conference</source>
+        <target state="translated">አዲስ ስብሰባ ይፍጠሩ</target>
+      </trans-unit>
+      <trans-unit id=".Is4T0E" resname="Error. Please check your data.">
+        <source>Error. Please check your data.</source>
+        <target state="translated">ስህተት. እባኮን ዳታዎን ያረጋግጡ::</target>
+      </trans-unit>
+      <trans-unit id="Pxb7Aj_" resname="The participants were invited">
+        <source>The participants were invited</source>
+        <target state="translated">ተሳታፊዎች ተጋብዘዋል</target>
+      </trans-unit>
+      <trans-unit id="K6XEZfk" resname="Some participants invited. {emails} is/are not correct and invitation/s can't be sent">
+        <source>Some participants invited. {emails} is/are not correct and invitation/s can't be sent</source>
+        <target state="translated">የተወሰኑ ተሳታፊዎች ተጋብዘዋል፣ {emails} ኢሜይሎች ትክክል አይደሉም እና ግብዣዎች መላክ አይችሉም</target>
+      </trans-unit>
+      <trans-unit id="B5Z0l0H" resname="Manage participants">
+        <source>Manage participants</source>
+        <target state="translated">ተሳታፊዎችን ይቆጣጠሩ</target>
+      </trans-unit>
+      <trans-unit id="BidGKR8" resname="Participant removed">
+        <source>Participant removed</source>
+        <target state="translated">ተሳታፊው ወጥቷል</target>
+      </trans-unit>
+      <trans-unit id="x.c6LLU" resname="Conference deleted">
+        <source>Conference deleted</source>
+        <target>ስብሰባው ተሰርዟል</target>
+      </trans-unit>
+      <trans-unit id="xBVJtSD" resname="Clone conference">
+        <source>Clone conference</source>
+        <target>ስብሰባውን ያባዙ</target>
+      </trans-unit>
+      <trans-unit id="XC5HNTG" resname="Edit participants">
+        <source>Edit participants</source>
+        <target state="translated">ተሳታፊዎችን ያሻሽሉ</target>
+      </trans-unit>
+      <trans-unit id="EfHbtoc" resname="debo conference">
+        <source>debo conference</source>
+        <target state="translated">ደቦ ኮንፈረንስ</target>
+      </trans-unit>
+      <trans-unit id="RjeZ5m9" resname="You have been added to a videoconference.">
+        <source>You have been added to a videoconference.</source>
+        <target state="translated">ወደ ቪዲዮ ኮንፈረንስ ተጨምረዋል</target>
+      </trans-unit>
+      <trans-unit id="OemRd5F" resname="Please join the videoconference via attached link.\nName: {name} \nModerator: {moderator} ">
+        <source>Please join the videoconference via attached link.\nName: {name} \nModerator: {moderator} </source>
+        <target state="translated">እባክዎ በተያያዘው ሊንክ የቪዲዮ ኮንፈረንስ ይቀላቀሉ:: \nName: {name} \nModerator: {moderator} </target>
+      </trans-unit>
+      <trans-unit id="RFRvUYc" resname="You will need this information to join the conference:\nConference Id: {id} \nYour email address: {email}">
+        <source>You will need this information to join the conference:\nConference Id: {id} \nYour email address: {email}</source>
+        <target state="translated">ጉባኤውን ለመቀላቀል ይህንን መረጃ ያስፈልግዎታል:\nConference Id: {id} \nYour email address: {email}</target>
+      </trans-unit>
+      <trans-unit id="8OKAPr6" resname="You are receiving this email because you have been invited to a video conference.">
+        <source>You are receiving this email because you have been invited to a video conference.</source>
+        <target>ይህ ኢሜይል የደረሰዎት ለቪዲዮ ኮንፈረንስ ስለተጋበዙ ነው።</target>
+      </trans-unit>
+      <trans-unit id="13JKXFh" resname="You have been added to a meet-debo server">
+        <source>You have been added to a meet-debo server</source>
+        <target state="translated">ወደ ሚት-ደቦ ሰርቨር ታክለዋል።</target>
+      </trans-unit>
+      <trans-unit id="h0jrwnB" resname="You already signed up. Please confirm your participation by clicking the link in the email you received.">
+        <source>You already signed up. Please confirm your participation by clicking the link in the email you received.</source>
+        <target state="translated">አስቀድመው ተመዝግበዋል። እባክዎ በተቀበሉት ኢሜል ውስጥ ያለውን አገናኝ ጠቅ በማድረግ ተሳትፎዎን ያረጋግጡ።</target>
+      </trans-unit>
+      <trans-unit id="CITuA1U" resname="You have already registered.">
+        <source>You have already registered.</source>
+        <target>አስቀድመው ተመዝግበዋል</target>
+      </trans-unit>
+      <trans-unit id="5w8fLA7" resname="Thank you for signing up. Please confirm your email address with the mail, we sent you.">
+        <source>Thank you for signing up. Please confirm your email address with the mail, we sent you.</source>
+        <target state="translated">ስለተመዘገቡ እናመሰግናለን። እባክዎን የኢሜል አድራሻዎን በላክንሎት ኢሜል ላይ በመግባት ያረጋግጡ።</target>
+      </trans-unit>
+      <trans-unit id="T.mgfUM" resname="Confirmation for registration to conference: {name}">
+        <source>Confirmation for registration to conference: {name}</source>
+        <target state="translated">ወደ ኮንፈረንስ ለመመዝገብ ማረጋገጫ: {name}</target>
+      </trans-unit>
+      <trans-unit id="vnxSnbr" resname="Invalid email. Please check your email address.">
+        <source>Invalid email. Please check your email address.</source>
+        <target state="translated">የማይሰራ ኢሜይል፡ እባክዎትን የኢሜል አድራሻዎትን ያረጋግጡ።</target>
+      </trans-unit>
+      <trans-unit id="fSvJmaS" resname="Thank you for your subscription. ">
+        <source>Thank you for your subscription. </source>
+        <target state="translated">ስለደንበኝነት ምዝገባዎ እናመሰግናለን። ወደ ስብሰባው የሚመራዎትን email ልከንልዎታል።</target>
+      </trans-unit>
+      <trans-unit id="Vf9TBUu" resname="Verification successful">
+        <source>Verification successful</source>
+        <target>ማንነት ማረጋገጫ ተሳክቶዋል</target>
+      </trans-unit>
+      <trans-unit id="vpf7rgl" resname="Maximum number of participants reached.">
+        <source>Maximum number of participants reached.</source>
+        <target state="translated">ከፍተኛው የተሳታፊዎች ብዛት ደርሷል።</target>
+      </trans-unit>
+      <trans-unit id="9swBy37" resname="Error">
+        <source>Error</source>
+        <target>ስህተት</target>
+      </trans-unit>
+      <trans-unit id="UbWO4Tu" resname="Error. Please click the link again.">
+        <source>Error. Please click the link again.</source>
+        <target state="translated">ስህተት ፤ እባክዎ ሊንኩን እንደገና ይጫኑ።</target>
+      </trans-unit>
+      <trans-unit id="IrOsoSS" resname="Invalid link. Maybe it was already acknowledged.">
+        <source>Invalid link. Maybe it was already acknowledged.</source>
+        <target>ልክ ያልሆነ ሊንክ ተጠቅመዋል፤ ምናልባት ድጋሚ ለመጠቀም እየሞከሩ ሊሆን ይችላል።</target>
+      </trans-unit>
+      <trans-unit id="H.AIftf" resname="New invitation to a video conference">
+        <source>New invitation to a video conference</source>
+        <target>የቪዲዮ ኮንፈረንስ አዲስ ግብዣ</target>
+      </trans-unit>
+      <trans-unit id="V1ii19H" resname="Video conference has been edited">
+        <source>Video conference has been edited</source>
+        <target state="translated">የቪዲዮ ኮንፈረንስ ተስተካክሏል።</target>
+      </trans-unit>
+      <trans-unit id="oc5PDog" resname="Video conference has been cancelled">
+        <source>Video conference has been cancelled</source>
+        <target state="translated">የቪዲዮ ኮንፈረንስ ተሰርዟል።</target>
+      </trans-unit>
+      <trans-unit id="8HIY3sH" resname="Videoconference {room} starts soon">
+        <source>Videoconference {room} starts soon</source>
+        <target state="translated">የቪዲዮ ኮንፈረንስ  {room}  በቅርቡ ይጀምራል።</target>
+      </trans-unit>
+      <trans-unit id="cfdSBrO" resname="Error. User not found">
+        <source>Error. User not found</source>
+        <target state="translated">ስህተት ፤ ተጠቃሚ አልተገኘም።</target>
+      </trans-unit>
+      <trans-unit id="_jBye0V" resname="Error. Server not found">
+        <source>Error. Server not found</source>
+        <target state="translated">ስህተት ሰርቨር አልተገኘም።</target>
+      </trans-unit>
+      <trans-unit id="f3YYUGJ" resname="Conference with {n}">
+        <source>Conference with {n}</source>
+        <target>ኮንፈረንስ ከ{n} ጋር</target>
+      </trans-unit>
+      <trans-unit id="9GGCLP1" resname="The moderator has been added successfully.">
+        <source>The moderator has been added successfully.</source>
+        <target state="translated">አወያይ በተሳካ ሁኔታ ታክሏል።</target>
+      </trans-unit>
+      <trans-unit id="dIC9IrN" resname="Please enter credentials">
+        <source>Please enter credentials</source>
+        <target state="translated">እባክዎ መረጃዎትን ያስገቡ።</target>
+      </trans-unit>
+      <trans-unit id="G2uTOjB" resname="Conference not found. Enter credentials again">
+        <source>Conference not found. Enter credentials again</source>
+        <target state="translated">ኮንፍረንሱ አልተገኘም።እባክዎ መረጃዎትን እንደገና ያስገቡ።</target>
+      </trans-unit>
+      <trans-unit id="FD0bqtt" resname="Edit meetdebo server">
+        <source>Edit meetdebo server</source>
+        <target state="translated">የሚት-ደቦ ሰርቨሩን ያሻሽሉ</target>
+      </trans-unit>
+      <trans-unit id="zeZVk._" resname="Create meetdebo server">
+        <source>Create meetdebo server</source>
+        <target state="translated">የሚት-ደቦ ሰርቨሩን ይፍጠሩ</target>
+      </trans-unit>
+      <trans-unit id="c69DPqK" resname="debo Admin enterprise settings">
+        <source>debo Admin enterprise settings</source>
+        <target state="translated">የደቦ የድርጅት ቅንብሮች</target>
+      </trans-unit>
+      <trans-unit id="hpwhjtz" resname="Add organizer to server">
+        <source>Add organizer to server</source>
+        <target state="translated">ኦርጋናይዘር ወደ ሰርቨር ያክሉ።</target>
+      </trans-unit>
+      <trans-unit id="kaqu5DF" resname="Permission deleted">
+        <source>Permission deleted</source>
+        <target>ፍቃድዎት ተሰርዟል።</target>
+      </trans-unit>
+      <trans-unit id="85TO077" resname="Delete serverd">
+        <source>Delete serverd</source>
+        <target>ሰርቨሩ ተሰርዟል</target>
+      </trans-unit>
+      <trans-unit id="AxonmHj" resname="SMTP settings correct. You should receive an email shortly">
+        <source>SMTP settings correct. You should receive an email shortly</source>
+        <target state="translated">የSMTP ሴቲንጎች ትክክል ናቸው። በቅርቡ ኢሜይል ይደርሶዎታል።</target>
+      </trans-unit>
+      <trans-unit id="Nv4YxL3" resname="Error. Server not registrered">
+        <source>Error. Server not registrered</source>
+        <target state="translated">ስህተት ሰርቨርዎ አልተመዘገበም።</target>
+      </trans-unit>
+      <trans-unit id="4.zj4c0" resname="Testmail from debo Admin">
+        <source>Testmail from debo Admin</source>
+        <target state="translated">የሙከራ መልእክት ከደቦ</target>
+      </trans-unit>
+      <trans-unit id="ccYxFsK" resname="You have successfully configured a SMTP server for your debo server">
+        <source>You have successfully configured a SMTP server for your debo server</source>
+        <target state="translated">ለደቦ ሰርቨር የSMTP ሰርቨር በተሳካ ሁኔታ ጨምረዋል።</target>
+      </trans-unit>
+      <trans-unit id="F2PfdIA" resname="Error. Your SMTP parameters are wrong">
+        <source>Error. Your SMTP parameters are wrong</source>
+        <target state="translated">ስህተት ለSMTP ያስገቡዋቸው መረጃዎችህ የተሳሳቱ ናቸው።</target>
+      </trans-unit>
+      <trans-unit id="bTX_0de" resname="Please enter you details">
+        <source>Please enter you details</source>
+        <target state="translated">እባክዎ ዝርዝር መረጃዎትን ያስገቡ።</target>
+      </trans-unit>
+      <trans-unit id="zPVs_1Q" resname="Conferences">
+        <source>Conferences</source>
+        <target>ስብሰባዎች</target>
+      </trans-unit>
+      <trans-unit id="QVc9ywt" resname="Participants">
+        <source>Participants</source>
+        <target state="translated">ተሳታፊዎች</target>
+      </trans-unit>
+      <trans-unit id="Qz_pA9e" resname="Organizers">
+        <source>Organizers</source>
+        <target>አዘጋጆች</target>
+      </trans-unit>
+      <trans-unit id="N32k9a1" resname="New version of debo Admin available">
+        <source>New version of debo Admin available</source>
+        <target state="translated">አዲስ የደቦ ስሪት ተለቋል።</target>
+      </trans-unit>
+      <trans-unit id="6EwrsHz" resname="Latest debo Admin version installed">
+        <source>Latest debo Admin version installed</source>
+        <target state="translated">አዲስ የደቦ ስሪት ጭነዋል።</target>
+      </trans-unit>
+      <trans-unit id="MhTMC2j" resname="Number of conferences">
+        <source>Number of conferences</source>
+        <target state="translated">የስብሰባዎች ብዛት</target>
+      </trans-unit>
+      <trans-unit id="jLp7j_v" resname="Number of invited people">
+        <source>Number of invited people</source>
+        <target state="translated">የተጋበዙ ሰዎች ብዛት</target>
+      </trans-unit>
+      <trans-unit id="mhyWHWe" resname="Address Book">
+        <source>Address Book</source>
+        <target>አድራሻ መመዝገቢያ</target>
+      </trans-unit>
+      <trans-unit id="AHH1fKI" resname="Want to start a conference with this contact">
+        <source>Want to start a conference with this contact</source>
+        <target state="translated">ከዚህ ሰው ጋር ስብሰባ መጀመር ይፈልጋሉ?</target>
+      </trans-unit>
+      <trans-unit id="uKYFGSP" resname="Imprint">
+        <source>Imprint</source>
+        <target>ምልክት</target>
+      </trans-unit>
+      <trans-unit id="_dSc6FV" resname="privacynote">
+        <source>privacynote</source>
+        <target>የግላዊነት ማስታወሻ</target>
+      </trans-unit>
+      <trans-unit id="o59tO2Q" resname="Report error or idea">
+        <source>Report error or idea</source>
+        <target>ስህተት ወይም ሀሳብ ሪፖርት ያድርጉልን</target>
+      </trans-unit>
+      <trans-unit id="t9BKvkB" resname="Advanced Options">
+        <source>Advanced Options</source>
+        <target>ተጨማሪ አማራጮች</target>
+      </trans-unit>
+      <trans-unit id="4mfTQ4I" resname="Profile">
+        <source>Profile</source>
+        <target>ፕሮፋይል</target>
+      </trans-unit>
+      <trans-unit id="3NHVIj9" resname="Name">
+        <source>Name</source>
+        <target>ስም</target>
+      </trans-unit>
+      <trans-unit id="TyMI.d2" resname="Edit Profile">
+        <source>Edit Profile</source>
+        <target>ፕሮፋይሎን ያሻሽሉ</target>
+      </trans-unit>
+      <trans-unit id="TabP5k8" resname="Change password">
+        <source>Change password</source>
+        <target>የሚስጥር ቁልፍ ይቀይሩ</target>
+      </trans-unit>
+      <trans-unit id="0FJ_Sz1" resname="Logout">
+        <source>Logout</source>
+        <target state="translated">ይውጡ</target>
+      </trans-unit>
+      <trans-unit id="lUcvZQo" resname="Help">
+        <source>Help</source>
+        <target>እገዛ</target>
+      </trans-unit>
+      <trans-unit id="upr4qb5" resname="meetdebo server settings">
+        <source>meetdebo server settings</source>
+        <target>የሚት-ደቦ ሰርቨር ሰቲንግ</target>
+      </trans-unit>
+      <trans-unit id="JXfQNhT" resname="Future conferences">
+        <source>Future conferences</source>
+        <target>የወደፊት ስብሰባዎች</target>
+      </trans-unit>
+      <trans-unit id="a6JwAmN" resname="Past Conferences">
+        <source>Past Conferences</source>
+        <target>ያለፉ ስብሰባዎች</target>
+      </trans-unit>
+      <trans-unit id="o66NgUz" resname="Plan a conference">
+        <source>Plan a conference</source>
+        <target state="translated">ስብሰባ ያቅዱ</target>
+      </trans-unit>
+      <trans-unit id="Ruov.3p" resname="Today">
+        <source>Today</source>
+        <target>ዛሬ</target>
+      </trans-unit>
+      <trans-unit id="Wp3jm6z" resname="There are no conferences today in meetdebo.">
+        <source>There are no conferences today in meetdebo.</source>
+        <target state="translated">ዛሬ ሚት-ደቦ ውስጥ ምንም ስብሰባ የለም።</target>
+      </trans-unit>
+      <trans-unit id="N32Eyrl" resname="No past conferences available.">
+        <source>No past conferences available.</source>
+        <target>ያለፉ ስብሰባዎችን እላገኘንም።</target>
+      </trans-unit>
+      <trans-unit id="OCg3Wi1" resname="Remove">
+        <source>Remove</source>
+        <target>ያስወግዱ</target>
+      </trans-unit>
+      <trans-unit id="pqjXwsZ" resname="Start">
+        <source>Start</source>
+        <target>ጀምር</target>
+      </trans-unit>
+      <trans-unit id="La4XzEP" resname="In Browser">
+        <source>In Browser</source>
+        <target>በብሮውዘር</target>
+      </trans-unit>
+      <trans-unit id="5wvMEm6" resname="In app">
+        <source>In app</source>
+        <target>መተግበሪያ ውስጥ</target>
+      </trans-unit>
+      <trans-unit id="Kp9UH6B" resname="In progress">
+        <source>In progress</source>
+        <target state="translated">በሂደት ላይ</target>
+      </trans-unit>
+      <trans-unit id="Z0jsi3Z" resname="Moderator">
+        <source>Moderator</source>
+        <target>አወያይ</target>
+      </trans-unit>
+      <trans-unit id="MyAVhjs" resname="Internal">
+        <source>Internal</source>
+        <target>ውስጣዊ</target>
+      </trans-unit>
+      <trans-unit id="HbpGvTO" resname="Public">
+        <source>Public</source>
+        <target>ግልጽ</target>
+      </trans-unit>
+      <trans-unit id="D99IX1v" resname="Agenda">
+        <source>Agenda</source>
+        <target>አጀንዳ</target>
+      </trans-unit>
+      <trans-unit id="Zl7ocK9" resname="Not Specified">
+        <source>Not Specified</source>
+        <target>አልተገለጸም</target>
+      </trans-unit>
+      <trans-unit id="rvfeKNU" resname="Server">
+        <source>Server</source>
+        <target>ሰርቨር</target>
+      </trans-unit>
+      <trans-unit id="8dquNSH" resname="Options">
+        <source>Options</source>
+        <target>አማራጮች</target>
+      </trans-unit>
+      <trans-unit id="F8.sMjK" resname="Invitation links">
+        <source>Invitation links</source>
+        <target>የግብዣ ሊንኮች</target>
+      </trans-unit>
+      <trans-unit id="bC01IWH" resname="Delete">
+        <source>Delete</source>
+        <target>ሰርዝ</target>
+      </trans-unit>
+      <trans-unit id="hORe5zQ" resname="Edit">
+        <source>Edit</source>
+        <target>አሻሽል</target>
+      </trans-unit>
+      <trans-unit id="nUAMPeZ" resname="Clone">
+        <source>Clone</source>
+        <target>ክሎን</target>
+      </trans-unit>
+      <trans-unit id="XXAlzt7" resname="Invitation to video conference">
+        <source>Invitation to video conference</source>
+        <target>የቪዲዮ ኮንፈረንስ ግብዣ</target>
+      </trans-unit>
+      <trans-unit id="NXpX.nP" resname="Hello!">
+        <source>Hello!</source>
+        <target>ሰላም!</target>
+      </trans-unit>
+      <trans-unit id="qRZh83u" resname="You have been invited to a videoconference on debo server. You can join the videoconference easily via attached link.">
+        <source>You have been invited to a videoconference on debo server. You can join the videoconference easily via attached link.</source>
+        <target state="translated">በደቦ ሰርቨር ላይ ለቪዲዮ ኮንፈረንስ ተጋብዘዋል። በተያያዘው ሊንክ የቪዲዮ ኮንፈረንስ በቀላሉ መቀላቀል ይችላሉ።</target>
+      </trans-unit>
+      <trans-unit id="PpCoGOQ" resname="You want to manage this conference comfortable on a dashboard?">
+        <source>You want to manage this conference comfortable on a dashboard?
+                                    &lt;br&gt;
+                                    Register &lt;a href="{url}"&gt;here&lt;/a&gt;&amp;nbsp;</source>
+        <target state="translated"><![CDATA[ይህንን ኮንፈረንስ በዳሽቦርድ ላይ ምቹ በሆነ ሁኔታ መቆጣጠር ይፈልጋሉ?
+                                    <br>
+                                     <a href="{url}">እዚህ ይመዝገቡ</a>.]]></target>
+      </trans-unit>
+      <trans-unit id="LLkbQV." resname="You want to plan a conference free of charge">
+        <source>You want to plan a conference
+                                    &lt;b&gt;free of charge&lt;/b&gt; or want to manage this conference comfortable
+                                                     on a dashboard&lt;br&gt;
+                                    Register &lt;a href="{url}"&gt;here&lt;/a&gt;&amp;nbsp;&lt;b&gt;free of charge&lt;/b&gt;</source>
+        <target state="translated"><![CDATA[You want to plan a conference
+                                   <b>free of charge</b> or want to manage this conference comfortable
+                                                     on a dashboard<br>
+                                    Register <a href="{url}">here</a>&nbsp;<b>for free</b>.]]></target>
+      </trans-unit>
+      <trans-unit id="j20A4WO" resname="You are receiving this mail because you are participant of this conference.">
+        <source>You are receiving this mail because you are participant of this conference.</source>
+        <target state="translated">እርስዎ የዚህ ኮንፈረንስ ተሳታፊ ስለሆኑ ይህ መልዕክት ተልኮዎሎታል።</target>
+      </trans-unit>
+      <trans-unit id="UVkFezv" resname="You are receiving this mail because you have been added to a debo server.">
+        <source>You are receiving this mail because you have been added to a debo server.</source>
+        <target state="translated">ወደ ደቦ ሰርቨር ስለተጨመሩ ይህ መልእክት ተልኮዎሎታል።</target>
+      </trans-unit>
+      <trans-unit id="WRvGHxL" resname="This mail was sent on behalf of:">
+        <source>This mail was sent on behalf of:</source>
+        <target state="translated">ይህንን መለዕክት የላከው:</target>
+      </trans-unit>
+      <trans-unit id="pHW05Of" resname="Powered by debo Admin, the Open Source debo Planner Software">
+        <source>Powered by debo Admin, the Open Source debo Planner Software</source>
+        <target state="translated">በደቦ የበለፀገ፣ ኦፕን ሶርስ  ሶፍትዌር</target>
+      </trans-unit>
+      <trans-unit id="_1IJpHm" resname="Video conference has been edited">
+        <source>Video conference has been edited</source>
+        <target state="translated">የቪዲዮ ኮንፈረንስ ተስተካክሏል።</target>
+      </trans-unit>
+      <trans-unit id="2GBgAQP" resname="The event {name} has been changed. You can join the videoconference easily via attached link.">
+        <source>The event {name} has been changed. You can join the videoconference easily via attached link.</source>
+        <target state="translated">{name} ተቀይሯል። በተያያዘው ሊንክ የቪዲዮ ኮንፈረንስ በቀላሉ መቀላቀል ይችላሉ።</target>
+      </trans-unit>
+      <trans-unit id="F8UXAUj" resname="Reminder: Conference begins in 10 minutes">
+        <source>Reminder: Conference begins in 10 minutes</source>
+        <target state="translated">ማስታወሻ፡ ስብሰባው በ10 ደቂቃ ውስጥ ይጀምራል።</target>
+      </trans-unit>
+      <trans-unit id="rFiFMV5" resname="The videoconference on server {url} starts soon. You can join the videoconference easily via attached link.">
+        <source>The videoconference on server {url} starts soon. You can join the videoconference easily via attached link.</source>
+        <target state="translated">በ {url} ላይ ያለው የቪዲዮ ኮንፈረንስ በቅርቡ ይጀምራል። በተያያዘው ሊንክ የቪዲዮ ኮንፈረንስ በቀላሉ መቀላቀል ይችላሉ።</target>
+      </trans-unit>
+      <trans-unit id="nIeMrFU" resname="The event {name} has been canceled and can be removed from your calendar.">
+        <source>The event {name} has been canceled and can be removed from your calendar.</source>
+        <target>{name} ተሰርዟል እና ከቀን መቁጠሪያዎ ሊወገድ ይችላል።</target>
+      </trans-unit>
+      <trans-unit id="kTWILTI" resname="Date">
+        <source>Date</source>
+        <target>ቀን</target>
+      </trans-unit>
+      <trans-unit id="CIhd4ET" resname="Start time">
+        <source>Start time</source>
+        <target>ሚጀምርበት ጊዜ</target>
+      </trans-unit>
+      <trans-unit id="JYcfIUm" resname="Estimated duration">
+        <source>Estimated duration</source>
+        <target>የቆይታ ጊዜ</target>
+      </trans-unit>
+      <trans-unit id="E1zE0wP" resname="Minutes">
+        <source>Minutes</source>
+        <target>ደቂቃ</target>
+      </trans-unit>
+      <trans-unit id="pGKhwYj" resname="You can now manage your conferences with the debo Server {url}">
+        <source>You can now manage your conferences with the debo Server {url}</source>
+        <target state="translated">አሁን ስብሰባዎን በደቦ ሰርቨር ማስተዳደር ይችላሉ።{url}.</target>
+      </trans-unit>
+      <trans-unit id="TUr.7W8" resname="You can manage meetdebo conferences ">
+        <source>You can manage meetdebo conferences with debo-Admin. Log in here or register a user.</source>
+        <target state="translated">የሚት-ደቦ ስብሰባዎችን በደቦ ማስተዳደር ይችላሉ። ወደ እካውንቶዎ በዚህ ይግቡ ወይም እንደ አዲስ ይመዝገቡ።</target>
+      </trans-unit>
+      <trans-unit id="nWMiwfT" resname="Login">
+        <source>Login</source>
+        <target state="translated">ወደ እካውንቶዎ ይግቡ</target>
+      </trans-unit>
+      <trans-unit id="OmOD76j" resname="Server Administrator">
+        <source>Server Administrator</source>
+        <target>የሰርቨር አስተዳዳሪ</target>
+      </trans-unit>
+      <trans-unit id="BqiajhC" resname="Registration confirmation">
+        <source>Registration confirmation</source>
+        <target>የምዝገባ ማረጋገጫ</target>
+      </trans-unit>
+      <trans-unit id="qmIRYPu" resname="You have signed up for conference {name}.">
+        <source>You have signed up for conference {name}.</source>
+        <target>ለኮንፈረንስ {name} ተመዝግበዋል።</target>
+      </trans-unit>
+      <trans-unit id="tSAgi7x" resname="Click here to finish your registration">
+        <source>Click here to finish your registration</source>
+        <target state="translated">ምዝገባዎን ለመጨረስ ይህንን ይጫኑ።</target>
+      </trans-unit>
+      <trans-unit id="j5jF23t" resname="Please provide the following details to join the conference Your email address">
+        <source>Please provide the following details to join the conference:&lt;br&gt;
+        Your email address: {email}&lt;br&gt;
+        Conference ID: {uid}</source>
+        <target state="translated"><![CDATA[ስብሰባውን ለመቀላቀል እባክዎ የሚከተሉትን ዝርዝሮች ያቅርቡ:<br>
+        የኢሜል አድራሻዎ: {email}<br>
+        የስብሰባ ID: {uid}]]></target>
+      </trans-unit>
+      <trans-unit id="ucMDToG" resname="Click here to go directly to the conference.">
+        <source>Click here to go directly to the conference.</source>
+        <target state="translated">በቀጥታ ወደ ስብሰባው ለመሄድ ይህንን ይጫኑ።</target>
+      </trans-unit>
+      <trans-unit id="9YuFDjT" resname="Join conference">
+        <source>Join conference</source>
+        <target state="translated">ስብሰባውን ተቀላቀሉ</target>
+      </trans-unit>
+      <trans-unit id="MSCBZaM" resname="Fill this form to sign up for this conference">
+        <source>Fill this form to sign up for this conference</source>
+        <target state="translated">ለዚህ ስብሰባ ለመመዝገብ ይህንን ቅጽ ይሙሉ።</target>
+      </trans-unit>
+      <trans-unit id="4E0kxSs" resname="Homepage">
+        <source>Homepage</source>
+        <target>መነሻ ገጽ</target>
+      </trans-unit>
+      <trans-unit id="Z7aWRoY" resname="Dashboard">
+        <source>Dashboard</source>
+        <target>ዳሽቦርድ</target>
+      </trans-unit>
+      <trans-unit id="O63JhDQ" resname="Register">
+        <source>Register</source>
+        <target>ይመዝገቡ</target>
+      </trans-unit>
+      <trans-unit id="8Y_4LyT" resname="Public Conferences">
+        <source>Public Conferences</source>
+        <target>ግልፅ ስብሰባ</target>
+      </trans-unit>
+      <trans-unit id="oymjImO" resname="Subscribe">
+        <source>Subscribe</source>
+        <target>ሰብስክራይብ</target>
+      </trans-unit>
+      <trans-unit id="5I2Q5yI" resname="List of participants">
+        <source>List of participants</source>
+        <target state="translated">የተሳታፊዎች ዝርዝር</target>
+      </trans-unit>
+      <trans-unit id="YUsgpjC" resname="Grant moderator permission">
+        <source>Grant moderator permission</source>
+        <target state="translated">የአወያይነት ፍቃድ ይስጡ</target>
+      </trans-unit>
+      <trans-unit id="sqsX.gs" resname="Grant desktop sharing permission">
+        <source>Grant desktop sharing permission</source>
+        <target state="translated">የዴስክቶፕ መጋራት ፍቃድ ይስጡ</target>
+      </trans-unit>
+      <trans-unit id="n3XJNcP" resname="Organizer">
+        <source>Organizer</source>
+        <target>አዘጋጅ</target>
+      </trans-unit>
+      <trans-unit id="MCfbPRp" resname="Do you really want to grant moderator permission to this participant?">
+        <source>Do you really want to grant moderator permission to this participant?</source>
+        <target state="translated">በእርግጥ ለዚህ ተሳታፊ የአወያይ ፈቃድ መስጠት ይፈልጋሉ?</target>
+      </trans-unit>
+      <trans-unit id="17r8k18" resname="Do you really want to remove moderator permission from this participant?">
+        <source>Do you really want to remove moderator permission from this participant?</source>
+        <target state="translated">በእርግጥ ከዚህ ተሳታፊ የአወያይ ፈቃድን ማስወገድ ይፈልጋሉ?</target>
+      </trans-unit>
+      <trans-unit id="glLZAnW" resname="Allow this user to share screen">
+        <source>Allow this user to share screen</source>
+        <target state="translated">ይህ ተጠቃሚ ስክሪን እንዲያጋራ ይፍቀዱለት</target>
+      </trans-unit>
+      <trans-unit id="olQS0LU" resname="Do not allow this user to share screen any more">
+        <source>Do not allow this user to share screen any more</source>
+        <target state="translated">ይህ ተጠቃሚ ከአሁን በኋላ ስክሪን እንዲያጋራ አትፍቀድ</target>
+      </trans-unit>
+      <trans-unit id="0yF1shO" resname="Allow this user to send private messages to other participants">
+        <source>Allow this user to send private messages to other participants</source>
+        <target state="translated">ይህ ተጠቃሚ ለሌሎች ተሳታፊዎች የግል መልዕክቶችን እንዲልክ ይፍቀዱለት</target>
+      </trans-unit>
+      <trans-unit id="JJdcoFT" resname="Do not allow this user to send private messages to other participants any more">
+        <source>Do not allow this user to send private messages to other participants any more</source>
+        <target state="translated">ይህ ተጠቃሚ ከአሁን በኋላ ለሌሎች ተሳታፊዎች የግል መልዕክቶችን እንዲልክ አትፍቀድ</target>
+      </trans-unit>
+      <trans-unit id="2Pr8ySk" resname="Find participants">
+        <source>Find participants</source>
+        <target state="translated">ተሳታፊዎችን ያግኙ</target>
+      </trans-unit>
+      <trans-unit id="nOHT1Kl" resname="Type to search">
+        <source>Type to search</source>
+        <target>ለመፈለግ እዚህ ይፃፉ</target>
+      </trans-unit>
+      <trans-unit id="9.8ReK8" resname="Cancel">
+        <source>Cancel</source>
+        <target>ሰርዝ</target>
+      </trans-unit>
+      <trans-unit id=".aAKnji" resname="Show server ID and secret">
+        <source>Show server ID and secret</source>
+        <target state="translated">የሰርቨር ID እና ሚስጥር አሳይ</target>
+      </trans-unit>
+      <trans-unit id="BwLPq1q" resname="Enter your pro license key, if you bought one. Get more information about debo-Admin Enterprise.">
+        <source>Enter your pro license key, if you bought one. Get more information about debo-Admin Enterprise.</source>
+        <target state="translated">የደቦን አገልግሎቶች ከገዙ የPRO ፍቃድ ቁልፍዎን ያስገቡ። ስለ ደቦ ኢንተርፕራይዝ ተጨማሪ መረጃ ያግኙ።</target>
+      </trans-unit>
+      <trans-unit id="83zKG81" resname="Enterprise until">
+        <source>Enterprise until</source>
+        <target>ድርጅት ድረስ</target>
+      </trans-unit>
+      <trans-unit id="1wfcLxk" resname="Logo">
+        <source>Logo</source>
+        <target>አርማ</target>
+      </trans-unit>
+      <trans-unit id="ph1COS8" resname="Add a URL to your logo here. It will be shown to participants on the join page.">
+        <source>Add a URL to your logo here. It will be shown to participants on the join page.</source>
+        <target state="translated">Add a URL to your logo here. It will be shown to participants on the join page.</target>
+      </trans-unit>
+      <trans-unit id="FG8Lso9" resname="Enter a link to your privacy statement for your meetdebo server to make it available for participants.">
+        <source>Enter a link to your privacy statement for your meetdebo server to make it available for participants.</source>
+        <target state="translated">ለደቦ ሰርቨር ተሳታፊዎች  የግላዊነት መግለጫዎትን ሊንክ ያስገቡ።</target>
+      </trans-unit>
+      <trans-unit id="m3V30Ni" resname="SMTP Settings">
+        <source>SMTP Settings</source>
+        <target>SMTP Settings</target>
+      </trans-unit>
+      <trans-unit id="K81G__p" resname="Enter your own SMTP Server for sending emails here. If you do not enter an SMTP server, the standard server of debo-Admin will be used.">
+        <source>Enter your own SMTP Server for sending emails here. If you do not enter an SMTP server, the standard server of debo-Admin will be used.</source>
+        <target state="translated">ኢሜይሎችን ለመላክ የራስዎን የSMTP ሰርቨር ያስገቡ። የ SMTP ሰርቨር ካላስገባህ የደቦ መደበኛ ሰርቨር ጥቅም ላይ ይውላል።</target>
+      </trans-unit>
+      <trans-unit id="pDSuNQy" resname="Background Image">
+        <source>Background Image</source>
+        <target>ባክግራውንድ ምስል</target>
+      </trans-unit>
+      <trans-unit id="Yy7_Sw2" resname="Regenerate API-Key">
+        <source>Regenerate API-Key</source>
+        <target state="translated">ኤፒአይ-ቁልፍን ያድሱ</target>
+      </trans-unit>
+      <trans-unit id="X0bsKL4" resname="Add your server">
+        <source>Add your server</source>
+        <target>ሰርቨር ይጨምሩ</target>
+      </trans-unit>
+      <trans-unit id="bjkKrip" resname="For further questions, ask your administrator">
+        <source>For further questions, ask your administrator</source>
+        <target state="translated">ለተጨማሪ ጥያቄዎች አስተዳዳሪዎን ይጠይቁ።</target>
+      </trans-unit>
+      <trans-unit id="54ABONi" resname="Enterprise settings">
+        <source>Enterprise settings</source>
+        <target state="translated">ኢንተርፕራይዝ ሴቲንግ</target>
+      </trans-unit>
+      <trans-unit id="vdymJzE" resname="Test SMTP">
+        <source>Test SMTP</source>
+        <target state="translated">የSMTP ግንኙነትን ይፈትኑ።</target>
+      </trans-unit>
+      <trans-unit id="kCypMgg" resname="My join page">
+        <source>My join page</source>
+        <target>የእኔ ጆይን ገጽ</target>
+      </trans-unit>
+      <trans-unit id="wMIPplV" resname="Statistics">
+        <source>Statistics</source>
+        <target>ስታትስቲክስ</target>
+      </trans-unit>
+      <trans-unit id="6ftxUe_" resname="Delete server">
+        <source>Delete server</source>
+        <target>ሰርቨር ሰርዝ</target>
+      </trans-unit>
+      <trans-unit id="0tXAqAS" resname="Log in here and sign up for the list of participants">
+        <source>Log in here and sign up for the list of participants</source>
+        <target state="translated">እዚህ ይግቡ እና ለተሳታፊዎች ዝርዝር ይመዝገቡ።</target>
+      </trans-unit>
+      <trans-unit id="SdjfdSR" resname="Invitation link for participants">
+        <source>Invitation link for participants</source>
+        <target state="translated">ለተሳታፊዎች የግብዣ ሊንክ</target>
+      </trans-unit>
+      <trans-unit id="EtNNv5Z" resname="Invitation link for moderators">
+        <source>Invitation link for moderators</source>
+        <target state="translated">ለአወያዮች የግብዣ ሊንክ</target>
+      </trans-unit>
+      <trans-unit id="VxzKzeI" resname="Your debo-Admin-Enterprise license will soon expire">
+        <source>Your debo-Admin-Enterprise license will soon expire</source>
+        <target state="translated">የደቦ ኢንተርፕራይዝ ፍቃድ በቅርቡ ጊዜው ያበቃል።</target>
+      </trans-unit>
+      <trans-unit id="vUZyCOs" resname="Your license for the meet-debo server with the url: {url} expires on {date}">
+        <source>Your license for the meet-debo server with the url: {url} expires on {date}</source>
+        <target state="translated">በURL {url} ያለው የደቦ ሰርቨር ፍቃድህ በ{date} ጊዜው ያልፍበታል።</target>
+      </trans-unit>
+      <trans-unit id="Yy5SFLm" resname="Your debo Admin Enterprise license is about to expire. ">
+        <source>Your debo Admin Enterprise license is about to expire. &lt;br&gt;
+            Renew your license right now to continue using all features as usual.</source>
+        <target state="translated"><![CDATA[የደቦ ኢንተርፕራይዝ ፍቃድህ ጊዜው ሊያበቃ ነው። <br>
+            እንደተለመደው ሙሉ የደቦ እገልግሎቶችን መጠቀም ለመቀጠል ፍቃድዎን አሁኑኑ ያድሱ።]]></target>
+      </trans-unit>
+      <trans-unit id="XM_Q6r7" resname="Renew here">
+        <source>Renew here</source>
+        <target>እዚህ ያድሱ</target>
+      </trans-unit>
+      <trans-unit id="pm52BiU" resname="New invitation to an appointment poll">
+        <source>New invitation to an appointment poll</source>
+        <target state="translated">አዲስ ግብዣለቀጠሮ ለመምረጥ</target>
+      </trans-unit>
+      <trans-unit id="crDnbJt" resname="You have transformed the appointment poll to a meeting">
+        <source>You have transformed the appointment poll to a meeting</source>
+        <target state="translated">የቀጠሮ ምርጫውን ወደ ስብሰባ ለውጠዋል።</target>
+      </trans-unit>
+      <trans-unit id="ihYiwYJ" resname="Error, please reload the page">
+        <source>Error, please reload the page</source>
+        <target state="translated">ስህተት፣ እባክዎ ገጹን እንደገና ይጫኑት።</target>
+      </trans-unit>
+      <trans-unit id="SKDmXpu" resname="Click here to go to the poll">
+        <source>Click here to go to the poll</source>
+        <target>ወደ ቀጠሮ ምርጫው ለመሄድ ይህንን ይጫኑ</target>
+      </trans-unit>
+      <trans-unit id="_RCpCcb" resname="Appointment poll tool">
+        <source>Appointment poll tool</source>
+        <target>የቀጠሮ ምርጫ መሣሪያ</target>
+      </trans-unit>
+      <trans-unit id="WTkB_NE" resname="Invitation to an appointment poll">
+        <source>Invitation to an appointment poll</source>
+        <target>የቀጠሮ ምርጫ ግብዣ</target>
+      </trans-unit>
+      <trans-unit id="TvbH9Bf" resname="You have been invited to an appointment poll on debo server. You can join the appointment poll easily via attached link.">
+        <source>You have been invited to an appointment poll on debo server. You can join the appointment poll easily via attached link.</source>
+        <target state="translated">በደቦ አገልጋይ ላይ ለቀጠሮ ምርጫ ተጋብዘዋል። በተያያዘው ሊንክ የቀጠሮ ምርጫውን በቀላሉ መቀላቀል ይችላሉ።</target>
+      </trans-unit>
+      <trans-unit id=".ss4JZN" resname="Click here to vote for the appointment.">
+        <source>Click here to vote for the appointment.</source>
+        <target state="translated">ለቀጠሮው ድምጽ ለመስጠት ይህንን ይጫኑ።</target>
+      </trans-unit>
+      <trans-unit id="BzawdAw" resname="Here you can add the appointments. The participants can vote for their best appointment. You can transform the appointment poll to a meeting room with one click.">
+        <source>Here you can add the appointments. The participants can vote for their best appointment. You can transform the appointment poll to a meeting room with one click.</source>
+        <target state="translated">እዚህ ቀጠሮዎችን ማከል ይችላሉ፡ ተሳታፊዎቹ ለሚመቻቸው ቀጠሮ ድምጽ መስጠት ይችላሉ።  የቀጠሮ ምርጫውን ወደ ስብሰባ ለመቀየር አንዴ ይጫኑ።</target>
+      </trans-unit>
+      <trans-unit id="MjqSQuA" resname="Select time">
+        <source>Select time</source>
+        <target state="translated">ጊዜ ይምረጡ</target>
+      </trans-unit>
+      <trans-unit id="6RsEYIW" resname="Click here to go to the poll">
+        <source>Click here to go to the poll</source>
+        <target state="translated">ወደ ቀጠሮ ምርጫው ለመሄድ ይህንን ይጫኑ</target>
+      </trans-unit>
+      <trans-unit id="zenlipp" resname="Yes">
+        <source>Yes</source>
+        <target>አዎ</target>
+      </trans-unit>
+      <trans-unit id="kOvBveb" resname="No">
+        <source>No</source>
+        <target>አይ</target>
+      </trans-unit>
+      <trans-unit id="bM.1UL8" resname="Not sure">
+        <source>Not sure</source>
+        <target>እርግጠኛ አይደለሁም</target>
+      </trans-unit>
+      <trans-unit id="7b_opHo" resname="Which date suits you best?">
+        <source>Which date suits you best?</source>
+        <target state="translated">የትኛው ቀን ለእርስዎ የበለጠ ተስማሚ ነው?</target>
+      </trans-unit>
+      <trans-unit id="KUyku5P" resname="Do you want to turn this appointment poll into a room?">
+        <source>Do you want to turn this appointment poll into a room?</source>
+        <target state="translated">ይህን የቀጠሮ ድምጽ ወደ ስብሰባ መቀየር ይፈልጋሉ?</target>
+      </trans-unit>
+      <trans-unit id="fnDondQ" resname="Appointment poll successfully processed">
+        <source>Appointment poll successfully processed</source>
+        <target>የቀጠሮ ምርጫ በተሳካ ሁኔታ ተካሂዷል</target>
+      </trans-unit>
+      <trans-unit id="DDgU1Ma" resname="Edit appointment poll">
+        <source>Edit appointment poll</source>
+        <target>የቀጠሮ ምርጫን ያሻሽሉ</target>
+      </trans-unit>
+      <trans-unit id="JOM3vOw" resname="Appointment poll successfully created">
+        <source>Appointment poll successfully created</source>
+        <target>የቀጠሮ ምርጫ በተሳካ ሁኔታ ተፈጥሯል።</target>
+      </trans-unit>
+      <trans-unit id="JzM7Kww" resname="Create new appointment poll">
+        <source>Create new appointment poll</source>
+        <target>አዲስ የቀጠሮ ምርጫ ይፍጠሩ</target>
+      </trans-unit>
+      <trans-unit id="LH_3egJ" resname="Create an appointment poll">
+        <source>Create an appointment poll</source>
+        <target>የቀጠሮ ምርጫ ይፍጠሩ</target>
+      </trans-unit>
+      <trans-unit id="_TZrqNN" resname="Appointment poll cancelled">
+        <source>Appointment poll cancelled</source>
+        <target>የቀጠሮ ምርጫ ተሰርዟል።</target>
+      </trans-unit>
+      <trans-unit id="0t_QPzY" resname="
+The Click here to go to the poll was canceled by {name}.">
+        <source>
+The Click here to go to the poll was canceled by {name}.</source>
+        <target state="translated">
+የቀጠሮው ምርጫ በ{name} ተሰርዟል።</target>
+      </trans-unit>
+      <trans-unit id="F4Q5os1" resname="Everyone, looking for a privacy-friendly videoconference platform that can be self-hosted, gets well served with the free software meet-debo. meet-debo is an alternative to Zoom. It does not store any usage-data and allows encrypted usage.">
+        <source>Everyone, looking for a privacy-friendly videoconference platform that can be self-hosted, gets well served with the free software meet-debo. meet-debo is an alternative to Zoom. It does not store any usage-data and allows encrypted usage.</source>
+        <target state="translated">ለግላዊነት ተስማሚ የሆነ የቪዲዮ ኮንፈረንስ መድረክን የሚፈልጉ ከሆነ ፣ በደቦ ጥሩ አገልግሎት ያገኛል። ደቦ ከZOOM ሌላ አማራጭ ነው። ምንም አይነት የአጠቃቀም መረጃ አያከማችም እና ሚስጥራዊ አጠቃቀምን ይፈቅዳል።</target>
+      </trans-unit>
+      <trans-unit id="ERIRuzv" resname="By clicking  you are redirected to a meetdebo server. debo Admin forwards from the form to the meet-debo server.">
+        <source>By clicking "Join" you are redirected to a meetdebo server. debo Admin forwards "name" from the form to the meet-debo server.</source>
+        <target state="translated">"ተቀላቀል" የሚለውን በመጫን ወደ ደቦ ሰርቨር ይግቡ። ደቦ "ስም" ከቅጹ ወደ ሚት-ደቦ ሰርቨር ያስተላልፋል።</target>
+      </trans-unit>
+      <trans-unit id="8ZQLRKd" resname="Mail to participants">
+        <source>Mail to participants</source>
+        <target state="translated">ለተሳታፊዎች መልዕክት ይላኩ</target>
+      </trans-unit>
+      <trans-unit id="kaxOEsS" resname="I have read, understand and agree to the privacy statement of">
+        <source>I have read, understand and agree to the privacy statement of &lt;a href="{dataPrivay}" target="_blank" referrerpolicy="no-referrer"&gt;
+            &lt;u&gt;debo Admin&lt;/u&gt; &lt;i class="fa fa-external-link-alt"&gt;&lt;/i&gt;&lt;/a&gt;
+            und die &lt;a href="{privacyUrl}" target="_blank" referrerpolicy="no-referrer"&gt;
+            &lt;u&gt;privacynotee for debo Admin&lt;/u&gt;&lt;i class="fa fa-external-link-alt"&gt;&lt;/i&gt;&lt;/a&gt;</source>
+        <target state="translated"><![CDATA[የግላዊነት መግለጫውን አንብቤአለሁ፣ ተረድቻለሁ እና ተስማምቻለሁ &lt;a href="{dataPrivay}" target="_blank" referrerpolicy="no-referrer"&gt;&lt;u&gt;debo&lt;/u&gt; &lt;i class="fa fa-external-link-alt"&gt;&lt;/i&gt; &lt;/a&gt;and &lt;a href="{privacyUrl}" target="_blank" referrerpolicy="no-referrer"&gt; &lt;u&gt;{url}&lt;/u&gt;&lt;i class="fa fa-external-link-alt"&gt;&lt;/i&gt; &lt;/a&gt;.]]></target>
+      </trans-unit>
+      <trans-unit id="vj_Mqv." resname="I have read, understand and agree to the">
+        <source><![CDATA[I have read, understand and agree to the <a href="{dataPrivay}" target="_blank" referrerpolicy="no-referrer"> <u>privacy statement of debo Admin</u> <i class="fa fa-external-link-alt"></i> </a>.]]></source>
+        <target state="translated"><![CDATA[የዴቦን የግላዊነት መግለጫ አንብቤአለሁ፣ ተረድቻለሁ እና ተስማምቻለሁ <a href="{dataPrivay}" target="_blank" referrerpolicy="no-referrer"> <u>ተረድቻለሁ እና ተስማምቻለሁ</u> <i class="fa fa-external-link-alt"></i> </a>.]]></target>
+      </trans-unit>
+      <trans-unit id="yUDlpqH" resname="{from} to {to}">
+        <source>{from} to {to}</source>
+        <target>{from} ወደ {to}</target>
+      </trans-unit>
+      <trans-unit id="pRkRXRz" resname="Voting">
+        <source>Voting</source>
+        <target>ድምጽ መስጠት ይቻላል</target>
+      </trans-unit>
+      <trans-unit id="Nagsjgj" resname="No voting">
+        <source>No voting</source>
+        <target>ድምጽ መስጠት አይቻልም።</target>
+      </trans-unit>
+      <trans-unit id="DRmOwG." resname="dashboard.noconference">
+        <source>dashboard.noconference</source>
+        <target state="translated"><![CDATA[ምንም ስብሰባዎች የሉም
+                            <u><a href="{url}" class="loadContent">እዚህ </a></u>
+                            አዲስ ስብሰባ ይፍጠሩ]]></target>
+      </trans-unit>
+      <trans-unit id="Jk72Pn4" resname="Added to the waiting list">
+        <source>Added to the waiting list</source>
+        <target>ወደ ተጠባባቂው ዝርዝር ተጨምረዋል።</target>
+      </trans-unit>
+      <trans-unit id="dFgRTL4" resname="Maximum number of participants reached. You can register for the waiting list.">
+        <source>Maximum number of participants reached. You can register for the waiting list.</source>
+        <target state="translated">ከፍተኛው የተሳታፊዎች ብዛት ደርሷል። ለተጠባባቂዎች ዝርዝር መመዝገብ ይችላሉ</target>
+      </trans-unit>
+      <trans-unit id="HqYBTct" resname="You are on the waiting list">
+        <source>You are on the waiting list</source>
+        <target state="translated">በተጠባባቂዎች ዝርዝር ውስጥ ነዎት።</target>
+      </trans-unit>
+      <trans-unit id="z1kridY" resname="You have been added to the waiting list of conference {name}.">
+        <source>You have been added to the waiting list of conference {name}.</source>
+        <target state="translated">ወደ ኮንፈረንስ የተጠባባቂ ዝርዝር ታክለዋል {name}.</target>
+      </trans-unit>
+      <trans-unit id="7a4K8pX" resname="Waiting list">
+        <source>Waiting list</source>
+        <target>የተጠባባቂ ዝርዝር</target>
+      </trans-unit>
+      <trans-unit id="uOs4egz" resname="Do you really want to add this participant to the conference">
+        <source>Do you really want to add this participant to the conference</source>
+        <target state="translated">ይህን ተሳታፊ ወደ ኮንፈረንስ መጨመር ይፈልጋሉ?</target>
+      </trans-unit>
+      <trans-unit id="gzHOfne" resname="{spaces} free seats">
+        <source>{spaces} free seats</source>
+        <target state="translated">{spaces} ያህል ቦታ ይቀራል</target>
+      </trans-unit>
+      <trans-unit id="3CYPbpJ" resname="Only one seat free">
+        <source>Only one seat free</source>
+        <target state="translated">አንድ ቦታ ይቀራል</target>
+      </trans-unit>
+      <trans-unit id="zUuUQi_" resname="No more free seats">
+        <source>No more free seats</source>
+        <target state="translated">ለማንም ቦታ የለም</target>
+      </trans-unit>
+      <trans-unit id="DW95e1g" resname="Unlimited number of participants">
+        <source>Unlimited number of participants</source>
+        <target state="translated">ያልተገደበ የተሳታፊዎች ብዛት</target>
+      </trans-unit>
+      <trans-unit id="rr8aX2H" resname="This participant is allowed to share screen">
+        <source>This participant is allowed to share screen</source>
+        <target state="translated">ይህ ተሳታፊ ስክሪን እንዲያጋራ ተፈቅዶለታል</target>
+      </trans-unit>
+      <trans-unit id="wzEtJLt" resname="This participant is allowed to send private messages">
+        <source>This participant is allowed to send private messages</source>
+        <target state="translated">ይህ ተሳታፊ የግል መልዕክቶችን እንዲልክ ተፈቅዶለታል።</target>
+      </trans-unit>
+      <trans-unit id="XMBOY_s" resname="Darkmode">
+        <source>Darkmode</source>
+        <target>ዳርክ ሞድ</target>
+      </trans-unit>
+      <trans-unit id="jChD8ic" resname="iCal Link">
+        <source>iCal Link</source>
+        <target state="translated">የ iCal ሊንክ</target>
+      </trans-unit>
+      <trans-unit id="QbDh_pE" resname="The repeating conference {name} was edited.">
+        <source>The repeating conference {name} was edited.</source>
+        <target state="translated">ተደጋጋሚው ስብሰባ {name} ተስተካክሏል።</target>
+      </trans-unit>
+      <trans-unit id="iHWAl7b" resname="Enter here">
+        <source>Enter here</source>
+        <target state="translated">እባክዎ እዚህ ያስገቡ</target>
+      </trans-unit>
+      <trans-unit id="qjr7pXm" resname="The repeating conference {name} was deleted">
+        <source>The repeating conference {name} was deleted</source>
+        <target state="translated">ተደጋጋሚው ስብሰባ {name} ተሰርዟል</target>
+      </trans-unit>
+      <trans-unit id="JBp5T7M" resname="You have been invited to the videoconference {name} by {organizer}.">
+        <source>You have been invited to the videoconference {name} by {organizer}.</source>
+        <target>ወደ ቪዲዮ ኮንፈረንስ {name} በ{organizer} ተጋብዘዋል።</target>
+      </trans-unit>
+      <trans-unit id="ScBzAnw" resname="You have been invited to find a date {name} by {organizer}.">
+        <source>You have been invited to find a date {name} by {organizer}.</source>
+        <target>በ{organizer} ቀን {name} እንድታገኝ ተጋብዘሃል።</target>
+      </trans-unit>
+      <trans-unit id="E97lvGG" resname="You have been added to the waiting list for: {name} ">
+        <source>You have been added to the waiting list for: {name} </source>
+        <target state="translated">ወደ ተጠባባቂው ዝርዝር ተጨምረዋል።: {name}.</target>
+      </trans-unit>
+      <trans-unit id="ERPvUJ." resname="The videoconference {name} was cancelled by {organizer}.">
+        <source>The videoconference {name} was cancelled by {organizer}.</source>
+        <target>የቪዲዮ ኮንፈረንስ {name} በ{organizer} ተሰርዟል.</target>
+      </trans-unit>
+      <trans-unit id="_wtk.2R" resname="Videoconference {name} starts soon.">
+        <source>Videoconference {name} starts soon.</source>
+        <target state="translated">የቪዲዮ ኮንፈረንስ {name} በቅርቡ ይጀምራል።</target>
+      </trans-unit>
+      <trans-unit id="CPpwokF" resname="Error, please fill all fields">
+        <source>Error, please fill all fields</source>
+        <target state="translated">ስህተት፣ እባክዎ ሁሉንም ባዶ ቦታዎች ይሙሉ።</target>
+      </trans-unit>
+      <trans-unit id="ub8NVvM" resname="Only {amount} repetitions are allowed">
+        <source>Only {amount} repetitions are allowed</source>
+        <target state="translated">{amount} ድግግሞሽ ብቻ ነው የሚፈቀደው።</target>
+      </trans-unit>
+      <trans-unit id="1e.pJ8Y" resname="A new repeating videoconference was scheduled">
+        <source>A new repeating videoconference was scheduled</source>
+        <target state="translated">አዲስ ተደጋጋሚ የቪዲዮ ኮንፈረንስ መርሐግብር ተይዞ ነበር።</target>
+      </trans-unit>
+      <trans-unit id="67HDiZC" resname="You have successfully created a repeating appointment">
+        <source>You have successfully created a repeating appointment</source>
+        <target state="translated">ተደጋጋሚ ቀጠሮ በተሳካ ሁኔታ ፈጥረዋል።</target>
+      </trans-unit>
+      <trans-unit id="sdMaLqo" resname="You have successfully edited a repeating appointment">
+        <source>You have successfully edited a repeating appointment</source>
+        <target state="translated">ተደጋጋሚ ቀጠሮን በተሳካ ሁኔታ አሻሽለዋል።</target>
+      </trans-unit>
+      <trans-unit id="kTF_a3z" resname="You have successfully deleted a repeating appointment">
+        <source>You have successfully deleted a repeating appointment</source>
+        <target state="translated">ተደጋጋሚ ቀጠሮን በተሳካ ሁኔታ ሰርዘዋል።</target>
+      </trans-unit>
+      <trans-unit id="Yb1QPZ2" resname="You have successfully edited an appointment from a repeating appointment">
+        <source>You have successfully edited an appointment from a repeating appointment</source>
+        <target state="translated">ከተደጋጋሚ ቀጠሮ ወደ ቀጠሮ በተሳካ ሁኔታ ቀይረዋል።</target>
+      </trans-unit>
+      <trans-unit id="q3dDpK2" resname="Series">
+        <source>Series</source>
+        <target>ተከታታይ</target>
+      </trans-unit>
+      <trans-unit id="K1wfW2y" resname="Edit type of Series">
+        <source>Edit type of Series</source>
+        <target>ተከታታይነትን ያሻሽሉ</target>
+      </trans-unit>
+      <trans-unit id="39O7jAk" resname="Delete Series">
+        <source>Delete Series</source>
+        <target>ተከታታይነትን ሰርዝ</target>
+      </trans-unit>
+      <trans-unit id="6R7jKP3" resname="New Series appointment">
+        <source>New Series appointment</source>
+        <target state="translated">አዲስ ተከታታይ ቀጠሮ</target>
+      </trans-unit>
+      <trans-unit id="eEdqI9E" resname="You have been added to a repeating videoconference">
+        <source>You have been added to a repeating videoconference</source>
+        <target state="translated">ወደ ተደጋጋሚ የቪዲዮ ኮንፈረንስ ተጨምረዋል።</target>
+      </trans-unit>
+      <trans-unit id="9OpdI6M" resname="You have been added to a repeating appointment {name}. You will receive an email with a link to join before every appointment.">
+        <source>You have been added to a repeating appointment {name}. You will receive an email with a link to join before every appointment.</source>
+        <target state="translated">ወደ ተደጋጋሚ ቀጠሮ {name} ተጨምረዋል። ከእያንዳንዱ ቀጠሮ ከመቀላቀልዎ በፊት ሊንክ ያለው ኢሜይል ይደርስዎታል።</target>
+      </trans-unit>
+      <trans-unit id="fZdNwVM" resname="It is recommended to use the iCal function of debo-Admin.">
+        <source>It is recommended to use the iCal function of debo-Admin.</source>
+        <target state="translated">የደቦን iCal መተግበሪያ መጠቀም ይመከራል</target>
+      </trans-unit>
+      <trans-unit id="UtG9LK6" resname="Repeating videoconference changed">
+        <source>Repeating videoconference changed</source>
+        <target>ተደጋጋሚ የቪዲዮ ኮንፈረንሱ ተቀይሯል።</target>
+      </trans-unit>
+      <trans-unit id="lAiGCC9" resname="Videoconference was converted to a repeating videoconference">
+        <source>Videoconference was converted to a repeating videoconference</source>
+        <target>የቪዲዮ ኮንፈረንሱ ወደ ተደጋጋሚ የቪዲዮ ኮንፈረንስ ተቀይሯል።</target>
+      </trans-unit>
+      <trans-unit id="maPhtKz" resname="The appointment {name} was converted into a repeating appointment. You will receive an email with a link to join before every appointment.">
+        <source>The appointment {name} was converted into a repeating appointment. You will receive an email with a link to join before every appointment.</source>
+        <target state="translated">ቀጠሮው {name} ወደ ተደጋጋሚ ቀጠሮ ተቀይሯል። እያንዳንዱን ቀጠሮ ከመቀላቀሎ በፊት ሊንክ ያለው ኢሜይል ይደርስዎታል</target>
+      </trans-unit>
+      <trans-unit id="iZMDeDm" resname="The repeating conference was cancelled">
+        <source>The repeating conference was cancelled</source>
+        <target state="translated">ተደጋጋሚው ስብሰባ ተሰርዟል።</target>
+      </trans-unit>
+      <trans-unit id="padgvWA" resname="Series appointment">
+        <source>Series appointment</source>
+        <target state="translated">ተከታታይ ቀጠሮ</target>
+      </trans-unit>
+      <trans-unit id="_w.eQXo" resname="You have successfully edited a repeating appointment">
+        <source>You have successfully edited a repeating appointment</source>
+        <target state="translated">ተደጋጋሚ ቀጠሮዎትን በተሳካ ሁኔታ አሻሽለዋል።</target>
+      </trans-unit>
+      <trans-unit id="EQb8YHp" resname="You have successfully edited an appointment from a repeating appointment">
+        <source>You have successfully edited an appointment from a repeating appointment</source>
+        <target state="translated">ከተደጋጋሚ ቀጠሮ ወደ ቀጠሮ በተሳካ ሁኔታ ቀይረዋል።</target>
+      </trans-unit>
+      <trans-unit id="Fh87GFQ" resname="You have been added to a repeating appointment {name}. You will receive an email with a link to join before every appointment.">
+        <source>You have been added to a repeating appointment {name}. You will receive an email with a link to join before every appointment.</source>
+        <target>ወደ ተደጋጋሚ ቀጠሮ {name} ተጨምረዋል። እያንዳንዱን ቀጠሮ 
+ከመቀላቀሎ በፊት ሊንክ ያለው ኢሜይል ይደርስዎታል።</target>
+      </trans-unit>
+      <trans-unit id="goltkDr" resname="The attached ics file contains all the dates of the Series as a new calendar.">
+        <source>The attached ics file contains all the dates of the Series as a new calendar.</source>
+        <target state="translated">የተያያዘው ics ፋይል ሁሉንም የተከታታይ ቀናት እንደ አዲስ የቀን መቁጠሪያ ይዟል።</target>
+      </trans-unit>
+      <trans-unit id="YyrA.0T" resname="The repeating appointment {name} was edited. You will receive an email with a link to join before every appointment.">
+        <source>The repeating appointment {name} was edited. You will receive an email with a link to join before every appointment.</source>
+        <target>The repeating appointment {name} was edited. You will receive an email with a link to join before every appointment.</target>
+      </trans-unit>
+      <trans-unit id="THWcDaJ" resname="The appointment {name} was converted into a repeating appointment. You will receive an email with a link to join before every appointment.">
+        <source>The appointment {name} was converted into a repeating appointment. You will receive an email with a link to join before every appointment.</source>
+        <target>ተደጋጋሚው ቀጠሮ {name} ተስተካክሏል። እያንዳንዱን ቀጠሮ 
+ከመቀላቀሎ በፊት ሊንክ ያለው ኢሜይል ይደርስዎታል።</target>
+      </trans-unit>
+      <trans-unit id="rcE9dqU" resname="The Series video Conference {name} has been canceled.">
+        <source>The Series video Conference {name} has been canceled.</source>
+        <target>የተከታታይ ቪዲዮ ኮንፈረንስ {name} ተሰርዟል።</target>
+      </trans-unit>
+      <trans-unit id="1YU8isJ" resname="Edit all elements of the Series">
+        <source>Edit all elements of the Series</source>
+        <target state="translated">ሁሉንም የተከታታይ ክፍሎችን ያሻሽሉ</target>
+      </trans-unit>
+      <trans-unit id="RKtrtRq" resname="The date is not taken into account, as this is already determined by the Series.">
+        <source>The date is not taken into account, as this is already determined by the Series.</source>
+        <target state="translated">አስከድሞ በተከታታይ ስብሰባ ስለተውሰነ ይሄ ቀን ከግምት እይገባም</target>
+      </trans-unit>
+      <trans-unit id="ahaO0xj" resname="Edit all Series elements">
+        <source>Edit all Series elements</source>
+        <target>ሁሉንም ተከታታይ ክፍሎች ያሻሽሉ</target>
+      </trans-unit>
+      <trans-unit id="16Cp82G" resname="Edit single Series element">
+        <source>Edit single Series element</source>
+        <target>ነጠላ ተከታታይ ክፍል ያሻሽሉ</target>
+      </trans-unit>
+      <trans-unit id="myiokyd" resname="Alternatively, copy the link into your browser">
+        <source>Alternatively, copy the link into your browser</source>
+        <target state="translated">ወይንም፣ ሊንኩን ወደ ብሮውዘር ይቅዱ።</target>
+      </trans-unit>
+      <trans-unit id="OedXAN4" resname="Create contact group">
+        <source>Create contact group</source>
+        <target>የኮንታክት ቡድን ይፍጠሩ</target>
+      </trans-unit>
+      <trans-unit id="qRJdY.M" resname="Edit contact group">
+        <source>Edit contact group</source>
+        <target>የኮንታክት ቡድን ያሻሽሉ</target>
+      </trans-unit>
+      <trans-unit id="phX8Xu2" resname="Contact group successfully created">
+        <source>Contact group successfully created</source>
+        <target state="translated">የኮንታክት ቡድን በተሳካ ሁኔታ ተፈጥሯል።</target>
+      </trans-unit>
+      <trans-unit id="J6sbtdY" resname="Contact group deleted">
+        <source>Contact group deleted</source>
+        <target>የኮንታክት ቡድን ተሰርዟል።</target>
+      </trans-unit>
+      <trans-unit id="3QzPV8F" resname="Entry possible from {from} to {to}">
+        <source>Entry possible from {from} to {to}</source>
+        <target state="translated">ከ{from} ወደ {to} መግባት ይቻላል።</target>
+      </trans-unit>
+      <trans-unit id="zAjLutF" resname="New Group">
+        <source>New Group</source>
+        <target>አዲስ ቡድን</target>
+      </trans-unit>
+      <trans-unit id="vBZ55s_" resname="Members">
+        <source>Members</source>
+        <target>አባላት</target>
+      </trans-unit>
+      <trans-unit id="vc0NZNW" resname="Contacts">
+        <source>Contacts</source>
+        <target>ኮንታክት</target>
+      </trans-unit>
+      <trans-unit id="j9J2yMz" resname="Groups">
+        <source>Groups</source>
+        <target>ቡድኖች</target>
+      </trans-unit>
+      <trans-unit id="SAJ77OP" resname="A poll is created, no conference.">
+        <source>A poll is created, no conference.</source>
+        <target>ቀጠሮ ተፈጠሮዋል፣ ኮንፈረንስ የለም</target>
+      </trans-unit>
+      <trans-unit id="1wyQOH0" resname="Only users, which have an account on the platform, can join the meeting. Username and password are. This is an additional protection.">
+        <source>Only users, which have an account on the platform, can join the meeting. Username and password are. This is an additional protection.</source>
+        <target state="translated">በመድረኩ ላይ መለያ ያላቸው ተጠቃሚዎች ብቻ ስብሰባውን መቀላቀል ይችላሉ። የተጠቃሚ ስም እና የይለፍ ቃል ናቸው። ይህ ተጨማሪ ጥበቃ ነው</target>
+      </trans-unit>
+      <trans-unit id="9UX9V9a" resname="A link will be generated, which can be distributed. With this link, participants can self-subscribe to the participants list. You can edit the list and remove participants.">
+        <source>A link will be generated, which can be distributed. With this link, participants can self-subscribe to the participants list. You can edit the list and remove participants.</source>
+        <target state="translated">ሊንክ ይፈጠራል። በዚህ ሊንክ፣ ተሳታፊዎች ለተሳታፊዎች ዝርዝር እራሳቸውን መመዝገብ ይችላሉ፡ ዝርዝሩን ማሻሻል እና ተሳታፊዎችን ማስወገድ ይችላሉ።</target>
+      </trans-unit>
+      <trans-unit id="C9MwZGx" resname="Maximum number of participants that can self-subscribe to the conference">
+        <source>Maximum number of participants that can self-subscribe to the conference</source>
+        <target state="translated">ለስብሰባው እራሳቸውን መመዝገብ የሚችሉት ከፍተኛው የተሳታፊዎች ብዛት</target>
+      </trans-unit>
+      <trans-unit id="3rRkPRX" resname="When there is a limited number of participants, it is possible to subscribe to a waiting list and the moderator can accept them manually">
+        <source>When there is a limited number of participants, it is possible to subscribe to a waiting list and the moderator can accept them manually</source>
+        <target state="translated">የተወሰነ ቁጥር ያላቸው ተሳታፊዎች ሲኖሩ, ለተጠባባቂ ዝርዝር መመዝገብ ይቻላል እና አወያይው ሊቀበላቸው ይችላል</target>
+      </trans-unit>
+      <trans-unit id="_899YzG" resname="The conference is shown on the join-page of the server.">
+        <source>The conference is shown on the join-page of the server.</source>
+        <target state="translated">ስብሰባው ብመቀላቀያ ገጽ ላይ ይታያል።</target>
+      </trans-unit>
+      <trans-unit id="sdf9Y.b" resname="Participants are not allowed to share their screen. This can be set per participant on the participant-list">
+        <source>Participants are not allowed to share their screen. This can be set per participant on the participant-list</source>
+        <target state="translated">ተሳታፊዎች ስክሪናቸውን እንዲያጋሩ አይፈቀድላቸውም። ይህ በተሳታፊ ዝርዝር ውስጥ በእያንዳንዱ ተሳታፊ ሊዘጋጅ ይችላል።</target>
+      </trans-unit>
+      <trans-unit id="ofRVDyj" resname="There is no participant-list. The participants can join the conference with the generated link.">
+        <source>There is no participant-list. The participants can join the conference with the generated link.</source>
+        <target state="translated">ምንም ተሳታፊ-ዝርዝር የለም፡ ተሳታፊዎች በተፈጠረው ሊንክ ኮንፈረንሱን መቀላቀል ይችላሉ።</target>
+      </trans-unit>
+      <trans-unit id="tTyxnPc" resname="The organizer opens the conference at the given time when joining by clicking on start.">
+        <source>The organizer opens the conference at the given time when joining by clicking on start.</source>
+        <target state="translated">አዘጋጁ በተጠቀሰው ጊዜ ስብሰባውን ይከፍታል ለመቀላቀል "ጀምር"ን ይጫኑ።</target>
+      </trans-unit>
+      <trans-unit id="nii024c" resname="Permanent Conferences">
+        <source>Permanent Conferences</source>
+        <target state="translated">ቋሚ ስብሰባዎች</target>
+      </trans-unit>
+      <trans-unit id="Zr7SwSE" resname="Entry Link">
+        <source>Entry Link</source>
+        <target state="translated">መግቢያ ሊንክ</target>
+      </trans-unit>
+      <trans-unit id="orGQbDb" resname="This conference does not have a configured start-time. The moderator will give you information in another way, when this conference is about to start.">
+        <source>This conference does not have a configured start-time. The moderator will give you information in another way, when this conference is about to start.</source>
+        <target state="translated">ይህ ኮንፈረንስ የተጠቅሰ የመጀመሪያ ጊዜ የለውም። ይህ ኮንፈረንስ ሊጀመር ሲል አወያዩ በሌላ መንገድ ያሳውቆታል።</target>
+      </trans-unit>
+      <trans-unit id="xuvd5Tx" resname="Please wait. The conference did not start yet">
+        <source>Please wait. The conference did not start yet</source>
+        <target state="translated">እባክዎን ትንሽ ይታገሱ ስብሰባው ገና አልተጀመረም።</target>
+      </trans-unit>
+      <trans-unit id="D9T4ViQ" resname="Entry Link for Participants">
+        <source>Entry Link for Participants</source>
+        <target state="translated">ለተሳታፊዎች የመግቢያ ሊንክ</target>
+      </trans-unit>
+      <trans-unit id="9xu2DxS" resname="KeyCloak groups or email domains">
+        <source>KeyCloak groups or email domains</source>
+        <target state="translated">የ KeyCloak ቡድኖች ወይም የኢሜይል ጎራዎች</target>
+      </trans-unit>
+      <trans-unit id="4cAQl7b" resname="Here you can enter KeyCloak groups or email domains. KeyCloak groups must begin with a">
+        <source>Here you can enter KeyCloak groups or email domains. KeyCloak groups must begin with a "\" (such as \all). Users with the KeyCloak group or email domain can create meetings on this server without have to be an organizer.</source>
+        <target state="translated">እዚህ የ KeyCloak ቡድኖችን ወይም የኢሜል ጎራዎችን ማስገባት ይችላሉ. KeyCloak ቡድኖች በ"\" (እንደ \ all) መጀመር አለባቸው። የ KeyCloak ቡድን ወይም የኢሜል ጎራ ያላቸው ተጠቃሚዎች አደራጅ መሆን ሳያስፈልጋቸው በዚህ አገልጋይ ላይ ስብሰባዎችን መፍጠር ይችላሉ።</target>
+      </trans-unit>
+      <trans-unit id="_JYBwQi" resname="Edit only this Series element">
+        <source>Edit only this Series element</source>
+        <target>ይህን ተከታታይ ክፍል ብቻ ያሻሽሉ</target>
+      </trans-unit>
+      <trans-unit id="ZUQB5jY" resname="Error, please enter start date">
+        <source>Error, please enter start date</source>
+        <target state="translated">ስህተት፣ እባክዎ የስብሰባ መጀመሪያ ቀን ያስገቡ።</target>
+      </trans-unit>
+      <trans-unit id="jGFMqpn" resname="Error, please enter start name">
+        <source>Error, please enter start name</source>
+        <target state="translated">ስህተት፣ እባክዎ የመነሻ ስም ያስገቡ።</target>
+      </trans-unit>
+      <trans-unit id="CkD2mrU" resname="Please forward this link to participants">
+        <source>Please forward this link to participants</source>
+        <target state="translated">እባኮትን ይህን ሊንክ ለተሳታፊዎች አስተላልፉ።</target>
+      </trans-unit>
+      <trans-unit id="LqbhhU9" resname="Do you really want to delete the name of this participant?">
+        <source>Do you really want to delete the name of this participant?</source>
+        <target state="translated">የዚህን ተሳታፊ ስም መሰረዝ ይፈልጋሉ?</target>
+      </trans-unit>
+      <trans-unit id="MaXA.F3" resname="The date is not taken into account, as this is already determined by the Series.">
+        <source>The date is not taken into account, as this is already determined by the Series.</source>
+        <target state="translated">ይህ አስቀድሞ በተከታታይ የሚወሰን ስለሆነ ቀኑ ግምት ውስጥ አይገባም</target>
+      </trans-unit>
+      <trans-unit id="tFfAytG" resname="Error, start and end date are in the past">
+        <source>Error, start and end date are in the past</source>
+        <target state="translated">ስህተት፣ መጀመሪያ እና ማብቂያ ቀን ያለፈ ነው።</target>
+      </trans-unit>
+      <trans-unit id="uAj26XB" resname="Close">
+        <source>Close</source>
+        <target state="translated">ዝጋ</target>
+      </trans-unit>
+      <trans-unit id="hr7a.Nt" resname="Configure timezone">
+        <source>Configure timezone</source>
+        <target state="translated">ታይም ዞን አስተካክል</target>
+      </trans-unit>
+      <trans-unit id="WdcAY52" resname="Timezone changed to: {timeZone}">
+        <source>Timezone changed to: {timeZone}</source>
+        <target>ታይም ዞን ወደ : {timeZone} ተቀይሮዋል</target>
+      </trans-unit>
+      <trans-unit id="AITCFtN" resname="Please select the timezone for the meeting. Users in other timezones will receive the conference in their local timezone.">
+        <source>Please select the timezone for the meeting. Users in other timezones will receive the conference in their local timezone.</source>
+        <target state="translated">እባክዎ የስብሰባውን ታይም ዞን ይምረጡ። በሌሎች የታይም ዞኖች ያሉ ተጠቃሚዎች ጉባኤውን በአካባቢያቸው የታይም ዞን ይቀበላሉ።</target>
+      </trans-unit>
+      <trans-unit id="89E.tGV" resname="Edit timezone">
+        <source>Edit timezone</source>
+        <target state="translated">ታይም ዞንያሻሽሉ</target>
+      </trans-unit>
+      <trans-unit id="Dy7C0FG" resname="Created in timezone">
+        <source>Created in timezone</source>
+        <target>የተፈጠረው በ ታይም ዞን ነው</target>
+      </trans-unit>
+      <trans-unit id="AFB7I6E" resname="Timezone">
+        <source>Timezone</source>
+        <target>ታይም ዞን</target>
+      </trans-unit>
+      <trans-unit id="7757HgF" resname="No conferences found. Please create one">
+        <source><![CDATA[No conferences found. Please create one
+                                <u><a href="{url}" class="loadContent">here</a></u>.]]></source>
+        <target state="translated"><![CDATA[ምንም ስብሰባዎች አልተገኙም። እባክህ አንድ ይፍጠሩ
+                                <u><a href="{url}" class="loadContent">here</a></u>.]]></target>
+      </trans-unit>
+      <trans-unit id="2nxOXuK" resname="Times in timezone">
+        <source>Times in timezone</source>
+        <target>በታይምዞን ዉስጥ ያሉ ሰዓት</target>
+      </trans-unit>
+      <trans-unit id="MM_kpXC" resname="[Serverorganization] Your name was added to a meet-debo server">
+        <source>[Serverorganization] Your name was added to a meet-debo server</source>
+        <target state="translated">[Serverorganization] ስምዎት ወደ ሚት-ደቦ ሰርቨር ተጨምሩዋል።</target>
+      </trans-unit>
+      <trans-unit id="cp.tY0I" resname="[Videoconference] Please confirm your registration to conference: {name}">
+        <source>[Videoconference] Please confirm your registration to conference: {name}</source>
+        <target state="translated">[Videoconference] እባኮትን ለስብሰባው መመዝገብዎን ያረጋግጡ፡- {name}</target>
+      </trans-unit>
+      <trans-unit id="7WayfUa" resname="[Videoconference] The videoconference {name} was cancelled">
+        <source>[Videoconference] The videoconference {name} was cancelled</source>
+        <target state="translated">[Videoconference] የቪዲዮ ኮንፈረንስ {name} ተሰርዟል።</target>
+      </trans-unit>
+      <trans-unit id="TuTcCiZ" resname="[VideoConference] Video conference has been cancelled">
+        <source>[VideoConference] Video conference has been cancelled</source>
+        <target state="translated">[Videoconference] የቪዲዮ ኮንፈረንስ ተሰርዟል።</target>
+      </trans-unit>
+      <trans-unit id="0gbS.CE" resname="[Click here to go to the poll] Appointment poll cancelled">
+        <source>[Click here to go to the poll] Appointment poll cancelled</source>
+        <target state="translated">[Appointmentplanning] የቀጠሮ ምርጫው ተሰርዟል።</target>
+      </trans-unit>
+      <trans-unit id="DF724eR" resname="[VideoConference] The VideoConference {name} has been edited">
+        <source>[VideoConference] The VideoConference {name} has been edited</source>
+        <target state="translated">[Videoconference]የቪዲዮ ኮንፈረንስ {name} ተስተካክሏል</target>
+      </trans-unit>
+      <trans-unit id="EtO0xG8" resname="[Click here to go to the poll] There is a new invitation to Click here to go to the poll {name}.">
+        <source>[Click here to go to the poll] There is a new invitation to Click here to go to the poll {name}.</source>
+        <target state="translated">[Click here to go to the poll]ለቀጠሮ እቅድ ግብዣ አለ።{name}</target>
+      </trans-unit>
+      <trans-unit id="fje2ysN" resname="[Videoconference] There is an invitation to the videoconference {name}">
+        <source>[Videoconference] There is an invitation to the videoconference {name}</source>
+        <target state="translated">[Videoconference] ለቪዲዮ ኮንፈረንስ ግብዣ አለ። {name}</target>
+      </trans-unit>
+      <trans-unit id="VQ5q3RR" resname="[Click here to go to the poll] There is a new invitation to Click here to go to the poll {name}">
+        <source>[Click here to go to the poll] There is a new invitation to Click here to go to the poll {name}</source>
+        <target state="translated">[Click here to go to the poll]  ለቀጠሮ እቅድ አዲስ ግብዣ አለ። {name}.</target>
+      </trans-unit>
+      <trans-unit id="UE6M382" resname="[Videoconference] Added to waiting list">
+        <source>[Videoconference] Added to waiting list</source>
+        <target>[Videoconference] ወደ ተጠባባቂ ዝርዝር ተጨምሩዋለ።</target>
+      </trans-unit>
+      <trans-unit id="vawr.RD" resname="[Reminder] Videoconference {room} starts soon">
+        <source>[Reminder] Videoconference {room} starts soon</source>
+        <target state="translated">[Reminder]የቪዲዮ ኮንፈረንስ {room} በቅርቡ ይጀምራል።</target>
+      </trans-unit>
+      <trans-unit id="pPKSLi2" resname="Search">
+        <source>Search</source>
+        <target>ፈልግ</target>
+      </trans-unit>
+      <trans-unit id="47ienTP" resname="Username">
+        <source>Username</source>
+        <target>የተጠቃሚ ስም</target>
+      </trans-unit>
+      <trans-unit id="A4.tsln" resname="Find participants by typing into the search field. Click">
+        <source>Find participants by typing into the search field. Click &lt;i class="fas fa-plus"&gt;&lt;/i&gt; to add the participant.</source>
+        <target state="translated"><![CDATA[በመፈለጊያ መስኩ ውስጥ በመጻፍ ተሳታፊዎችን ያግኙ። እዚህ ይጫኑ <i class="fas fa-plus"></i> ተሳታፊውን ለመጨመር።]]></target>
+      </trans-unit>
+      <trans-unit id="1N8V8Mk" resname="Find the names of the participants by entering them in the search field">
+        <source><![CDATA[Find the names of the participants by entering them in the search field. If you want the participants to act as moderators, please click <i class="fas fa-crown"></i>.]]></source>
+        <target state="translated"><![CDATA[በመፈለጊያ መስኩ ውስጥ በመጻፍ ተሳታፊዎችን ያግኙ። ተሳታፊዎችን እንደ አወያይ መጨመር ከፈለጉ እዚህ ይጫኑ። <i class="fas fa-crown"></i>.]]></target>
+      </trans-unit>
+      <trans-unit id="xHhboX4" resname="Tomorrow">
+        <source>Tomorrow</source>
+        <target>ነገ</target>
+      </trans-unit>
+      <trans-unit id=".K6witM" resname="My videoconferences">
+        <source>My videoconferences</source>
+        <target>የእኔ የቪዲዮ ኮንፈረንስ</target>
+      </trans-unit>
+      <trans-unit id="0NUhwSD" resname="lobby.participant.ask.sucess">
+        <source>lobby.participant.ask.sucess</source>
+        <target>ለመቀላቀል በተሳካ ሁኔታ ጠይቀዋል።</target>
+      </trans-unit>
+      <trans-unit id="N9O9mYb" resname="lobby.notification.newUser.title">
+        <source>lobby.notification.newUser.title</source>
+        <target>{name} በሎቢው ውስጥ ነኝ</target>
+      </trans-unit>
+      <trans-unit id="IbBrCkB" resname="lobby.notification.newUser.message">
+        <source>lobby.notification.newUser.message</source>
+        <target>{name}ለስብሰባው ሎቢውን ተቀላቅሏል።{room}</target>
+      </trans-unit>
+      <trans-unit id="BvZfePO" resname="room.new.help.lobby">
+        <source>room.new.help.lobby</source>
+        <target>እባክዎን ለዚህ ኮንፈረንስ ሎቢን ያስገቡ። እያንዳንዱን ተሳታፊ ወደ ስብሰባው ማስገባት ይችላሉ።</target>
+      </trans-unit>
+      <trans-unit id="ReEwW3k" resname="lobby.moderator.title">
+        <source>lobby.moderator.title</source>
+        <target>{name}</target>
+      </trans-unit>
+      <trans-unit id="FtjPCGv" resname="lobby.noWebCamFound">
+        <source>lobby.noWebCamFound</source>
+        <target>ምንም የዌብ ካሜራ አልተገኘም።</target>
+      </trans-unit>
+      <trans-unit id="DamWI5n" resname="debo.start">
+        <source>debo.start</source>
+        <target>ጀምር</target>
+      </trans-unit>
+      <trans-unit id="TKw5vlV" resname="debo.start.browser">
+        <source>debo.start.browser</source>
+        <target>በብሮዘር ውስጥ</target>
+      </trans-unit>
+      <trans-unit id="39zBg5g" resname="debo.start.app">
+        <source>debo.start.app</source>
+        <target>መተግበሪያ ውስጥ</target>
+      </trans-unit>
+      <trans-unit id="PhLWiZZ" resname="lobby.participant.title">
+        <source>lobby.participant.title</source>
+        <target>ሎቢ ለኮንፈረንስ፡ {name}</target>
+      </trans-unit>
+      <trans-unit id="rsZTp96" resname="lobby.renew">
+        <source>lobby.renew</source>
+        <target>እንደገና ይሞክሩ።</target>
+      </trans-unit>
+      <trans-unit id="5fCeszY" resname="lobby.exit">
+        <source>lobby.exit</source>
+        <target>ከሎቢ ይውጡ</target>
+      </trans-unit>
+      <trans-unit id="27m6wen" resname="input.placeholder.search">
+        <source>input.placeholder.search</source>
+        <target>እዚህ ይፈልጉ</target>
+      </trans-unit>
+      <trans-unit id="r8FPafb" resname="lobby.moderator.accept.error">
+        <source>lobby.moderator.accept.error</source>
+        <target>ስህተት፣ እባክዎ ገጹን እንደገና ይጫኑት።</target>
+      </trans-unit>
+      <trans-unit id="0rcT2h8" resname="lobby.moderator.accept.success">
+        <source>lobby.moderator.accept.success</source>
+        <target>በተሳካ ሁኔታ ተሳታፊውን ወደ ስብሰባው አስገብተዋል።</target>
+      </trans-unit>
+      <trans-unit id="8UJiDMP" resname="lobby.moderator.decline.success">
+        <source>lobby.moderator.decline.success</source>
+        <target>ይህ ተሳታፊ ስብሰባውን ለመሳተፍ በቂ ፍቃድ የለውም።</target>
+      </trans-unit>
+      <trans-unit id="jRL3d6b" resname="lobby.participant.accept">
+        <source>lobby.participant.accept</source>
+        <target>ወደ ኮንፈረንስ ገብተዋል እና በጥቂት ሰከንዶች ውስጥ ይተላለፋሉ።</target>
+      </trans-unit>
+      <trans-unit id="aP4D.Vc" resname="lobby.participant.decline">
+        <source>lobby.participant.decline</source>
+        <target>ታላቅ ይቅርታ ፤ በስብሰባው ላይ አወያዩ አልተቀበሎትም። </target>
+      </trans-unit>
+      <trans-unit id="7sKnidl" resname="lobby.participant.modal.accept.title">
+        <source>lobby.participant.modal.accept.title</source>
+        <target>አወያዩ ወደ ስብሰባው አስገብቷቸዋል</target>
+      </trans-unit>
+      <trans-unit id="Scz6Klf" resname="lobby.participant.modal.accept.message">
+        <source>lobby.participant.modal.accept.message</source>
+        <target>ስብሰባውን በብሮዘር ወይም በደቦ ዴስክቶፕ መተግበሪያ መቀላቀል ይችላሉ። እርግጠኛ ካልሆኑ "በብሮዘር ውስጥ" የሚለውን ይምረጡ</target>
+      </trans-unit>
+      <trans-unit id=".6u1w8z" resname="lobby.participant.pleaseWait">
+        <source>lobby.participant.pleaseWait</source>
+        <target>እባክዎን ትንሽ ይጠብቁ አወያዩ ተነግሮታል እና ያስገባዎታል።</target>
+      </trans-unit>
+      <trans-unit id="KAgeNiY" resname="lobby.allowAllUsers">
+        <source>lobby.allowAllUsers</source>
+        <target>ለሁሉም ተጠባባቂ ተሳታፊዎች ይፍቀዱ</target>
+      </trans-unit>
+      <trans-unit id="N7KgFmt" resname="lobby.moderator.accept.all.success">
+        <source>lobby.moderator.accept.all.success</source>
+        <target>All waiters were successfully admitted to the conference</target>
+      </trans-unit>
+      <trans-unit id="DHTysqR" resname="lobby.start.echo">
+        <source>lobby.start.echo</source>
+        <target>የኢኮውን ሙከራ ጀምር</target>
+      </trans-unit>
+      <trans-unit id="8SH9Z2g" resname="lobby.echo.input">
+        <source>lobby.echo.input</source>
+        <target>ኢንፑት መሣሪያ</target>
+      </trans-unit>
+      <trans-unit id="1sryeOJ" resname="lobby.echo.output">
+        <source>lobby.echo.output</source>
+        <target>አዉትፑት መሣሪያ</target>
+      </trans-unit>
+      <trans-unit id="abSRL0." resname="error.noPermission">
+        <source>error.noPermission</source>
+        <target>ስህተት!!! ይህንን  ለመፈጸም ፍቃድ የለዎትም።</target>
+      </trans-unit>
+      <trans-unit id="wY9Fqkl" resname="Please privide following details to join the conference">
+        <source><![CDATA[Please privide following details to join the conference:<br>
+        Your email address: {email}<br>
+        Conference ID: {uid}]]></source>
+        <target><![CDATA[ስብሰባውን ለመቀላቀል እባክዎ የሚከተሉትን ዝርዝሮች ይስጡ፡-<br>
+        የኢሜል አድራሻዎ፡- {email}<br>
+       የስብሰባ መታወቂያ፡- {uid}]]></target>
+      </trans-unit>
+      <trans-unit id="wmT9oq4" resname="lobby.stop.echo">
+        <source>lobby.stop.echo</source>
+        <target>የኢኮውን ሙከራ አቁም</target>
+      </trans-unit>
+      <trans-unit id="Tf8vjZ2" resname="lobby.endMeeting">
+        <source>lobby.endMeeting</source>
+        <target>ስብሰባውን አቁም</target>
+      </trans-unit>
+      <trans-unit id="JNhHT8U" resname="addParticipants.lobbyModerator.help">
+        <source>addParticipants.lobbyModerator.help</source>
+        <target>ተሳታፊውን የሎቢ አወያይ እንዲሆን መረጠው</target>
+      </trans-unit>
+      <trans-unit id="FS5GaQX" resname="addParticipants.lobbyModerator.add">
+        <source>addParticipants.lobbyModerator.add</source>
+        <target>ተሳታፊውን እንደ ሎቢ አወያይ መጨመር ይፈልጋሉ?</target>
+      </trans-unit>
+      <trans-unit id="Bwt9pET" resname="addParticipants.lobbyModerator.remove">
+        <source>addParticipants.lobbyModerator.remove</source>
+        <target>ተሳታፊውን እንደ ሎቢ አወያይ ማስወገድ ይፈልጋሉ?</target>
+      </trans-unit>
+      <trans-unit id="0ZGJDsh" resname="openRoom.addParticipants.help">
+        <source>openRoom.addParticipants.help</source>
+        <target>ተሳታፊዎችን ይጨምሩ እና እንደ ሎቢ አወያይ ወይም የኮንፈረንስ አወያይ ፍቃድ ይስጧቸው።</target>
+      </trans-unit>
+      <trans-unit id="vs1KLhV" resname="newRoom.error.noServer.addServer">
+        <source>newRoom.error.noServer.addServer</source>
+        <target>ሰርቨር አላከሉም ወይም ምንም ሰርቨር አልተመደበልዎም። እባክዎን ናቪጌሽን ውስጥ ያለውን ጊር በመጫን ሰርቨር ይጨምሩ።</target>
+      </trans-unit>
+      <trans-unit id="hj1.9Y_" resname="newRoom.error.noServer.askAdmin">
+        <source>newRoom.error.noServer.askAdmin</source>
+        <target><![CDATA[ለእርስዎ ምንም የኮንፈረንስ ሰርቨር አልተመደበም። እባክዎን የደቦ አስተዳዳሪዎን በኢሜል ያግኙ <a href="mailto:{adminEmail}">{adminEmail}</a>.]]></target>
+      </trans-unit>
+      <trans-unit id="Igadcd_" resname="confirm.delete.adressbookUser">
+        <source>confirm.delete.adressbookUser</source>
+        <target>ይህን መግቢያ በእርግጥ ማስወገድ ይፈልጋሉ?</target>
+      </trans-unit>
+      <trans-unit id="5oh_yoS" resname="confirm.delete.adressbookGroupUser">
+        <source>confirm.delete.adressbookGroupUser</source>
+        <target>እርግጠኛ ነዎት ይህን መግቢያ ከዚህ ቡድን ማስወገድ ይፈልጋሉ?</target>
+      </trans-unit>
+      <trans-unit id="YU4vd4T" resname="confirm.title">
+        <source>confirm.title</source>
+        <target>ማረጋገጫ</target>
+      </trans-unit>
+      <trans-unit id="jdg45Ei" resname="confirm.cancel">
+        <source>confirm.cancel</source>
+        <target>ሰርዝ</target>
+      </trans-unit>
+      <trans-unit id="jmbKTri" resname="confirm.ok">
+        <source>confirm.ok</source>
+        <target>እሺ</target>
+      </trans-unit>
+      <trans-unit id="jFaq_p7" resname="confirm.delete.room">
+        <source>confirm.delete.room</source>
+        <target>ይህን ስብሰባ በርግጥ መሰረዝ ይፈልጋሉ?</target>
+      </trans-unit>
+      <trans-unit id="QI4Vqe9" resname="confirm.delete.Series">
+        <source>confirm.delete.Series</source>
+        <target>እርግጠኛ ነዎት ይህን ተከታታይ መሰረዝ ይፈልጋሉ?</target>
+      </trans-unit>
+      <trans-unit id="NfYmDes" resname="confirm.delete.lobbyUser">
+        <source>confirm.delete.lobbyUser</source>
+        <target>ይህን ተሳታፊ ከሎቢ ማስወገድ በእርግጥ ይፈልጋሉ?</target>
+      </trans-unit>
+      <trans-unit id="NnxTjTc" resname="confirm.delete.server">
+        <source>confirm.delete.server</source>
+        <target>እርግጠኛ ነዎት ይህን ሰርቨር መሰረዝ ይፈልጋሉ?</target>
+      </trans-unit>
+      <trans-unit id="Ta8QMX4" resname="email.ical.link">
+        <source>email.ical.link</source>
+        <target>ስብሰባዉን የበለጠ ምቹ በሆነ ሁኔታ ማስተዳደር ከፈለጉ ይህንን የ ical አገናኝ ወደ የቀን መቁጠሪያዎ መጨመር ይችላሉ።</target>
+      </trans-unit>
+      <trans-unit id="l1H_I4v" resname="lobby.change.moderator.permissions">
+        <source>lobby.change.moderator.permissions</source>
+        <target>የመግቢያ ፍቃዶት ተለውጧል። ይህ ገጽ በጥቂት ሰከንዶች ውስጥ እንደገና ይታደሳል።</target>
+      </trans-unit>
+      <trans-unit id="A5sm6d4" resname="lobby.participant.modal.end.title">
+        <source>lobby.participant.modal.end.title</source>
+        <target>ስብሰባው ተጠናቀቀ።</target>
+      </trans-unit>
+      <trans-unit id="D3hjQyh" resname="lobby.participant.modal.end.text">
+        <source>lobby.participant.modal.end.text</source>
+        <target>አወያዩ ለሁሉም ተሳታፊዎች ስብሰባውን አቋርጦታል። ስለተሳትፎዎ እናመሰግናለን።</target>
+      </trans-unit>
+      <trans-unit id="SNlgrt7" resname="text.continue">
+        <source>text.continue</source>
+        <target>ቀጥል</target>
+      </trans-unit>
+      <trans-unit id="_kvL9Eu" resname="fixed.Room.name">
+        <source>fixed.Room.name</source>
+        <target>ቋሚ</target>
+      </trans-unit>
+      <trans-unit id="fvdvbiY" resname="favorite.sidebar.title">
+        <source>favorite.sidebar.title</source>
+        <target>ፌቨራይት</target>
+      </trans-unit>
+      <trans-unit id="S9ZHICp" resname="favorite.sidebar.help">
+        <source>favorite.sidebar.help</source>
+        <target><![CDATA[ይጫኑ <i class="far fa-star"></i> ይህንን ኮንፈረንስ ወደ ፌቨራይት ለመጨመር።]]></target>
+      </trans-unit>
+      <trans-unit id="GKvYLg2" resname="participant.resend.invitation">
+        <source>participant.resend.invitation</source>
+        <target>በድጋሚ ለተሳታፊዎች ግብዣ ይላኩ።</target>
+      </trans-unit>
+      <trans-unit id="gdZJZYw" resname="participant.resend.invitation.sucess">
+        <source>participant.resend.invitation.sucess</source>
+        <target>ግብዣው በተሳካ ሁኔታ ተልኳል።</target>
+      </trans-unit>
+      <trans-unit id="g4jtVF_" resname="secondEmail.help">
+        <source>secondEmail.help</source>
+        <target>ሁሉም ኢሜይሎች በተጨማሪ ወደዚህ ኢሜይል አድራሻ ይላካሉ።</target>
+      </trans-unit>
+      <trans-unit id="TKFDNHO" resname="second.email.title">
+        <source>second.email.title</source>
+        <target>የግል ሴቲንግ</target>
+      </trans-unit>
+      <trans-unit id="m642WuG" resname="Personal settings changed successfully">
+        <source>Personal settings changed successfully</source>
+        <target>የግሎ ሴቲንግ በተሳካ ሁኔታ ተለውጠዋል።</target>
+      </trans-unit>
+      <trans-unit id="nse36ub" resname="Additional email addresses">
+        <source>Additional email addresses</source>
+        <target>ተጨማሪ የኢሜይል አድራሻዎች</target>
+      </trans-unit>
+      <trans-unit id="1ur_gjW" resname="Download">
+        <source>Download</source>
+        <target>አውርድ</target>
+      </trans-unit>
+      <trans-unit id="ynT5s9D" resname="lobby.dashboard.newUser.message">
+        <source>lobby.dashboard.newUser.message</source>
+        <target><![CDATA[ተሳታፊው{name} የጋራ የኮንፈረንስ ሎቢ አለው።{room} <br><a href="{url}" target="_new" class="btn btn-sm btn-primary">Go to lobby</a>]]></target>
+      </trans-unit>
+      <trans-unit id="ioC7pky" resname="This action is not allowed.">
+        <source>This action is not allowed.</source>
+        <target>ይህንን ማድረግ አይፈቀድም።</target>
+      </trans-unit>
+      <trans-unit id="rwtCeaf" resname="repeater.edit.warning">
+        <source>repeater.edit.warning</source>
+        <target>ይህ ቀን የተከታታዩ የመጀመሪያ ቀንን ያሳያል፣ የተከታታዩ ነጠላ ቀኖችን ካስተካከሉ፣ ዳግም ይጀመራሉ።</target>
+      </trans-unit>
+      <trans-unit id="t1d0iZI" resname="common.save">
+        <source>common.save</source>
+        <target>ያስቀምጡ</target>
+      </trans-unit>
+      <trans-unit id="YZqDLMj" resname="common.success.save">
+        <source>common.success.save</source>
+        <target>የእርስዎ መረጃ በተሳካ ሁኔታ ተቀምጧል።</target>
+      </trans-unit>
+      <trans-unit id="EWa057N" resname="status.inconference">
+        <source>status.inconference</source>
+        <target>በስብሰባው ውስጥ</target>
+      </trans-unit>
+      <trans-unit id="FjHZo91" resname="status.finished">
+        <source>status.finished</source>
+        <target>ጨርሷል</target>
+      </trans-unit>
+      <trans-unit id="jg.IqQl" resname="server.checkHeader">
+        <source>server.checkHeader</source>
+        <target>ሰርቨሬን አረጋግጥ</target>
+      </trans-unit>
+      <trans-unit id="72KJHkb" resname="Private Messages">
+        <source>Private Messages</source>
+        <target>የግል መልእክቶች</target>
+      </trans-unit>
+      <trans-unit id="jXWbBTG" resname="Lobbymoderator">
+        <source>Lobbymoderator</source>
+        <target>የሎቢ አወያይ</target>
+      </trans-unit>
+      <trans-unit id="TrVDjRp" resname="sip.caller.data">
+        <source>sip.caller.data</source>
+        <target>የመደወያ መረጃ</target>
+      </trans-unit>
+      <trans-unit id="EJ6OCCs" resname="addhock.notification.title">
+        <source>addhock.notification.title</source>
+        <target>ጊዜያዊ ስብሰባ</target>
+      </trans-unit>
+      <trans-unit id="aHfJyUI" resname="addhock.notification.message">
+        <source>addhock.notification.message</source>
+        <target><![CDATA[{name} ከእርስዎ ጋር ጊዜያዊ ስብሰባ መጀመር ይፈልጋል።<br><a href="{url}" target="_new" class="btn btn-sm btn-sucess"><i class="fas fa-phone"></i>Enter here</a><a class="btn btn-sm btn-danger"><i class="fas fa-phone-slash"></i></a>]]></target>
+      </trans-unit>
+      <trans-unit id="0Xa3S_6" resname="addhock.notification.pushMessage">
+        <source>addhock.notification.pushMessage</source>
+        <target>{name} ከእርስዎ ጋር ጊዜያዊ ስብሰባ መጀመር ይፈልጋል</target>
+      </trans-unit>
+      <trans-unit id="DhfQxTv" resname="common.loadingTime">
+        <source>common.loadingTime</source>
+        <target>የመጫኛ ጊዜ</target>
+      </trans-unit>
+      <trans-unit id="2PqxV1r" resname="lobby.verified">
+        <source>lobby.verified</source>
+        <target>የተረጋገጠ ደዋይ</target>
+      </trans-unit>
+      <trans-unit id="lnkHfQT" resname="lobby.participant.enterNow">
+        <source>lobby.participant.enterNow</source>
+        <target>አሁን ይቀላቀሉ</target>
+      </trans-unit>
+      <trans-unit id="IkFnvmX" resname="lobby.participant.pauseEnter">
+        <source>lobby.participant.pauseEnter</source>
+        <target>አሁን አትግቡ</target>
+      </trans-unit>
+      <trans-unit id="y3E3sgX" resname="Your input has been saved successfully.">
+        <source>Your input has been saved successfully.</source>
+        <target>ያስገቡት መረጃ በተሳካ ሁኔታ ተቀምጧል።</target>
+      </trans-unit>
+      <trans-unit id="4wVQAJs" resname="room.new.help.tag">
+        <source>room.new.help.tag</source>
+        <target>ለዚህ ስብሰባ ምድብ ይምረጡ።</target>
+      </trans-unit>
+      <trans-unit id="YU._Rbu" resname="Scheduled by">
+        <source>Scheduled by</source>
+        <target>መርሐግብር የተያዘለት በ</target>
+      </trans-unit>
+      <trans-unit id="E1XUXFS" resname="new.room.blockSave.text">
+        <source>new.room.blockSave.text</source>
+        <target>ይህንን ስብሰባ ካስቀመጡት ምድቡ ከአሁን በኋላ ሊቀየር አይችልም።</target>
+      </trans-unit>
+      <trans-unit id="K_dllFy" resname="status.inconference.number">
+        <source>status.inconference.number</source>
+        <target>{number}</target>
+      </trans-unit>
+      <trans-unit id="5QumSMJ" resname="report.title">
+        <source>report.title</source>
+        <target>Protocol</target>
+      </trans-unit>
+      <trans-unit id="LR82Vwn" resname="report.dropdown.item">
+        <source>report.dropdown.item</source>
+        <target>ፕሮቶኮል</target>
+      </trans-unit>
+      <trans-unit id="TW0JasJ" resname="report.error.noStatus">
+        <source>report.error.noStatus</source>
+        <target>ምንም ሪፖርቶች የሉም።</target>
+      </trans-unit>
+      <trans-unit id="t4ekf55" resname="report.info.timezone">
+        <source>report.info.timezone</source>
+        <target>ሁሉም ጊዜ በታይምዞን ውስጥ {timezone}</target>
+      </trans-unit>
+      <trans-unit id="YqAtmOj" resname="tag.name">
+        <source>tag.name</source>
+        <target>ምድብ</target>
+      </trans-unit>
+      <trans-unit id="9rL.OfV" resname="Save">
+        <source>Save</source>
+        <target>ያስቀምጡ</target>
+      </trans-unit>
+      <trans-unit id="QTciEb5" resname="report.speakerTime">
+        <source>report.speakerTime</source>
+        <target>የንግግር ጊዜ</target>
+      </trans-unit>
+      <trans-unit id="y4maxG8" resname="Number of participants">
+        <source>Number of participants</source>
+        <target>የተሳታፊዎች ብዛት</target>
+      </trans-unit>
+      <trans-unit id="YkaONWP" resname="statistic.actualRooms">
+        <source>statistic.actualRooms</source>
+        <target>ወቅታዊ ስብሰባ</target>
+      </trans-unit>
+      <trans-unit id="OJQW76u" resname="statistic.actualParticipant">
+        <source>statistic.actualParticipant</source>
+        <target>በአሁኑ ጊዜ በሚካሄዱ ስብሰባዎች ውስጥ ተሳታፊዎች</target>
+      </trans-unit>
+      <trans-unit id="DFKJ0XN" resname="lobby.endMeeting.ask">
+        <source>lobby.endMeeting.ask</source>
+        <target>ይህን ስብሰባ ለሁሉም ተሳታፊዎች ማቋረጥ ትፈልጋለህ?</target>
+      </trans-unit>
+      <trans-unit id="IiuRSbQ" resname="Swipe to allow">
+        <source>Swipe to allow</source>
+        <target>ለመፍቀድ ያንሸራትቱ</target>
+      </trans-unit>
+      <trans-unit id="IN6pKbw" resname="ask.tab.close">
+        <source>ask.tab.close</source>
+        <target>በእርግጥ፣ ከዚህ ስብሰባ መውጣት ይፈለጋሉ?</target>
+      </trans-unit>
+      <trans-unit id="Xf1t6eb" resname="lobby.hangup">
+        <source>lobby.hangup</source>
+        <target>እኔ ብቻ እወጣለሁ</target>
+      </trans-unit>
+      <trans-unit id="XJjOklj" resname="Rating">
+        <source>Rating</source>
+        <target>ደረጃ መስጠት</target>
+      </trans-unit>
+      <trans-unit id="saiR089" resname="join.privacy.theme">
+        <source>join.privacy.theme</source>
+        <target><![CDATA[አንብቤአለሁ፣ ተረድቻለሁ እና ተስማምቻለሁ <a href="{privacyUrl}" target="_blank" referrerpolicy="no-referrer"> <u>privacy statement of {url}</u> <i class="fa fa-external-link-alt"></i> </a>.]]></target>
+      </trans-unit>
+      <trans-unit id="5mk80gk" resname="join.privacy.ownServer">
+        <source>join.privacy.ownServer</source>
+        <target><![CDATA[ የግላዊነት መግለጫውን አንብቤአለሁ፣ ተረድቻለሁ እና ተስማምቻለሁ <a href="{dataPrivay}" target="_blank" referrerpolicy="no-referrer"><u>debo</u> <i class="fa fa-external-link-alt"></i> </a>and <a href="{privacyUrl}" target="_blank" referrerpolicy="no-referrer"> <u>{url}</u><i class="fa fa-external-link-alt"></i> </a>.]]></target>
+      </trans-unit>
+      <trans-unit id="qgqCbDM" resname="lobby.participants.still">
+        <source>lobby.participants.still</source>
+        <target>እስከአሁን</target>
+      </trans-unit>
+      <trans-unit id="3.Uqn1l" resname="lobby.participants.seconds">
+        <source>lobby.participants.seconds</source>
+        <target>ሰከንዶች</target>
+      </trans-unit>
+      <trans-unit id="jjTtEi5" resname="email.sip.text">
+        <source>email.sip.text</source>
+        <target>እንዲሁም በቀላሉ ወደ ኮንፈረንስ በስልክ መደወል ይችላሉ።</target>
+      </trans-unit>
+      <trans-unit id="yYT7KvW" resname="email.sip.number">
+        <source>email.sip.number</source>
+        <target>የመደወያ ቁጥሮች</target>
+      </trans-unit>
+      <trans-unit id="ATAJQ4B" resname="email.sip.pin">
+        <source>email.sip.pin</source>
+        <target>ፒን</target>
+      </trans-unit>
+      <trans-unit id="egctRia" resname="enterprise.settings.header.sip">
+        <source>enterprise.settings.header.sip</source>
+        <target>Jigasi SIP መደወያ</target>
+      </trans-unit>
+      <trans-unit id="ijp6Gol" resname="statistic.real.participants">
+        <source>statistic.real.participants</source>
+        <target>የእውነተኛ ተሳታፊዎች ብዛት</target>
+      </trans-unit>
+      <trans-unit id="uwdp59B" resname="email.sip.roomnumber">
+        <source>email.sip.roomnumber</source>
+        <target>የክፍል ቁጥር</target>
+      </trans-unit>
+      <trans-unit id="77UF_55" resname="status.offline">
+        <source>status.offline</source>
+        <target>ከመስመር ውጭ</target>
+      </trans-unit>
+      <trans-unit id="Ox5iAwP" resname="status.online">
+        <source>status.online</source>
+        <target>በመስመር ላይ</target>
+      </trans-unit>
+      <trans-unit id="qu.GEA6" resname="status.away">
+        <source>status.away</source>
+        <target>የለም</target>
+      </trans-unit>
+      <trans-unit id="f49snGy" resname="status.inMeeting">
+        <source>status.inMeeting</source>
+        <target>ስብሰባ ላይ</target>
+      </trans-unit>
+      <trans-unit id="I4QUydi" resname="lobby.participant.online">
+        <source>lobby.participant.online</source>
+        <target>ይህ ተሳታፊ አስቀድሞ በኮንፈራንስ ውስጥ አለ።</target>
+      </trans-unit>
+      <trans-unit id="v.H1nyD" resname="lobby.participant.notInLobby">
+        <source>lobby.participant.notInLobby</source>
+        <target>ይህ ተሳታፊ ከአሁን በኋላ በሎቢ ውስጥ የለም።</target>
+      </trans-unit>
+      <trans-unit id="VuGcf_V" resname="How was the quality of the conversation?">
+        <source>How was the quality of the conversation?</source>
+        <target>የውይይቱ ጥራት እንዴት ነበር?</target>
+      </trans-unit>
+      <trans-unit id="39o7QWf" resname="Leave a comment">
+        <source>Leave a comment</source>
+        <target>አስተያየት ይስጡ</target>
+      </trans-unit>
+      <trans-unit id="VjL2gVD" resname="lobby.notVerified">
+        <source>lobby.notVerified</source>
+        <target>ተሳታፊው የሚጠራበት ስልክ ቁጥር በተሳታፊዎች ዝርዝር ውስጥ ከተጋበዘው ስልክ ቁጥር ይለያል።</target>
+      </trans-unit>
+      <trans-unit id="5iIhPot" resname="options.whiteboard">
+        <source>options.whiteboard</source>
+        <target>ነጭ ሰሌዳን ይክፈቱ</target>
+      </trans-unit>
+      <trans-unit id=".3vR3SM" resname="lobby.notification.newUser.toLobby">
+        <source>lobby.notification.newUser.toLobby</source>
+        <target>ወደ ሎቢ</target>
+      </trans-unit>
+      <trans-unit id="XkrLYIW" resname="lobby.endMeeting.ask.participant">
+        <source>lobby.endMeeting.ask.participant</source>
+        <target>ይህን ኮንፈረንስ ማጠናቀቅ ትፈልጋለህ?</target>
+      </trans-unit>
+      <trans-unit id="7GpUwKV" resname="input.help.timeaway">
+        <source>input.help.timeaway</source>
+        <target>ያልተገኙበትን ጊዜ አሳይ</target>
+      </trans-unit>
+      <trans-unit id="lhLkNG5" resname="input.label.timeaway">
+        <source>input.label.timeaway</source>
+        <target>ጊዜ በደቂቃዎች ውስጥ</target>
+      </trans-unit>
+      <trans-unit id="l2aU5E." resname="stars.lastTen">
+        <source>stars.lastTen</source>
+        <target>የመጨረሻ ደረጃ አሰጣጦች</target>
+      </trans-unit>
+      <trans-unit id="HZQLWbn" resname="You were invited by {name}">
+        <source>You were invited by {name}</source>
+        <target>በ{name} ተጋብዘዋል</target>
+      </trans-unit>
+      <trans-unit id="l7wQdDI" resname="callout.message.timeout">
+        <source>callout.message.timeout</source>
+        <target>{name} ስልኩን አላነሳም።</target>
+      </trans-unit>
+      <trans-unit id="5NiLGgo" resname="callout.message.occupied">
+        <source>callout.message.occupied</source>
+        <target>የ{name} ስልክ መስመሩ ተይዞዋል</target>
+      </trans-unit>
+      <trans-unit id="rJeuurV" resname="callout.message.later">
+        <source>callout.message.later</source>
+        <target>{name} በኋላ ጉባኤውን ይቀላቀላል።</target>
+      </trans-unit>
+      <trans-unit id="ACda2_m" resname="callout.message.refuse">
+        <source>callout.message.refuse</source>
+        <target>{name} ዘግቶታል</target>
+      </trans-unit>
+      <trans-unit id="YSIci3n" resname="callout.message.error">
+        <source>callout.message.error</source>
+        <target>ስህተት እባክዎ ድጋፍዎን ያነጋግሩ።</target>
+      </trans-unit>
+      <trans-unit id="8lD0JjZ" resname="callout.status.occupied">
+        <source>callout.status.occupied</source>
+        <target>መስመሩ ተይዞዋል</target>
+      </trans-unit>
+      <trans-unit id="22udBvG" resname="callout.status.later">
+        <source>callout.status.later</source>
+        <target>በኋላ</target>
+      </trans-unit>
+      <trans-unit id="IRAN.Xg" resname="callout.status.timeout">
+        <source>callout.status.timeout</source>
+        <target>ተቀባይነትን በመጠባበቅ ላይ</target>
+      </trans-unit>
+      <trans-unit id="Vu7cvDR" resname="callout.info.noMoreRetries">
+        <source>callout.info.noMoreRetries</source>
+        <target>ከአሁን በኋዋላ መደወል አይቻልም</target>
+      </trans-unit>
+      <trans-unit id="AHd_0xd" resname="public.invite.more">
+        <source>public.invite.more</source>
+        <target>ሰዎችን ይጋብዙ</target>
+      </trans-unit>
+      <trans-unit id="9SW2XfU" resname="public.invite.text">
+        <source>public.invite.text</source>
+        <target>ሌሎችን ለመጋበዝ የኮንፈረንስ ሊንክ ያካፍሉ።</target>
+      </trans-unit>
+      <trans-unit id="JnZ3ekl" resname="public.invite.moreApps">
+        <source>public.invite.moreApps</source>
+        <target>ለስብሰባው ግብዣውን ያካፍሉ</target>
+      </trans-unit>
+      <trans-unit id="8khGYau" resname="You have been invited to attend a meeting.">
+        <source>You have been invited to attend a meeting.</source>
+        <target>በስብሰባ ላይ እንድትገኙ ተጋብዘዋል።</target>
+      </trans-unit>
+      <trans-unit id="fwbS4t6" resname="Join the meeting">
+        <source>Join the meeting</source>
+        <target>ስብሰባውን ተቀላቀሉ</target>
+      </trans-unit>
+      <trans-unit id="QywJJfy" resname="Select if you would like to join by phone instead">
+        <source>Select if you would like to join by phone instead</source>
+        <target>በምትኩ በስልክ መቀላቀል ከፈለግክ ምረጥ</target>
+      </trans-unit>
+      <trans-unit id="KPYmZun" resname="If you are also dialing in from a room phone, join without connecting to audio">
+        <source>If you are also dialing in from a room phone, join without connecting to audio</source>
+        <target>ከክፍል ስልክ እየደወሉ ከሆነ ከድምጽ ጋር ሳይገናኙ ይቀላቀሉ</target>
+      </trans-unit>
+      <trans-unit id="IZse4aO" resname="lobby.message.placeholder">
+        <source>lobby.message.placeholder</source>
+        <target>ይህንን ይጫኑ</target>
+      </trans-unit>
+      <trans-unit id="2yXw6Zm" resname="lobby.message.label">
+        <source>lobby.message.label</source>
+        <target>መልዕክት ላክ</target>
+      </trans-unit>
+      <trans-unit id="odr_pxD" resname="Conference Finished">
+        <source>Conference Finished</source>
+        <target>ኮንፈራንሱ ተጠናቀቀ</target>
+      </trans-unit>
+      <trans-unit id="R_Regnv" resname="PDF Download">
+        <source>PDF Download</source>
+        <target>PDF አውርድ</target>
+      </trans-unit>
+      <trans-unit id="RosfFYd" resname="No agenda">
+        <source>No agenda</source>
+        <target>አጀንዳ የለም</target>
+      </trans-unit>
+      <trans-unit id="27rjC1Z" resname="Scheduled">
+        <source>Scheduled</source>
+        <target>የታቀደ</target>
+      </trans-unit>
+      <trans-unit id="vqqtmAk" resname="Done">
+        <source>Done</source>
+        <target>አለቀ</target>
+      </trans-unit>
+      <trans-unit id="Q8c.RHz" resname="Now">
+        <source>Now</source>
+        <target>አሁን</target>
+      </trans-unit>
+      <trans-unit id="qCKbx7n" resname="Conference ended">
+        <source>Conference ended</source>
+        <target>ኮንፈራንሱ አልቋል</target>
+      </trans-unit>
+      <trans-unit id="IqR9Qwr" resname="With this e-mail you will receive the documents for the conference: {name} as a PDF.">
+        <source>With this e-mail you will receive the documents for the conference: {name} as a PDF.</source>
+        <target>በዚህ ኢሜል የጉባኤውን ሰነዶች {name} እንደ ፒዲኤፍ ይደርሰዎታል።</target>
+      </trans-unit>
+      <trans-unit id="FYNmS49" resname="To view this attachment, you need Adobe Reader which can be downloaded at">
+        <source><![CDATA[To view this attachment, you need Adobe Reader which can be downloaded at:<a
+            href="http://www.adobe.com/products/acrobat/readstep2.html">http://www.adobe.com/products/acrobat/readstep2.html</a>]]></source>
+        <target><![CDATA[To view this attachment, you need Adobe Reader which can be downloaded at:<a
+            href="http://www.adobe.com/products/acrobat/readstep2.html">http://www.adobe.com/products/acrobat/readstep2.html</a>]]></target>
+      </trans-unit>
+      <trans-unit id="FskrrR6" resname="options.meetingNotes">
+        <source>options.meetingNotes</source>
+        <target>የስብሰባ ማስታወሻዎች</target>
+      </trans-unit>
+      <trans-unit id="1tk6uB2" resname="lobby.btn.message.to.all">
+        <source>lobby.btn.message.to.all</source>
+        <target>ለሁሉም ተጠባባቂ ተሳታፊዎች</target>
+      </trans-unit>
+      <trans-unit id="OYdVVKy" resname="lobby.message.failed">
+        <source>lobby.message.failed</source>
+        <target>መልእክቱ ሲተላለፍ የሆነ ስህተት ተፈጥሯል</target>
+      </trans-unit>
+      <trans-unit id="EaWoPF5" resname="lobby.message.success">
+        <source>lobby.message.success</source>
+        <target>መልእክቱ በተሳካ ሁኔታ ገብቷል።</target>
+      </trans-unit>
+      <trans-unit id="5VGtvB0" resname="lobby.participant.tooltip.acccept">
+        <source>lobby.participant.tooltip.acccept</source>
+        <target>ለተጠባባቂ ተሳታፊዎች ፍቀድ</target>
+      </trans-unit>
+      <trans-unit id="ozoWxDu" resname="lobby.participant.tooltip.decline">
+        <source>lobby.participant.tooltip.decline</source>
+        <target>ለተጠባባቂ ተሳታፊዎች አግድ</target>
+      </trans-unit>
+      <trans-unit id="fc3.g55" resname="lobby.participant.tooltip.message">
+        <source>lobby.participant.tooltip.message</source>
+        <target>መልዕክት ላክ</target>
+      </trans-unit>
+      <trans-unit id="P2akYaZ" resname="Hm. Something went wrong here.">
+        <source>Hm. Something went wrong here.</source>
+        <target>እዚህ የሆነ ችግር ተፈጥሯል</target>
+      </trans-unit>
+      <trans-unit id="oBFR00l" resname="You found a behaviour we don't know.">
+        <source>You found a behaviour we don't know.</source>
+        <target>እኛ የማናውቀውን ባህሪ አግኝተዋል.</target>
+      </trans-unit>
+      <trans-unit id="c9AP0oj" resname="This way back">
+        <source>This way back</source>
+        <target>ወደ ኋላ</target>
+      </trans-unit>
+      <trans-unit id="KBKt3up" resname="You should not be here.">
+        <source>You should not be here.</source>
+        <target>እዚህ መሆን የለብህም.</target>
+      </trans-unit>
+      <trans-unit id="0bZlmjh" resname="You almost caught a look behind the scenes.">
+        <source>You almost caught a look behind the scenes.</source>
+        <target>ከትዕይንቱ በስተኋላ ለማየት ተቃርበዋል።</target>
+      </trans-unit>
+      <trans-unit id="JQjD_Ln" resname="We did not expect anyone to dig that deep.">
+        <source>We did not expect anyone to dig that deep.</source>
+        <target>እዚህ መሆን የለብህም.</target>
+      </trans-unit>
+      <trans-unit id="ImCGLX0" resname="This way back to the surface">
+        <source>This way back to the surface</source>
+        <target>ወደ ኋላ</target>
+      </trans-unit>
+      <trans-unit id="xVUYEnR" resname="You made a discovery">
+        <source>You made a discovery</source>
+        <target>እኛ የማናውቀውን ባህሪ አግኝተዋል.</target>
+      </trans-unit>
+      <trans-unit id="ue1gwrd" resname="You found something we didn't even know...">
+        <source>You found something we didn't even know...</source>
+        <target>እኛ የማናውቀውን ባህሪ አግኝተዋል.</target>
+      </trans-unit>
+      <trans-unit id="3rElC1z" resname="We will investigate, how you reached this page to be able to explore this here as well.">
+        <source>We will investigate, how you reached this page to be able to explore this here as well.</source>
+        <target>እዚህ መሆን የለብህም.</target>
+      </trans-unit>
+      <trans-unit id="pI0mBwO" resname="deputy.message.added">
+        <source>deputy.message.added</source>
+        <target>ተወካይ በተሳካ ሁኔታ ታክሏል።</target>
+      </trans-unit>
+      <trans-unit id="r9gFTO5" resname="deputy.message.removed">
+        <source>deputy.message.removed</source>
+        <target>ተወካይ በተሳካ ሁኔታ ተወግዷል።</target>
+      </trans-unit>
+      <trans-unit id="UQPRxI4" resname="deputy.remove">
+        <source>deputy.remove</source>
+        <target>እንደ ተወካይ አስወግድ</target>
+      </trans-unit>
+      <trans-unit id="6HczWjx" resname="deputy.add">
+        <source>deputy.add</source>
+        <target>እንደ ተወካይ ያክሉ</target>
+      </trans-unit>
+      <trans-unit id=".RyLlN8" resname="deputy.help">
+        <source>deputy.help</source>
+        <target>ይህ ተጠቃሚ ኮንፈረንስ እንዲፈጥር፣ እንዲያስተካክላቸው እና ተሳታፊዎች እንዲጋብዝ መፍቀድ ይችላሉ። ትኩረት! ተወካይ በቀጥታ ወደ ኮንፈረንሱ አይቀላቀልም ነገር ግን በአዘጋጁ መጋበዝ አለበት።</target>
+      </trans-unit>
+      <trans-unit id="cuWbL6h" resname="deputy.text.isDeputy">
+        <source>deputy.text.isDeputy</source>
+        <target>ተወካይ ነው</target>
+      </trans-unit>
+      <trans-unit id="SqlzG8G" resname="room.new.help.server">
+        <source>room.new.help.server</source>
+        <target>ኮንፈረንሱ የሚካሄድበትን ሰርቨር ይምረጡ</target>
+      </trans-unit>
+      <trans-unit id="WonPJTK" resname="room.new.help.manager">
+        <source>room.new.help.manager</source>
+        <target>እርስዎ እንደ ተወካይ ተዘርዝረዋል. ይህንን ጉባኤ ለእርስዎ ወይም ለምትወክሉት ሰው መፍጠር ከፈለግክ ምረጥ።</target>
+      </trans-unit>
+      <trans-unit id="._QAxIk" resname="Private conference">
+        <source>Private conference</source>
+        <target>የግል ኮንፈረንስ</target>
+      </trans-unit>
+      <trans-unit id="JEvaNwO" resname="log.modal.header">
+        <source>log.modal.header</source>
+        <target>ታሪክ ቀይር</target>
+      </trans-unit>
+      <trans-unit id="G0lWefc" resname="log.new.object">
+        <source>log.new.object</source>
+        <target>ከተለወጠ በኋላ</target>
+      </trans-unit>
+      <trans-unit id="Fl9wfgz" resname="log.old.object">
+        <source>log.old.object</source>
+        <target>ከመቀየሩ በፊት</target>
+      </trans-unit>
+      <trans-unit id="i8w5f79" resname="room.creator.text">
+        <source>room.creator.text</source>
+        <target>የተፈጠረ</target>
+      </trans-unit>
+      <trans-unit id="iyQ3u5e" resname="custom.more">
+        <source>custom.more</source>
+        <target>ተጨማሪ</target>
+      </trans-unit>
+      <trans-unit id="wJaAqBu" resname="room.new.help.name">
+        <source>room.new.help.name</source>
+        <target>ለኮንፈረንሱ አጠር ያለ ስም ስጥ</target>
+      </trans-unit>
+      <trans-unit id="Es8.yLb" resname="room.new.help.agenda">
+        <source>room.new.help.agenda</source>
+        <target>አጀንዳውን አስገባ እና ለዚህ ጉባኤ ምክንያቱን ለተሳታፊዎች ንገራቸው።</target>
+      </trans-unit>
+      <trans-unit id="M41U7qV" resname="room.new.help.persistant">
+        <source>room.new.help.persistant</source>
+        <target>ይህ ጉባኤ በቋሚነት ይገኛል። የጉባኤውን መጀመሪያ በተለየ የመገናኛ ጣቢያ (ስልክ ወይም ውይይት) ላይ ለተሳታፊዎች መንገር አለቦት። ቋሚ ኮንፈረንስ የመጀመሪያ ጊዜ ወይም ቆይታ የለውም።</target>
+      </trans-unit>
+      <trans-unit id="VI.eQ_9" resname="room.new.help.start">
+        <source>room.new.help.start</source>
+        <target>ጉባኤው መቼ ይጀምራል? አዝራሩን ጠቅ በማድረግ የቀን መቁጠሪያውን ይክፈቱ እና ሰዓቱን ተከትሎ የሚመጣውን ቀን ይምረጡ።</target>
+      </trans-unit>
+      <trans-unit id="8P9k.W6" resname="room.new.help.duration">
+        <source>room.new.help.duration</source>
+        <target>የጉባኤውን ቆይታ እዚህ ያስገቡ።</target>
+      </trans-unit>
+      <trans-unit id="QX5JwJM" resname="Made with &lt;i class=&quot;fa fa-heart&quot;&gt;&lt;/i&gt; in Lörrach by teamdebo">
+        <source><![CDATA[__Made with <i class="fa fa-heart"></i> Debo Team]]></source>
+        <target><![CDATA[__Made with <i class="fa fa-heart"></i> Debo Team]]></target>
+      </trans-unit>
+      <trans-unit id="Wc6qVwo" resname="terms.haeder">
+        <source>terms.haeder</source>
+        <target>Terms &amp; conditions</target>
+      </trans-unit>
+      <trans-unit id="vK.Wq8P" resname="terms.accept">
+        <source>terms.accept</source>
+        <target>I accept the terms &amp; conditions</target>
+      </trans-unit>
+      <trans-unit id="31p54Gl" resname="Error: Your email address is not in participants list. Please contact the moderator so you can be invited to the conference.">
+        <source>Error: Your email address is not in participants list. Please contact the moderator so you can be invited to the conference.</source>
+        <target>ስህተት፡ የኢሜይል አድራሻህ በተሳታፊዎች ዝርዝር ውስጥ የለም። ወደ ጉባኤው እንድትጋበዙ እባኮትን አወያይ ያግኙ።</target>
+      </trans-unit>
+      <trans-unit id="S6ofVy3" resname="Important: Do not forward this message. All links in this meesage are for you personally and only valid for you. If you want to invite another person, answer to this mail with the mail address of the person to be invited.">
+        <source>Important: Do not forward this message. All links in this meesage are for you personally and only valid for you. If you want to invite another person, answer to this mail with the mail address of the person to be invited.</source>
+        <target>ጠቃሚ፡ ይህን ሜል አታስተላልፍ። በዚህ ሊንክ ውስጥ ያሉት ሁሉም ሊንኮች ለእርስዎ ብቻ ናቸው እና ለእርስዎ ብቻ የሚሰሩ ናቸው። ሌላ ሰው ለመጋበዝ ከፈለጋችሁ ለተጋበዘው ሰው የሜል አድራሻ ለዚህ ሜል ይመልሱ።</target>
+      </trans-unit>
+      <trans-unit id="I4FmwuJ" resname="deputy.fromLdap.disabled">
+        <source>deputy.fromLdap.disabled</source>
+        <target>እንደ ተወካይ ተመድቦልሃል</target>
+      </trans-unit>
+      <trans-unit id="ziDzjp." resname="deputy.help.ldap">
+        <source>deputy.help.ldap</source>
+        <target>ይህ ተወካይ የተመደበው በስብሰባው አዘጋጅ ነው። ይህንን ማስተካከል ከፈለጉ አዘጋጁን ያነጋግሩ። "?" የሚለውን ይጫኑ በማድረግ የድጋፍ ዝርዝሮችን ያገኛሉ።</target>
+      </trans-unit>
+      <trans-unit id="IEmtTcn" resname="Ratings">
+        <source>Ratings</source>
+        <target>ደረጃ</target>
+      </trans-unit>
+      <trans-unit id="47DEQpj" resname="">
+        <source></source>
+        <target>__</target>
+      </trans-unit>
+      <trans-unit id="kKLiefR" resname="Profile settings">
+        <source>Profile settings</source>
+        <target>ፕሮፋይል ሴቲንግ</target>
+      </trans-unit>
+      <trans-unit id="9XUKXXI" resname="Settings">
+        <source>Settings</source>
+        <target>ሴቲንግ</target>
+      </trans-unit>
+      <trans-unit id="dMRxR_U" resname="Starts in {time} min">
+        <source>Starts in {time} min</source>
+        <target>በ{time} ደቂቃ ውስጥ ይጀምራል</target>
+      </trans-unit>
+      <trans-unit id="NCP2l7d" resname="addressbook.favorite.remove.success">
+        <source>addressbook.favorite.remove.success</source>
+        <target>{name}ን ከፌቬራይት አስወግደሃል።</target>
+      </trans-unit>
+      <trans-unit id="qhKUCGn" resname="addressbook.favorite.remove.failure">
+        <source>addressbook.favorite.remove.failure</source>
+        <target>ኮንታክቱ ከ ፌቨራይት ውስጥ አልተወገደም</target>
+      </trans-unit>
+      <trans-unit id="g3TAvzR" resname="addressbook.favorite.add.success">
+        <source>addressbook.favorite.add.success</source>
+        <target>{name} በተሳካ ሁኔታ ፌቨራይት ታክሏል።</target>
+      </trans-unit>
+      <trans-unit id="xsL.l3b" resname="addressbook.favorite.add.failure">
+        <source>addressbook.favorite.add.failure</source>
+        <target>Contact could not be added as favorite.</target>
+      </trans-unit>
+      <trans-unit id="n3J_rNc" resname="addressbook.favorite.help">
+        <source>addressbook.favorite.help</source>
+        <target><![CDATA[ወደ ፌቨራይት ለመጨመር  <i class="far fa-star"></i> ይሄን ይጫኑ]]></target>
+      </trans-unit>
+      <trans-unit id="hevpMRf" resname="Meeting Pro Tip">
+        <source>Meeting Pro Tip</source>
+        <target>ጠቃሚ ምክር</target>
+      </trans-unit>
+      <trans-unit id="wV8VMNI" resname="Hotkeys">
+        <source>Hotkeys</source>
+        <target>Hotkeys</target>
+      </trans-unit>
+      <trans-unit id="W25PgHx" resname="General error">
+        <source>General error</source>
+        <target>አጠቃላይ ስህተት</target>
+      </trans-unit>
+      <trans-unit id="xFrrBI8" resname="Something went wrong. We are sorry">
+        <source>Something went wrong. We are sorry</source>
+        <target>የሆነ ስህተት ተከስቷል</target>
+      </trans-unit>
+      <trans-unit id="4pmAB3F" resname="Go to homepage">
+        <source>Go to homepage</source>
+        <target>ወደ መነሻ ገጽ ሂድ</target>
+      </trans-unit>
+      <trans-unit id="EG0viST" resname="Page not found">
+        <source>Page not found</source>
+        <target>ገጹ አልተገኘም</target>
+      </trans-unit>
+      <trans-unit id="L5FRnrH" resname="we could not find the page you are looking for">
+        <source>we could not find the page you are looking for</source>
+        <target>የሚፈልጉትን ገጽ ማግኘት አልቻልንም።</target>
+      </trans-unit>
+      <trans-unit id="yF80qIE" resname="Back to Startpage">
+        <source>Back to Startpage</source>
+        <target>ወደ መነሻ ገጽ ተመለስ</target>
+      </trans-unit>
+      <trans-unit id="elqNziw" resname="Page broken">
+        <source>Page broken</source>
+        <target>ገጹ አልተገኘም</target>
+      </trans-unit>
+      <trans-unit id="5TruHhH" resname="something is wrong with the conference.">
+        <source>something is wrong with the conference.</source>
+        <target>በኮንፍረንሱ ላይ የሆነ ችግር ተፈጥሯል</target>
+      </trans-unit>
+      <trans-unit id="6tB8hLq" resname="Changelog">
+        <source>Changelog</source>
+        <target>ለውጥ ሎግ</target>
+      </trans-unit>
+      <trans-unit id="aIUgk0b" resname="Invite Now">
+        <source>Invite Now</source>
+        <target>አሁን ይጋብዙ</target>
+      </trans-unit>
+      <trans-unit id="N3_BJHi" resname="callout.message.unreachable">
+        <source>callout.message.unreachable</source>
+        <target>{name}ን ልናገኘው አልቻልንም</target>
+      </trans-unit>
+      <trans-unit id="Y44kn0o" resname="Filter">
+        <source>Filter</source>
+        <target>አጣራ</target>
+      </trans-unit>
+      <trans-unit id="L4szaw3" resname="deputy.mydebutys">
+        <source>deputy.mydebutys</source>
+        <target>የእኔ ተወካዮች</target>
+      </trans-unit>
+      <trans-unit id="1Ko4REx" resname="callout.dropdown.empty">
+        <source>callout.dropdown.empty</source>
+        <target>የፍለጋ ውጤቶች እዚህ ይታያሉ</target>
+      </trans-unit>
+      <trans-unit id="SB9w0dm" resname="scheduling.new.schedulingTime.subject">
+        <source>scheduling.new.schedulingTime.subject</source>
+        <target>[Appointment poll] ለቀጠሮ ምርጫ አዲስ የቀን ጥቆማ ታክሏል።</target>
+      </trans-unit>
+      <trans-unit id="o46lsH1" resname="Participants können bei der Voting mit &quot;Not sure&quot; abstimmen.">
+        <source>Participants can vote “Subject to change” in the voting.</source>
+        <target>በድምጽ መስጫው ውስጥ ተሳታፊዎች "ለለውጥ ተገዢ" የሚለውን ድምጽ መስጠት ይችላሉ.</target>
+      </trans-unit>
+      <trans-unit id="ZNS1meh" resname="something is wrong with the conference.">
+        <source>something is wrong with the conference.</source>
+        <target>በኮንፍረንሱ ላይ የሆነ ችግር ተፈጥሯል</target>
+      </trans-unit>
+      <trans-unit id="vfIUwCz" resname="scheduling.new.schedulingTime.header">
+        <source>scheduling.new.schedulingTime.header</source>
+        <target>አዲስ የቀን ሀሳብ ታክሏል።</target>
+      </trans-unit>
+      <trans-unit id="QSMGE51" resname="Download results (CSV)">
+        <source>Download results (CSV)</source>
+        <target>Download results (CSV)</target>
+      </trans-unit>
+      <trans-unit id="tKYYjoS" resname="scheduler.new.schedule">
+        <source>scheduler.new.schedule</source>
+        <target>አዲስ ቀን ወደ ምርጫዎች ያክሉ</target>
+      </trans-unit>
+      <trans-unit id="q.M4VTr" resname="scheduling.new.schedulingTime.text">
+        <source>scheduling.new.schedulingTime.text</source>
+        <target>በቀኑ ሀሳቦች ላይ አዲስ ቀን ታክሏል። አወያይ ወይም ሌላ የተጋበዘ ሰው የቀን ሀሳቦችን ማከል ይችላል።</target>
+      </trans-unit>
+      <trans-unit id="8znj8yB" resname="scheduling.completeVoting.subject">
+        <source>scheduling.completeVoting.subject</source>
+        <target>[Appointment poll] ሁሉም ተሳታፊዎች ድምጽ ሰጥተዋል</target>
+      </trans-unit>
+      <trans-unit id="TGBfazG" resname="scheduling.completeVoting.header">
+        <source>scheduling.completeVoting.header</source>
+        <target>ሁሉም ተሳታፊዎች ድምጽ ሰጥተዋል</target>
+      </trans-unit>
+      <trans-unit id="EZcM0YG" resname="scheduling.completeVoting.text">
+        <source>scheduling.completeVoting.text</source>
+        <target>ሁሉም ተሳታፊዎች ድምጽ ሰጥተዋል እና ውጤቶች አሁን ይገኛሉ። ማጠቃለያውን በዳሽቦርድዎ ላይ ያገኛሉ።</target>
+      </trans-unit>
+      <trans-unit id="Edrc_Uf" resname="theme.invalid.">
+        <source>theme.invalid.</source>
+        <target>ገጽታህ በ{days} ቀናት ውስጥ ጊዜው ያልፍበታል።</target>
+      </trans-unit>
+      <trans-unit id="KwoLLsf" resname="browser.warning">
+        <source>browser.warning</source>
+        <target>Browserwarning</target>
+      </trans-unit>
+      <trans-unit id="vzbzhGI" resname="browser.warning.text">
+        <source>browser.warning.text</source>
+        <target>Your current browser is not supprted. Please use a modern browser which fully supports WebRTC.</target>
+      </trans-unit>
+      <trans-unit id="daah4it" resname="browser.warning.toEdge">
+        <source>browser.warning.toEdge</source>
+        <target>Continue with Edge</target>
+      </trans-unit>
+      <trans-unit id="6VWajOy" resname="browser.warning.toMac">
+        <source>browser.warning.toMac</source>
+        <target>Continue with Safari</target>
+      </trans-unit>
+      <trans-unit id="vR9_UxK" resname="error.scheduler.noSchedules">
+        <source>error.scheduler.noSchedules</source>
+        <target>ስህተት፣ እስካሁን ምንም የተጠቆሙ ቀናት የሉም።</target>
+      </trans-unit>
+      <trans-unit id="AM3ZcR5" resname="error.scheduler.novotings">
+        <source>error.scheduler.novotings</source>
+        <target>ስህተት፣ እስካሁን ድምጽ አልተሰጠውም።</target>
+      </trans-unit>
+      <trans-unit id="AjtdRhx" resname="help.ical.Link">
+        <source>help.ical.Link</source>
+        <target>What is an iCal Link</target>
+      </trans-unit>
+      <trans-unit id="qmgq88Z" resname="error.InternalError">
+        <source>error.InternalError</source>
+        <target>የውስጥ ስህተት</target>
+      </trans-unit>
+      <trans-unit id="86U7jr0" resname="rooms.help.setmaxparticipantsHardLimit">
+        <source>rooms.help.setmaxparticipantsHardLimit</source>
+        <target>ጉባኤውን መቀላቀል የሚችሉ ተሳታፊዎች ብዛት። ይህ ቁጥር ከባድ ገደብ ነው. ከፍተኛው የተሳታፊዎች ብዛት ከደረሰ በኋላ ምንም እንኳን ተሳታፊዎቹ የተጋበዙ ቢሆኑም ምንም ተጨማሪ ተሳታፊዎች መቀላቀል አይችሉም።</target>
+      </trans-unit>
+      <trans-unit id="q5u2qJm" resname="room.option.sendProtocol.question">
+        <source>room.option.sendProtocol.question</source>
+        <target>ጊዜውን ለሁሉም ተሳታፊዎች መላክ ይፈልጋሉ?</target>
+      </trans-unit>
+      <trans-unit id="vh43kpV" resname="room.option.sendProtocol.button">
+        <source>room.option.sendProtocol.button</source>
+        <target>ፕሮቶኮልን ላክ</target>
+      </trans-unit>
+      <trans-unit id="ory.RAy" resname="room.error.noAccessAllowed">
+        <source>room.error.noAccessAllowed</source>
+        <target>አይፈቀድም</target>
+      </trans-unit>
+      <trans-unit id="SSvsvcv" resname="room.error.noAccessAllowedIP">
+        <source>room.error.noAccessAllowedIP</source>
+        <target>
+የእርስዎን አይፒ አድራሻ በመጠቀም ወደዚህ ጉባኤ መቀላቀል አልተፈቀደልዎም። እባክዎ ድጋፍዎን ያነጋግሩ።</target>
+      </trans-unit>
+      <trans-unit id="Aa9UREO" resname="room.error.noAccessAllowedToManyParticipants">
+        <source>room.error.noAccessAllowedToManyParticipants</source>
+        <target>በጣም ብዙ ተሳታፊዎች</target>
+      </trans-unit>
+      <trans-unit id="HXqNNC9" resname="room.error.noAccessAllowedToManyParticipantsText">
+        <source>room.error.noAccessAllowedToManyParticipantsText</source>
+        <target>በዚህ ጉባኤ ውስጥ ከፍተኛው የተሳታፊዎች ገደብ ላይ ተደርሷል። እባክዎ ቆይተው እንደገና ያረጋግጡ ወይም የእገዛ ዴስክዎን ያግኙ</target>
+      </trans-unit>
+      <trans-unit id="rml7Shn" resname="enterprise.settings.header.tags">
+        <source>enterprise.settings.header.tags</source>
+        <target>ሊመረጡ የሚችሉ ምድቦች</target>
+      </trans-unit>
+      <trans-unit id="8RH..y9" resname="options.chat">
+        <source>options.chat</source>
+        <target>ቻት አሳይ</target>
+      </trans-unit>
+      <trans-unit id="4c8IxLG" resname="options.toggleFilmstripe">
+        <source>options.toggleFilmstripe</source>
+        <target>Show/hide filmstrip</target>
+      </trans-unit>
+      <trans-unit id="jlIBMjN" resname="transfer.room.success">
+        <source>transfer.room.success</source>
+        <target>ጉባኤ በተሳካ ሁኔታ ተላልፏል</target>
+      </trans-unit>
+      <trans-unit id="kGZ3mX4" resname="transfer.room.confirm">
+        <source>transfer.room.confirm</source>
+        <target>ይህን ኮንፈረንስ ለዚህ ተጠቃሚ ማሰራጨት ትፈልጋለህ? AtClosed ከአሁን በኋላ የዚህ ኮንፈረንስ መዳረሻ የለዎትም፣ ነገር ግን በዚህ ኮንፈረንስ ውስጥ እንደ ተሳታፊ ብቻ ነዎት።</target>
+      </trans-unit>
+      <trans-unit id="l6ckT1t" resname="transfer.room.start">
+        <source>transfer.room.start</source>
+        <target>ኮንፈረንስ ወደዚህ ተጠቃሚ ተላልፏል</target>
+      </trans-unit>
+      <trans-unit id="z3v5nOx" resname="transfer.room.error">
+        <source>transfer.room.error</source>
+        <target>ስህተት ጉባኤው ሊተላለፍ አልቻለም።</target>
+      </trans-unit>
+      <trans-unit id="Sortby" resname="Sort by">
+        <source>Sort by</source>
+        <target>ቅደምተከተሉ የተስተካከለው</target>
+      </trans-unit>
+
+      <trans-unit id="byAlphabet" resname="by Alphabet">
+        <source>by Alphabet</source>
+        <target>በፊደል</target>
+      </trans-unit>
+
+      <trans-unit id="LastContacted" resname="Last Contacted">
+        <source>Last Contacted</source>
+        <target>ለመጨረሻ ጊዜ የተገናኘው</target>
+      </trans-unit>
+
+      <trans-unit id="Frequentlycontacted" resname="Frequently contacted">
+        <source>Frequently contacted</source>
+        <target>ብዙ ጊዜ ያገኙት</target>
+      </trans-unit>
+      <trans-unit id="welcomeBack!," resname="welcomeBack!,">
+        <source>Welcome back!,</source>
+        <target>እንኳን  በደህና መጡ!</target>
+      </trans-unit>
+      <trans-unit id="TotalServers" resname="Total Servers">
+        <source>Total Servers</source>
+        <target>አጠቃላይ ሰርቨሮች</target>
+      </trans-unit>
+      <trans-unit id="ActiveServers" resname="Active Servers">
+        <source>Active Servers</source>
+        <target>እንቅስቃሴ ሰርቨሮች</target>
+      </trans-unit>
+      <trans-unit id="InactiveServers" resname="Inactive Servers">
+        <source>Inactive Servers</source>
+        <target>ያልተነሱ ሰርቨሮች</target>
+        </trans-unit>
+        <trans-unit id="TotalConferences" resname="Total Conferences">
+          <source>Total Conferences</source>
+          <target>አጠቃላይ ጉባኤዎች</target>
+      </trans-unit>
+      <trans-unit id="LiveNow" resname="Live Now">
+        <source>Live Now</source>
+        <target>አሁን</target>
+      </trans-unit>
+      <trans-unit id="ConferenceOverview" resname="Conference Overview">
+        <source>Conference Overview</source>
+        <target>የጉባኤ እይታ</target>
+      </trans-unit>
+      <trans-unit id="Calendar" resname="Calendar">
+        <source>Calendar</source>
+        <target>የቀን መቁጠሪያ</target>
+      </trans-unit>
+      <trans-unit id="Conference" resname="Conference">
+        <source>Conference</source>
+        <target>ጉባኤ</target>
+      </trans-unit>
+      <trans-unit id="Report" resname="Report">
+        <source>Report</source>
+        <target>ሪፖርት</target>
+      </trans-unit>
+      <trans-unit id="LiveConferences" resname="Live Conferences">
+        <source>Live Conferences</source>
+        <target>ቀጥታ ጉባኤዎች</target>
+        </trans-unit>
+        <trans-unit id="NoLiveConferences" resname="No live conferences">
+          <source>No live conferences currently</source>
+          <target>ምንም ቀጥታ ጉባኤዎች የሉም</target>
+      </trans-unit>
+      <trans-unit id="DEBO" resname="DEBO">
+        <source>DEBO</source>
+        <target>ደቦ</target>
+      </trans-unit>
+      <trans-unit id="ChartVisualization" resname="Chart Visualization">
+        <source>Chart Visualization</source>
+        <target>የገበታ ማሳያ</target>
+      </trans-unit>
+      <trans-unit id="INSARights" resname="INSARights">
+        <source>All rights reserved</source>
+        <target>የኢንሳ መብቶች</target>
+      </trans-unit>
+      <trans-unit id="Copyright" resname="Copyright">
+        <source>INSA. All rights reserved.</source>
+        <target>ኢመደአ መብቱ በህግ የተጠበቀ ነው።</target>
+      </trans-unit>
+      <trans-unit id="MadeWithLove" resname="Made with ❤ by team Debo">
+        <source>Made with ❤ by team Debo</source>
+        <target>ይህ በደቦ ቡድን የተዘጋጀ ነው</target>
+      </trans-unit>
+      <trans-unit id="DeboAdmin" resname="Debo Admin">
+        <source>Debo Admin</source>
+        <target>ደቦ አስተዳዳሪ</target>
+      </trans-unit>
+      <trans-unit id="SearchConferences" resname="Search conferences, users...">
+        <source>Search conferences, users...</source>
+        <target>የጉባኤዎችን ፣ ተጠቃሚዎችን ይፈልጉ...</target>
+      </trans-unit>
+      <trans-unit id="Status" resname="Status">
+        <source>Status</source>
+        <target>ሁኔታ</target>
+      </trans-unit>
+      <trans-unit id="ManageDeboServers" resname="Manage Debo servers and configurations">
+        <source>Manage Debo servers and configurations</source>
+        <target>የደቦ ሰርቨሮችን እና አዋቂዎችን ይቆጣጠሩ</target>
+      </trans-unit>
+      <trans-unit id="AllServers" resname="All Servers">
+        <source>All Servers</source>
+        <target>ሁሉም ሰርቨሮች</target>
+      </trans-unit>
+      <trans-unit id="ServerStatistics" resname="Server Statistics">
+        <source>Server Statistics</source>
+        <target>የሰርቨር ስታቲስቲክስ</target>
+      </trans-unit>
+      <trans-unit id="Actions" resname="Actions">
+        <source>Actions</source>
+        <target>እንቅስቃሴዎች</target>
+      </trans-unit>
+      <trans-unit id="Stars" resname="Stars Rating">
+        <source>Stars Rating</source>
+        <target>የኮንፍረንስ ደረጃ</target>
+      </trans-unit>
+      <trans-unit id="AddNewServer" resname="Add New Server">
+        <source>Add New Server</source>
+        <target>አዲስ ሰርቨር ይጨምሩ</target>
+        </trans-unit>
+        <trans-unit id="AddOrganizers" resname="Add Organizers">
+          <source>Add Organizers</source>
+          <target>አዲስ አደራጆች ይጨምሩ</target>
+        </trans-unit>
+        <trans-unit id="EnterpriseSettings" resname="Enterprise Settings">
+          <source>Enterprise Settings</source>
+          <target>የኢንተርፕራይዝ ቅንብሮች</target>
+        </trans-unit>
+        <trans-unit id="ServersManagement" resname="Servers Management">
+          <source>Servers Management</source>
+          <target>የሰርቨሮች አስተዳደር</target>
+          </trans-unit>
+          <trans-unit id="TotalParticipants" resname="Total Participants">
+            <source>Total Participants</source>
+            <target>አጠቃላይ ተሳታፊዎች</target>
+          </trans-unit>
+          <trans-unit id="ServerPerformance" resname="Server Performance">
+            <source>Server Performance</source>
+            <target>የሰርቨር አፈፃፀም</target>
+          </trans-unit>
+          <trans-unit id="ServerDistribution" resname="Server Distribution">
+            <source>Server Distribution</source>
+            <target>የሰርቨር አወቃቀር</target>
+          </trans-unit>
+          <trans-unit id="Last" resname="Last">
+            <source>Last</source>
+            <target>ያለፈው</target>
+            </trans-unit>
+            <trans-unit id="LastMonth" resname="Last Month">
+              <source>Month</source>
+              <target>ወር</target>
+            </trans-unit>
+            <trans-unit id="LastWeek" resname="Last Week">
+              <source>Week</source>
+              <target>ሳምንት</target>
+            </trans-unit>
+            <trans-unit id="ParticipantList" resname="Participant List">
+              <source>Participant List</source>
+              <target>የተሳታፊ ዝርዝር</target>
+            </trans-unit>
+            <trans-unit id="Servers" resname="Servers">
+              <source>Servers</source>
+              <target>ሰርቨሮች</target>
+            </trans-unit>
+            <trans-unit id="DownloadAdminReport" resname="Download Admin Report">
+              <source>Download Admin Report</source>
+              <target>የአስተዳዳሪ ሪፖርት ያውርዱ</target>
+            </trans-unit>
+            <trans-unit id="ConferenceList" resname="Conference List">
+              <source>Conference List</source>
+              <target>የጉባኤ ዝርዝር</target>
+            </trans-unit>
+            <trans-unit id="ServerList" resname="Server List">
+              <source>Server List</source>
+              <target>የሰርቨር ዝርዝር</target>
+            </trans-unit>
+            <trans-unit id="ViewList" resname="View List">
+              <source>View List</source>
+              <target>ዝርዝር እይ</target>
+            </trans-unit>
+            <trans-unit id="UploadPhoto" resname="Upload Photo">
+              <source>Upload Photo</source>
+              <target>ፎቶ አስገባ</target>
+            </trans-unit>
+            
+
+      <trans-unit id="notif_srv_add" resname="New Server Added">
+        <source>New Server Added</source>
+        <target>አዲስ ሰርቨር ተጨምሯል</target>
+      </trans-unit>
+      <trans-unit id="notif_srv_msg" resname="Server &quot;{name}&quot; has been successfully added to your account.">
+        <source>Server "{name}" has been successfully added to your account.</source>
+        <target>ሰርቨር "{name}" በተሳካ ሁኔታ ወደ እካውንትዎ ተጨምሯል</target>
+      </trans-unit>
+      <trans-unit id="notif_conf_p" resname="New Persistent Conference">
+        <source>New Persistent Conference</source>
+        <target>አዲስ ቋሚ ስብሰባ</target>
+      </trans-unit>
+      <trans-unit id="notif_conf_s" resname="New Scheduled Conference">
+        <source>New Scheduled Conference</source>
+        <target>አዲስ የታቀደ ስብሰባ</target>
+      </trans-unit>
+      <trans-unit id="notif_conf_msg" resname="Conference &quot;{name}&quot; has been successfully created and added to your account.">
+        <source>Conference "{name}" has been successfully created and added to your account.</source>
+        <target>ስብሰባ "{name}" በተሳካ ሁኔታ ተፈጥሮ ወደ እካውንትዎ ተጨምሯል</target>
+      </trans-unit>
+      <trans-unit id="notif_poll_add" resname="New Appointment Poll">
+        <source>New Appointment Poll</source>
+        <target>አዲስ የቀጠሮ ምርጫ</target>
+      </trans-unit>
+      <trans-unit id="notif_poll_msg" resname="Appointment poll &quot;{name}&quot; has been successfully created and added to your account.">
+        <source>Appointment poll "{name}" has been successfully created and added to your account.</source>
+        <target>የቀጠሮ ምርጫ "{name}" በተሳካ ሁኔታ ተፈጥሮ ወደ እካውንትዎ ተጨምሯል</target>
+      </trans-unit>
+      <trans-unit id="notif_meet_rem" resname="Meeting Reminder">
+        <source>Meeting Reminder</source>
+        <target>የስብሰባ ማስታወሻ</target>
+      </trans-unit>
+      <trans-unit id="notif_meet_msg" resname="Meeting &quot;{name}&quot; starts at {time}.">
+        <source>Meeting "{name}" starts at {time}.</source>
+        <target>ስብሰባ "{name}" በ {time} ይጀምራል</target>
+      </trans-unit>
+      <trans-unit id="notif_srv_upd" resname="Server Updated">
+        <source>Server Updated</source>
+        <target>ሰርቨር ተስተካክሏል</target>
+      </trans-unit>
+      <trans-unit id="notif_srv_upd_msg" resname="Server &quot;{name}&quot; has been successfully updated.">
+        <source>Server "{name}" has been successfully updated.</source>
+        <target>ሰርቨር "{name}" በተሳካ ሁኔታ ተስተካክሏል</target>
+      </trans-unit>
+      <trans-unit id="notif_srv_del" resname="Server Deleted">
+        <source>Server Deleted</source>
+        <target>ሰርቨር ተሰርዟል</target>
+      </trans-unit>
+      <trans-unit id="notif_srv_del_msg" resname="Server &quot;{name}&quot; has been removed.">
+        <source>Server "{name}" has been removed.</source>
+        <target>ሰርቨር "{name}" ተወግዷል</target>
+      </trans-unit>
+      <trans-unit id="notif_conf_upd" resname="Conference Updated">
+        <source>Conference Updated</source>
+        <target>ስብሰባ ተስተካክሏል</target>
+      </trans-unit>
+      <trans-unit id="notif_conf_upd_msg" resname="Conference &quot;{name}&quot; has been updated successfully.">
+        <source>Conference "{name}" has been updated successfully.</source>
+        <target>ስብሰባ "{name}" በተሳካ ሁኔታ ተስተካክሏል</target>
+      </trans-unit>
+      <trans-unit id="notif_conf_del" resname="Conference Deleted">
+        <source>Conference Deleted</source>
+        <target>ስብሰባ ተሰርዟል</target>
+      </trans-unit>
+      <trans-unit id="notif_conf_del_msg" resname="Conference &quot;{name}&quot; has been deleted.">
+        <source>Conference "{name}" has been deleted.</source>
+        <target>ስብሰባ "{name}" ተሰርዟል</target>
+      </trans-unit>
+      <trans-unit id="notif_poll_upd" resname="Poll Updated">
+        <source>Poll Updated</source>
+        <target>የቀጠሮ ምርጫ ተስተካክሏል</target>
+      </trans-unit>
+      <trans-unit id="notif_poll_upd_msg" resname="Appointment poll &quot;{name}&quot; has been updated.">
+        <source>Appointment poll "{name}" has been updated.</source>
+        <target>የቀጠሮ ምርጫ "{name}" ተሻሽሏል</target>
+      </trans-unit>
+      <trans-unit id="notif_poll_trans" resname="Poll Transformed to Meeting">
+        <source>Poll Transformed to Meeting</source>
+        <target>የቀጠሮ ምርጫ ወደ ስብሰባ ተቀይሯል</target>
+      </trans-unit>
+      <trans-unit id="notif_poll_trans_msg" resname="The appointment poll has been successfully transformed into the meeting &quot;{name}&quot; and added to your schedule.">
+        <source>The appointment poll has been successfully transformed into the meeting "{name}" and added to your schedule.</source>
+        <target>የቀጠሮ ምርጫው በተሳካ ሁኔታ ወደ ስብሰባ "{name}" ተቀይሮ ወደ መርሃ ግብርዎ ተጨምሯል</target>
+      </trans-unit>
+      <trans-unit id="notif_srv_acc" resname="Server Access Granted">
+        <source>Server Access Granted</source>
+        <target>የሰርቨር መግቢያ ፍቃድ ተሰጥቷል</target>
+      </trans-unit>
+      <trans-unit id="notif_srv_acc_msg" resname="You have been granted access to the server &quot;{name}&quot;.">
+        <source>You have been granted access to the server "{name}".</source>
+        <target>ለሰርቨር "{name}" የመግቢያ ፍቃድ ተሰጥቶዎታል</target>
+      </trans-unit>
+      <trans-unit id="notif_conf_own" resname="Ownership Transferred">
+        <source>Ownership Transferred</source>
+        <target>ባለቤትነት ተላልፏል</target>
+      </trans-unit>
+      <trans-unit id="notif_conf_own_msg" resname="Ownership of the conference &quot;{name}&quot; has been transferred to you.">
+        <source>Ownership of the conference "{name}" has been transferred to you.</source>
+        <target>የስብሰባ "{name}" ባለቤትነት ወደ እርስዎ ተላልፏል</target>
+      </trans-unit>
+      <trans-unit id="notif_list_title" resname="Notifications">
+        <source>Notifications</source>
+        <target>ማሳወቂያዎች</target>
+      </trans-unit>
+      <trans-unit id="notif_mark_all" resname="Mark all as read">
+        <source>Mark all as read</source>
+        <target>ሁሉንም እንደተነበበ ምልክት ያድርጉ</target>
+      </trans-unit>
+      <trans-unit id="notif_loading" resname="Loading notifications...">
+        <source>Loading notifications...</source>
+        <target>ማሳወቂያዎች በመጫን ላይ...</target>
+      </trans-unit>
+      <trans-unit id="notif_empty" resname="No notifications">
+        <source>No notifications</source>
+        <target>ምንም ማሳወቂያ የለም</target>
+      </trans-unit>
+      <trans-unit id="notif_error" resname="Error loading notifications">
+        <source>Error loading notifications</source>
+        <target>ማሳወቂያዎችን ሲጭኑ ስህተት ተፈጥሯል</target>
+      </trans-unit>
+      <trans-unit id="notif_all_read" resname="All notifications marked as read">
+        <source>All notifications marked as read</source>
+        <target>ሁሉም ማሳወቂያዎች እንደተነበቡ ተደርገዋል</target>
+      </trans-unit>
+      <trans-unit id="notif_view" resname="View">
+        <source>View</source>
+        <target>ይዩ</target>
+      </trans-unit>
+      <trans-unit id="notif_new" resname="New">
+        <source>New</source>
+        <target>አዲስ</target>
+      </trans-unit>
+      <trans-unit id="notif_just_now" resname="Just now">
+        <source>Just now</source>
+        <target>አሁን</target>
+      </trans-unit>
+      <trans-unit id="notif_min_ago" resname="min ago">
+        <source>min ago</source>
+        <target>ደቂቃ በፊት</target>
+      </trans-unit>
+      <trans-unit id="notif_hours_ago" resname="hours ago">
+        <source>hours ago</source>
+        <target>ሰአት በፊት</target>
+      </trans-unit>
+      <trans-unit id="search_no_results" resname="No results found">
+        <source>No results found</source>
+        <target>ምንም ውጤት አልተገኘም</target>
+      </trans-unit>
+      <trans-unit id="welcomeBack!" resname="Welcome back!">
+        <source>Welcome back!</source>
+        <target>እንኳን  በደህና መጡ!</target>
+      </trans-unit>
+      <trans-unit id="rooms_by_server" resname="Rooms by Server">
+        <source>Rooms by Server</source>
+        <target>የሰርቨር ሰንጠረዥ</target>
+      </trans-unit>
+      <trans-unit id="favorite_conferences" resname="Favorite Conferences">
+        <source>Favorite Conferences</source>
+        <target>የተወደዱ ጉባኤዎች</target>
+      </trans-unit>
+     <trans-unit id="no_live_conferences" resname="No live conferences currently">
+        <source>No live conferences currently</source>
+        <target>ምንም ቀጥታ ጉባኤዎች የሉም</target>
+      </trans-unit>
+
+      <trans-unit id="total_servers" resname="Total Servers">
+        <source>Total Servers</source>
+        <target>ጠቅላላ ሰርቨሮች</target>
+      </trans-unit>
+      <trans-unit id="total_conferences" resname="Total Conferences">
+        <source>Total Conferences</source>
+        <target>ጠቅላላ ስብሰባዎች</target>
+      </trans-unit>
+      <trans-unit id="total_participants" resname="Total Participants">
+        <source>Total Participants</source>
+        <target>ጠቅላላ ተሳታፊዎች</target>
+      </trans-unit>
+      <trans-unit id="conference_overview" resname="Conference Overview">
+        <source>Conference Overview</source>
+        <target>የስብሰባ አጠቃላይ እይታ</target>
+      </trans-unit>
+      <trans-unit id="last_range" resname="Last">
+        <source>Last</source>
+        <target>ባለፈው</target>
+      </trans-unit>
+      <trans-unit id="month_label" resname="Month">
+        <source>Month</source>
+        <target>ወር</target>
+      </trans-unit>
+      <trans-unit id="week_label" resname="Week">
+        <source>Week</source>
+        <target>ሳምንት</target>
+      </trans-unit>
+      <trans-unit id="live_conferences_title" resname="Live Conferences">
+        <source>Live Conferences</source>
+        <target>በቀጥታ የሚተላለፉ ስብሰባዎች</target>
+      </trans-unit>
+      <trans-unit id="join_action" resname="Join">
+        <source>Join</source>
+        <target>ተቀላቀል</target>
+      </trans-unit>
+      <trans-unit id="servers_label" resname="Servers">
+        <source>Servers</source>
+        <target>ሰርቨሮች</target>
+      </trans-unit>
+      <trans-unit id="month_jan" resname="Jan">
+        <source>Jan</source>
+        <target>ጥር</target>
+      </trans-unit>
+      <trans-unit id="month_feb" resname="Feb">
+        <source>Feb</source>
+        <target>የካቲት</target>
+      </trans-unit>
+      <trans-unit id="month_mar" resname="Mar">
+        <source>Mar</source>
+        <target>መጋቢት</target>
+      </trans-unit>
+      <trans-unit id="month_apr" resname="Apr">
+        <source>Apr</source>
+        <target>ሚያዝያ</target>
+      </trans-unit>
+      <trans-unit id="month_may" resname="May">
+        <source>May</source>
+        <target>ግንቦት</target>
+      </trans-unit>
+      <trans-unit id="month_jun" resname="Jun">
+        <source>Jun</source>
+        <target>ሰኔ</target>
+      </trans-unit>
+      <trans-unit id="month_jul" resname="Jul">
+        <source>Jul</source>
+        <target>ሐምሌ</target>
+      </trans-unit>
+      <trans-unit id="month_aug" resname="Aug">
+        <source>Aug</source>
+        <target>ነሐሴ</target>
+      </trans-unit>
+      <trans-unit id="month_sep" resname="Sep">
+        <source>Sep</source>
+        <target>መስከረም</target>
+      </trans-unit>
+      <trans-unit id="month_oct" resname="Oct">
+        <source>Oct</source>
+        <target>ጥቅምት</target>
+      </trans-unit>
+      <trans-unit id="month_nov" resname="Nov">
+        <source>Nov</source>
+        <target>ኅዳር</target>
+      </trans-unit>
+      <trans-unit id="month_dec" resname="Dec">
+        <source>Dec</source>
+        <target>ታኅሣሥ</target>
+      </trans-unit>
+      <trans-unit id="day_sun" resname="Sun">
+        <source>Sun</source>
+        <target>እሑድ</target>
+      </trans-unit>
+      <trans-unit id="day_mon" resname="Mon">
+        <source>Mon</source>
+        <target>ሰኞ</target>
+      </trans-unit>
+      <trans-unit id="day_tue" resname="Tue">
+        <source>Tue</source>
+        <target>ማክሰኞ</target>
+      </trans-unit>
+      <trans-unit id="day_wed" resname="Wed">
+        <source>Wed</source>
+        <target>ረቡዕ</target>
+      </trans-unit>
+      <trans-unit id="day_thu" resname="Thu">
+        <source>Thu</source>
+        <target>ሐሙስ</target>
+      </trans-unit>
+      <trans-unit id="day_fri" resname="Fri">
+        <source>Fri</source>
+        <target>ዓርብ</target>
+      </trans-unit>
+      <trans-unit id="day_sat" resname="Sat">
+        <source>Sat</source>
+        <target>ቅዳሜ</target>
+      </trans-unit>
+      <trans-unit id="manage_debo_servers" resname="Manage Debo servers and configurations">
+        <source>Manage Debo servers and configurations</source>
+        <target>የዴቦ ሰርቨሮችን እና ውቅሮችን ያስተዳድሩ</target>
+      </trans-unit>
+      <trans-unit id="all_servers_title" resname="All Servers ">
+        <source>All Servers </source>
+        <target>ሁሉም ሰርቨሮች </target>
+      </trans-unit>
+      <trans-unit id="server_performance_title" resname="Server Performance">
+        <source>Server Performance</source>
+        <target>የሰርቨር አፈጻጸም</target>
+      </trans-unit>
+      <trans-unit id="server_settings_title" resname="Server Settings">
+        <source>Server Settings</source>
+        <target>የሰርቨር ቅንብሮች</target>
+      </trans-unit>
+      <trans-unit id="enterprise_settings_label" resname="Enterprise Settings">
+        <source>Enterprise Settings</source>
+        <target>የድርጅት ቅንብሮች</target>
+      </trans-unit>
+      <trans-unit id="add_organizers_label" resname="Add Organizers">
+        <source>Add Organizers</source>
+        <target>አዘጋጆችን ጨምር</target>
+      </trans-unit>
+      <trans-unit id="test_smtp_label" resname="Test SMTP">
+        <source>Test SMTP</source>
+        <target>SMTP ሙከራ</target>
+      </trans-unit>
+      <trans-unit id="my_join_page_label" resname="My Join Page">
+        <source>My Join Page</source>
+        <target>የእኔ መግቢያ ገጽ</target>
+      </trans-unit>
+      <trans-unit id="join_page_label" resname="Join Page">
+        <source>Join Page</source>
+        <target>መግቢያ ገጽ</target>
+      </trans-unit>
+      <trans-unit id="leave_server_label" resname="Leave Server">
+        <source>Leave Server</source>
+        <target>ከሰርቨሩ ውጣ</target>
+      </trans-unit>
+      <trans-unit id="stars_rating_label" resname="Stars Rating">
+        <source>Stars Rating</source>
+        <target>የኮከብ ደረጃ</target>
+      </trans-unit>
+      <trans-unit id="unnamed_server_fallback" resname="Unnamed Server">
+        <source>Unnamed Server</source>
+        <target>ያልተሰየመ ሰርቨር</target>
+      </trans-unit>
+      <trans-unit id="no_rooms_label" resname="No Rooms">
+        <source>No Rooms</source>
+        <target>ምንም ጉባኤዎች የሉም</target>
+      </trans-unit>
+      <trans-unit id="no_future_favorites" resname="No future favorites.">
+        <source>No future favorites.</source>
+        <target>ምንም የወደፊት ተወዳጆች የሉም።</target>
+      </trans-unit>
+      <trans-unit id="no_permanent_favorites" resname="No permanent favorites.">
+        <source>No permanent favorites.</source>
+        <target>ምንም ቋሚ ተወዳጆች የሉም።</target>
+      </trans-unit>
+      <trans-unit id="no_past_favorites" resname="No past favorites.">
+        <source>No past favorites.</source>
+        <target>ምንም ያለፉ ተወዳጆች የሉም።</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1874,7 +1874,7 @@
                 "vimeo/psalm": "^5.12"
             },
             "suggest": {
-                "ext-intl": "PHP Internationalization Libraries are required to use the SpoofChecking validation"
+                "ext-intl": "PHP Internalationalization Libraries are required to use the SpoofChecking validation"
             },
             "type": "library",
             "extra": {
@@ -2254,7 +2254,7 @@
             },
             "suggest": {
                 "ext-curl": "Required for CURL handler support",
-                "ext-intl": "Required for Internationalized Domain Name (IDN) support",
+                "ext-intl": "Required for Internalationalized Domain Name (IDN) support",
                 "psr/log": "Required for using the Log middleware"
             },
             "type": "library",
@@ -2579,7 +2579,7 @@
             "authors": [
                 {
                     "name": "H2 Entwicklung",
-                    "email": "entwicklung@h2-invent.com"
+                    "email": "entwicklung@teamdebo.com"
                 }
             ],
             "description": "Verifies",
@@ -7156,7 +7156,7 @@
             "keywords": [
                 "i18n",
                 "icu",
-                "internationalization",
+                "Internalationalization",
                 "intl",
                 "l10n",
                 "localization"
@@ -9896,7 +9896,7 @@
                     "homepage": "https://symfony.com/contributors"
                 }
             ],
-            "description": "Provides tools to internationalize your application",
+            "description": "Provides tools to Internalationalize your application",
             "homepage": "https://symfony.com",
             "support": {
                 "source": "https://github.com/symfony/translation/tree/v6.3.3"

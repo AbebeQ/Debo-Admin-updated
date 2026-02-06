@@ -21,7 +21,7 @@ class CalloutServiceTest extends KernelTestCase
         $calloutService = self::getContainer()->get(CalloutService::class);
         $callOurRepo = self::getContainer()->get(CalloutSessionRepository::class);
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $inviter = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $inviter = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $user = $userRepo->findOneBy(['email' => 'ldapUser@local.de']);
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
         $room = $roomRepo->findOneBy(['name' => 'TestMeeting: 0']);
@@ -43,8 +43,8 @@ class CalloutServiceTest extends KernelTestCase
         $calloutService = self::getContainer()->get(CalloutService::class);
         $callOurRepo = self::getContainer()->get(CalloutSessionRepository::class);
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $inviter = $userRepo->findOneBy(['email' => 'test@local.de']);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $inviter = $userRepo->findOneBy(['email' => 'debo@local.com']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
         $room = $roomRepo->findOneBy(['name' => 'TestMeeting: 0']);
         self::assertEquals(0, sizeof($callOurRepo->findAll()));
@@ -61,7 +61,7 @@ class CalloutServiceTest extends KernelTestCase
         $callOurRepo = self::getContainer()->get(CalloutSessionRepository::class);
         $userRepo = self::getContainer()->get(UserRepository::class);
         $inviter = $userRepo->findOneBy(['email' => 'test@local2.de']);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
         $room = $roomRepo->findOneBy(['name' => 'TestMeeting: 0']);
         self::assertEquals(0, sizeof($callOurRepo->findAll()));
@@ -144,7 +144,7 @@ class CalloutServiceTest extends KernelTestCase
         $calloutService = self::getContainer()->get(CalloutService::class);
         $callOurRepo = self::getContainer()->get(CalloutSessionRepository::class);
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $inviter = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $inviter = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $user = $userRepo->findOneBy(['email' => 'ldapUser@local.de']);
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
         $room = $roomRepo->findOneBy(['name' => 'TestMeeting: 0']);
@@ -182,7 +182,7 @@ class CalloutServiceTest extends KernelTestCase
         $calloutServiceDialSuccessfull = self::getContainer()->get(CalloutServiceDialSuccessfull::class);
         $callOurRepo = self::getContainer()->get(CalloutSessionRepository::class);
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $inviter = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $inviter = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $user = $userRepo->findOneBy(['email' => 'ldapUser@local.de']);
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
         $room = $roomRepo->findOneBy(['name' => 'TestMeeting: 0']);

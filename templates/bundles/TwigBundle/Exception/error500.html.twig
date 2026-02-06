@@ -1,10 +1,10 @@
 
 {% set theme =  getThemeProperties() %}
-{% set header = 'error.internalError'|trans %}
+{% set header = 'error.InternalError'|trans %}
     {% if theme and getApplicationProperties('500_ERROR_MESSAGE') %}
         {%  set content= getApplicationProperties('500_ERROR_MESSAGE')  %}
     {% else %}
-        {%  set content= 'Ohoh - was ist denn hier los? Da ist dem Meetling wohl was kaputt gegangen. Aber keine Sorge er kümmert sich schon drum das zu reparieren.'|trans %}
+        {%  set content= 'something is wrong with the conference.'|trans %}
     {% endif %}
    {% set rand = (random(2)+1)|number_format %}
 {% set image =  asset('images/error/error_'~ rand~'.svg') %}

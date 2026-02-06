@@ -9,16 +9,16 @@
         {'version':'0.79.0',
             'whatsNew':'
 - **Toggle Filmstripe**: A new button has been introduced in the conference interface, allowing users to toggle the Filmstripe view on or off easily.
-- **Prefix Room Name**: Rooms now support a server hash prefix feature, enabling the loading of different Jitsi configurations during runtime.
+- **Prefix Room Name**: Rooms now support a server hash prefix feature, enabling the loading of different debo configurations during runtime.
 - **Transfer Room**: Add the possibility to transfer a room to an other moderator.
 ',
             'improvement':"
-- **Autoupload to Dockerhub**: Jitsi admin now includes an automatic upload functionality to Docker Hub, streamlining the deployment process.
+- **Autoupload to Dockerhub**: debo admin now includes an automatic upload functionality to Docker Hub, streamlining the deployment process.
 - **Addressbook in Dark Mode**: The Addressbook feature now comes with a transparent background when in dark mode, enhancing visibility and aesthetics.
 - **Addressbook Filter Enhancement**: The address book's filtering mechanism has been improved to search the entire row, enhancing its usability beyond checkbox-only search.
 - **Upgrade MDBootstrap**: Updated the MDBootstrap library to its latest version for improved performance and compatibility.
 - **Enhanced Fullscreen Mode**: Made the Fullscreen mode in multiframe mode more robust, ensuring a smoother and more reliable experience.
-- **Improved Multiframe Closing**: Users can now close a multiframe even if its internal content has not loaded, improving the overall user experience.
+- **Improved Multiframe Closing**: Users can now close a multiframe even if its Internal content has not loaded, improving the overall user experience.
 ",
             'bugfix':'
 - A lot of Bugfixes
@@ -82,7 +82,7 @@
 - **Direct Dial-in for Open Conferences**: Open rooms now offer direct dial-in information within the conference for added convenience.
 - **Filmstrip Toggle**: Users can now remove the filmstrip during a conference via server settings customization.
 - **Whiteboard/Etherpad Removal**: Whiteboard removal feature added for all conferences on a virtual server, enhancing customization options.
-- **Chat Enablement Control**: Virtual servers can now disable the chat feature through the Jitsi toolbar settings for more tailored experiences.
+- **Chat Enablement Control**: Virtual servers can now disable the chat feature through the debo toolbar settings for more tailored experiences.
 ',
                 'improvement':'
 - **Enhanced Docker Startup Script**: Docker startup script is now integrated into the Dockerfile for better efficiency.
@@ -91,7 +91,7 @@
 - **Improved Multiframe Closure**: Enhancements made for more robust and stable multiframe closures.
 - **Enhanced Lobby Invitation Functionality**: Search results can now be navigated and selected using arrow keys and Enter for added user convenience.
 - **Upgrade to TWIG3**: Platform updated to TWIG3 for improved performance and features.
-- **Manifest Rotation**: Enabling rotation in the Jitsi-admin app for a better user experience.
+- **Manifest Rotation**: Enabling rotation in the debo-admin app for a better user experience.
 ',
                 'bugfix':'
 - A lot of Bugfixes
@@ -117,7 +117,7 @@
         {{ include('changelog/__entry.html.twig',
             {'version':'0.77.3',
                 'bugfix':'
-- Sending the protocoll button is now also available on series
+- Sending the protocoll button is now also available on Seriess
 - fix special character in the SMTP password when using installDocker.sh file
 '}) }}
 {{ include('changelog/__entry.html.twig',
@@ -130,7 +130,7 @@
 {{ include('changelog/__entry.html.twig',
             {'version':'0.77.1',
                 'bugfix':'
-- Sending the protocoll button is now also available on series
+- Sending the protocoll button is now also available on Seriess
 - fix special character in the SMTP password when using installDocker.sh file
 '}) }}
         {{ include('changelog/__entry.html.twig',
@@ -143,19 +143,19 @@
 - **Quick Actions:** Added quick actions to swiftly change the camera settings.
 - **Conference Mapper:** The conference mapper now selects the user and adds the username instead of the caller ID into the JWT sent to the prosody.
 - **Limit Participants in a Conference:** Added the ability to set a maximum number of participants in a conference, imposing a hard limit for better management.
-- **IP Restriction:** Admins can now set IP and IP range restrictions for accessing conferences on a Jitsi admin server.
+- **IP Restriction:** Admins can now set IP and IP range restrictions for accessing conferences on a debo admin server.
 - **Pro Features:** Opened up Pro features for all users, expanding access and functionality.
 - **Multiframe Border Color:** Multiframe border color now matches the tag background color for a cohesive visual experience.
 - **Add Chrome Plugin API:** Introduced the initial API for the new Chrome browser plugin, enhancing plugin integration.
 - **Send Protocol:** Send the conference protocol from the options menu to all participants, improving communication and documentation.
-- **Jitsi-Event-Sync Relais Function:** Introduced a Jitsi-Event-Sync relay function for internal purposes, aiding conference mapper requests to another Jitsi admin, saving Jitsi event sync stats.
+- **debo-Event-Sync Relais Function:** Introduced a debo-Event-Sync relay function for Internal purposes, aiding conference mapper requests to another debo admin, saving debo event sync stats.
 - **Adding Category for Each Server:** Categories for a meeting can now be bound to a specific server, streamlining category selection based on the chosen server.
 - **Enterprise functionality for all:** We open the enterprise functionality to all users. So in the server menu you will see a new enterprise feature button. Feel free to play with it
-    - Set a SMTP-server for each jitsi server
+    - Set a SMTP-server for each debo server
     - Set the background-color and background image for every server join page
-    - Enable jitsi-admin API
+    - Enable debo-admin API
     - Add data privacy url for each server
-    - Set jigasi settings for each jitsi server and use the jitsi admin conference mapper
+    - Set jigasi settings for each debo server and use the debo admin conference mapper
 ',
 
                 'improvement':'
@@ -196,7 +196,7 @@
         {{ include('changelog/__entry.html.twig',
             {'version':'0.76.7',
                 'bugfix':'
-- Add Docker installation for Debian and Ubuntu befor installing Jitsi-admin
+- Add Docker installation for Debian and Ubuntu befor installing debo-admin
 - Dockerfile for wensocket application leads sometimes to permission error. CHange user during npm install to root
 - Error page image was sometime to wide
 - Textarea autosize in sheduling agenda was not working
@@ -211,7 +211,7 @@
                 'bugfix':'
 - Sheduling Modal is now with symbols
 - Sheduling Selectin is now with buttons now with checkboxes
-- Change Sheduling naming "Vielleicht" to "Unter Vorbehalt"
+- Change Sheduling naming "Not sure" to "Not sure"
 - Bug when switch to breakout rooms leads to closing multiframe
 - Change "Start in Browser" to "Start"
 '}) }}
@@ -252,7 +252,7 @@
                 __What's new__
                 - Requires PHP8.1 and node18
                 - Big UI Improvement
-                - Meetling Pro Tip
+                - debo Pro Tip
                 - Refactor of addressbook
                 - New Logo
                 - Pause conference
@@ -340,20 +340,20 @@
             {% apply markdown_to_html %}
                 __What`s new__
                 * New Websocket not SSE
-                * https://github.com/H2-invent/jitsi-admin/wiki/Websocket-installation
+                * https://github.com/teamdebo/debo-admin/wiki/Websocket-installation
                 * Online status
                 * See online status of users in you contact list
                 * Send messages to wating users in the lobby
                 * Multiframe (One Pager)
                 * Open the videoconference in the same tab
                 * Open several conference in one tab if needed
-                * Include any othe webapplications in you jitsiadmin and open the application on all participants screens (whiteboard, etherpad, nextcloud ....)
+                * Include any othe webapplications in you deboadmin and open the application on all participants screens (whiteboard, etherpad, nextcloud ....)
                 * Generate reporting from your conference and sent it to the participants
                 * Include your Etherpad notes and your Whiteboard in the reporting.
-                * Japanese and russian localization(We are looking for help: https://crowdin.com/project/jitsi-admin)
+                * Japanese and russian localization(We are looking for help: https://crowdin.com/project/debo-admin)
                 * Add new participants from the lobby panel
                 * Public conferences (Disabled by default)
-                * Allow any user to create a conference as they are used to it with normal jitsi . Just type in a name of the conference and go.
+                * Allow any user to create a conference as they are used to it with normal debo . Just type in a name of the conference and go.
                 * New changelog page. It is this page :)
                 * New changelog page. It is this page :)
 
@@ -461,8 +461,8 @@
                 #### 0.75.0-RC11
 
                 __What's new__
-                * Add Terms and Conditions of jitsi-Admin to the first login
-                * Can be disabled by the jitsi-admin theme
+                * Add Terms and Conditions of debo-Admin to the first login
+                * Can be disabled by the debo-admin theme
 
             {% endapply %}
             <hr>
@@ -526,7 +526,7 @@
                 * Set default whiteboard and etherpad
                 * refactor multiframe window
                 * Close Fullscreen when etherpad or whiteboard is opened
-                * refactor hangup function in jitsi-admin lobby iframe window
+                * refactor hangup function in debo-admin lobby iframe window
                 * new conference download header
                 * add update instruction
 
@@ -561,20 +561,20 @@
 
                 __What's new__
                 * New Websocket not SSE
-                * https://github.com/H2-invent/jitsi-admin/wiki/Websocket-installation
+                * https://github.com/teamdebo/debo-admin/wiki/Websocket-installation
                 * Online status
                 * See online status of users in you contact list
                 * Send messages to wating users in the lobby
                 * Multiframe (One Pager)
                 * Open the videoconference in the same tab
                 * Open several conference in one tab if needed
-                * Include any othe webapplications in you jitsiadmin and open the application on all participants screens (whiteboard, etherpad, nextcloud ....)
+                * Include any othe webapplications in you deboadmin and open the application on all participants screens (whiteboard, etherpad, nextcloud ....)
                 * Generate reporting from your conference and sent it to the participants
                 * Include your Etherpad notes and your Whiteboard in the reporting.
-                * Japanese and russian localization(We are looking for help: https://crowdin.com/project/jitsi-admin)
+                * Japanese and russian localization(We are looking for help: https://crowdin.com/project/debo-admin)
                 * Add new participants from the lobby panel
                 * Public conferences (Disabled by default)
-                * Allow any user to create a conference as they are used to it with normal jitsi . Just type in a name of the conference and go.
+                * Allow any user to create a conference as they are used to it with normal debo . Just type in a name of the conference and go.
 
             {% endapply %}
             <hr>
@@ -651,9 +651,9 @@
                 * When edit a room, a notification to all participants is only send when : Name, Agenda, time, or duration is changed. All other settings (e.g. switch lobby on/off) can be set without inform the participants
                 * Set static background image on the join page
                 * Cutom mailer can now be send asynchrouns
-                * __Jigasi__ integration. Jitsi-Admin can now send the phone number and idal in number via email
-                * Own Jigasi Conference Mapper. So no external Jigasi-Conference mapper is needed, bcause jitsi-admin knows much better who and when someone is alloed to enter.
-                * New Crowdin updates by @holema in https://github.com/H2-invent/jitsi-admin/pull/337
+                * __Jigasi__ integration. debo-Admin can now send the phone number and idal in number via email
+                * Own Jigasi Conference Mapper. So no external Jigasi-Conference mapper is needed, bcause debo-admin knows much better who and when someone is alloed to enter.
+                * New Crowdin updates by @holema in https://github.com/teamdebo/debo-admin/pull/337
             {% endapply %}
             <hr>
         </div>

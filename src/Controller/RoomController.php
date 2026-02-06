@@ -10,7 +10,7 @@ use App\Entity\Server;
 use App\Entity\User;
 use App\Form\Type\NewMemberType;
 use App\Form\Type\RoomType;
-use App\Helper\JitsiAdminController;
+use App\Helper\deboAdminController;
 use App\Service\NewRoomService;
 use App\Service\PermissionChangeService;
 use App\Service\RemoveRoomService;
@@ -24,6 +24,7 @@ use App\Service\ServerUserManagment;
 use App\Service\ThemeService;
 use App\Service\UserService;
 use App\Service\InviteService;
+use App\Service\PushService;
 
 use App\Service\RoomService;
 use App\UtilsHelper;
@@ -48,7 +49,7 @@ use Symfony\Component\Serializer\Serializer;
 use Symfony\Component\Serializer\SerializerInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-class RoomController extends JitsiAdminController
+class RoomController extends deboAdminController
 {
 
 
@@ -65,6 +66,7 @@ class RoomController extends JitsiAdminController
         RoomCheckService     $roomCheckService,
         SerializerInterface  $serializer,
         NewRoomService       $newRoomService,
+        PushService          $pushService,
     )
     {
         $room = $newRoomService->newRoomService(request: $request,myUser: $this->getUser());
@@ -75,8 +77,8 @@ class RoomController extends JitsiAdminController
 
         $id = $request->get('id') ?? null;
         $edit = ($id !== null);
-        $snack = $translator->trans('Terminplanung erfolgreich erstellt');
-        $title = $edit?$translator->trans('Konferenz bearbeiten'):$translator->trans('Neue Konferenz erstellen');
+        $snack = $translator->trans('Appointment poll successfully created');
+        $title = $edit?$translator->trans('Edit conference'):$translator->trans('Create new conference');
 
         $roomold = clone $room;
 
@@ -136,13 +138,15 @@ class RoomController extends JitsiAdminController
                             $userService->editRoom($user, $room);
                         }
                     }
-                    $this->addFlash('success', $translator->trans('Konferenz erfolgreich bearbeitet'));
+                    $this->addFlash('success', $translator->trans('Conference edited successfully'));
+                    $pushService->createConferenceEditedNotification($this->getUser(), $room->getName(), $room->getId());
                     $newRoomService->writeLogInDatabase(roomold: $roomold,room: $room, myUser: $this->getUser());
                 } else {
                     $roomGeneratorService->addUserToRoom($room->getModerator(), $room, true);
                     $moderator = $room->getModerator();
                     $userService->addUser($moderator, $room);
-                    $this->addFlash('success', $translator->trans('Konferenz erfolgreich erstellt'));
+                    $pushService->createConferenceAddedNotification($this->getUser(), $room);
+                    $this->addFlash('success', $translator->trans('Conference created successfully'));
                 }
 
                 $modalUrl = base64_encode($this->generateUrl('room_add_user', array('room' => $room->getId())));
@@ -157,13 +161,13 @@ class RoomController extends JitsiAdminController
 
             } elseif ($form->isSubmitted() && !$form->isValid()) {
 
-                return new JsonResponse(array('error' => true, 'messages' => [$translator->trans('Fehler, Bitte Laden Sie die Seite neu')]));
+                return new JsonResponse(array('error' => true, 'messages' => [$translator->trans('Error, please reload the page')]));
 
             }
 
         } catch (\Exception $e) {
             $this->logger->error($e->getMessage());
-            $this->addFlash('danger', 'Fehler, Bitte kontrollieren Sie ihre Daten.');
+            $this->addFlash('danger', 'Error. Please check your data.');
             $res = $this->generateUrl('dashboard');
             return new JsonResponse(array('error' => false, 'redirectUrl' => $res));
         }
@@ -175,23 +179,24 @@ class RoomController extends JitsiAdminController
      * @Route("/room/remove", name="room_remove")
      */
     public
-    function roomRemove(Request $request, RepeaterService $repeaterService, RemoveRoomService $removeRoomService)
+    function roomRemove(Request $request, RepeaterService $repeaterService, RemoveRoomService $removeRoomService, PushService $pushService)
     {
 
         $room = $this->doctrine->getRepository(Rooms::class)->findOneBy(['id' => $request->get('room')]);
         $color = 'danger';
-        $snack = 'Keine Berechtigung';
+        $snack = 'No Permission';
         if (UtilsHelper::isAllowedToOrganizeRoom($this->getUser(), $room)) {
             if ($room->getRepeater()) {
                 $repeater = $room->getRepeater();
-                $repeaterService->sendEMail($repeater, 'email/repeaterEdit.html.twig', $this->translator->trans('Die Serienvideokonferenz {name} wurde bearbeitet', array('{name}' => $repeater->getPrototyp()->getName())), array('room' => $repeater->getPrototyp()));
+                $repeaterService->sendEMail($repeater, 'email/repeaterEdit.html.twig', $this->translator->trans('The repeating conference {name} was edited.', array('{name}' => $repeater->getPrototyp()->getName())), array('room' => $repeater->getPrototyp()));
                 $room->setRepeater(null);
             }
             if ($removeRoomService->deleteRoom($room)) {
-                $snack = $this->translator->trans('Konferenz gelöscht');
+                $pushService->createConferenceDeletedNotification($this->getUser(), $room->getName());
+                $snack = $this->translator->trans('Conference deleted');
                 $color = 'success';
             } else {
-                $snack = $this->translator->trans('Fehler, Bitte Laden Sie die Seite neu');
+                $snack = $this->translator->trans('Error, please reload the page');
             }
         }
         $this->addFlash($color, $snack);
@@ -202,7 +207,7 @@ class RoomController extends JitsiAdminController
      * @Route("/room/clone/{room}", name="room_clone")
      */
     public
-    function roomClone($room, RoomGeneratorService $roomGeneratorService, RoomCheckService $roomCheckService, Request $request, UserService $userService, TranslatorInterface $translator, SchedulingService $schedulingService, ServerUserManagment $serverUserManagment)
+    function roomClone($room, RoomGeneratorService $roomGeneratorService, RoomCheckService $roomCheckService, Request $request, UserService $userService, TranslatorInterface $translator, SchedulingService $schedulingService, ServerUserManagment $serverUserManagment, PushService $pushService)
     {
 
         $roomOld = $this->doctrine->getRepository(Rooms::class)->find($room);
@@ -222,8 +227,8 @@ class RoomController extends JitsiAdminController
         $roomNew->setUid(rand(01, 99) . time());
         $roomNew->setSequence(0);
 
-        $snack = $translator->trans('Keine Berechtigung');
-        $title = $translator->trans('Konferenz duplizieren');
+        $snack = $translator->trans('No Permission');
+        $title = $translator->trans('Clone conference');
 
         if (UtilsHelper::isAllowedToOrganizeRoom($this->getUser(), $roomNew)) {
 
@@ -248,7 +253,7 @@ class RoomController extends JitsiAdminController
                     $tmp = clone $data;
                     $roomNew->addUserAttribute($tmp);
                 }
-                $roomNew->setUidReal(md5(uniqid('h2-invent', true)));
+                $roomNew->setUidReal(md5(uniqid('teamdebo', true)));
                 $roomNew->setUidModerator(md5(uniqid()));
                 $roomNew->setUidParticipant(md5(uniqid()));
                 $roomNew->setSequence(0);
@@ -267,7 +272,8 @@ class RoomController extends JitsiAdminController
                 foreach ($roomOld->getUser() as $user) {
                     $userService->addUser($user, $roomNew);
                 }
-                $snack = $translator->trans('Konferenz erfolgreich erstellt');
+                $snack = $translator->trans('Conference created successfully');
+                $pushService->createConferenceAddedNotification($this->getUser(), $roomNew->getName(), $roomNew->getId());
                 $this->addFlash('success', $snack);
                 $this->addFlash('modalUrl', base64_encode($this->generateUrl('room_add_user', array('room' => $roomNew->getId()))));
                 $res = $this->generateUrl('dashboard');
@@ -277,7 +283,7 @@ class RoomController extends JitsiAdminController
             return $this->render('base/__newRoomModal.html.twig', array('isEdit' => $edit, 'form' => $form->createView(), 'server' => $servers, 'serverchoose' => $serverChhose, 'title' => $title));
         }
 
-        $snack = $translator->trans('Fehler, Bitte kontrollieren Sie ihre Daten.');
+        $snack = $translator->trans('Error. Please check your data.');
         $this->addFlash('danger', $snack);
         $res = $this->generateUrl('dashboard');
         return new JsonResponse(array('error' => false, 'redirectUrl' => $res));

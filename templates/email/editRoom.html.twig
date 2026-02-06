@@ -1,6 +1,6 @@
 {% extends 'email/base.html.twig' %}
 {% block header %}
-    {{ 'Videokonferenz bearbeitet'|trans }}
+    {{ 'Video conference has been edited'|trans }}
 {% endblock %}
 
 {% block content %}
@@ -8,10 +8,10 @@
         {{ room.name }}
     </h4>
     <b>
-        {{'Hallo!'|trans}}
+        {{'Hello!'|trans}}
     </b>
     <p>
-      {% trans with {'{name}': room.name} %}  Die Veranstaltung {name} wurde gerade geändert. Über den beigefügten Link können Sie ganz einfach zur Videokonferenz beitreten.{% endtrans %}
+      {% trans with {'{name}': room.name} %}  The event {name} has been changed. You can join the videoconference easily via attached link.{% endtrans %}
     </p>
     {% include 'email/__roomInfo.html.twig' %}
 

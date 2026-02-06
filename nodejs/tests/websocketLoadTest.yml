@@ -1,5 +1,5 @@
 config:
-  target: "wss://mercure.dev.jitsi-admin.de"
+  target: "wss://mercure.dev.debo-admin.com"
   phases:
     - duration: 20
       arrivalRate: 10

@@ -3,7 +3,7 @@
 namespace App\Controller\api;
 
 use App\Entity\Rooms;
-use App\Helper\JitsiAdminController;
+use App\Helper\deboAdminController;
 use App\Service\api\RoomService;
 use App\Service\InviteService;
 use App\Service\LicenseService;
@@ -13,7 +13,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 
-class APIUserController extends JitsiAdminController
+class APIUserController extends deboAdminController
 {
     /**
      * @Route("/api/v1/getAllEntries", name="apiV1_getAllEntries")

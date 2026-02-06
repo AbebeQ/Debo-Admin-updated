@@ -4,7 +4,7 @@ namespace App\Controller;
 
 use App\Entity\Server;
 use App\Entity\Star;
-use App\Helper\JitsiAdminController;
+use App\Helper\deboAdminController;
 use App\Service\AdminService;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
@@ -12,7 +12,7 @@ use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-class AdminController extends JitsiAdminController
+class AdminController extends deboAdminController
 {
     /**
      * @Route("/admin/server/{server}", name="admin_server")
@@ -30,13 +30,13 @@ class AdminController extends JitsiAdminController
         }
 
         if (!in_array($this->getUser(), $server->getUser()->toArray())) {
-            $this->addFlash('danger', $translator->trans('Fehler, Der Server wurde nicht gefunden'));
+            $this->addFlash('danger', $translator->trans('Error. Server not found'));
              return $this->redirectToRoute('dashboard');
         }
         $tags = null;
         try {
             if ($parameterBag->get('enterprise_noExternal') == 0) {
-                $req = $httpClient->request('GET', 'https://api.github.com/repos/H2-invent/jitsi-admin/tags');
+                $req = $httpClient->request('GET', 'https://api.github.com/repos/teamdebo/debo-admin/tags');
                 $tags = json_decode($req->getContent(), true);
             }
         } catch (\Exception $exception) {

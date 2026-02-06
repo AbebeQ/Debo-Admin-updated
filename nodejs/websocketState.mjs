@@ -25,7 +25,7 @@ export function websocketState(event, socket, message) {
                 sendStatus(socket);
             }, 7000);
             break;
-        case 'login'://fügt den SOcket zu dem USer hinzu. Schickt keine Benachrichtigungen an die anderen Clients
+        case 'login'://fügt den SOcket zu dem USer hinzu. Schickt none Benachrichtigungen an die anderen Clients
             break;
         case 'setStatus'://setzt den Status und informiert alle Clients, das sich der Status geändert hat
             setStatus(socket, message);

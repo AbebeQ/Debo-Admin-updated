@@ -1,11 +1,5 @@
 <?php
 
-/**
- * Created by PhpStorm.
- * User: Emanuel
- * Date: 17.09.2019
- * Time: 20:29
- */
 
 namespace App\Form\Type;
 
@@ -53,7 +47,7 @@ class EnterpriseType extends AbstractType
             ->add('jigasiApiUrl', TextType::class, ['required' => false, 'label' => 'label.jigasiApiUrl', 'help' => 'help.jigasiApiUrl', 'translation_domain' => 'form'])
             ->add('jigasiNumberUrl', TextType::class, ['required' => false, 'label' => 'label.jigasiNumberUrl', 'help' => 'help.jigasiNumberUrl', 'translation_domain' => 'form'])
             ->add('jigasiProsodyDomain', TextType::class, ['required' => false, 'label' => 'label.jigasiProsodyDomain', 'help' => 'help.jigasiProsodyDomain', 'translation_domain' => 'form'])
-            ->add('jitsiEventSyncUrl', TextType::class, ['required' => false, 'label' => 'label.jitsiEventSyncUrl', 'help' => 'help.jitsiEventSyncUrl', 'translation_domain' => 'form'])
+            ->add('deboEventSyncUrl', TextType::class, ['required' => false, 'label' => 'label.deboEventSyncUrl', 'help' => 'help.deboEventSyncUrl', 'translation_domain' => 'form'])
 
             ->add('tag', EntityType::class, [
                 'class' => Tag::class,
@@ -69,7 +63,7 @@ class EnterpriseType extends AbstractType
                 'translation_domain' => 'form',
                 'required'=>false,
             ])
-            ->add('submit', SubmitType::class, ['attr' => ['class' => 'btn btn-outline-primary'], 'label' => 'label.speichern', 'translation_domain' => 'form']);
+            ->add('submit', SubmitType::class, ['attr' => ['class' => 'btn btn-outline-primary'], 'label' => 'label.Save', 'translation_domain' => 'form']);
     }
 
     public function configureOptions(OptionsResolver $resolver)

@@ -356,4 +356,66 @@ class RoomsRepository extends ServiceEntityRepository
             ->getQuery()
             ->getResult();
     }
+
+    public function countPastRooms(User $user)
+    {
+        $now = new \DateTime('now', $this->timeZoneService->getTimeZone($user));
+        $now->setTimezone(new \DateTimeZone('utc'));
+        $qb = $this->createQueryBuilder('r');
+        return $qb->select('count(r.id)')
+            ->innerJoin('r.user', 'user')
+            ->leftJoin('user.managerElement', 'managerelement')
+            ->leftJoin('managerelement.deputy', 'deputy')
+            ->andWhere(
+                $qb->expr()->orX(
+                    'user = :user',
+                    'deputy = :user'
+                )
+            )
+            ->andWhere('r.endDateUtc < :now')
+            ->andWhere($qb->expr()->orX($qb->expr()->isNull('r.scheduleMeeting'), 'r.scheduleMeeting = false'))
+            ->andWhere($qb->expr()->orX($qb->expr()->isNull('r.persistantRoom'), 'r.persistantRoom = false'))
+            ->setParameter('now', $now)
+            ->setParameter('user', $user)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+    public function countTotalParticipants(User $user)
+    {
+        $qb = $this->createQueryBuilder('r');
+        return $qb->select('count(DISTINCT participants.id)')
+            ->innerJoin('r.user', 'user')
+            ->leftJoin('user.managerElement', 'managerelement')
+            ->leftJoin('managerelement.deputy', 'deputy')
+            ->innerJoin('r.user', 'participants')
+            ->andWhere(
+                $qb->expr()->orX(
+                    'user = :user',
+                    'deputy = :user'
+                )
+            )
+            ->setParameter('user', $user)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+    public function findUniqueParticipants(User $user)
+    {
+        $qb = $this->createQueryBuilder('r');
+        return $qb->select('DISTINCT participants.username, participants.email')
+            ->innerJoin('r.user', 'user') // This joins the room creator/owner
+            ->leftJoin('user.managerElement', 'managerelement')
+            ->leftJoin('managerelement.deputy', 'deputy')
+            ->innerJoin('r.user', 'participants') // This joins the participants collection
+            ->andWhere(
+                $qb->expr()->orX(
+                    'user = :user',
+                    'deputy = :user'
+                )
+            )
+            ->setParameter('user', $user)
+            ->getQuery()
+            ->getResult();
+    }
 }

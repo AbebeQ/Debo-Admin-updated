@@ -16,23 +16,23 @@
                         {{ form_row(form.logoUrl) }}
                         <p class="small">
                             {% trans %}
-                                Hier können Sie eine URL zu Ihrem Logo einfügen, damit den Teilnehmern auf der Join Seite Ihr Logo angezeigt wird.
+                                Add a URL to your logo here. It will be shown to participants on the join page.
                             {% endtrans %}
                         </p>
                         <hr>
-                        <h4>{{ 'Datenschutzhinweis'|trans }}</h4>
+                        <h4>{{ 'privacynote'|trans }}</h4>
                         {{ form_row(form.privacyPolicy) }}
                         <p class="small">
                             {% trans %}
-                                Geben Sie hier einen Link zu den Datenschutzhinweise für den Jitsi-Meet-Server an damit die Teilnehmer darauf hingewiesen werden können.
+                                Enter a link to your privacy statement for your meet debo server to make it available for participants.
                             {% endtrans %}
                         </p>
                         <hr>
 
-                        <h4>{{ 'SMTP-Einstellungen'|trans }}</h4>
+                        <h4>{{ 'SMTP Settings'|trans }}</h4>
                         <p class="small">
                             {% trans %}
-                                Hier können Sie einen eigenen SMTP Server zum Versenden von Emails angeben. Wenn kein SMTP Server angegeben ist wird der Standard Server von jitsi-admin verwendet.
+                                Enter your own SMTP Server for sending emails here. If you do not enter an SMTP server, the standard server of debo-Admin will be used.
                             {% endtrans %}
                         </p>
                         <div class="row">
@@ -55,20 +55,20 @@
                         {{ form_row(form.serverEmailHeader) }}
                         {{ form_row(form.serverEmailBody) }}
                         <hr>
-                        <h4>{{ 'Hintergrundbild'|trans }}</h4>
+                        <h4>{{ 'Background Image'|trans }}</h4>
                         {{ form_row(form.showStaticBackgroundColor) }}
                         {{ form_row(form.staticBackgroundColor) }}
                         {{ form_row(form.serverBackgroundImage) }}
                         <hr>
                         {{ form_row(form.apiKey) }}
-                        <button class="btn btn-primary generateApiKey">{{ 'API-Key neu genereieren'|trans }}</button>
+                        <button class="btn btn-primary generateApiKey">{{ 'Regenerate API-Key'|trans }}</button>
 
                         <hr class="mt-3">
                         <h4>{{ 'enterprise.settings.header.sip'|trans }}</h4>
                         {{ form_row(form.jigasiApiUrl) }}
                         {{ form_row(form.jigasiNumberUrl) }}
                         {{ form_row(form.jigasiProsodyDomain) }}
-                        {{ form_row(form.jitsiEventSyncUrl) }}
+                        {{ form_row(form.deboEventSyncUrl) }}
                         <hr class="mt-3">
                         <hr class="mt-3">
                         <h4>{{ 'enterprise.settings.header.tags'|trans }}</h4>

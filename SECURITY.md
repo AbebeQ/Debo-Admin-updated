@@ -14,4 +14,4 @@ currently being supported with security updates.
 ## Reporting a Vulnerability
 
 
-Please report security issues via the GitHub Security Tab or via an E-Mail to `entwicklung@h2-invent.com`
+Please report security issues via the GitHub Security Tab or via an E-Mail to `entwicklung@teamdebo.com`

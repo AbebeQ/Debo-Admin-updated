@@ -6,7 +6,7 @@ use App\Entity\AddressGroup;
 use App\Entity\Rooms;
 use App\Entity\User;
 use App\Form\Type\NewMemberType;
-use App\Helper\JitsiAdminController;
+use App\Helper\deboAdminController;
 use App\Service\ParticipantSearchService;
 use App\Service\RoomAddService;
 use App\Service\ThemeService;
@@ -20,7 +20,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-class ParticipantController extends JitsiAdminController
+class ParticipantController extends deboAdminController
 {
     /**
      * @Route("/room/participant/search", name="search_participant")
@@ -50,7 +50,7 @@ class ParticipantController extends JitsiAdminController
         $newMember = [];
         $room = $this->doctrine->getRepository(Rooms::class)->findOneBy(['id' => $request->get('room')]);
         if (!UtilsHelper::isAllowedToOrganizeRoom($this->getUser(), $room)) {
-            $this->addFlash('danger', $this->translator->trans('Keine Berechtigung'));
+            $this->addFlash('danger', $this->translator->trans('No Permission'));
             return $this->redirectToRoute('dashboard');
         }
         $form = $this->createForm(NewMemberType::class, $newMember, ['action' => $this->generateUrl('room_add_user', ['room' => $room->getId()])]);
@@ -66,15 +66,15 @@ class ParticipantController extends JitsiAdminController
 
             if (sizeof($falseEmail) > 0) {
                 $emails = implode(", ", $falseEmail);
-                $snack = $this->translator->trans("Einige Teilnehmer eingeladen. {emails} ist/sind nicht korrekt und können nicht eingeladen werden", ['{emails}' => $emails]);
+                $snack = $this->translator->trans("Some participants invited. {emails} is/are not correct and invitation/s can't be sent", ['{emails}' => $emails]);
             } else {
-                $snack = $this->translator->trans('Teilnehmer wurden eingeladen');
+                $snack = $this->translator->trans('The participants were invited');
             }
             $this->addFlash('success', $snack);
             return $this->redirectToRoute('dashboard');
         }
 
-        $title = $this->translator->trans('Teilnehmer verwalten');
+        $title = $this->translator->trans('Manage participants');
 
         return $this->render('room/attendeeModal.twig', ['form' => $form->createView(), 'title' => $title, 'room' => $room]);
     }
@@ -87,10 +87,10 @@ class ParticipantController extends JitsiAdminController
 
         $room = $this->getDoctrine()->getRepository(Rooms::class)->findOneBy(['id' => $request->get('room')]);
         if (!UtilsHelper::isAllowedToOrganizeRoom($this->getUser(), $room) && $themeService->getApplicationProperties('LAF_SHOW_PARTICIPANTS_ON_PARTICIPANTS') === 0) {
-            $this->addFlash('danger', $this->translator->trans('Keine Berechtigung'));
+            $this->addFlash('danger', $this->translator->trans('No Permission'));
             return $this->redirectToRoute('dashboard');
         }
-        $title = $this->translator->trans('Teilnehmer');
+        $title = $this->translator->trans('Participants');
         return $this->render('room/attendeeModalPast.twig', ['title' => $title, 'room' => $room]);
     }
 
@@ -103,7 +103,7 @@ class ParticipantController extends JitsiAdminController
 
         $room = $this->doctrine->getRepository(Rooms::class)->findOneBy(['id' => $request->get('room')]);
         $user = $this->doctrine->getRepository(User::class)->findOneBy(['id' => $request->get('user')]);
-        $snack = 'Keine Berechtigung';
+        $snack = 'No Permission';
         if (UtilsHelper::isAllowedToOrganizeRoom($this->getUser(), $room) || $user === $this->getUser()) {
             $snack = $roomAddService->removeUserFromRoom($user, $room);
         } else {
@@ -118,12 +118,12 @@ class ParticipantController extends JitsiAdminController
     {
         $room = $this->doctrine->getRepository(Rooms::class)->findOneBy(['uidReal' => $request->get('room')]);
         if (!UtilsHelper::isAllowedToOrganizeRoom($this->getUser(), $room)) {
-            $this->addFlash('danger', $this->translator->trans('Keine Berechtigung'));
+            $this->addFlash('danger', $this->translator->trans('No Permission'));
             return $this->redirectToRoute('dashboard');
         }
         $user = $this->doctrine->getRepository(User::class)->findOneBy(['id' => $request->get('user')]);
         if (!in_array($room, $user->getRooms()->toArray())) {
-            $this->addFlash('danger', $this->translator->trans('Keine Berechtigung'));
+            $this->addFlash('danger', $this->translator->trans('No Permission'));
             return $this->redirectToRoute('dashboard');
         }
         $userService->addUser($user, $room);

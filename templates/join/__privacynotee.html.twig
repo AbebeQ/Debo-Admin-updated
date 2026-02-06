@@ -1,0 +1,22 @@
+<p class="small text-center">
+
+    {% if server and server.privacyPolicy %}
+        {% if theme %}
+            {% trans with {'{url}': server.serverName,'{privacyUrl}':server.privacyPolicy} %}join.privacy.theme{% endtrans %}
+        {% else %}
+            {% trans with {'{dataPrivay}': dataPrivacy,'{url}': server.serverName,'{privacyUrl}':server.privacyPolicy} %}
+                join.privacy.ownServer
+            {% endtrans %}
+        {% endif %}
+    {% else %}
+        {# {% trans with {'{dataPrivay}': dataPrivacy} %}
+            I have read, understand and agree to the privacy statement of <a href="{dataPrivay}" target="_blank" referrerpolicy="no-referrer">
+            <u>privacynotee for debo Admin</u> <i class="fa fa-external-link-alt"></i></a>
+        {% endtrans %} #}
+    {% endif %}
+</p>
+{% if not server %}
+    <p style="font-size: 10px">
+        {% trans %}By clicking "Join" you are redirected to a meet debo server. debo Admin forwards "name" from the form to the meet-debo server.{% endtrans %}
+    </p>
+{% endif %}

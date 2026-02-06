@@ -2,7 +2,7 @@
 
 namespace App\Controller;
 
-use App\Helper\JitsiAdminController;
+use App\Helper\deboAdminController;
 use App\Service\CreateHttpsUrl;
 use App\Service\ThemeService;
 use Doctrine\Persistence\ManagerRegistry;
@@ -14,7 +14,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-class LoginControllerKeycloak extends JitsiAdminController
+class LoginControllerKeycloak extends deboAdminController
 {
     private ThemeService $themeService;
 

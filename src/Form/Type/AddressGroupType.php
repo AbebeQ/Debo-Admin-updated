@@ -1,11 +1,6 @@
 <?php
 
-/**
- * Created by PhpStorm.
- * User: Emanuel
- * Date: 17.09.2019
- * Time: 20:29
- */
+
 
 namespace App\Form\Type;
 
@@ -65,7 +60,7 @@ class AddressGroupType extends AbstractType
                     },
                 ]
             )
-            ->add('submit', SubmitType::class, ['attr' => ['class' => 'btn btn-primary'], 'label' => 'label.speichern', 'translation_domain' => 'form']);
+            ->add('submit', SubmitType::class, ['attr' => ['class' => 'btn btn-primary'], 'label' => 'label.Save', 'translation_domain' => 'form']);
     }
 
     public function configureOptions(OptionsResolver $resolver)

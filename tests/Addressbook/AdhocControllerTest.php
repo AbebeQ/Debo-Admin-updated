@@ -19,7 +19,7 @@ class AdhocControllerTest extends WebTestCase
 
 
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $user2 = $userRepo->findOneBy(['email' => 'test@local2.de']);
         $client->loginUser($user);
 
@@ -37,10 +37,10 @@ class AdhocControllerTest extends WebTestCase
                 if ($tmp['type'] === "call") {
                     self::assertStringContainsString('{"type":"call","title":"Ad Hoc Meeting"', $update->getData());
                     self::assertEquals('Ad Hoc Meeting', $tmp['title']);
-                    self::assertEquals(['personal/kljlsdkjflkjddfgslfjsdlkjsdflkj'], $update->getTopics());
+                    self::assertEquals(['personal/mnopqrstuvwxyzabcdefghijklmnop'], $update->getTopics());
                 } elseif (str_contains($data, '"type":"notification"')) {
-                    self::assertEquals('[Videokonferenz] Es gibt eine neue Einladung zur Videokonferenz Konferenz mit Test1, 1234, User, Test.', $tmp['title']);
-                    self::assertEquals(['personal/kljlsdkjflkjddfgslfjsdlkjsdflkj'], $update->getTopics());
+                    self::assertEquals('[Video conference] There is a new invitation to the video conference conference Test1, 1234, User, Test.', $tmp['title']);
+                    self::assertEquals(['personal/mnopqrstuvwxyzabcdefghijklmnop'], $update->getTopics());
                 }
                 return 'id';
             }
@@ -58,7 +58,7 @@ class AdhocControllerTest extends WebTestCase
                     'popups' => [
                         [
                             'url' => 'http://localhost/room/join/b/' . $room->getId(),
-                            'title' => 'Konferenz mit Test2, 1234, User2, Test2']
+                            'title' => 'Conference with Test2, 1234, User2, Test2']
                     ]
                 ]
             ),
@@ -69,19 +69,19 @@ class AdhocControllerTest extends WebTestCase
 
         $crawler = $client->request('GET', '/room/dashboard');
 
-        self::assertEquals(1, $crawler->filter('h5:contains("Konferenz mit Test2, 1234, User2, Test2")')->count());
-        self::assertEquals(0, $crawler->filter('h5:contains("Konferenz mit Test1, 1234, User, Test")')->count());
+        self::assertEquals(1, $crawler->filter('h5:contains("Conference with Test2, 1234, User2, Test2")')->count());
+        self::assertEquals(0, $crawler->filter('h5:contains("Conference with Test1, 1234, User, Test")')->count());
         $client->loginUser($user2);
         $crawler = $client->request('GET', '/room/dashboard');
-        self::assertEquals(1, $crawler->filter('h5:contains("Konferenz mit Test1, 1234, User, Test")')->count());
-        self::assertEquals(0, $crawler->filter('h5:contains("Konferenz mit Test2, 1234, User2, Test2")')->count());
+        self::assertEquals(1, $crawler->filter('h5:contains("Conference with Test1, 1234, User, Test")')->count());
+        self::assertEquals(0, $crawler->filter('h5:contains("Conference with Test2, 1234, User2, Test2")')->count());
     }
 
     public function testcreateAdhocMeetingWithTag(): void
     {
         $client = static::createClient();
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $user2 = $userRepo->findOneBy(['email' => 'test@local2.de']);
         $client->loginUser($user);
 
@@ -97,10 +97,10 @@ class AdhocControllerTest extends WebTestCase
                 if ($tmp['type'] === "call") {
                     self::assertStringContainsString('{"type":"call","title":"Ad Hoc Meeting"', $update->getData());
                     self::assertEquals('Ad Hoc Meeting', $tmp['title']);
-                    self::assertEquals(['personal/kljlsdkjflkjddfgslfjsdlkjsdflkj'], $update->getTopics());
+                    self::assertEquals(['personal/mnopqrstuvwxyzabcdefghijklmnop'], $update->getTopics());
                 } elseif (str_contains($data, '"type":"notification"')) {
-                    self::assertEquals('[Videokonferenz] Es gibt eine neue Einladung zur Videokonferenz Konferenz mit Test1, 1234, User, Test.', $tmp['title']);
-                    self::assertEquals(['personal/kljlsdkjflkjddfgslfjsdlkjsdflkj'], $update->getTopics());
+                    self::assertEquals('[Video conference] There is a new invitation to the video conference conference Test1, 1234, User, Test.', $tmp['title']);
+                    self::assertEquals(['personal/mnopqrstuvwxyzabcdefghijklmnop'], $update->getTopics());
                 }
                 return 'id';
             }
@@ -122,7 +122,7 @@ class AdhocControllerTest extends WebTestCase
                     'popups' => [
                         [
                             'url' => 'http://localhost/room/join/b/' . $room->getId(),
-                            'title' => 'Konferenz mit Test2, 1234, User2, Test2']
+                            'title' => 'Conference with Test2, 1234, User2, Test2']
                     ]
                 ]
             ),

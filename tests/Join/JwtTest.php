@@ -23,7 +23,7 @@ class JwtTest extends KernelTestCase
         $server->setFeatureEnableByJWT(false);
         $payload = $jwtService->genereateJwtPayload('Test User', $room, $server, true);
         $res = [
-            'aud' => 'jitsi_admin',
+            'aud' => 'debo_admin',
             'iss' => $server->getAppId(),
             'sub' => $server->getUrl(),
             'room' => $room->getUid(),
@@ -36,7 +36,7 @@ class JwtTest extends KernelTestCase
         ];
         $this->assertEquals($res, $payload);
         $url = $jwtService->createUrl('a', $room, true, null, 'Test User');
-        $this->assertEquals('jitsi-meet://' . $server->getUrl() . '/' . $room->getUid() . '?jwt=' . JWT::encode($payload, $server->getAppSecret()) . '#config.subject=%22' . UtilsHelper::slugify($room->getName()) . '%22', $url);
+        $this->assertEquals('meet-debo://' . $server->getUrl() . '/' . $room->getUid() . '?jwt=' . JWT::encode($payload, $server->getAppSecret()) . '#config.subject=%22' . UtilsHelper::slugify($room->getName()) . '%22', $url);
         $url = $jwtService->createUrl('b', $room, true, null, 'Test User');
         $this->assertEquals('https://' . $server->getUrl() . '/' . $room->getUid() . '?jwt=' . JWT::encode($payload, $server->getAppSecret()) . '#config.subject=%22' . UtilsHelper::slugify($room->getName()) . '%22', $url);
     }
@@ -55,7 +55,7 @@ class JwtTest extends KernelTestCase
         $res = null;
         $this->assertEquals($res, $payload);
         $url = $jwtService->createUrl('a', $room, true, null, 'Test User');
-        $this->assertEquals('jitsi-meet://' . $server->getUrl() . '/' . $room->getUid() . '#config.subject=%22' . UtilsHelper::slugify($room->getName()) . '%22', $url);
+        $this->assertEquals('meet-debo://' . $server->getUrl() . '/' . $room->getUid() . '#config.subject=%22' . UtilsHelper::slugify($room->getName()) . '%22', $url);
         $url = $jwtService->createUrl('b', $room, true, null, 'Test User');
         $this->assertEquals('https://' . $server->getUrl() . '/' . $room->getUid() . '#config.subject=%22' . UtilsHelper::slugify($room->getName()) . '%22', $url);
     }
@@ -73,7 +73,7 @@ class JwtTest extends KernelTestCase
         $server->setFeatureEnableByJWT(true);
         $payload = $jwtService->genereateJwtPayload('Test User', $room, $server, true);
         $res = [
-            'aud' => 'jitsi_admin',
+            'aud' => 'debo_admin',
             'iss' => $server->getAppId(),
             'sub' => $server->getUrl(),
             'room' => $room->getUid(),
@@ -90,7 +90,7 @@ class JwtTest extends KernelTestCase
         ];
         $this->assertEquals($res, $payload);
         $url = $jwtService->createUrl('a', $room, true, null, 'Test User');
-        $this->assertEquals('jitsi-meet://' . $server->getUrl() . '/' . $room->getUid() . '?jwt=' . JWT::encode($payload, $server->getAppSecret()) . '#config.subject=%22' . UtilsHelper::slugify($room->getName()) . '%22', $url);
+        $this->assertEquals('meet-debo://' . $server->getUrl() . '/' . $room->getUid() . '?jwt=' . JWT::encode($payload, $server->getAppSecret()) . '#config.subject=%22' . UtilsHelper::slugify($room->getName()) . '%22', $url);
         $url = $jwtService->createUrl('b', $room, true, null, 'Test User');
         $this->assertEquals('https://' . $server->getUrl() . '/' . $room->getUid() . '?jwt=' . JWT::encode($payload, $server->getAppSecret()) . '#config.subject=%22' . UtilsHelper::slugify($room->getName()) . '%22', $url);
     }
@@ -109,7 +109,7 @@ class JwtTest extends KernelTestCase
         $server->setFeatureEnableByJWT(true);
         $payload = $jwtService->genereateJwtPayload('Test User', $room, $server, false);
         $res = [
-            'aud' => 'jitsi_admin',
+            'aud' => 'debo_admin',
             'iss' => $server->getAppId(),
             'sub' => $server->getUrl(),
             'room' => $room->getUid(),
@@ -126,7 +126,7 @@ class JwtTest extends KernelTestCase
         ];
         $this->assertEquals($res, $payload);
         $url = $jwtService->createUrl('a', $room, false, null, 'Test User');
-        $this->assertEquals('jitsi-meet://' . $server->getUrl() . '/' . $room->getUid() . '?jwt=' . JWT::encode($payload, $server->getAppSecret()) . '#config.subject=%22' . UtilsHelper::slugify($room->getName()) . '%22', $url);
+        $this->assertEquals('meet-debo://' . $server->getUrl() . '/' . $room->getUid() . '?jwt=' . JWT::encode($payload, $server->getAppSecret()) . '#config.subject=%22' . UtilsHelper::slugify($room->getName()) . '%22', $url);
         $url = $jwtService->createUrl('b', $room, false, null, 'Test User');
         $this->assertEquals('https://' . $server->getUrl() . '/' . $room->getUid() . '?jwt=' . JWT::encode($payload, $server->getAppSecret()) . '#config.subject=%22' . UtilsHelper::slugify($room->getName()) . '%22', $url);
     }
@@ -145,7 +145,7 @@ class JwtTest extends KernelTestCase
         $room->setDissallowPrivateMessage(true);
         $payload = $jwtService->genereateJwtPayload('Test User', $room, $server, false);
         $res = [
-            'aud' => 'jitsi_admin',
+            'aud' => 'debo_admin',
             'iss' => $server->getAppId(),
             'sub' => $server->getUrl(),
             'room' => $room->getUid(),
@@ -162,7 +162,7 @@ class JwtTest extends KernelTestCase
         ];
         $this->assertEquals($res, $payload);
         $url = $jwtService->createUrl('a', $room, false, null, 'Test User');
-        $this->assertEquals('jitsi-meet://' . $server->getUrl() . '/' . $room->getUid() . '?jwt=' . JWT::encode($payload, $server->getAppSecret()) . '#config.subject=%22' . UtilsHelper::slugify($room->getName()) . '%22', $url);
+        $this->assertEquals('meet-debo://' . $server->getUrl() . '/' . $room->getUid() . '?jwt=' . JWT::encode($payload, $server->getAppSecret()) . '#config.subject=%22' . UtilsHelper::slugify($room->getName()) . '%22', $url);
         $url = $jwtService->createUrl('b', $room, false, null, 'Test User');
         $this->assertEquals('https://' . $server->getUrl() . '/' . $room->getUid() . '?jwt=' . JWT::encode($payload, $server->getAppSecret()) . '#config.subject=%22' . UtilsHelper::slugify($room->getName()) . '%22', $url);
     }
@@ -181,7 +181,7 @@ class JwtTest extends KernelTestCase
         $room->setDissallowPrivateMessage(true);
         $payload = $jwtService->genereateJwtPayload('Test User', $room, $server, true);
         $res = [
-            'aud' => 'jitsi_admin',
+            'aud' => 'debo_admin',
             'iss' => $server->getAppId(),
             'sub' => $server->getUrl(),
             'room' => $room->getUid(),
@@ -198,7 +198,7 @@ class JwtTest extends KernelTestCase
         ];
         $this->assertEquals($res, $payload);
         $url = $jwtService->createUrl('a', $room, true, null, 'Test User');
-        $this->assertEquals('jitsi-meet://' . $server->getUrl() . '/' . $room->getUid() . '?jwt=' . JWT::encode($payload, $server->getAppSecret()) . '#config.subject=%22' . UtilsHelper::slugify($room->getName()) . '%22', $url);
+        $this->assertEquals('meet-debo://' . $server->getUrl() . '/' . $room->getUid() . '?jwt=' . JWT::encode($payload, $server->getAppSecret()) . '#config.subject=%22' . UtilsHelper::slugify($room->getName()) . '%22', $url);
         $url = $jwtService->createUrl('b', $room, true, null, 'Test User');
         $this->assertEquals('https://' . $server->getUrl() . '/' . $room->getUid() . '?jwt=' . JWT::encode($payload, $server->getAppSecret()) . '#config.subject=%22' . UtilsHelper::slugify($room->getName()) . '%22', $url);
     }
@@ -219,7 +219,7 @@ class JwtTest extends KernelTestCase
         $userRoom->setModerator(true);
         $payload = $jwtService->genereateJwtPayload('Test User', $room, $server, true, $userRoom);
         $res = [
-            'aud' => 'jitsi_admin',
+            'aud' => 'debo_admin',
             'iss' => $server->getAppId(),
             'sub' => $server->getUrl(),
             'room' => $room->getUid(),
@@ -236,7 +236,7 @@ class JwtTest extends KernelTestCase
         ];
         $this->assertEquals($res, $payload);
         $url = $jwtService->createUrl('a', $room, true, null, 'Test User');
-        $this->assertEquals('jitsi-meet://' . $server->getUrl() . '/' . $room->getUid() . '?jwt=' . JWT::encode($payload, $server->getAppSecret()) . '#config.subject=%22' . UtilsHelper::slugify($room->getName()) . '%22', $url);
+        $this->assertEquals('meet-debo://' . $server->getUrl() . '/' . $room->getUid() . '?jwt=' . JWT::encode($payload, $server->getAppSecret()) . '#config.subject=%22' . UtilsHelper::slugify($room->getName()) . '%22', $url);
         $url = $jwtService->createUrl('b', $room, true, null, 'Test User');
         $this->assertEquals('https://' . $server->getUrl() . '/' . $room->getUid() . '?jwt=' . JWT::encode($payload, $server->getAppSecret()) . '#config.subject=%22' . UtilsHelper::slugify($room->getName()) . '%22', $url);
     }
@@ -257,7 +257,7 @@ class JwtTest extends KernelTestCase
         $userRoom->setShareDisplay(true);
         $payload = $jwtService->genereateJwtPayload('Test User', $room, $server, false, $userRoom);
         $res = [
-            'aud' => 'jitsi_admin',
+            'aud' => 'debo_admin',
             'iss' => $server->getAppId(),
             'sub' => $server->getUrl(),
             'room' => $room->getUid(),
@@ -274,7 +274,7 @@ class JwtTest extends KernelTestCase
         ];
         $this->assertEquals($res, $payload);
         $url = $jwtService->createUrl('a', $room, false, $userRoom, 'Test User');
-        $this->assertEquals('jitsi-meet://' . $server->getUrl() . '/' . $room->getUid() . '?jwt=' . JWT::encode($payload, $server->getAppSecret()) . '#config.subject=%22' . UtilsHelper::slugify($room->getName()) . '%22', $url);
+        $this->assertEquals('meet-debo://' . $server->getUrl() . '/' . $room->getUid() . '?jwt=' . JWT::encode($payload, $server->getAppSecret()) . '#config.subject=%22' . UtilsHelper::slugify($room->getName()) . '%22', $url);
         $url = $jwtService->createUrl('b', $room, false, $userRoom, 'Test User');
         $this->assertEquals('https://' . $server->getUrl() . '/' . $room->getUid() . '?jwt=' . JWT::encode($payload, $server->getAppSecret()) . '#config.subject=%22' . UtilsHelper::slugify($room->getName()) . '%22', $url);
     }
@@ -295,7 +295,7 @@ class JwtTest extends KernelTestCase
         $userRoom->setPrivateMessage(true);
         $payload = $jwtService->genereateJwtPayload('Test User', $room, $server, false, $userRoom);
         $res = [
-            'aud' => 'jitsi_admin',
+            'aud' => 'debo_admin',
             'iss' => $server->getAppId(),
             'sub' => $server->getUrl(),
             'room' => $room->getUid(),
@@ -312,7 +312,7 @@ class JwtTest extends KernelTestCase
         ];
         $this->assertEquals($res, $payload);
         $url = $jwtService->createUrl('a', $room, false, $userRoom, 'Test User');
-        $this->assertEquals('jitsi-meet://' . $server->getUrl() . '/' . $room->getUid() . '?jwt=' . JWT::encode($payload, $server->getAppSecret()) . '#config.subject=%22' . UtilsHelper::slugify($room->getName()) . '%22', $url);
+        $this->assertEquals('meet-debo://' . $server->getUrl() . '/' . $room->getUid() . '?jwt=' . JWT::encode($payload, $server->getAppSecret()) . '#config.subject=%22' . UtilsHelper::slugify($room->getName()) . '%22', $url);
         $url = $jwtService->createUrl('b', $room, false, $userRoom, 'Test User');
         $this->assertEquals('https://' . $server->getUrl() . '/' . $room->getUid() . '?jwt=' . JWT::encode($payload, $server->getAppSecret()) . '#config.subject=%22' . UtilsHelper::slugify($room->getName()) . '%22', $url);
     }
@@ -334,7 +334,7 @@ class JwtTest extends KernelTestCase
         $userRoom->setShareDisplay(true);
         $payload = $jwtService->genereateJwtPayload('Test User', $room, $server, false, $userRoom);
         $res = [
-            'aud' => 'jitsi_admin',
+            'aud' => 'debo_admin',
             'iss' => $server->getAppId(),
             'sub' => $server->getUrl(),
             'room' => $room->getUid(),
@@ -351,7 +351,7 @@ class JwtTest extends KernelTestCase
         ];
         $this->assertEquals($res, $payload);
         $url = $jwtService->createUrl('a', $room, false, $userRoom, 'Test User');
-        $this->assertEquals('jitsi-meet://' . $server->getUrl() . '/' . $room->getUid() . '?jwt=' . JWT::encode($payload, $server->getAppSecret()) . '#config.subject=%22' . UtilsHelper::slugify($room->getName()) . '%22', $url);
+        $this->assertEquals('meet-debo://' . $server->getUrl() . '/' . $room->getUid() . '?jwt=' . JWT::encode($payload, $server->getAppSecret()) . '#config.subject=%22' . UtilsHelper::slugify($room->getName()) . '%22', $url);
         $url = $jwtService->createUrl('b', $room, false, $userRoom, 'Test User');
         $this->assertEquals('https://' . $server->getUrl() . '/' . $room->getUid() . '?jwt=' . JWT::encode($payload, $server->getAppSecret()) . '#config.subject=%22' . UtilsHelper::slugify($room->getName()) . '%22', $url);
     }
@@ -374,7 +374,7 @@ class JwtTest extends KernelTestCase
         $userRoom->setShareDisplay(true);
         $payload = $jwtService->genereateJwtPayload('Test User', $room, $server, false, $userRoom);
         $res = [
-            'aud' => 'jitsi_admin',
+            'aud' => 'debo_admin',
             'iss' => $server->getAppId(),
             'sub' => $server->getUrl(),
             'room' => $room->getUid(),
@@ -392,7 +392,7 @@ class JwtTest extends KernelTestCase
         ];
         $this->assertEquals($res, $payload);
         $url = $jwtService->createUrl('a', $room, false, $userRoom, 'Test User');
-        $this->assertEquals('jitsi-meet://' . $server->getUrl() . '/' . $room->getUid() . '?jwt=' . JWT::encode($payload, $server->getAppSecret()) . '#config.subject=%22' . UtilsHelper::slugify($room->getName()) . '%22', $url);
+        $this->assertEquals('meet-debo://' . $server->getUrl() . '/' . $room->getUid() . '?jwt=' . JWT::encode($payload, $server->getAppSecret()) . '#config.subject=%22' . UtilsHelper::slugify($room->getName()) . '%22', $url);
         $url = $jwtService->createUrl('b', $room, false, $userRoom, 'Test User');
         $this->assertEquals('https://' . $server->getUrl() . '/' . $room->getUid() . '?jwt=' . JWT::encode($payload, $server->getAppSecret()) . '#config.subject=%22' . UtilsHelper::slugify($room->getName()) . '%22', $url);
     }
@@ -415,7 +415,7 @@ class JwtTest extends KernelTestCase
         $userRoom->setShareDisplay(true);
         $payload = $jwtService->genereateJwtPayload('Test User', $room, $server, false, $userRoom, 'https://image.de');
         $res = [
-            'aud' => 'jitsi_admin',
+            'aud' => 'debo_admin',
             'iss' => $server->getAppId(),
             'sub' => $server->getUrl(),
             'room' => $room->getUid(),
@@ -434,7 +434,7 @@ class JwtTest extends KernelTestCase
         ];
         $this->assertEquals($res, $payload);
         $url = $jwtService->createUrl('a', $room, false, $userRoom, 'Test User', 'https://image.de');
-        $this->assertEquals('jitsi-meet://' . $server->getUrl() . '/' . $room->getUid() . '?jwt=' . JWT::encode($payload, $server->getAppSecret()) . '#config.subject=%22' . UtilsHelper::slugify($room->getName()) . '%22', $url);
+        $this->assertEquals('meet-debo://' . $server->getUrl() . '/' . $room->getUid() . '?jwt=' . JWT::encode($payload, $server->getAppSecret()) . '#config.subject=%22' . UtilsHelper::slugify($room->getName()) . '%22', $url);
         $url = $jwtService->createUrl('b', $room, false, $userRoom, 'Test User', 'https://image.de');
         $this->assertEquals('https://' . $server->getUrl() . '/' . $room->getUid() . '?jwt=' . JWT::encode($payload, $server->getAppSecret()) . '#config.subject=%22' . UtilsHelper::slugify($room->getName()) . '%22', $url);
     }

@@ -6,12 +6,12 @@
              <button type="button" class="btn-close" data-mdb-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-            <p>{{ 'Teilnehmerliste'|trans }}</p>
+            <p>{{ 'List of participants'|trans }}</p>
             <div class="attendeeScroll">
                 <ul id="atendeeList" class="material-list">
                     <li class="d-flex flex-column flex-lg-row align-items-lg-center">
                         {{ room.moderator|nameOfUser }}
-                        <span class="small">&nbsp;({{ 'Organisator'|trans }})</span></li>
+                        <span class="small">&nbsp;({{ 'Organizer'|trans }})</span></li>
                     <hr>
                     {% for user in room.user|sort((a, b) => a|nameOfUser <=> b|nameOfUser) %}
                         {% if user != room.moderator %}
@@ -29,7 +29,7 @@
 
                 {% if room.waitinglists|length > 0 %}
 
-                    <b>{{ 'Warteliste'|trans }}</b>
+                    <b>{{ 'Waiting list'|trans }}</b>
                     <hr>
                     <ul>
                         {% for w in room.waitinglists |sort((a, b) => a.createdAt <=> b.createdAt) %}

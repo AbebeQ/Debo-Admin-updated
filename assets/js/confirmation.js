@@ -8,8 +8,8 @@ import $ from 'jquery';
 global.$ = global.jQuery = $;
 import ('jquery-confirm');
 import {initSearchUser} from './searchUser'
-var title = "Bestätigung";
-var cancel = "Abbrechen";
+var title = "Confirmation";
+var cancel = "Cancel";
 var ok = "OK";
 
 function initDirectSend() {
@@ -43,7 +43,7 @@ function initconfirmHref() {
         var text = $(this).data('text');
         if (typeof text === 'undefined') {
 
-            text = 'Wollen Sie die Aktion durchführen?'
+            text = 'Do you want to carry out the action?'
         }
 
         var jc = $.confirm({
@@ -82,7 +82,7 @@ function initconfirmLoadOpenPopUp() {
         var text = $(this).data('text');
         if (typeof text === 'undefined') {
 
-            text = 'Wollen Sie die Aktion durchführen?'
+            text = 'Do you want to carry out the action?'
         }
 
         $.confirm({
@@ -125,7 +125,7 @@ function initConfirmDirectSendHref() {
         var target = $(this).data('target');
         var text = $(this).data('text');
         if (typeof text === 'undefined') {
-            text = 'Wollen Sie die Aktion durchführen?'
+            text = 'Do you want to carry out the action?'
         }
 
         $.confirm({

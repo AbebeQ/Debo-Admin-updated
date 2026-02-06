@@ -32,7 +32,7 @@ class RoomStatus
     #[ORM\JoinColumn(nullable: true)]
     private $room;
     #[ORM\Column(type: 'text')]
-    private $jitsiRoomId;
+    private $deboRoomId;
     public function __construct()
     {
         $this->roomStatusParticipants = new ArrayCollection();
@@ -185,13 +185,13 @@ class RoomStatus
 
         return $this;
     }
-    public function getJitsiRoomId(): ?string
+    public function getdeboRoomId(): ?string
     {
-        return $this->jitsiRoomId;
+        return $this->deboRoomId;
     }
-    public function setJitsiRoomId(string $jitsiRoomId): self
+    public function setdeboRoomId(string $deboRoomId): self
     {
-        $this->jitsiRoomId = $jitsiRoomId;
+        $this->deboRoomId = $deboRoomId;
 
         return $this;
     }

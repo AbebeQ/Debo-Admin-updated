@@ -7,7 +7,7 @@ use App\Entity\Subscriber;
 use App\Entity\User;
 use App\Entity\Waitinglist;
 use App\Form\Type\PublicRegisterType;
-use App\Helper\JitsiAdminController;
+use App\Helper\deboAdminController;
 use App\Service\PexelService;
 use App\Service\RoomService;
 use App\Service\SubcriptionService;
@@ -26,7 +26,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 use function Symfony\Component\String\s;
 
-class ShareLinkController extends JitsiAdminController
+class ShareLinkController extends deboAdminController
 {
     /**
      * @Route("/room/share/link/{id}", name="share_link")
@@ -73,22 +73,22 @@ class ShareLinkController extends JitsiAdminController
             }
         }
         if (!$rooms || $rooms->getModerator() === null) {
-            $this->addFlash('danger', $translator->trans('Fehler, Bitte kontrollieren Sie ihre Daten.'));
+            $this->addFlash('danger', $translator->trans('Error. Please check your data.'));
             return $this->redirectToRoute('join_index_no_slug');
         }
 
         $data = ['email' => ''];
         $form = $this->createForm(PublicRegisterType::class, $data);
         $form->handleRequest($request);
-        $snack = $translator->trans('Bitte geben Sie ihre Daten ein');
+        $snack = $translator->trans('Please enter you details');
         $color = 'success';
         $server = null;
         if ($rooms->getMaxParticipants() && (sizeof($rooms->getUser()->toArray()) >= $rooms->getMaxParticipants())) {
-            $snack = $translator->trans('Die maximale Teilnehmeranzahl ist bereits erreicht.');
+            $snack = $translator->trans('Maximum number of participants reached.');
             $color = 'danger';
         }
         if ($rooms->getMaxParticipants() && (sizeof($rooms->getUser()->toArray()) >= $rooms->getMaxParticipants()) && $rooms->getWaitinglist() == true) {
-            $snack = $translator->trans('Die maximale Teilnehmeranzahl ist bereits erreicht. Aber sie können sich auf die Warteliste einschreiben.');
+            $snack = $translator->trans('Maximum number of participants reached. You can register for the waiting list.');
             $color = 'warning';
         }
         if ($form->isSubmitted() && $form->isValid()) {

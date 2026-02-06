@@ -1,11 +1,6 @@
 <?php
 
-/**
- * Created by PhpStorm.
- * User: andreas.holzmann
- * Date: 06.06.2020
- * Time: 19:01
- */
+
 
 namespace App\Service;
 
@@ -42,13 +37,13 @@ class RoomService
     }
 
     /**
-     * Creates the JWT Token to send to the Information of the User to the jitsi-Meet Server
+     * Creates the JWT Token to send to the Information of the User to the meet-debo Server
      * @param Rooms $room
      * @param User $user
      * @param $t
      * @param $userName
      * @return string
-     * @author Emanuel Holzmann
+     * @author team debo
      * @de
      */
     function join(Rooms $room, ?User $user, $t, $userName)
@@ -70,13 +65,13 @@ class RoomService
     }
 
     /**
-     * Creates the JWT Token to send to the Information of the User to the jitsi-Meet Server
+     * Creates the JWT Token to send to the Information of the User to the meet-debo Server
      * @param Rooms $room
      * @param User $user
      * @param $t
      * @param $userName
      * @return string
-     * @author Emanuel Holzmann
+     * @author team debo
      * @de
      */
     function joinUrl($t, Rooms $room, $name, $isModerator)
@@ -87,17 +82,17 @@ class RoomService
     public function createUrl($t, Rooms $room, $isModerator, ?RoomsUser $roomUser, $userName, $avatar = null)
     {
         if ($t === 'a') {
-            $type = 'jitsi-meet://';
+            $type = 'meet-debo://';
         } else {
             $type = 'https://';
         }
         $serverUrl = $room->getServer()->getUrl();
         $serverUrl = str_replace('https://', '', $serverUrl);
         $serverUrl = str_replace('http://', '', $serverUrl);
-        $jitsi_server_url = $type . $serverUrl;
-        $jitsi_jwt_token_secret = $room->getServer()->getAppSecret();
-        $token = JWT::encode($this->genereateJwtPayload($userName, $room, $room->getServer(), $isModerator, $roomUser, $avatar), $jitsi_jwt_token_secret);
-        $url = $jitsi_server_url . '/' . $room->getUid();
+        $debo_server_url = $type . $serverUrl;
+        $debo_jwt_token_secret = $room->getServer()->getAppSecret();
+        $token = JWT::encode($this->genereateJwtPayload($userName, $room, $room->getServer(), $isModerator, $roomUser, $avatar), $debo_jwt_token_secret);
+        $url = $debo_server_url . '/' . $room->getUid();
         if ($room->getServer()->getAppId() && $room->getServer()->getAppSecret()) {
             $url = $url . '?jwt=' . $token;
         }
@@ -131,7 +126,7 @@ class RoomService
             return null;
         }
         $payload = [
-            "aud" => "jitsi_admin",
+            "aud" => "debo_admin",
             "iss" => $room->getServer()->getAppId(),
             "sub" => $room->getServer()->getUrl(),
             "room" => $room->getUid(),

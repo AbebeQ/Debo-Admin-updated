@@ -1,12 +1,5 @@
 <?php
 
-/**
- * Created by PhpStorm.
- * User: Emanuel
- * Date: 17.09.2019
- * Time: 20:29
- */
-
 namespace App\Form\Type;
 
 use Symfony\Component\Form\AbstractType;
@@ -22,8 +15,8 @@ class PublicRegisterType extends AbstractType
     {
 
         $builder
-            ->add('firstName', TextType::class, ['attr' => ['placeholder' => 'label.vorname'], 'label' => false, 'required' => true, 'translation_domain' => 'form'])
-            ->add('lastName', TextType::class, ['attr' => ['placeholder' => 'label.nachname'], 'label' => false, 'required' => true, 'translation_domain' => 'form'])
+            ->add('firstName', TextType::class, ['attr' => ['placeholder' => 'label.firstname'], 'label' => false, 'required' => true, 'translation_domain' => 'form'])
+            ->add('lastName', TextType::class, ['attr' => ['placeholder' => 'label.lastname'], 'label' => false, 'required' => true, 'translation_domain' => 'form'])
             ->add('email', TextType::class, ['attr' => ['placeholder' => 'label.email'], 'label' => false, 'required' => true, 'translation_domain' => 'form'])
             ->add('subscribe', SubmitType::class, ['attr' => ['class' => 'btn btn-primary btn-block '], 'label' => 'label.subscribe', 'translation_domain' => 'form']);
     }

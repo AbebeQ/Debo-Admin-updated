@@ -20,7 +20,7 @@ class EventSyncApiController extends AbstractController
         private EventSyncApiService $eventSyncApiService,
     )
     {
-        $this->token = 'Bearer ' . $this->parameterBag->get('JITSI_EVENTS_TOKEN');
+        $this->token = 'Bearer ' . $this->parameterBag->get('debo_EVENTS_TOKEN');
     }
 
     #[Route('/', name: 'index')]

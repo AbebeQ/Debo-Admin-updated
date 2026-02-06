@@ -38,7 +38,7 @@ class SendSummaryViaEmailService
 
         $this->mailerService->sendEmail(
             $user,
-            $this->translator->trans('Meeting fertig'),
+            $this->translator->trans('Conference Finished'),
             $this->environment->render('email/finishMeeting.html.twig', ['room' => $this->rooms]),
             $this->rooms->getServer(),
             $this->rooms->getModerator()->getEmail(),

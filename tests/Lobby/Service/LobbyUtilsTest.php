@@ -22,11 +22,11 @@ class LobbyUtilsTest extends KernelTestCase
         $this->assertSame('test', $kernel->getEnvironment());
         $roomGen = self::getContainer()->get(RoomGeneratorService::class);
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['username' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['username' => 'debo@local.com']);
         $user2 = $userRepo->findOneBy(['username' => 'test@local2.de']);
-        $user3 = $userRepo->findOneBy(['username' => 'test@local3.de']);
+        $user3 = $userRepo->findOneBy(['username' => 'debo@local3.com']);
         $serverRepo = self::getContainer()->get(ServerRepository::class);
-        $server = $serverRepo->findOneBy(['url' => 'meet.jit.si']);
+        $server = $serverRepo->findOneBy(['url' => 'debo.com']);
         $room = $roomGen->createRoom($user, $server);
         $room->setName('kjdshfhds');
         $lobbUtils = self::getContainer()->get(LobbyUtils::class);

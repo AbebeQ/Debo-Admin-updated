@@ -21,7 +21,7 @@ class MailerServiceTest extends KernelTestCase
     {
         $this->server = new Server();
         $this->server
-            ->setUrl('meet.jit.si')
+            ->setUrl('debo.com')
             ->setFeatureEnableByJWT(false)
             ->setSmtpHost(null)
             ->setSmtpEncryption('ssl')
@@ -32,17 +32,17 @@ class MailerServiceTest extends KernelTestCase
             ->setSmtpEmail('local@local.de');
         $this->userSender = new User();
         $this->userSender->setCreatedAt(new \DateTime())
-            ->setEmail('test@test.de')
-            ->setFirstName('testVorname')
+            ->setEmail('debo@test.com')
+            ->setFirstName('testfirstname')
             ->setLastName('testLastName')
             ->setTimeZone('Europe/Berlin')
             ->setKeycloakId('testId')
             ->setLastLogin(new \DateTime())
-            ->setUsername('test@test.de');
+            ->setUsername('debo@test.com');
         $this->userReciever = new User();
         $this->userReciever->setCreatedAt(new \DateTime())
-            ->setEmail('test2@test.de')
-            ->setFirstName('testVorname2')
+            ->setEmail('test2@test.com')
+            ->setFirstName('testfirstname2')
             ->setLastName('testLastName2')
             ->setTimeZone('Europe/Berlin')
             ->setKeycloakId('testId2')
@@ -52,7 +52,7 @@ class MailerServiceTest extends KernelTestCase
         $this->room->setModerator($this->userSender)
             ->addUser($this->userSender)
             ->addUser($this->userReciever)
-            ->setName('Test Konferenz')
+            ->setName('Test Conference')
             ->setAgenda('testagenda')
             ->setTimeZone('Europe/Berlin')
             ->setServer($this->server)
@@ -98,7 +98,7 @@ class MailerServiceTest extends KernelTestCase
         $email = $this->getMailerMessage();
         $this->assertEmailHtmlBodyContains($email, 'TestEmailContent');
         self::assertEmailAddressContains($email, 'from', 'register@local.local');
-        self::assertEmailAddressContains($email, 'reply-to', 'test@test.de');
+        self::assertEmailAddressContains($email, 'reply-to', 'debo@test.com');
     }
     public function testSendEmailSenderHasEmailNoRoomNoReply(): void
     {
@@ -176,12 +176,12 @@ class MailerServiceTest extends KernelTestCase
         //$routerService = self::getContainer()->get('router');
         $mailerService = self::getContainer()->get(MailerService::class);
         $this->prepare();
-        $this->userReciever->setSecondEmail('testUser@local.de,test2@local.de');
+        $this->userReciever->setSecondEmail('testUser@local.de,debo2@local.com');
         $res = $mailerService->sendEmail($this->userReciever, 'testEmail', 'TestEmailContent', $this->server, $this->userSender->getEmail(), $this->room);
         $this->assertEmailCount(1);
         $email = $this->getMailerMessage();
         $this->assertEmailHtmlBodyContains($email, 'TestEmailContent');
-        self::assertEmailAddressContains($email, 'cc', 'test2@local.de');
+        self::assertEmailAddressContains($email, 'cc', 'debo2@local.com');
         self::assertEmailAddressContains($email, 'cc', 'testUser@local.de');
     }
 }

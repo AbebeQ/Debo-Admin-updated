@@ -1,7 +1,7 @@
-CREATE USER 'jitsiadmin'@'%' IDENTIFIED BY '<jitsi-admin-pw>';
-CREATE DATABASE jitsiadmin;
-GRANT ALL PRIVILEGES ON jitsiadmin.* TO 'jitsiadmin'@'%';
-CREATE USER 'keycloak'@'%' IDENTIFIED BY '<keycloak-pw>';
+CREATE USER 'deboadmin'@'%' IDENTIFIED BY 'OTE2MmMzZTE5MzQwYjM3NDMyMDBmYjRl';
+CREATE DATABASE deboadmin;
+GRANT ALL PRIVILEGES ON deboadmin.* TO 'deboadmin'@'%';
+CREATE USER 'keycloak'@'%' IDENTIFIED BY 'OTE2MmMzZTE5MzQwYjM3NDMyMDBmYjRl';
 CREATE DATABASE keycloak;
 GRANT ALL PRIVILEGES ON keycloak.* TO 'keycloak'@'%';
 FLUSH PRIVILEGES;

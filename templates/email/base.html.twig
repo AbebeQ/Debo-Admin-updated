@@ -129,24 +129,23 @@
 
                 {% endblock %}
                 <spacer size="16"></spacer>
-                <p style="text-align: center">
-                    <b>{{ 'Wichtig: Leiten Sie diese E-Mail nicht weiter. Alle Links in dieser E-Mail sind personalisiert und nur für Sie gültig. Wollen Sie weitere Personen zu dieser Konferenz einladen, antworten Sie auf diese E-Mail mit der E-Mail-Adresse der Person.'|trans}} </b>
-                </p>
+                {# <p style="text-align: center">
+                    <b>{{ 'Important: Do not forward this message. All links in this meesage are for you personally and only valid for you. If you want to invite another person, answer to this mail with the mail address of the person to be invited.'|trans}} </b>
+                </p> #}
                 <spacer size="16"></spacer>
                 <center>
                     {% if laF_emailTextLogin == 1 %}
                         <p style="text-align: center">
                             {% if theme is not null %}
-                                {% trans with {'{url}': httpsAbolutUrl(path('dashboard'),room is defined?room:null)} %}Sie wollen diese Konferenz komfortabel in einer Übersicht verwalten?
+                                {# {% trans with {'{url}': httpsAbolutUrl(path('dashboard'),room is defined?room:null)} %}You want to manage this conference comfortable on a dashboard?
                                     <br>
-                                    Dann melden Sie sich <a href="{url}">hier</a>&nbsp;an.
-                                {% endtrans %}
+                                    Register <a href="{url}">here</a>&nbsp;
+                                {% endtrans %} #}
                             {% else %}
-                                {% trans with {'{url}':httpsAbolutUrl(path('dashboard'),room is defined?room:null)} %}Sie wollen selber eine Videokonferenz
-                                    <b>kostenlos</b> planen oder diese Konferenz komfortabel
-                                                     in einer Übersicht verwalten?<br>
-                                    Dann melden Sie sich <a href="{url}">hier</a>&nbsp;<b>kostenlos</b>
-                                    an.
+                                {% trans with {'{url}':httpsAbolutUrl(path('dashboard'),room is defined?room:null)} %}You want to plan a conference
+                                    <b>free of charge</b> or want to manage this conference comfortable
+                                                     on a dashboard<br>
+                                    Register <a href="{url}">here</a>&nbsp;<b>free of charge</b>
                                 {% endtrans %}
                             {% endif %}
                         </p>
@@ -156,16 +155,16 @@
                 <spacer size="16"></spacer>
                 <p>
                     {% if room is defined %}
-                        {{ 'Sie erhalten diese E-Mail, da Sie auf der Teilnehmerliste von dieser Konferenz stehen.'|trans }}
+                        {{ 'You are receiving this mail because you are participant of this conference.'|trans }}
                     {% else %}
-                        {{ 'Sie erhalten diese E-Mail, da Sie zu einem Jitsi Server hinzugefügt wurden.'|trans }}
+                        {{ 'You are receiving this mail because you have been added to a debo server.'|trans }}
                     {% endif %}
                 </p>
                 <spacer size="32"></spacer>
 
                 <p style="text-align: center">
                     {% if room is defined %}
-                        {% trans %}Diese Mail wurde Ihnen gesendet im Auftrag von:{% endtrans %}<br>
+                        {% trans %}This mail was sent on behalf of:{% endtrans %}<br>
                         {{ nameOfUserwithFormat(room.moderator, laf_showNameFrontend) }}
                     {% endif %}
                 </p>
@@ -175,7 +174,7 @@
                     <p style="text-align: center">{{ 'email.ical.link'|trans }}</p>
                     <p style="text-align: center">{{ httpsAbolutUrl(path('ical',{ 'id':user.uid }),room is defined?room:null) }}</p>
                     <p style="text-align: center"><a
-                                href="https://github.com/H2-invent/jitsi-admin/wiki/Add-iCal-Link-to-your-personal-calendar-like-Outlook,-Gmail-etc.-(German)">{{ 'Hilfe'|trans }}</a>
+                                href="https://github.com/teamdebo/debo-admin/wiki/Add-iCal-Link-to-your-personal-calendar-like-Outlook,-Gmail-etc.-(German)">{{ 'Help'|trans }}</a>
                     </p>
                 {% endif %}
 
@@ -187,8 +186,8 @@
                 {% if theme %}
                     <a href="{{ theme.emailFooterLink }}"> {{ theme.emailFooterText }}</a>
                 {% else %}
-                    <a href="https://jitsi-admin.de">{{ 'Powered by Jitsi Admin, die Open Source Jitsi Planer Software'|trans }}</a> |
-                    <a href="{{ dataPrivacy }}">{{ 'Datenschutzhinweis'|trans }} Jitsi Admin</a>
+                    <a href="https://debo-admin.com">{{ 'Powered by debo Admin, the Open Source debo Planner Software'|trans }}</a> |
+                    <a href="{{ dataPrivacy }}">{{ 'privacynote'|trans }} debo Admin</a>
                 {% endif %}
 
             </small>

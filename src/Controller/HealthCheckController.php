@@ -3,12 +3,12 @@
 namespace App\Controller;
 
 use App\Entity\User;
-use App\Helper\JitsiAdminController;
+use App\Helper\deboAdminController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 
-class HealthCheckController extends JitsiAdminController
+class HealthCheckController extends deboAdminController
 {
     /**
      * @Route("/health/check", name="health_check",methods={"GET"})
@@ -23,6 +23,6 @@ class HealthCheckController extends JitsiAdminController
 
         return new JsonResponse(['health' => true]);
     }
-    //todo healthcheck mit LDAP erweitern
+    //todo healthcheck mit LDAP erContinuen
     //todo DB in ´den HEalthcheck
 }

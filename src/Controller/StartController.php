@@ -3,7 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\Rooms;
-use App\Helper\JitsiAdminController;
+use App\Helper\deboAdminController;
 use App\Service\RoomService;
 use App\Service\StartMeetingService;
 use App\Service\ThemeService;
@@ -15,7 +15,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-class StartController extends JitsiAdminController
+class StartController extends deboAdminController
 {
     /**
      * @Route("/room/join/{t}/{room}", name="room_join")
@@ -30,7 +30,7 @@ class StartController extends JitsiAdminController
      */
     public function checkCorsRoom(Request $request, RoomService $roomService)
     {
-        $weiterleitung = 'https://' . $request->get('url') . '/testRoom';
-        return $this->render('start/corsTest.html.twig', ['serverUrl' => $request->get('url'), 'cors' => $request->get('cors'), 'weiterleitung' => $weiterleitung]);
+        $Forwarding = 'https://' . $request->get('url') . '/testRoom';
+        return $this->render('start/corsTest.html.twig', ['serverUrl' => $request->get('url'), 'cors' => $request->get('cors'), 'Forwarding' => $Forwarding]);
     }
 }

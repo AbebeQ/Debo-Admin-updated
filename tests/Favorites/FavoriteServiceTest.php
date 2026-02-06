@@ -18,7 +18,7 @@ class FavoriteServiceTest extends KernelTestCase
         $roomRepo = $this->getContainer()->get(RoomsRepository::class);
         $room = $roomRepo->findOneBy(['name' => 'TestMeeting: 1']);
         $userRepo = $this->getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $res = $favoriteService->changeFavorite($user, $room);
         $this->assertTrue($res);
         $room = $roomRepo->findOneBy(['name' => 'TestMeeting: 1']);
@@ -28,7 +28,7 @@ class FavoriteServiceTest extends KernelTestCase
         $room = $roomRepo->findOneBy(['name' => 'TestMeeting: 1']);
         $this->assertFalse(in_array($room, $user->getFavorites()->toArray()));
 
-        $user = $userRepo->findOneBy(['email' => 'test@local4.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local4.com']);
         $res = $favoriteService->changeFavorite($user, $room);
         $this->assertFalse($res);
     }
@@ -54,7 +54,7 @@ class FavoriteServiceTest extends KernelTestCase
         $roomRepo = $this->getContainer()->get(RoomsRepository::class);
         $room = $roomRepo->findOneBy(['name' => 'Room Yesterday']);
         $userRepo = $this->getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $res = $favoriteService->changeFavorite($user, $room);
         $this->assertTrue($res);
         $this->assertTrue(in_array($room, $user->getFavorites()->toArray()));

@@ -5,7 +5,7 @@
 {% block content %}
         <div class=" col-sm-12 col-lg-12">
         <p class="text-center text-md-start">
-            {{ 'Welcher Termin passt für Sie am besten?'|trans }}
+            {{ 'Which date suits you best?'|trans }}
         </p>
         <div class="scrollHorizontal mt-4 mb-4">
             <div class=" d-flex">
@@ -23,9 +23,9 @@
                         <b>{{ s.timeWithTimeZone(user)|date('H:i',false) }}
                             - {{ s.timeWithTimeZone(user)|date_modify("+"~room.duration~"min")|date('H:i',false) }}</b><br>
 
-                        <small>{{ 'Ja'|trans }}: {{ scheduleNumber(s,0) }}</small><br>
-                        <small>{{ 'Nein'|trans }}: {{ scheduleNumber(s,1) }}</small><br>
-                        {% if room.allowMaybeOption %}<small>{{ 'Vielleicht'|trans }}: {{ scheduleNumber(s,2) }}</small><br>{% endif %}
+                        <small>{{ 'Yes'|trans }}: {{ scheduleNumber(s,0) }}</small><br>
+                        <small>{{ 'No'|trans }}: {{ scheduleNumber(s,1) }}</small><br>
+                        {% if room.allowMaybeOption %}<small>{{ 'Not sure'|trans }}: {{ scheduleNumber(s,2) }}</small><br>{% endif %}
                         <div class="row">
                             <div class="col-lg-12 mb-3 mt-2 d-flex flex-column align-items-center">
                                 <a
@@ -39,7 +39,7 @@
                                         data-url="{{ path('schedule_public_vote') }}"
                                         data-mdb-ripple-color="dark"
                                         data-mdb-toggle="tooltip"
-                                        title="{{ 'Ja'|trans }}"
+                                        title="{{ 'Yes'|trans }}"
                                 >
                                     <i class="fa fa-check"></i>
                                 </a>
@@ -54,7 +54,7 @@
 {#                                           name="scheduleGroup-{{ s.id }}"#}
 {#                                           {% if scheduleOwnJoice(user,s) is same as 0 %}checked{% endif %}>#}
 {#                                    <label class="custom-control-label form-check-label"#}
-{#                                           for="schedule-{{ s.id }}-yes">{{ 'Ja'|trans }}</label>#}
+{#                                           for="schedule-{{ s.id }}-yes">{{ 'Yes'|trans }}</label>#}
 {#                                </div>#}
                                 <a
                                         class="scheduleSelect btn btn-lg btn-floating {% if scheduleOwnJoice(user,s) is not same as 1 %}btn-outline-danger{% else %}btn-danger{% endif %} d-flex align-items-center justify-content-center"
@@ -67,7 +67,7 @@
                                         data-url="{{ path('schedule_public_vote') }}"
                                         data-mdb-ripple-color="dark"
                                         data-mdb-toggle="tooltip"
-                                        title="{{ 'Nein'|trans }}"
+                                        title="{{ 'No'|trans }}"
                                 >
                                     <i class="fa fa-times"></i>
                                 </a>
@@ -80,7 +80,7 @@
 {#                                           name="scheduleGroup-{{ s.id }}"#}
 {#                                           {% if scheduleOwnJoice(user,s) is same as 1 %}checked{% endif %}>#}
 {#                                    <label class="custom-control-label custom-control-label"#}
-{#                                           for="schedule-{{ s.id }}-no">{{ 'Nein'|trans }}</label>#}
+{#                                           for="schedule-{{ s.id }}-no">{{ 'No'|trans }}</label>#}
 {#                                </div>#}
                                 {% if room.allowMaybeOption %}
                                     <a
@@ -94,7 +94,7 @@
                                             data-url="{{ path('schedule_public_vote') }}"
                                             data-mdb-ripple-color="dark"
                                             data-mdb-toggle="tooltip"
-                                            title="{{ 'Vielleicht'|trans }}"
+                                            title="{{ 'Not sure'|trans }}"
                                     >
                                         <i class="fa fa-question"></i>
                                     </a>
@@ -107,7 +107,7 @@
 {#                                           name="scheduleGroup-{{ s.id }}"#}
 {#                                           {% if scheduleOwnJoice(user,s) is same as 2 %}checked{% endif %}>#}
 {#                                    <label class="custom-control-label custom-control-label"#}
-{#                                           for="schedule-{{ s.id }}-maybe">{{ 'Vielleicht'|trans }}</label>#}
+{#                                           for="schedule-{{ s.id }}-maybe">{{ 'Not sure'|trans }}</label>#}
 {#                                </div>#}
                                 {% endif %}
                             </div>
@@ -123,7 +123,7 @@
 
         <div class="row form-group">
             <div class="col-12">
-                {{ include('join/__datenschutz.html.twig',{'server':server,'dataPrivacy':dataPrivacy}) }}
+                {{ include('join/__privacynotee.html.twig',{'server':server,'dataPrivacy':dataPrivacy}) }}
             </div>
         </div>
     </div>

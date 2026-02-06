@@ -74,7 +74,7 @@ class RepeaterService
     /**
      * @param Repeat $repeat
      * @return Repeat
-     * @author Emanuel Holzmann
+     * @author team debo
      */
     function createNewRepeater(Repeat $repeat): Repeat
     {
@@ -113,11 +113,11 @@ class RepeaterService
     /**
      * @param Repeat $repeat
      * @return Repeat
-     * @author Emanuel Holzmann
+     * @author team debo
      */
     function createDaily(Repeat $repeat): Repeat
     {
-        //hier bauen wir alle X tage einen neuenRoom
+        //here bauen wir alle X tage einen NewnRoom
         $start = $repeat->getStartDate();
         $prototype = $this->em->getRepository(Rooms::class)->find($repeat->getPrototyp()->getId());
         $start->setTime($prototype->getStart()->format('H'), $prototype->getStart()->format('i'));
@@ -137,7 +137,7 @@ class RepeaterService
     /**
      * @param Repeat $repeat
      * @return Repeat
-     * @author Emanuel Holzmann
+     * @author team debo
      */
     function createWeekly(Repeat $repeat): Repeat
     {
@@ -161,7 +161,7 @@ class RepeaterService
     /**
      * @param Repeat $repeat
      * @return Repeat
-     * @author Emanuel Holzmann
+     * @author team debo
      */
     function createMontly(Repeat $repeat): Repeat
     {
@@ -185,7 +185,7 @@ class RepeaterService
     /**
      * @param Repeat $repeat
      * @return Repeat
-     * @author Emanuel Holzmann
+     * @author team debo
      */
     function createMontlyRelative(Repeat $repeat): Repeat
     {
@@ -230,7 +230,7 @@ class RepeaterService
     /**
      * @param Repeat $repeat
      * @return Repeat
-     * @author Emanuel Holzmann
+     * @author team debo
      */
     function createYearly(Repeat $repeat): Repeat
     {
@@ -254,7 +254,7 @@ class RepeaterService
      * This function creates yearly relative roomy for a repeater
      * @param Repeat $repeat
      * @return Repeat
-     * @author Emanuel Holzmann
+     * @author team debo
      */
     function createYearlyRelative(Repeat $repeat): Repeat
     {
@@ -301,7 +301,7 @@ class RepeaterService
      * @param Repeat $repeat
      * @param \DateTime $start
      * @return Rooms
-     * @author Emanuel Holzmann
+     * @author team debo
      */
     function createClonedRoom(Rooms $prototype, Repeat $repeat, \DateTime $start): Rooms
     {
@@ -327,23 +327,23 @@ class RepeaterService
 
 
     /**
-     * This function takes a new room and sets the new room as prototype in the repeater series which it belongs to.
+     * This function takes a new room and sets the new room as prototype in the repeater Series which it belongs to.
      * @param Rooms $rooms
      * @return Repeat
-     * @author Emanuel Holzmann
+     * @author team debo
      */
     public function replaceRooms(Rooms $rooms): string
     {
         if (!$rooms->getRepeaterProtoype()) {
-            return $this->translator->trans('Diese Aktion ist nicht erlaubt.');
+            return $this->translator->trans('This action is not allowed.');
         }
         $repeater = $this->prepareRepeater($rooms);
         //first show me the old repeater
         $repeater = $this->cleanRepeater($repeater);
         $repeater = $this->createNewRepeater($repeater);
         $this->addUserRepeat($repeater);
-        $this->sendEMail($repeater, 'email/repeaterEdit.html.twig', $this->translator->trans('Die Serienvideokonferenz {name} wurde bearbeitet', ['{name}' => $repeater->getPrototyp()->getName()]), ['room' => $repeater->getPrototyp()]);
-        $snack = $this->translator->trans('Sie haben erfolgreich einen Serientermin bearbeitet');
+        $this->sendEMail($repeater, 'email/repeaterEdit.html.twig', $this->translator->trans('The repeating conference {name} was edited.', ['{name}' => $repeater->getPrototyp()->getName()]), ['room' => $repeater->getPrototyp()]);
+        $snack = $this->translator->trans('You have successfully edited a repeating appointment');
 
         // here we have the old prototype but with new Time and new Settings
         return $snack;
@@ -373,7 +373,7 @@ class RepeaterService
      * @param Rooms $rooms
      * @param Repeat $repeat
      * @return Repeat
-     * @author Emanuel Holzmann
+     * @author team debo
      */
     private function replacePrototype(Rooms $rooms, Repeat $repeat): Repeat
     {
@@ -417,7 +417,7 @@ class RepeaterService
     /**
      * remove all prototype user from the generated rooms which are not a prototype
      * @param Repeat $repeat
-     * @author Emanuel Holzmann
+     * @author team debo
      */
     private function cleanUp(Repeat $repeat)
     {
@@ -431,7 +431,7 @@ class RepeaterService
     }
 
     /**
-     * this function sends an email with the changes series
+     * this function sends an email with the changes Series
      * @param Repeat $repeat
      * @param $template
      * @param $subject
@@ -441,7 +441,7 @@ class RepeaterService
      * @throws \Twig\Error\LoaderError
      * @throws \Twig\Error\RuntimeError
      * @throws \Twig\Error\SyntaxError
-     * @author Emanuel Holzmann
+     * @author team debo
      */
     function sendEMail(Repeat $repeat, $template, $subject, $templateAttr = [], $method = 'REQUEST', $users = [])
     {
@@ -466,11 +466,11 @@ class RepeaterService
     }
 
     /**
-     * this function creates the ICS for the series. this is a new calendar
+     * this function creates the ICS for the Series. this is a new calendar
      * @param Repeat $repeat
      * @param User $user
      * @return string
-     * @author Emanuel Holzmann
+     * @author team debo
      */
     private function createIcs(Repeat $repeat, User $user): string
     {
@@ -481,7 +481,7 @@ class RepeaterService
     /**
      *
      * @param Repeat $repeat
-     * @author Emanuel Holzmann
+     * @author team debo
      */
     public function addUserRepeat(Repeat $repeat)
     {
@@ -520,7 +520,7 @@ class RepeaterService
     /**
      * @param Repeat $repeat
      * @return bool
-     * @author Emanuel Holzmann
+     * @author team debo
      */
     public function checkData(Repeat $repeat): bool
     {

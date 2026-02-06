@@ -7,7 +7,7 @@ use App\Entity\Server;
 use App\Entity\User;
 use App\Form\Type\JoinMyRoomType;
 use App\Form\Type\JoinViewType;
-use App\Helper\JitsiAdminController;
+use App\Helper\deboAdminController;
 use App\Service\RoomService;
 use App\Service\StartMeetingService;
 use App\UtilsHelper;
@@ -24,7 +24,7 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-class OwnRoomController extends JitsiAdminController
+class OwnRoomController extends deboAdminController
 {
     /**
      * @Route("/myRoom/start/{uid}", name="own_room_startPage")
@@ -33,7 +33,7 @@ class OwnRoomController extends JitsiAdminController
     {
         $rooms = $this->doctrine->getRepository(Rooms::class)->findOneBy(['uid' => $uid, 'totalOpenRooms' => true]);
         if (!$rooms) {
-            $this->addFlash('danger', $translator->trans('Konferenz nicht gefunden. Zugangsdaten erneut eingeben'));
+            $this->addFlash('danger', $translator->trans('Conference not found. Enter credentials again'));
             return $this->redirectToRoute('join_index_no_slug');
         }
         if (!StartMeetingService::checkTime($rooms)) {
@@ -41,7 +41,7 @@ class OwnRoomController extends JitsiAdminController
             $startPrint->modify('-30min');
             $endPrint = $rooms->getTimeZone() ? $rooms->getEndDateUtc()->setTimeZone(new \DateTimeZone($rooms->getTimeZone())) : $rooms->getEnddate();
             $snack = $translator->trans(
-                'Der Beitritt ist nur von {from} bis {to} möglich',
+                'Entry possible from {from} to {to}',
                 [
                     '{from}' => $startPrint->format('d.m.Y H:i T'),
                     '{to}' => $endPrint->format('d.m.Y H:i T')
@@ -83,10 +83,10 @@ class OwnRoomController extends JitsiAdminController
             $startMeetingService->setAttribute($rooms, $this->getUser(), $type, $data['name']);
 
             $url = $roomService->joinUrl($type, $rooms, $data['name'], $isModerator);
-            //der Raum ist als dauerhaft markiert
+            //the space is permanently marked
             if (!$rooms->getPersistantRoom()) {
-                //Die Lobby ist aktiviert und der Teilnehmer wird direkt in die Lobby überführt.
-                // Der teilnehmer muss in der Lobby von einem Lobbymoderator in die Konferenz überführt werden
+                //The Lobby is active and the participants are directly present in the Lobby.
+                // The Participants must be in the Lobby of a Lobby Moderator in the Conference 
                 if ($rooms->getLobby()) {
                     if ($this->getUser() && UtilsHelper::isAllowedToOrganizeLobby($this->getUser(), $rooms)) {
                         $res = $startMeetingService->createLobbyModeratorResponse();
@@ -106,7 +106,7 @@ class OwnRoomController extends JitsiAdminController
                     }
                 }
             } else {
-                //Der Raum hat die Lobby aktiviert
+                
                 if ($rooms->getLobby()) {
                     if ($this->getUser() && UtilsHelper::isAllowedToOrganizeLobby($this->getUser(), $rooms)) {
                         $res = $startMeetingService->createLobbyModeratorResponse();
@@ -118,10 +118,10 @@ class OwnRoomController extends JitsiAdminController
                         $res = $startMeetingService->createLobbyParticipantResponse($wui);
                         $res->headers->setCookie(new Cookie('waitinguser', $startMeetingService->getLobbyUser()->getUid(), (new \DateTime())->modify('+6 hours')));
                     }
-                } else {//Der Raum hat keine Lobby Aktiviert -->
-                    // Der Fall hier: 1. Keine Zeit angegeben,
-                    // 2. es ist keine Lobby aktiviert
-                    //Resultat:  also wird der Teilnehmer direkt in die Konferenz überführt. Es wird nichts weiter kontrolliert
+                } else {//The room has no lobby activated
+                    // The case here: 1. none time specified,
+                    // 2. none lobby is activated
+                    //Result: the participant is transferred directly to the conference. Nothing continues is checked
                     $res = $startMeetingService->roomDefault();
                 }
             }

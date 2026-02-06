@@ -12,7 +12,7 @@ class DashboardControllerTest extends WebTestCase
         $client = static::createClient();
         $userRepository = static::getContainer()->get(UserRepository::class);
         // retrieve the test user
-        $testUser = $userRepository->findOneByUsername('test@local.de');
+        $testUser = $userRepository->findOneByUsername('debo@local.com');
         $client->loginUser($testUser);
         $crawler = $client->request('GET', '/room/dashboard');
         $this->assertEquals(200, $client->getResponse()->getStatusCode());
@@ -47,19 +47,19 @@ class DashboardControllerTest extends WebTestCase
         $client = static::createClient();
         $userRepository = static::getContainer()->get(UserRepository::class);
         // retrieve the test user
-        $testUser = $userRepository->findOneByUsername('test@local.de');
+        $testUser = $userRepository->findOneByUsername('debo@local.com');
         $client->loginUser($testUser);
         $crawler = $client->request('GET', '/room/dashboard');
         $this->assertEquals(200, $client->getResponse()->getStatusCode());
         $this->assertResponseIsSuccessful();
-        self::assertEquals(1, $crawler->filter('h4:contains("Heute")')->count());
+        self::assertEquals(1, $crawler->filter('h4:contains("Today")')->count());
     }
     public function testservernameInSettings()
     {
         $client = static::createClient();
         $userRepository = static::getContainer()->get(UserRepository::class);
         // retrieve the test user
-        $testUser = $userRepository->findOneByUsername('test@local.de');
+        $testUser = $userRepository->findOneByUsername('debo@local.com');
         $client->loginUser($testUser);
         $crawler = $client->request('GET', '/room/dashboard');
         $this->assertEquals(200, $client->getResponse()->getStatusCode());
@@ -71,7 +71,7 @@ class DashboardControllerTest extends WebTestCase
         $client = static::createClient();
         $userRepository = static::getContainer()->get(UserRepository::class);
         // retrieve the test user
-        $testUser = $userRepository->findOneByUsername('test@local.de');
+        $testUser = $userRepository->findOneByUsername('debo@local.com');
         $client->loginUser($testUser);
         $crawler = $client->request('GET', '/room/dashboard');
         $this->assertEquals(200, $client->getResponse()->getStatusCode());
@@ -83,7 +83,7 @@ class DashboardControllerTest extends WebTestCase
         $client = static::createClient();
         $userRepository = static::getContainer()->get(UserRepository::class);
         // retrieve the test user
-        $testUser = $userRepository->findOneByUsername('test@local.de');
+        $testUser = $userRepository->findOneByUsername('debo@local.com');
         $client->loginUser($testUser);
         $crawler = $client->request('GET', '/room/dashboard');
         $this->assertEquals(200, $client->getResponse()->getStatusCode());
@@ -95,19 +95,19 @@ class DashboardControllerTest extends WebTestCase
         $client = static::createClient();
         $userRepository = static::getContainer()->get(UserRepository::class);
         // retrieve the test user
-        $testUser = $userRepository->findOneByUsername('test@local.de');
+        $testUser = $userRepository->findOneByUsername('debo@local.com');
         $client->loginUser($testUser);
         $crawler = $client->request('GET', '/room/dashboard');
         $this->assertEquals(200, $client->getResponse()->getStatusCode());
         $this->assertResponseIsSuccessful();
-        self::assertEquals(0, $crawler->filter('p:contains("Server: meet.jit.si2")')->count());
+        self::assertEquals(0, $crawler->filter('p:contains("Server: debo.com2")')->count());
     }
     public function testlazyLoadFixed()
     {
         $client = static::createClient();
         $userRepository = static::getContainer()->get(UserRepository::class);
         // retrieve the test user
-        $testUser = $userRepository->findOneByUsername('test@local.de');
+        $testUser = $userRepository->findOneByUsername('debo@local.com');
         $client->loginUser($testUser);
 
         $crawler = $client->request('GET', '/room/dashboard/lazy/fixed/0');
@@ -130,7 +130,7 @@ class DashboardControllerTest extends WebTestCase
         $client = static::createClient();
         $userRepository = static::getContainer()->get(UserRepository::class);
         // retrieve the test user
-        $testUser = $userRepository->findOneByUsername('test@local.de');
+        $testUser = $userRepository->findOneByUsername('debo@local.com');
         $client->loginUser($testUser);
 
         $crawler = $client->request('GET', '/room/dashboard/lazy/past/0');

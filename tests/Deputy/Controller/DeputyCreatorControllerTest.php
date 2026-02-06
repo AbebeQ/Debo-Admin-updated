@@ -26,7 +26,7 @@ class DeputyCreatorControllerTest extends WebTestCase
         $this->client = static::createClient();
         $userRepo = self::getContainer()->get(UserRepository::class);
         $this->em = self::getContainer()->get(EntityManagerInterface::class);
-        $this->deputy = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $this->deputy = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $this->manager = $userRepo->findOneBy(['email' => 'test@local2.de']);
         $this->manager->addAddressbook($this->deputy);
         $this->em->persist($this->manager);
@@ -44,14 +44,14 @@ class DeputyCreatorControllerTest extends WebTestCase
     {
 
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $deputy = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $deputy = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $manager = $userRepo->findOneBy(['email' => 'test@local2.de']);
 
 
         $server = $this->deputy->getServers()->toArray()[0];
 
         $crawler = $this->client->request('GET', '/room/new');
-        $buttonCrawlerNode = $crawler->selectButton('Speichern');
+        $buttonCrawlerNode = $crawler->selectButton('Save');
         $form = $buttonCrawlerNode->form();
         $form['room[server]'] = $server->getId();
         $form['room[moderator]'] = $this->manager->getId();
@@ -66,16 +66,16 @@ class DeputyCreatorControllerTest extends WebTestCase
         $crawler = $this->client->request('GET', '/room/dashboard');
         self::assertResponseIsSuccessful();
         $flashMessage = $crawler->filter('.snackbar')->text();
-        self::assertEquals($flashMessage, 'Die Konferenz wurde erfolgreich erstellt.');
+        self::assertEquals($flashMessage, 'Conference created successfully.');
         self::assertEquals(1, $crawler->filter('.createdFromText')->count());
-        self::assertEquals('Erstellt von: Test1, 1234, User, Test', $crawler->filter('.createdFromText')->text());
+        self::assertEquals('Created By: Test1, 1234, User, Test', $crawler->filter('.createdFromText')->text());
         self::assertEquals(1, $crawler->filter('.createdByDeputy')->count());
         self::assertEquals(0, $crawler->filter('.createdByDeputy.loadContent')->count());
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
         $room = $roomRepo->findOneBy(['name' => 'test for the supervisor']);
 
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $deputy = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $deputy = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $manager = $userRepo->findOneBy(['email' => 'test@local2.de']);
 
 
@@ -90,7 +90,7 @@ class DeputyCreatorControllerTest extends WebTestCase
 
         self::assertEquals(1, $crawler->filter('.conference-name:contains("test for the supervisor")')->count());
         self::assertEquals(1, $crawler->filter('#room_card' . $room->getUidReal())->count());
-        self::assertEquals(0, $crawler->filter('#room_card' . $room->getUidReal() . ' .btn:contains("Starten")')->count());
+        self::assertEquals(0, $crawler->filter('#room_card' . $room->getUidReal() . ' .btn:contains("Start")')->count());
         self::assertEquals(2, $crawler->filter('#room_card' . $room->getUidReal() . ' .fa-solid.fa-users')->count());
         self::assertEquals(1, $crawler->filter('#room_card' . $room->getUidReal() . ' .moderator-options')->count());
         self::assertEquals(0, $crawler->filter('#room_card' . $room->getUidReal() . ' .moderator-sharelink')->count());
@@ -105,7 +105,7 @@ class DeputyCreatorControllerTest extends WebTestCase
         self::assertEquals(1, $crawler->filter('.createdByDeputy.loadContent')->count());
         self::assertEquals(1, $crawler->filter('.conference-name:contains("test for the supervisor")')->count());
         self::assertEquals(1, $crawler->filter('#room_card' . $room->getUidReal())->count());
-        self::assertEquals(2, $crawler->filter('#room_card' . $room->getUidReal() . ' .btn:contains("Starten")')->count());
+        self::assertEquals(2, $crawler->filter('#room_card' . $room->getUidReal() . ' .btn:contains("Start")')->count());
         self::assertEquals(2, $crawler->filter('#room_card' . $room->getUidReal() . ' .fa-solid.fa-users')->count());
         self::assertEquals(1, $crawler->filter('#room_card' . $room->getUidReal() . ' .moderator-options')->count());
         self::assertEquals(0, $crawler->filter('#room_card' . $room->getUidReal() . ' .moderator-sharelink')->count());
@@ -120,14 +120,14 @@ class DeputyCreatorControllerTest extends WebTestCase
     {
 
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $deputy = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $deputy = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $manager = $userRepo->findOneBy(['email' => 'test@local2.de']);
 
 
         $server = $this->deputy->getServers()->toArray()[0];
 
         $crawler = $this->client->request('GET', '/room/new');
-        $buttonCrawlerNode = $crawler->selectButton('Speichern');
+        $buttonCrawlerNode = $crawler->selectButton('Save');
         $form = $buttonCrawlerNode->form();
         $form['room[server]'] = $server->getId();
         $form['room[moderator]'] = $this->manager->getId();
@@ -156,7 +156,7 @@ class DeputyCreatorControllerTest extends WebTestCase
 
         $crawler = $this->client->request('GET', '/room/clone/' . $room->getId());
 
-        $buttonCrawlerNode = $crawler->selectButton('Speichern');
+        $buttonCrawlerNode = $crawler->selectButton('Save');
         $form = $buttonCrawlerNode->form();
         $form['room[name]'] = 'test for the supervisor';
         $form['room[start]'] = (new \DateTime())->format('Y-m-d H:i:s');
@@ -169,7 +169,7 @@ class DeputyCreatorControllerTest extends WebTestCase
         $crawler = $this->client->request('GET', '/room/dashboard');
         self::assertResponseIsSuccessful();
         $flashMessage = $crawler->filter('.snackbar')->text();
-        self::assertEquals($flashMessage, 'Die Konferenz wurde erfolgreich erstellt.');
+        self::assertEquals($flashMessage, 'Conference created successfully.');
         $rooms = $roomRepo->findBy(['name' => 'test for the supervisor']);
         self::assertEquals(2, sizeof($rooms));
     }

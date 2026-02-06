@@ -2,7 +2,7 @@
 
 namespace App\Controller;
 
-use App\Helper\JitsiAdminController;
+use App\Helper\deboAdminController;
 use App\Service\CreateHttpsUrl;
 use App\Service\ThemeService;
 use Doctrine\Persistence\ManagerRegistry;
@@ -13,7 +13,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-class ManifestController extends JitsiAdminController
+class ManifestController extends deboAdminController
 {
     private ThemeService $themeService;
     private CreateHttpsUrl $createHttpsUrl;
@@ -40,8 +40,8 @@ class ManifestController extends JitsiAdminController
 
 
         $res = [
-            "short_name" => $title ? : "Jitsi-Admin",
-            "name" => $title ? : "Jitsi-Admin",
+            "short_name" => $title ? : "debo-Admin",
+            "name" => $title ? : "debo-Admin",
             "dir" => "ltr",
             "icons" => [
                 [

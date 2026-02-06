@@ -1,11 +1,6 @@
 <?php
 
-/**
- * Created by PhpStorm.
- * User: Emanuel
- * Date: 03.10.2019
- * Time: 19:01
- */
+
 
 namespace App\Service;
 

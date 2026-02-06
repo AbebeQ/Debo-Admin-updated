@@ -161,7 +161,7 @@ class CalloutApiActionControllerTest extends WebTestCase
         $crawler = $this->client->request('GET', $url);
         assertEquals(1, $crawler->filter('.calloutsymbol')->count());
 
-        $this->assertSelectorTextContains('.calloutsymbol .badge', 'Nicht abgenommen');
+        $this->assertSelectorTextContains('.calloutsymbol .badge', 'Pending acceptance');
     }
 
     public function testLater(): void
@@ -192,7 +192,7 @@ class CalloutApiActionControllerTest extends WebTestCase
         $url = '/room/join/b/' . $this->room->getId();
         $crawler = $this->client->request('GET', $url);
         assertEquals(1, $crawler->filter('.calloutsymbol')->count());
-        $this->assertSelectorTextContains('.calloutsymbol .badge', 'Später');
+        $this->assertSelectorTextContains('.calloutsymbol .badge', 'Later');
     }
 
     public function testBack(): void
@@ -223,7 +223,7 @@ class CalloutApiActionControllerTest extends WebTestCase
         $url = '/room/join/b/' . $this->room->getId();
         $crawler = $this->client->request('GET', $url);
         assertEquals(1, $crawler->filter('.calloutsymbol')->count());
-        $this->assertSelectorTextContains('.calloutsymbol .badge', 'Später');
+        $this->assertSelectorTextContains('.calloutsymbol .badge', 'Later');
 
         $crawler = $this->client->request('GET', '/api/v1/call/out/back/' . $this->calloutSession->getUid(), [], [], $this->authHEader);
         $this->assertResponseIsSuccessful();
@@ -314,7 +314,7 @@ class CalloutApiActionControllerTest extends WebTestCase
         $url = '/room/join/b/' . $this->room->getId();
         $crawler = $this->client->request('GET', $url);
         assertEquals(1, $crawler->filter('.calloutsymbol')->count());
-        $this->assertSelectorTextContains('.calloutsymbol .badge', 'Besetzt');
+        $this->assertSelectorTextContains('.calloutsymbol .badge', 'Busy');
     }
 
     public function testOccupiedthreeTimes(): void
@@ -348,7 +348,7 @@ class CalloutApiActionControllerTest extends WebTestCase
         $this->assertResponseIsSuccessful();
         $url = '/room/join/b/' . $this->room->getId();
         $crawler = $this->client->request('GET', $url);
-        $this->assertSelectorTextContains('.no-more-retries', 'Keine weiteren Anrufversuche möglich');
+        $this->assertSelectorTextContains('.no-more-retries', 'No more tries to call possible');
 
         $crawler = $this->client->request('POST', '/room/callout/invite/' . $this->room->getUidReal(), ['uid' => $this->calloutSession->getUser()->getEmail()]);
         $this->assertResponseIsSuccessful();
@@ -361,7 +361,7 @@ class CalloutApiActionControllerTest extends WebTestCase
         $url = '/room/join/b/' . $this->room->getId();
         $crawler = $this->client->request('GET', $url);
         assertEquals(1, $crawler->filter('.calloutsymbol')->count());
-        $this->assertSelectorTextContains('.no-more-retries', 'Keine weiteren Anrufversuche möglich');
+        $this->assertSelectorTextContains('.no-more-retries', 'No more tries to call possible');
     }
 
     public function testDialPoolEmpty(): void

@@ -12,7 +12,7 @@ class SendSummaryButtonTest extends WebTestCase
     {
         $client = static::createClient();
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $client->loginUser($user);
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
         $room = $roomRepo->findOneBy(['name' => 'TestMeeting: 0']);
@@ -20,7 +20,7 @@ class SendSummaryButtonTest extends WebTestCase
         self::assertResponseRedirects('/room/dashboard',302);
         self::assertEmailCount(3);
         $email = $this->getMailerMessage();
-        self::assertEmailHtmlBodyContains($email,'Konferenz Abgeschlossen');
+        self::assertEmailHtmlBodyContains($email,'Conference ended');
         self::assertEmailAttachmentCount($email, 1);
     }
 }

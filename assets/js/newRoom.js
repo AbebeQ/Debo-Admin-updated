@@ -5,8 +5,8 @@ import {setCookie} from './cookie'
 import autosize from "autosize";
 import {wrapOneSelect} from "./init";
 
-var title = "Bestätigung";
-var cancel = "Abbrechen";
+var title = "Confirmation";
+var cancel = "Cancel";
 var ok = "OK";
 
 function initNewRoomModal() {
@@ -18,7 +18,7 @@ function initNewRoomModal() {
         let form = $('#newRoom_form');
         let url = form.attr('action');
         let blocktext = form.data('blocktext');
-        let kategorieInput = form.find('')
+        let CategoryInput = form.find('')
         if (typeof (blocktext) !== 'undefined') {
             $.confirm({
                 title: title,

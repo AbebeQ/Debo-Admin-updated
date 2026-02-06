@@ -14,16 +14,16 @@ class FormatedNameServiceTest extends KernelTestCase
         $formatedNameService = self::getContainer()->get(FormatName::class);
 
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         self::assertEquals('Test', $formatedNameService->formatName('user.firstName$', $user));
         self::assertEquals('User', $formatedNameService->formatName('user.lastName$', $user));
-        self::assertEquals('test@local.de', $formatedNameService->formatName('user.email$', $user));
-        self::assertEquals('test@local.de', $formatedNameService->formatName('user.username$', $user));
-        self::assertEquals('test@local.de test@local.de', $formatedNameService->formatName('user.username$ user.username$', $user));
-        self::assertEquals('test@local.de (test@local.de) test@local.de. Test- User', $user->getFormatedName('user.username$ (user.username$) user.email$. user.firstName$- user.lastName$', $user));
+        self::assertEquals('debo@local.com', $formatedNameService->formatName('user.email$', $user));
+        self::assertEquals('debo@local.com', $formatedNameService->formatName('user.username$', $user));
+        self::assertEquals('debo@local.com debo@local.com', $formatedNameService->formatName('user.username$ user.username$', $user));
+        self::assertEquals('debo@local.com (debo@local.com) debo@local.com. Test- User', $user->getFormatedName('user.username$ (user.username$) user.email$. user.firstName$- user.lastName$', $user));
         self::assertEquals('Test1', $formatedNameService->formatName('user.specialField.ou$', $user));
         self::assertEquals('0123456789', $formatedNameService->formatName('user.specialField.telephoneNumber$', $user));
-        self::assertEquals('test@local.de test@local.de, Test1+-0123456789', $formatedNameService->formatName('user.email$ user.username$, user.specialField.ou$+-user.specialField.telephoneNumber$', $user));
+        self::assertEquals('debo@local.com debo@local.com, Test1+-0123456789', $formatedNameService->formatName('user.email$ user.username$, user.specialField.ou$+-user.specialField.telephoneNumber$', $user));
     }
 
     public function testCreateFormatedNameEmptySpecialField(): void
@@ -32,17 +32,17 @@ class FormatedNameServiceTest extends KernelTestCase
         $formatedNameService = self::getContainer()->get(FormatName::class);
 
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         self::assertEquals(
-            'test@local.de test@local.de, Test1+-0123456789',
+            'debo@local.com debo@local.com, Test1+-0123456789',
             $formatedNameService->formatName('user.email$ user.username$, user.specialField.ou$+-user.specialField.telephoneNumber$', $user)
         );
         self::assertEquals(
-            'test@local.de test@local.de, Test1',
+            'debo@local.com debo@local.com, Test1',
             $formatedNameService->formatName('user.email$ user.username$, user.specialField.ou$+-user.specialField.outch$', $user)
         );
         self::assertEquals(
-            'test@local.de test@local.de +-0123456789',
+            'debo@local.com debo@local.com +-0123456789',
             $formatedNameService->formatName('user.email$ user.username$, user.specialField.notThere$ +-user.specialField.telephoneNumber$', $user)
         );
     }
@@ -53,7 +53,7 @@ class FormatedNameServiceTest extends KernelTestCase
         $formatedNameService = self::getContainer()->get(FormatName::class);
 
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         self::assertEquals(
             'User,+- Test',
             $formatedNameService->formatName('user.lastName$,+- user.firstName$', $user)
@@ -71,7 +71,7 @@ class FormatedNameServiceTest extends KernelTestCase
         $formatedNameService = self::getContainer()->get(FormatName::class);
         $this->assertSame('test', $kernel->getEnvironment());
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         self::assertEquals(
             'User,+- Test',
             $formatedNameService->formatName('user.lastName$,+- user.firstName$', $user)
@@ -103,16 +103,16 @@ class FormatedNameServiceTest extends KernelTestCase
         $formatedNameService = self::getContainer()->get(FormatName::class);
         $this->assertSame('test', $kernel->getEnvironment());
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         self::assertEquals(
-            'test@local.de test@local.de +-0123456789',
+            'debo@local.com debo@local.com +-0123456789',
             $formatedNameService->formatName('user.email$ user.username$, user.specialField.notThere$ +-user.specialField.telephoneNumber$', $user)
         );
         $specialField = $user->getSpezialProperties();
         $specialField['telephoneNumber'] = '';
         $user->setSpezialProperties($specialField);
         self::assertEquals(
-            'test@local.de test@local.de',
+            'debo@local.com debo@local.com',
             $formatedNameService->formatName('user.email$ user.username$, user.specialField.notThere$ +-user.specialField.telephoneNumber$', $user)
         );
     }

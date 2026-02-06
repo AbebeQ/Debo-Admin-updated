@@ -1,6 +1,6 @@
 version: '3.8'
 
-x-app-common: &jitsi_admin_app
+x-app-common: &debo_admin_app
   build: .
   environment:
     APACHE_DOCUMENT_ROOT: "public/"
@@ -8,7 +8,7 @@ x-app-common: &jitsi_admin_app
     PHP_INI_MEMORY_LIMIT: "1G"
     PHP_EXTENSION_LDAP: 1
     PHP_EXTENSION_INTL: 1
-    DATABASE_URL: mysql://jitsiadmin:${JITSI_ADMIN_PW}@${RANDOMTAG}db-ja:3306/jitsiadmin
+    DATABASE_URL: mysql://deboadmin:${debo_ADMIN_PW}@${RANDOMTAG}db-ja:3306/deboadmin
     MERCURE_URL: http://websocket-ja:3000/.well-known/mercure
     MERCURE_PUBLIC_URL: ${HTTP_METHOD}://websocket.${PUBLIC_URL}
     MERCURE_JWT_SECRET: ${MERCURE_JWT_SECRET}
@@ -50,7 +50,7 @@ services:
       - "traefik.http.routers.traefik-ja.rule=Host(`traefik.${PUBLIC_URL}`)"
       - "traefik.http.routers.traefik-ja.entrypoints=web"
       - "traefik.http.routers.traefik-ja.tls.certresolver=letsencrypt"
-      - "traefik.http.routers.traefik-ja.service=api@internal"
+      - "traefik.http.routers.traefik-ja.service=api@Internal"
       - "traefik.http.routers.traefik-ja.middlewares=traefik-auth"
       - "traefik.http.middlewares.traefik-auth.basicauth.users=test:$$apr1$$H6uskkkW$$IgXLP6ewTrSuBkTrqE8wj/" # test:test
 
@@ -95,9 +95,9 @@ services:
       - caddy_data:/data
       - caddy_config:/config
 
-  #Here is the Jitsi-Admin app
+  #Here is the debo-Admin app
   app-ja:
-    <<: *jitsi_admin_app
+    <<: *debo_admin_app
     depends_on:
       db-ja:
         condition: service_healthy
@@ -115,12 +115,12 @@ services:
       PHP_EXTENSION_INTL: 1
       PHP_INI_UPLOAD_MAX_FILESIZE: 8M
       PHP_INI_POST_MAX_SIZE: 8M
-      DATABASE_URL: mysql://jitsiadmin:${JITSI_ADMIN_PW}@${RANDOMTAG}db-ja:3306/jitsiadmin
+      DATABASE_URL: mysql://deboadmin:${debo_ADMIN_PW}@${RANDOMTAG}db-ja:3306/deboadmin
       MAILER_TRANSPORT: smtp
-      OAUTH_KEYCLOAK_CLIENT_ID: jitsiadmin
+      OAUTH_KEYCLOAK_CLIENT_ID: deboadmin
       OAUTH_KEYCLOAK_CLIENT_SECRET: ${OAUTH_KEYCLOAK_CLIENT_SECRET}
       OAUTH_KEYCLOAK_SERVER: ${HTTP_METHOD}://${PUBLIC_URL}/keycloak
-      OAUTH_KEYCLOAK_REALM: jitsiadmin
+      OAUTH_KEYCLOAK_REALM: deboadmin
       MERCURE_URL: http://${RANDOMTAG}websocket-ja:3000/.well-known/mercure
       MERCURE_PUBLIC_URL: ${HTTP_METHOD}://${PUBLIC_URL}
       MERCURE_JWT_SECRET: ${MERCURE_JWT_SECRET}
@@ -152,7 +152,7 @@ services:
       - theme_assests_data:/var/www/html/public/theme
 
   app-queu:
-    <<: *jitsi_admin_app
+    <<: *debo_admin_app
     restart: unless-stopped
     deploy:
       mode: replicated
@@ -178,37 +178,37 @@ services:
       - ./docker/docker-entrypoint-initdb.d:/docker-entrypoint-initdb.d
 
 
-  keycloak-ja:
-    image: quay.io/keycloak/keycloak:22.0.3
-    depends_on:
-      app-ja:
-        condition: service_healthy
-    environment:
-      KEYCLOAK_ADMIN: admin
-      KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PW}
-      KC_DB: mariadb
-      KC_DB_PASSWORD: ${KEYCLOAK_PW}
-      KC_DB_URL: jdbc:mariadb://${RANDOMTAG}db-ja:3306/keycloak
-      KC_DB_USERNAME: keycloak
-      KC_HOSTNAME_URL: ${HTTP_METHOD}://${PUBLIC_URL}/keycloak
-      KC_HOSTNAME_PATH: ${HTTP_METHOD}://${PUBLIC_URL}/keycloak
-      KC_HOSTNAME_ADMIN_URL: ${HTTP_METHOD}://${PUBLIC_URL}/keycloak
-      KC_HTTP_RELATIVE_PATH: /keycloak
-      KC_PROXY: passthrough
+  # keycloak-ja:
+  #   image: quay.io/keycloak/keycloak:22.0.3
+  #   depends_on:
+  #     app-ja:
+  #       condition: service_healthy
+  #   environment:
+  #     KEYCLOAK_ADMIN: admin
+  #     KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PW}
+  #     KC_DB: mariadb
+  #     KC_DB_PASSWORD: ${KEYCLOAK_PW}
+  #     KC_DB_URL: jdbc:mariadb://${RANDOMTAG}db-ja:3306/keycloak
+  #     KC_DB_USERNAME: keycloak
+  #     KC_HOSTNAME_URL: ${HTTP_METHOD}://${PUBLIC_URL}/keycloak
+  #     KC_HOSTNAME_PATH: ${HTTP_METHOD}://${PUBLIC_URL}/keycloak
+  #     KC_HOSTNAME_ADMIN_URL: ${HTTP_METHOD}://${PUBLIC_URL}/keycloak
+  #     KC_HTTP_RELATIVE_PATH: /keycloak
+  #     KC_PROXY: passthrough
 
-    command:
-      - start-dev
-      - --import-realm
-    labels:
-      - "traefik.enable=true"
-      - "traefik.http.routers.keycloak-ja.tls=true"
-      - "traefik.http.routers.keycloak-ja.rule=Host(`${PUBLIC_URL}`) && PathPrefix(`/keycloak`)"
-      - "traefik.http.routers.keycloak-ja.entrypoints=web"
-      - "traefik.http.services.keycloak-ja.loadbalancer.server.port=8080"
-      - "traefik.http.routers.keycloak-ja.tls.certresolver=letsencrypt"
+  #   command:
+  #     - start-dev
+  #     - --import-realm
+  #   labels:
+  #     - "traefik.enable=true"
+  #     - "traefik.http.routers.keycloak-ja.tls=true"
+  #     - "traefik.http.routers.keycloak-ja.rule=Host(`${PUBLIC_URL}`) && PathPrefix(`/keycloak`)"
+  #     - "traefik.http.routers.keycloak-ja.entrypoints=web"
+  #     - "traefik.http.services.keycloak-ja.loadbalancer.server.port=8080"
+  #     - "traefik.http.routers.keycloak-ja.tls.certresolver=letsencrypt"
 
-    volumes:
-      - ./docker/keycloak/:/opt/keycloak/data/import
+  #   volumes:
+  #     - ./docker/keycloak/:/opt/keycloak/data/import
 
 
 volumes:

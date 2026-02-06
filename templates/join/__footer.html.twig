@@ -1,10 +1,10 @@
-<div class="joinFooter removeInIframe">
+{# <div class="joinFooter removeInIframe">
     <div class="row ">
         <div class="col-lg-4 footerContent">
         </div>
         <div class="col-lg-4 footerContent d-flex flex-column">
             {% if theme == false %}
-                    <a href="https://jitsi-admin.de" target="_blank"><img
+                    <a href="https://debo-admin.com" target="_blank"><img
                                 src="{{ asset('logo.png') }}"></a>
             {% else %}
                 <img src="{{ theme.logo }}">
@@ -13,8 +13,8 @@
 
             <p class="small text-center">
                 {% if theme is not defined or theme == false %}
-                    <a href="https://jitsi-admin.de" target="_blank">Powered by
-                        Jitsi
+                    <a href="https://debo-admin.com" target="_blank">Powered by
+                        debo
                         Admin</a><br>
                 {% endif %}
                 {% if theme != false %}
@@ -25,7 +25,7 @@
                     {% endif %}
                 {% else %}
                     <a href="{{ dataPrivacy }}" target="_blank"
-                    >{{ 'Datenschutzhinweis'|trans }}</a><br>
+                    >{{ 'privacynote'|trans }}</a><br>
                 {% endif %}
 
 
@@ -34,7 +34,7 @@
         {% if theme is not defined or theme == false %}
             <div class="col-lg-4 footerContent flex-column">
                 <div>
-                    <a href="https://github.com/H2-invent/jitsi-admin/blob/master/LICENSE"
+                    <a href="https://github.com/teamdebo/debo-admin/blob/master/LICENSE"
                        target="_blank"
                        referrerpolicy="no-referrer" rel="noopener">
                         <img src="{{ asset('images/agpl.png') }}"></a>
@@ -65,4 +65,4 @@
     </div>
 </div>
 
-
+ #}

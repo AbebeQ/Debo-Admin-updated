@@ -124,7 +124,7 @@ class RoomAddService
 
     /**
      * This function generates a participant from a room and user.
-     * Is adds the user to the room if it is a non series and adds the user to the series, if the room is a series
+     * Is adds the user to the room if it is a non Series and adds the user to the Series, if the room is a Series
      * @param Rooms $room
      * @param User|null $user
      * @return User|null The user which is connected to the room
@@ -184,8 +184,8 @@ class RoomAddService
     }
 
     /**
-     * Removes a user from a room. The function checks if the room is a series or a non series.
-     * If the room is a series, the participant is removed from all rooms in the series
+     * Removes a user from a room. The function checks if the room is a Series or a non Series.
+     * If the room is a Series, the participant is removed from all rooms in the Series
      * @param User $user
      * @param Rooms $rooms
      * @return string
@@ -200,11 +200,11 @@ class RoomAddService
         } else {
             $this->removeUserFromRoomNoRepeat($rooms, $user);
         }
-        return $this->translator->trans('Teilnehmer gelöscht');
+        return $this->translator->trans('Participant removed');
     }
 
     /**
-     * This function removes the participant from a series
+     * This function removes the participant from a Series
      * @param Rooms $rooms
      * @param User $user
      * @return void
@@ -222,7 +222,7 @@ class RoomAddService
             $rooms->getRepeater(),
             'email/repeaterRemoveUser.html.twig',
             $this->translator->trans(
-                'Die Serienvideokonferenz {name} wurde gelöscht',
+                'The repeating conference {name} was deleted',
                 ['{name}' => $rooms->getRepeater()->getPrototyp()->getName()]
             ),
             ['room' => $rooms->getRepeater()->getPrototyp()],
@@ -232,7 +232,7 @@ class RoomAddService
     }
 
     /**
-     * Removes the participant from a room. the participant is only removed from one room. even if the room is from a series.
+     * Removes the participant from a room. the participant is only removed from one room. even if the room is from a Series.
      * @param Rooms $rooms
      * @param User $user
      * @return void

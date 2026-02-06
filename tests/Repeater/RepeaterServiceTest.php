@@ -242,8 +242,8 @@ class RepeaterServiceTest extends KernelTestCase
         self::assertEquals(3, sizeof($repeat->getRooms()[0]->getUser()));
         self::assertEquals(3, sizeof($repeat->getRooms()[1]->getUser()));
         self::assertEquals(3, sizeof($repeat->getRooms()[2]->getUser()));
-        $repeaterService->sendEMail($repeat, 'email/repeaterNew.html.twig', 'Eine neue Serienvideokonferenz wurde erstellt', ['room' => $repeat->getPrototyp()]);
-        $repeaterService->sendEMail($repeat, 'email/repeaterNew.html.twig', 'Eine neue Serienvideokonferenz wurde erstellt', ['room' => $repeat->getPrototyp()], 'REQUEST', $repeat->getPrototyp()->getUser());
+        $repeaterService->sendEMail($repeat, 'email/repeaterNew.html.twig', 'A new repeating videoconference was scheduled', ['room' => $repeat->getPrototyp()]);
+        $repeaterService->sendEMail($repeat, 'email/repeaterNew.html.twig', 'A new repeating videoconference was scheduled', ['room' => $repeat->getPrototyp()], 'REQUEST', $repeat->getPrototyp()->getUser());
     }
     public function testChangeRepeaterRooms(): void
     {
@@ -291,7 +291,7 @@ class RepeaterServiceTest extends KernelTestCase
         $rep = $repeaterService->replaceRooms($roomNew);
         $repRepo = self::getContainer()->get(RepeatRepository::class);
         $repTmp = $repRepo->find($repTmp->getId());
-        self::assertEquals('Sie haben erfolgreich einen Serientermin bearbeitet.', $rep);
+        self::assertEquals('You have successfully edited a repeating appointment.', $rep);
         self::assertEquals(3, sizeof($repTmp->getRooms()));
 
         $date = new \DateTime('2021-01-20T18:00');

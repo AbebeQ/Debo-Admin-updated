@@ -5,7 +5,7 @@ namespace App\Controller;
 use App\Entity\LobbyWaitungUser;
 use App\Entity\Rooms;
 use App\Entity\User;
-use App\Helper\JitsiAdminController;
+use App\Helper\deboAdminController;
 use App\Message\LobbyLeaverMessage;
 use App\Service\Lobby\CreateLobbyUserService;
 use App\Service\Lobby\DirectSendService;
@@ -25,7 +25,7 @@ use Symfony\Component\Messenger\Stamp\DelayStamp;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-class LobbyParticipantsController extends JitsiAdminController
+class LobbyParticipantsController extends deboAdminController
 {
     private $toModerator;
     private $toParticipant;
@@ -113,7 +113,7 @@ class LobbyParticipantsController extends JitsiAdminController
             $this->toModerator->refreshLobby($lobbyUser);
             return new JsonResponse(['error' => false, 'message' => $this->translator->trans('lobby.participant.ask.sucess'), 'color' => 'success']);
         }
-        return new JsonResponse(['error' => true, 'message' => $this->translator->trans('Fehler')]);
+        return new JsonResponse(['error' => true, 'message' => $this->translator->trans('Error')]);
     }
 
     /**

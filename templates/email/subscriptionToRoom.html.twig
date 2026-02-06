@@ -1,6 +1,6 @@
 {% extends 'email/base.html.twig' %}
 {% block header %}
-    {{ 'Bestätigung Ihrer Anmeldung'|trans }}
+    {{ 'Registration confirmation'|trans }}
 {% endblock %}
 
 {% block content %}
@@ -8,18 +8,18 @@
         {{ room.name }}
     </h4>
     <b>
-        {{'Hallo!'|trans}}
+        {{'Hello!'|trans}}
     </b>
     <p>
         {% trans with {'{name}': room.name|escape} %}
-            Sie haben sich zur Konferenz {name} angemeldet.
+            You have signed up for conference {name}.
         {% endtrans %}
     </p>
     <p>
         <br>
         <br>
         <a href="{{ absolute_url(path('public_subscribe_doupleOptIn',{'uid':subsription.uid})) }}">
-           {% trans%} Klicken Sie hier um die Anmeldung abzuschließen{% endtrans %}
+           {% trans%} Click here to finish your registration{% endtrans %}
         </a>
     <br>
         <br>
@@ -28,8 +28,8 @@
         {{ 'Name'|trans }}: {{ room.name }}
     </b>
     <p>{{ 'Moderator'|trans }}: {{ room.moderator.firstName }} {{ room.moderator.lastName }}<br>
-        {{ 'Datum'|trans }}: {{ room.start|date('d.m.Y') }}<br>
-        {{ 'Startzeit'|trans }}: {{ room.start|date('H:i') }}<br>
-        {{ 'Geplante Dauer'|trans }}: {{ room.duration }} {{ 'Minuten'|trans }}</p>
+        {{ 'Date'|trans }}: {{ room.start|date('d.m.Y') }}<br>
+        {{ 'Start time'|trans }}: {{ room.start|date('H:i') }}<br>
+        {{ 'Estimated duration'|trans }}: {{ room.duration }} {{ 'Minutes'|trans }}</p>
 
 {% endblock %}

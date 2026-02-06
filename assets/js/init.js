@@ -2,31 +2,31 @@ import $ from 'jquery';
 import * as mdb from 'mdb-ui-kit'; // lib
 global.$ = global.jQuery = $;
 import Push from "push.js";
-import {initDarkmodeSwitch} from './switchDarkmode'
-import {setSnackbar} from './myToastr'
+import { initDarkmodeSwitch } from './switchDarkmode'
+import { setSnackbar } from './myToastr'
 import notificationSound from '../sound/notification.mp3'
-import {initAdhocMeeting} from './adhoc'
-import {initWebsocket} from './websocket'
-import {initPrettyJson} from './jsonBeautifier';
+import { initAdhocMeeting } from './adhoc'
+import { initWebsocket } from './websocket'
+import { initPrettyJson } from './jsonBeautifier';
 
 var audio = new Audio(notificationSound);
-import {TabUtils} from './tabBroadcast';
-import {getCookie} from './cookie';
-import {initLayzLoading} from './lazyLoading'
+import { TabUtils } from './tabBroadcast';
+import { getCookie } from './cookie';
+import { initLayzLoading } from './lazyLoading'
 import hotkeys from 'hotkeys-js';
-import {initStatus} from "./onlineStatus";
-import {inIframe} from "./moderatorIframe";
-import {initScheduling} from "./scheduling";
-import {initdateTimePicker} from "@holema/h2datetimepicker";
-import {initNewRoomModal} from "./newRoom";
-import {initSearchUser} from "./searchUser";
-import {initKeycloakGroups} from "./keyCloakGroupsInit";
-import {initAddressGroupSearch} from "./addressGroup";
-import {initChart} from "./chart";
-import {Chart} from "chart.js";
+import { initStatus } from "./onlineStatus";
+import { inIframe } from "./moderatorIframe";
+import { initScheduling } from "./scheduling";
+import { initdateTimePicker } from "@holema/h2datetimepicker";
+import { initNewRoomModal } from "./newRoom";
+import { initSearchUser } from "./searchUser";
+import { initKeycloakGroups } from "./keyCloakGroupsInit";
+import { initAddressGroupSearch } from "./addressGroup";
+import { initChart } from "./chart";
+import { Chart } from "chart.js";
 import ClipboardJS from "clipboard";
-import {initStartIframe} from "./createConference";
-import {checkFirefox} from "./checkFirefox";
+import { initStartIframe } from "./createConference";
+import { checkFirefox } from "./checkFirefox";
 
 function initGenerell() {
     checkFirefox();
@@ -55,7 +55,7 @@ function initGenerell() {
     });
     hotkeys('a', function (event, handler) {
         const myModalEl = document.getElementById('modalAdressbook');
-        if (!myModalEl.classList.contains('show')) {
+        if (myModalEl && !myModalEl.classList.contains('show')) {
             const modal = new mdb.Modal(myModalEl)
             modal.show();
         }
@@ -64,7 +64,7 @@ function initGenerell() {
     hotkeys('g', function (event, handler) {
 
         const myModalEl = document.getElementById('modalAdressbook');
-        if (!myModalEl.classList.contains('show')) {
+        if (myModalEl && !myModalEl.classList.contains('show')) {
             const modal = new mdb.Modal(myModalEl)
             modal.show();
         }
@@ -77,17 +77,17 @@ function initGenerell() {
     initLoadContent();
 }
 
-export function wrapOneSelect(ele){
-    if (ele && !ele.closest('.selectWrapper')){
+export function wrapOneSelect(ele) {
+    if (ele && !ele.closest('.selectWrapper')) {
         var eleWrap = document.createElement('div');
         eleWrap.classList.add('selectWrapper');
-        wrap(ele,eleWrap);
+        wrap(ele, eleWrap);
     }
 }
 function wrapSelect() {
     var select = document.querySelectorAll('select');
     select.forEach(function (ele) {
-       wrapOneSelect(ele);
+        wrapOneSelect(ele);
     })
 }
 function wrap(el, wrapper) {
@@ -129,7 +129,7 @@ function initNewModal(e) {
 
     initScheduling();
 
-    $('[data-mdb-toggle="popover"]').popover({html: true});
+    $('[data-mdb-toggle="popover"]').popover({ html: true });
     $('[data-mdb-toggle="tooltip"]').tooltip('hide');
     $('.tooltip').remove();
     $('[data-mdb-toggle="tooltip"]').tooltip()
@@ -217,10 +217,13 @@ function initRepeater() {
 function initProtip() {
     var proTip = document.getElementById('proTip')
 
-    if (proTip){
-        proTip.style.transform = 'translateY(-'+(proTip.querySelector('.first-line').clientHeight+8+8)+'px)';
+    if (proTip) {
+        var firstLine = proTip.querySelector('.first-line');
+        if (firstLine) {
+            proTip.style.transform = 'translateY(-' + (firstLine.clientHeight + 8 + 8) + 'px)';
+        }
     }
 }
 
 
-export {initGenerell, initNewModal, initCopytoClipboard}
+export { initGenerell, initNewModal, initCopytoClipboard }

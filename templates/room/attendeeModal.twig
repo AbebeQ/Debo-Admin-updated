@@ -6,7 +6,7 @@
              <button type="button" class="btn-close" data-mdb-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-            <p>{{ 'Teilnehmerliste'|trans }}
+            <p>{{ 'List of participants'|trans }}
                 {% if getApplicationProperties('SIP_CALLER_SHOW_IN_FRONTEND') == 1  and room.scheduleMeeting != true %}
                 <a target="_blank" href="{{ path('app_download_participants_list',{'room':room.id}) }}">
                     <i class="fa fa-print"></i>
@@ -54,7 +54,7 @@
                             </div>
                         {% endif %}
                         {{ room.moderator|nameOfUser }}
-                        <span class="small">&nbsp;({{ 'Organisator'|trans }})</span></li>
+                        <span class="small">&nbsp;({{ 'Organizer'|trans }})</span></li>
                     <hr>
                     {% for user in room.user|sort((a, b) => a|nameOfUser <=> b|nameOfUser) %}
                         {% if user != room.moderator %}
@@ -74,14 +74,14 @@
 
                 {% if room.waitinglists|length > 0 %}
 
-                    <b>{{ 'Warteliste'|trans }}</b>
+                    <b>{{ 'Waiting list'|trans }}</b>
                     <hr>
                     <ul>
                         {% for w in room.waitinglists |sort((a, b) => a.createdAt <=> b.createdAt) %}
                             <li>{{ w.user.email }}
                                 <a class="small directSend"
                                    href="{{ path('accept_waitingList',{'id':w.id}) }}"
-                                   data-text="{{ 'Wollen Sie den Teilnehmer wirklich zur Konferenz hinzufügen'|trans }}"
+                                   data-text="{{ 'Do you really want to add this participant to the conference'|trans }}"
                                    data-target="#atendeeList"
                                    data-url="{{ path('room_add_user',{'room':room.id}) }}"
                                 ><i class="fa fa-check"></i>

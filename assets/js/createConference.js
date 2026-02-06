@@ -77,7 +77,7 @@ function recievecommand(data, event) {
         clearTimeout(closingTimeout[decoded.frameId]);
         delete closingTimeout[decoded.frameId];
         closeIframe(decoded.frameId)
-        if (document.querySelectorAll('.jitsiadminiframe').length === 0) {
+        if (document.querySelectorAll('.deboadminiframe').length === 0) {
         }
     } else if (type === 'stopClosingMe') {
         var frameId = decoded.frameId
@@ -110,12 +110,12 @@ function createIframe(url, title, startMaximized = true, borderColor = '') {
 
     width = window.innerWidth * 0.75;
     height = window.innerHeight * 0.75;
-    counter = (document.querySelectorAll('.jitsiadminiframe').length + 1) * 50;
+    counter = (document.querySelectorAll('.deboadminiframe').length + 1) * 50;
     var urlPath = url.split('?')[0];
     var random = md5(urlPath);
-    if (document.getElementById('jitsiadminiframe' + random)) {
+    if (document.getElementById('deboadminiframe' + random)) {
         //the iframe already exists. move it to the foreground an to the visible area
-        var existingFrame = document.getElementById('jitsiadminiframe' + random);
+        var existingFrame = document.getElementById('deboadminiframe' + random);
         restoreMinimized(existingFrame);
         restoreWindowFromMaximized(existingFrame);
         existingFrame.style.transform = 'translate(' + counter + 'px, ' + counter + 'px)';
@@ -128,7 +128,7 @@ function createIframe(url, title, startMaximized = true, borderColor = '') {
     }
 
     var html =
-        '<div id="jitsiadminiframe' + random + '" class="jitsiadminiframe" data-x="' + counter + '" data-y="' + counter + '" style="border-color: ' + borderColor + '">' +
+        '<div id="deboadminiframe' + random + '" class="deboadminiframe" data-x="' + counter + '" data-y="' + counter + '" style="border-color: ' + borderColor + '">' +
         '<div class="headerBar">' +
         '<div class="dragger"><i class="fa-solid fa-arrows-up-down-left-right me-2"></i>' + title + '</div>' +
         '<div class="actionIconLeft">' +
@@ -153,7 +153,7 @@ function createIframe(url, title, startMaximized = true, borderColor = '') {
         document.querySelector('body').insertAdjacentHTML('beforeend', html);
     }
     $('[data-mdb-toggle="tooltip"]').tooltip();
-    var multiframe = document.getElementById('jitsiadminiframe' + random)
+    var multiframe = document.getElementById('deboadminiframe' + random)
     multiframes[site] = multiframe;
     multiframe.style.transform = 'translate(' + counter + 'px, ' + counter + 'px)';
     multiframe.style.width = width + 'px';
@@ -161,7 +161,7 @@ function createIframe(url, title, startMaximized = true, borderColor = '') {
     multiframe.style.zIndex = zindex++;
     multiframe.querySelector('iframe').src = site;
     multiframe.querySelector('.button-maximize').dataset.maximal = "0";
-    multiframe.querySelector('.closer').dataset.id = 'jitsiadminiframe' + random;
+    multiframe.querySelector('.closer').dataset.id = 'deboadminiframe' + random;
     multiframe.addEventListener('dblclick', function (e) {
         toggleMaximize(e);
     })
@@ -185,7 +185,7 @@ function createIframe(url, title, startMaximized = true, borderColor = '') {
 
     multiframe.querySelector('.button-fullscreen').addEventListener('click', function (e) {
         e.stopPropagation();
-        fulscreenWindow(e.currentTarget.closest('.jitsiadminiframe').querySelector('iframe'));
+        fulscreenWindow(e.currentTarget.closest('.deboadminiframe').querySelector('iframe'));
     })
 
     multiframe.querySelector('.button-maximize').addEventListener('click', function (e) {
@@ -205,21 +205,21 @@ function createIframe(url, title, startMaximized = true, borderColor = '') {
         moveInForeground(event.currentTarget);
     })
     setTimeout(function () {
-        sendCommand('jitsiadminiframe' + random, {type: 'init'});
+        sendCommand('deboadminiframe' + random, {type: 'init'});
     }, 7000)
     counter += 40;
     if (startMaximized) {
         if (getCookie('startMaximized') && getCookie('startMaximized') == 1) {
-            document.getElementById('jitsiadminiframe' + random).querySelector('.button-maximize').click();
+            document.getElementById('deboadminiframe' + random).querySelector('.button-maximize').click();
         }
         if (!getCookie('startMaximized')) {
-            document.getElementById('jitsiadminiframe' + random).querySelector('.button-maximize').click();
+            document.getElementById('deboadminiframe' + random).querySelector('.button-maximize').click();
         }
     }
 
     if (isFullscreen()) {
         document.exitFullscreen();
-        var iframe = document.getElementById('jitsiadminiframe' + random).querySelector('iframe');
+        var iframe = document.getElementById('deboadminiframe' + random).querySelector('iframe');
         fulscreenWindow(iframe);
     }
 }
@@ -263,28 +263,28 @@ function pauseIframe(e) {
         currentElement.closest('.isMutable').dataset.muted = 1;
         currentElement.dataset.pause = 1;
         currentElement.innerHTML = '<i class="fa-solid fa-play"></i>';
-        currentElement.closest('.jitsiadminiframe').querySelector('.iframeFrame').insertAdjacentHTML('afterbegin', '<div class="pausedFrame"><i class="fa-solid fa-circle-pause"></i></div>');
-        sendCommand(currentElement.closest('.jitsiadminiframe').id, {type: 'pauseIframe'})
+        currentElement.closest('.deboadminiframe').querySelector('.iframeFrame').insertAdjacentHTML('afterbegin', '<div class="pausedFrame"><i class="fa-solid fa-circle-pause"></i></div>');
+        sendCommand(currentElement.closest('.deboadminiframe').id, {type: 'pauseIframe'})
     } else {
         currentElement.closest('.isMutable').dataset.muted = 0;
         currentElement.dataset.pause = 0;
         currentElement.innerHTML = '<i class="fa-solid fa-pause"></i>';
-        currentElement.closest('.jitsiadminiframe').querySelector('.pausedFrame').remove();
-        sendCommand(currentElement.closest('.jitsiadminiframe').id, {type: 'playIframe'})
+        currentElement.closest('.deboadminiframe').querySelector('.pausedFrame').remove();
+        sendCommand(currentElement.closest('.deboadminiframe').id, {type: 'playIframe'})
     }
 }
 
 function prepareMaximize(e) {
-    startx = parseInt(e.target.closest('.jitsiadminiframe').dataset.x);
-    starty = parseInt(e.target.closest('.jitsiadminiframe').dataset.y);
-    startHeight = e.target.closest('.jitsiadminiframe').offsetHeight;
-    startWidth = e.target.closest('.jitsiadminiframe').offsetWidth;
-    startTransform = e.target.closest('.jitsiadminiframe').style.transform;
+    startx = parseInt(e.target.closest('.deboadminiframe').dataset.x);
+    starty = parseInt(e.target.closest('.deboadminiframe').dataset.y);
+    startHeight = e.target.closest('.deboadminiframe').offsetHeight;
+    startWidth = e.target.closest('.deboadminiframe').offsetWidth;
+    startTransform = e.target.closest('.deboadminiframe').style.transform;
 }
 
 function maximizeWindow(container) {
     setCookie('startMaximized', 1, 365)
-    var frame = container.closest('.jitsiadminiframe');
+    var frame = container.closest('.deboadminiframe');
     var maxiIcon = frame.querySelector('.button-maximize');
     var restoreButton = frame.querySelector('.button-restore');
     if (maxiIcon.dataset.maximal === "0") {
@@ -308,7 +308,7 @@ function maximizeWindow(container) {
 
 function restoreWindowFromMaximized(container) {
     setCookie('startMaximized', 0, 365)
-    var frame = container.closest('.jitsiadminiframe');
+    var frame = container.closest('.deboadminiframe');
     var maxiIcon = frame.querySelector('.button-maximize');
     var restoreButton = frame.querySelector('.button-restore');
     if (maxiIcon.dataset.maximal === "1") {
@@ -336,7 +336,7 @@ function sendCommand(id, message) {
     ele = ele.querySelector('iframe');
     var messageId = makeid(32);
     message.frameId = id;
-    message.scope = 'jitsi-admin-iframe';
+    message.scope = 'debo-admin-iframe';
     message.messageId = messageId;
     ele.contentWindow.postMessage(JSON.stringify(message), '*');
     messages[messageId] = id;
@@ -355,7 +355,7 @@ function closeIframe(id) {
         removeInteraction();
         $('.tooltip').remove();
         if (window.$chatwoot) {
-            var $iframes = document.querySelectorAll('.jitsiadminiframe');
+            var $iframes = document.querySelectorAll('.deboadminiframe');
 
             if ($iframes.length == 0) {
                 window.$chatwoot.toggleBubbleVisibility("show"); // to hide the bubble
@@ -375,9 +375,9 @@ function removeInteraction() {
 }
 
 function initInteractionFrame(ele) {
-    var t = ele.target.closest('.jitsiadminiframe')
+    var t = ele.target.closest('.deboadminiframe')
     if (t && t.style.width !== '100%' && !t.classList.contains('minified') && dragactive === false) {
-        addInteractions(ele.target.closest('.jitsiadminiframe'));
+        addInteractions(ele.target.closest('.deboadminiframe'));
         if (ele.target.classList.contains('dragger')) {
             switchDragOn();
         } else {
@@ -419,85 +419,85 @@ function addInteractions(ele) {
     moveable.on("dragStart", event => {
         dragactive = true;
         event.inputEvent.stopPropagation();
-        if (event.target.closest('.jitsiadminiframe').classList.contains('minified')) {
+        if (event.target.closest('.deboadminiframe').classList.contains('minified')) {
             return null;
         }
-        makeBlury(event.target.closest('.jitsiadminiframe'))
+        makeBlury(event.target.closest('.deboadminiframe'))
 
-        position.x = parseInt(event.target.closest('.jitsiadminiframe').dataset.x)
-        position.y = parseInt(event.target.closest('.jitsiadminiframe').dataset.y)
+        position.x = parseInt(event.target.closest('.deboadminiframe').dataset.x)
+        position.y = parseInt(event.target.closest('.deboadminiframe').dataset.y)
         startx = position.x;
         starty = position.y;
-        startWidth = event.target.closest('.jitsiadminiframe').offsetWidth;
-        startHeight = event.target.closest('.jitsiadminiframe').offsetHeight;
-        startTransform = event.target.closest('.jitsiadminiframe').style.transform
+        startWidth = event.target.closest('.deboadminiframe').offsetWidth;
+        startHeight = event.target.closest('.deboadminiframe').offsetHeight;
+        startTransform = event.target.closest('.deboadminiframe').style.transform
         tryfullscreen = false;
-        event.target.closest('.jitsiadminiframe').querySelector('.button-maximize').dataset.maximal = "0";
-        event.target.closest('.jitsiadminiframe').style.removeProperty('border');
+        event.target.closest('.deboadminiframe').querySelector('.button-maximize').dataset.maximal = "0";
+        event.target.closest('.deboadminiframe').style.removeProperty('border');
 
-        event.target.closest('.jitsiadminiframe').querySelector('.headerBar').style.removeProperty('padding');
-        event.target.closest('.jitsiadminiframe').querySelector('.button-maximize').querySelector('i').classList.remove('fa-window-restore');
-        event.target.closest('.jitsiadminiframe').querySelector('.button-maximize').querySelector('i').classList.add('fa-window-maximize');
+        event.target.closest('.deboadminiframe').querySelector('.headerBar').style.removeProperty('padding');
+        event.target.closest('.deboadminiframe').querySelector('.button-maximize').querySelector('i').classList.remove('fa-window-restore');
+        event.target.closest('.deboadminiframe').querySelector('.button-maximize').querySelector('i').classList.add('fa-window-maximize');
     }).on("drag", event => {
-        if (event.target.closest('.jitsiadminiframe').classList.contains('minified')) {
+        if (event.target.closest('.deboadminiframe').classList.contains('minified')) {
             return null;
         }
-        moveInForeground(event.target.closest('.jitsiadminiframe'));
+        moveInForeground(event.target.closest('.deboadminiframe'));
 
         tryfullscreen = false;
         if (event.clientX >= window.innerWidth - 20 && event.clientY >= 20 && event.clientY <= window.innerHeight - 20) {//on the left side
 
             position.x = window.innerWidth / 2;
             position.y = 0
-            event.target.closest('.jitsiadminiframe').style.height = window.innerHeight + 'px'
-            event.target.closest('.jitsiadminiframe').style.width = window.innerWidth / 2 + 'px'
+            event.target.closest('.deboadminiframe').style.height = window.innerHeight + 'px'
+            event.target.closest('.deboadminiframe').style.width = window.innerWidth / 2 + 'px'
 
         } else if (event.clientX >= window.innerWidth - 20 && event.clientY <= 20) {//on the left side up
 
             position.x = window.innerWidth / 2;
             position.y = 0
-            event.target.closest('.jitsiadminiframe').style.height = window.innerHeight / 2 + 'px'
-            event.target.closest('.jitsiadminiframe').style.width = window.innerWidth / 2 + 'px'
+            event.target.closest('.deboadminiframe').style.height = window.innerHeight / 2 + 'px'
+            event.target.closest('.deboadminiframe').style.width = window.innerWidth / 2 + 'px'
 
         } else if (event.clientX >= window.innerWidth - 20 && event.clientY >= window.innerHeight - 20) {//on the left side down
 
             position.x = window.innerWidth / 2;
             position.y = window.innerHeight / 2;
-            event.target.closest('.jitsiadminiframe').style.height = window.innerHeight / 2 + 'px'
-            event.target.closest('.jitsiadminiframe').style.width = window.innerWidth / 2 + 'px'
+            event.target.closest('.deboadminiframe').style.height = window.innerHeight / 2 + 'px'
+            event.target.closest('.deboadminiframe').style.width = window.innerWidth / 2 + 'px'
 
         } else if (event.clientX <= 20 && event.clientY <= 20) {//on the right side up
 
             position.x = 0;
             position.y = 0;
-            event.target.closest('.jitsiadminiframe').style.height = window.innerHeight / 2 + 'px'
-            event.target.closest('.jitsiadminiframe').style.width = window.innerWidth / 2 + 'px'
+            event.target.closest('.deboadminiframe').style.height = window.innerHeight / 2 + 'px'
+            event.target.closest('.deboadminiframe').style.width = window.innerWidth / 2 + 'px'
         } else if (event.clientX <= 20 && event.clientY >= window.innerHeight - 20) {//on the right side down
 
             position.x = 0;
             position.y = window.innerHeight / 2;
-            event.target.closest('.jitsiadminiframe').style.height = window.innerHeight / 2 + 'px'
-            event.target.closest('.jitsiadminiframe').style.width = window.innerWidth / 2 + 'px'
+            event.target.closest('.deboadminiframe').style.height = window.innerHeight / 2 + 'px'
+            event.target.closest('.deboadminiframe').style.width = window.innerWidth / 2 + 'px'
 
         } else if (event.clientX <= 20 && event.clientY >= 20 && event.clientY <= window.innerHeight - 20) {//on the right side
 
             position.x = 0;
             position.y = 0
-            event.target.closest('.jitsiadminiframe').style.height = window.innerHeight + 'px'
-            event.target.closest('.jitsiadminiframe').style.width = window.innerWidth / 2 + 'px'
+            event.target.closest('.deboadminiframe').style.height = window.innerHeight + 'px'
+            event.target.closest('.deboadminiframe').style.width = window.innerWidth / 2 + 'px'
 
 
         } else if (event.clientX >= 20 && event.clientY >= window.innerHeight - 20 && event.clientX <= window.innerWidth - 20) {//bottom
 
             position.x = 0;
             position.y = window.innerHeight / 2;
-            event.target.closest('.jitsiadminiframe').style.height = window.innerHeight / 2 + 'px'
-            event.target.closest('.jitsiadminiframe').style.width = window.innerWidth + 'px'
+            event.target.closest('.deboadminiframe').style.height = window.innerHeight / 2 + 'px'
+            event.target.closest('.deboadminiframe').style.width = window.innerWidth + 'px'
 
 
         } else if (event.clientX >= 20 && event.clientY <= 20 && event.clientX <= window.innerWidth - 20) {//top
-            event.target.closest('.jitsiadminiframe').style.height = "100vh";
-            event.target.closest('.jitsiadminiframe').style.width = "100%";
+            event.target.closest('.deboadminiframe').style.height = "100vh";
+            event.target.closest('.deboadminiframe').style.width = "100%";
 
             position.x = 0;
             position.y = 0;
@@ -506,8 +506,8 @@ function addInteractions(ele) {
 
             position.x = 0;
             position.y = 0
-            event.target.closest('.jitsiadminiframe').style.height = window.innerHeight + 'px'
-            event.target.closest('.jitsiadminiframe').style.width = window.innerWidth / 2 + 'px'
+            event.target.closest('.deboadminiframe').style.height = window.innerHeight + 'px'
+            event.target.closest('.deboadminiframe').style.width = window.innerWidth / 2 + 'px'
 
 
         } else {
@@ -516,21 +516,21 @@ function addInteractions(ele) {
         }
 
         if (position.x !== null) {
-            event.target.closest('.jitsiadminiframe').style.transform =
+            event.target.closest('.deboadminiframe').style.transform =
                 `translate(${position.x}px, ${position.y}px)`
         }
 
 
     }).on("dragEnd", event => {
 
-        removeBlury(event.target.closest('.jitsiadminiframe'))
-        var ifr = event.target.closest('.jitsiadminiframe').querySelector('.multiframeIframe');
+        removeBlury(event.target.closest('.deboadminiframe'))
+        var ifr = event.target.closest('.deboadminiframe').querySelector('.multiframeIframe');
         ifr.style.removeProperty('display');
-        if (event.target.closest('.jitsiadminiframe').classList.contains('minified')) {
+        if (event.target.closest('.deboadminiframe').classList.contains('minified')) {
             return null;
         }
-        event.target.closest('.jitsiadminiframe').dataset.x = position.x;
-        event.target.closest('.jitsiadminiframe').dataset.y = position.y;
+        event.target.closest('.deboadminiframe').dataset.x = position.x;
+        event.target.closest('.deboadminiframe').dataset.y = position.y;
         dragactive = false;
         if (!event.isDrag) {
             if (!event.isDrag && event.inputEvent.target.click instanceof Function) {
@@ -539,10 +539,10 @@ function addInteractions(ele) {
         }
         if (tryfullscreen === true) {//top
             position.y = 5;
-            event.target.closest('.jitsiadminiframe').style.transform =
+            event.target.closest('.deboadminiframe').style.transform =
                 `translate(${position.x}px, ${position.y}px)`
-            event.target.closest('.jitsiadminiframe').dataset.x = position.x;
-            event.target.closest('.jitsiadminiframe').dataset.y = position.y;
+            event.target.closest('.deboadminiframe').dataset.x = position.x;
+            event.target.closest('.deboadminiframe').dataset.y = position.y;
             maximizeWindow(event.target);
 
         }
@@ -556,13 +556,13 @@ function addInteractions(ele) {
     moveable.on("resizeStart", ({target, clientX, clientY}) => {
         dragactive = true;
 
-        makeBlury(target.closest('.jitsiadminiframe'));
+        makeBlury(target.closest('.deboadminiframe'));
     }).on("resize", event => {
 
             if (event.target.classList.contains('minified') || event.clientX < 0 || event.clientX > window.innerWidth || event.clientY > window.innerHeight || event.clientY < 0) {
                 return null;
             }
-            moveInForeground(event.target.closest('.jitsiadminiframe'));
+            moveInForeground(event.target.closest('.deboadminiframe'));
 
             const beforeTranslate = event.drag.beforeTranslate;
 
@@ -579,13 +579,13 @@ function addInteractions(ele) {
     ).on("resizeEnd", ({target, isDrag, clientX, clientY}) => {
 
         dragactive = false;
-        removeBlury(target.closest('.jitsiadminiframe'));
+        removeBlury(target.closest('.deboadminiframe'));
     });
 
 }
 
 function minimizeFrame(e) {
-    moveToMinibar(e.currentTarget.closest('.jitsiadminiframe'));
+    moveToMinibar(e.currentTarget.closest('.deboadminiframe'));
 }
 
 function moveToMinibar(container) {
@@ -622,7 +622,7 @@ function removeFromMinibar(e) {
     }
     e.currentTarget.removeEventListener('click', removeFromMinibar);
 
-    var container = e.currentTarget.closest('.jitsiadminiframe');
+    var container = e.currentTarget.closest('.deboadminiframe');
     restoreMinimized(container);
     e.currentTarget.remove();
     removeInteraction();

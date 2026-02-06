@@ -15,7 +15,7 @@ class JoinControllerTest extends WebTestCase
         $client = static::createClient();
         $userRepository = static::getContainer()->get(UserRepository::class);
         // retrieve the test user
-        $testUser = $userRepository->findOneByUsername('test@local.de');
+        $testUser = $userRepository->findOneByUsername('debo@local.com');
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
         $room = $roomRepo->findOneBy(['name' => 'TestMeeting: 1']);
         $client->loginUser($testUser);
@@ -29,15 +29,15 @@ class JoinControllerTest extends WebTestCase
         $client = static::createClient();
         $userRepository = static::getContainer()->get(UserRepository::class);
         // retrieve the test user
-        $testUser = $userRepository->findOneByUsername('test@local.de');
+        $testUser = $userRepository->findOneByUsername('debo@local.com');
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
         $room = $roomRepo->findOneBy(['name' => 'TestMeeting: 1']);
         $client->loginUser($testUser);
         $crawler = $client->request('GET', '/room/join/a/' . $room->getId());
         $this->assertEquals(302, $client->getResponse()->getStatusCode());
         $jwtFactory = self::getContainer()->get(RoomService::class);
-        $jwt = $jwtFactory->generateJwt($room, $testUser, 'User, Test, test@local.de');
+        $jwt = $jwtFactory->generateJwt($room, $testUser, 'User, Test, debo@local.com');
         $slugyfy = UtilsHelper::slugify($room->getName());
-        self::assertTrue($client->getResponse()->isRedirect('jitsi-meet://' . $room->getServer()->getUrl() . '/' . $room->getUid() . '?jwt=' . $jwt . '#config.subject=%22' . $slugyfy . '%22'));
+        self::assertTrue($client->getResponse()->isRedirect('meet-debo://' . $room->getServer()->getUrl() . '/' . $room->getUid() . '?jwt=' . $jwt . '#config.subject=%22' . $slugyfy . '%22'));
     }
 }

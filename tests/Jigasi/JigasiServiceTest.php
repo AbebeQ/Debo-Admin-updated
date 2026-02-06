@@ -24,7 +24,7 @@ class JigasiServiceTest extends KernelTestCase
         $room = $roomRepo->findOneBy(['name' => 'TestMeeting: 0']);
         $room->getServer()->setJigasiNumberUrl(
             '{
-    "message": "Einwahlnummern",
+    "message": "Dial-in numbers",
     "numbers": {
         "DE": [
             "0123456789"
@@ -49,7 +49,7 @@ class JigasiServiceTest extends KernelTestCase
         $room->getServer()->setJigasiNumberUrl('https://invalid.url');
         self::assertNull($jigasiService->getNumber($room));
 
-        $server = $serverRepo->findOneBy(['url' => 'meet.jit.si']);
+        $server = $serverRepo->findOneBy(['url' => 'debo.com']);
         $room->setServer($server);
         $res = $jigasiService->getNumber($room);
         self::assertNull($res);
@@ -66,7 +66,7 @@ class JigasiServiceTest extends KernelTestCase
 
 
         $callback = function ($method, $url, $options) {
-            if ($url === 'https://jigasi.org/conferenceMapper?conference=123456780@conference.jigasi.org&url=https://meet.jit.si2/123456780') {
+            if ($url === 'https://jigasi.org/conferenceMapper?conference=123456780@conference.jigasi.org&url=https://debo.com2/123456780') {
                 return new MockResponse(
                     '
                 {
@@ -88,7 +88,7 @@ class JigasiServiceTest extends KernelTestCase
         $room = $roomRepo->findOneBy(['name' => 'TestMeeting: 0']);
         $room->getServer()->setJigasiNumberUrl(
             '{
-    "message": "Einwahlnummern",
+    "message": "Dial-in numbers",
     "numbers": {
         "DE": [
             "0123456789"
@@ -109,7 +109,7 @@ class JigasiServiceTest extends KernelTestCase
         $room->getServer()->setJigasiApiUrl('https://invalid.url');
         self::assertNull($jigasiService->getRoomPin($room));
 
-        $server = $serverRepo->findOneBy(['url' => 'meet.jit.si']);
+        $server = $serverRepo->findOneBy(['url' => 'debo.com']);
         $room->setServer($server);
 
         $res = $jigasiService->getRoomPin($room);

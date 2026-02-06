@@ -19,8 +19,8 @@ class WebsocketJwtService
     public function createJwt($rooms, ?User $user)
     {
         $payload = [
-            'iss' => 'jitsi-admin',
-            'aud' => 'jitsi-admin',
+            'iss' => 'debo-admin',
+            'aud' => 'debo-admin',
             'sub' => $user ? $user->getUid() : null,
             'status' => $user ? $this->onlineStatusService->getUserStatus($user) : 0,
             'iat' => (new \DateTime())->getTimestamp(),

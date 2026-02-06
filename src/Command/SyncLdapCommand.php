@@ -62,12 +62,12 @@ class SyncLdapCommand extends Command
                     $resTmp = $this->ldapService->fetchLdap($data, $dryrun);
                 } catch (LdapException $e) {
                     $error = true;
-                    $io->error('Fehler in LDAP: ' . $data->getUrl());
-                    $io->error('Fehler: ' . $e->getMessage());
+                    $io->error('Error in LDAP: ' . $data->getUrl());
+                    $io->error('Error: ' . $e->getMessage());
                 } catch (NotBoundException $e) {
                     $error = true;
-                    $io->error('Fehler in LDAP-Bound: ' . $data->getUrl());
-                    $io->error('Fehler: ' . $e->getMessage());
+                    $io->error('Error in LDAP-Bound: ' . $data->getUrl());
+                    $io->error('Error: ' . $e->getMessage());
                 }
 
                 if ($resTmp !== null) {

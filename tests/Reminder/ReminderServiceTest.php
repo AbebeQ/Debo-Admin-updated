@@ -13,9 +13,9 @@ class ReminderServiceTest extends WebTestCase
         $client = static::createClient();
         $reminderTest = self::getContainer()->get(ReminderService::class);
         $res = $reminderTest->sendReminder(null);
-        $this->assertEquals(10, $res['Konferenzen']);
+        $this->assertEquals(10, $res['Conferences']);
         $this->assertEquals(30, $res['Emails']);
-        $this->assertEquals('Cron ok', $res['hinweis']);
+        $this->assertEquals('Cron ok', $res['notice']);
         $this->assertEquals(false, $res['error']);
     }
     public function testHasNotificationwithFilter(): void
@@ -23,9 +23,9 @@ class ReminderServiceTest extends WebTestCase
         $client = static::createClient();
         $reminderTest = self::getContainer()->get(ReminderService::class);
         $res = $reminderTest->sendReminder([null]);
-        $this->assertEquals(5, $res['Konferenzen']);
+        $this->assertEquals(5, $res['Conferences']);
         $this->assertEquals(15, $res['Emails']);
-        $this->assertEquals('Cron ok', $res['hinweis']);
+        $this->assertEquals('Cron ok', $res['notice']);
         $this->assertEquals(false, $res['error']);
     }
     public function testHasNotificationwithFilterLocalhost(): void
@@ -33,9 +33,9 @@ class ReminderServiceTest extends WebTestCase
         $client = static::createClient();
         $reminderTest = self::getContainer()->get(ReminderService::class);
         $res = $reminderTest->sendReminder(['http://localhost:8000']);
-        $this->assertEquals(5, $res['Konferenzen']);
+        $this->assertEquals(5, $res['Conferences']);
         $this->assertEquals(15, $res['Emails']);
-        $this->assertEquals('Cron ok', $res['hinweis']);
+        $this->assertEquals('Cron ok', $res['notice']);
         $this->assertEquals(false, $res['error']);
     }
 

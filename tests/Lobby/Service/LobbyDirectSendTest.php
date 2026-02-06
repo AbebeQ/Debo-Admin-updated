@@ -151,9 +151,9 @@ class LobbyDirectSendTest extends KernelTestCase
             new StaticTokenProvider('test'),
             function (Update $update): string {
                 $tmp = json_decode($update->getData(), true);
-                self::assertEquals($tmp['title'], 'Neuer Anruf');
-                self::assertEquals($tmp['message'], 'Sie haben einen nuene Anruf');
-                self::assertEquals($tmp['pushMessage'], 'Das kommt in die Push');
+                self::assertEquals($tmp['title'], 'New call');
+                self::assertEquals($tmp['message'], 'You have a new call');
+                self::assertEquals($tmp['pushMessage'], 'This comes in the push');
                 self::assertEquals($tmp['time'], 30000);
                 self::assertEquals($tmp['messageId'], '0x01');
                 self::assertEquals(['test/test/newCall'], $update->getTopics());
@@ -161,7 +161,7 @@ class LobbyDirectSendTest extends KernelTestCase
             }
         );
         $directSend->setMercurePublisher($hub);
-        $directSend->sendCallAdhockmeeding('Neuer Anruf', 'test/test/newCall', 'Sie haben einen nuene Anruf', 'Das kommt in die Push', 30000, '0x01');
+        $directSend->sendCallAdhockmeeding('New call', 'test/test/newCall', 'You have a new call', 'This comes in the push', 30000, '0x01');
     }
     public function testsendRefreshDashboard(): void
     {
@@ -197,7 +197,7 @@ class LobbyDirectSendTest extends KernelTestCase
             new StaticTokenProvider('test'),
             function (Update $update): string {
                 self::assertEquals(
-                    '{"type":"modal","content":"<div class=\"modal-dialog modal-dialog-centered\">\n    <div class=\"modal-content\">\n        <div class=\"modal-header  light-blue darken-3 white-text\">\n            <h5 class=\"modal-title\">Der Moderator hat Sie zur Konferenz hinzugef\u00fcgt<\/h5>\n             <button type=\"button\" class=\"btn-close\" data-mdb-dismiss=\"modal\" aria-label=\"Close\"><\/button>\n        <\/div>\n        <div class=\"modal-body\">\n           <p>Sie haben die Wahl ob Sie mit dem Browser oder der Jitsi-Meet Electro App dem Meeting beitreten wollen. Sind Sie sich unsicher, w\u00e4hlen Sie &quot;Im Browser&quot;.<\/p>\n        <\/div>\n        <div class=\"btn-group\">\n            <a href=\"https:\/\/test.de\/browser\" class=\"btn btn-outline-primary\">Starten<\/a>\n            <a href=\"https:\/\/test.de\/app\" class=\"btn btn-outline-primary\">In der App<\/a>\n        <\/div>\n\n    <\/div>\n<\/div>"}',
+                    '{"type":"modal","content":"<div class=\"modal-dialog modal-dialog-centered\">\n    <div class=\"modal-content\">\n        <div class=\"modal-header  light-blue darken-3 white-text\">\n            <h5 class=\"modal-title\">The moderator added you to the conference\u00fcgt<\/h5>\n             <button type=\"button\" class=\"btn-close\" data-mdb-dismiss=\"modal\" aria-label=\"Close\"><\/button>\n        <\/div>\n        <div class=\"modal-body\">\n           <p>You can choose whether you want to join the meeting with browser using the browser or the meet-debo Electro app. Are you unsure, w\u00e4hto you &quot;In Browser&quot;.<\/p>\n        <\/div>\n        <div class=\"btn-group\">\n            <a href=\"https:\/\/test.de\/browser\" class=\"btn btn-outline-primary\">Start<\/a>\n            <a href=\"https:\/\/test.de\/app\" class=\"btn btn-outline-primary\">In app<\/a>\n        <\/div>\n\n    <\/div>\n<\/div>"}',
                     $update->getData()
                 );
                 self::assertEquals(['test/test/numberofUser'], $update->getTopics());

@@ -8,7 +8,7 @@ use App\Entity\SchedulingTime;
 use App\Entity\SchedulingTimeUser;
 use App\Entity\User;
 use App\Form\Type\SchedulerType;
-use App\Helper\JitsiAdminController;
+use App\Helper\deboAdminController;
 use App\Repository\RoomsRepository;
 use App\Repository\SchedulingTimeRepository;
 use App\Repository\SchedulingTimeUserRepository;
@@ -18,6 +18,7 @@ use App\Service\NewRoomService;
 use App\Service\PexelService;
 use App\Service\RoomGeneratorService;
 use App\Service\SchedulingService;
+use App\Service\PushService;
 use App\Service\ServerUserManagment;
 use App\Service\UserService;
 use App\Util\CsvHandler;
@@ -39,7 +40,7 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-class ScheduleController extends JitsiAdminController
+class ScheduleController extends deboAdminController
 {
     public function __construct(
         ManagerRegistry           $managerRegistry,
@@ -69,6 +70,7 @@ class ScheduleController extends JitsiAdminController
         ServerRepository     $serverRepository,
         NewRoomService       $newRoomService,
         FormFactoryInterface $formFactory,
+        PushService          $pushService,
     ): Response
     {
         $room = $newRoomService->newRoomService(request: $request, myUser: $this->getUser());
@@ -79,8 +81,8 @@ class ScheduleController extends JitsiAdminController
 
         $id = $request->get('id') ?? null;
         $edit = ($id !== null);
-        $snack = $translator->trans('Terminplanung erfolgreich erstellt');
-        $title = $edit ? $translator->trans('Terminplanung bearbeiten') : $translator->trans('Neue Terminplanung erstellen');
+        $snack = $translator->trans('Appointment poll successfully created');
+        $title = $edit ? $translator->trans('Edit appointment poll') : $translator->trans('Create new appointment poll');
 
         $roomOld = clone $room;
 
@@ -116,7 +118,7 @@ class ScheduleController extends JitsiAdminController
                 $error = [];
 
                 if (!$room->getName()) {
-                    $error[] = $translator->trans('Fehler, der Name darf nicht leer sein');
+                    $error[] = $translator->trans('Error, please enter start name');
                 }
 
                 if (count($error) > 0) {
@@ -140,10 +142,12 @@ class ScheduleController extends JitsiAdminController
                             $userService->editRoom($user, $room);
                         }
                     }
-                    $snack = $translator->trans('Terminplanung erfolgreich bearbeitet');
+                    $pushService->createPollEditedNotification($this->getUser(), $room->getName(), $room->getId());
+                    $snack = $translator->trans('Appointment poll successfully processed');
                 } else {
                     $roomGeneratorService->addUserToRoom($room->getModerator(), $room, true);
                     $userService->addUser($room->getModerator(), $room);
+                    $pushService->createPollConferenceNotification($this->getUser(), $room->getName(), $room->getId());
                 }
 
                 $modalUrl = base64_encode(
@@ -169,7 +173,7 @@ class ScheduleController extends JitsiAdminController
                 );
             }
         } catch (Exception) {
-            $snack = $translator->trans('Fehler, Bitte kontrollieren Sie ihre Daten.');
+            $snack = $translator->trans('Error. Please check your data.');
             $this->addFlash('danger', $snack);
             $res = $this->generateUrl('dashboard');
 
@@ -290,17 +294,20 @@ class ScheduleController extends JitsiAdminController
         SchedulingTime      $schedulingTime,
         Request             $request,
         SchedulingService   $schedulingService,
-        TranslatorInterface $translator
+        TranslatorInterface $translator,
+        PushService         $pushService
     ): Response
     {
         if (!UtilsHelper::isAllowedToOrganizeRoom($this->getUser(), $schedulingTime->getScheduling()->getRoom())) {
             throw new NotFoundHttpException('Room not found');
         }
-        $text = $translator->trans('Sie haben den Terminplan erfolgreich umgewandelt');
+        $text = $translator->trans('You have transformed the appointment poll to a meeting');
         $color = 'success';
         if (!$schedulingService->chooseTimeSlot($schedulingTime)) {
-            $text = $translator->trans('Fehler, Bitte Laden Sie die Seite neu');
+            $text = $translator->trans('Error, please reload the page');
             $color = 'danger';
+        } else {
+            $pushService->createPollMeetingNotification($this->getUser(), $schedulingTime->getScheduling()->getRoom()->getName(), $schedulingTime->getScheduling()->getRoom()->getId());
         }
         $this->addFlash($color, $text);
         return $this->redirectToRoute('dashboard');
@@ -320,7 +327,7 @@ class ScheduleController extends JitsiAdminController
         if (!in_array($user, $scheduling->getRoom()->getUser()->toArray())
             || !$scheduling->getRoom()->getScheduleMeeting()
         ) {
-            $this->addFlash('danger', $translator->trans('Fehler, Bitte kontrollieren Sie ihre Daten.'));
+            $this->addFlash('danger', $translator->trans('Error. Please check your data.'));
 
             return $this->redirectToRoute('join_index_no_slug');
         }
@@ -361,7 +368,7 @@ class ScheduleController extends JitsiAdminController
             return new JsonResponse(
                 [
                     'error' => true,
-                    'text' => $translator->trans('Fehler'),
+                    'text' => $translator->trans('Error'),
                     'color' => 'danger'
                 ],
             );
@@ -423,9 +430,9 @@ class ScheduleController extends JitsiAdminController
     private function getVoteString(int $vote): ?string
     {
         return match ($vote) {
-            0 => $this->translator->trans(id: 'Ja', domain: 'messages'),
-            1 => $this->translator->trans(id: 'Nein', domain: 'messages'),
-            2 => $this->translator->trans(id: 'Vielleicht', domain: 'messages'),
+            0 => $this->translator->trans(id: 'Yes', domain: 'messages'),
+            1 => $this->translator->trans(id: 'No', domain: 'messages'),
+            2 => $this->translator->trans(id: 'Not sure', domain: 'messages'),
             default => null,
         };
     }

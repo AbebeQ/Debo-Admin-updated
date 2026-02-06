@@ -4,7 +4,7 @@ namespace App\Controller;
 
 use App\Entity\Server;
 use App\Entity\Star;
-use App\Helper\JitsiAdminController;
+use App\Helper\deboAdminController;
 use App\Service\Star\StarService;
 use Doctrine\Persistence\ManagerRegistry;
 use Psr\Log\LoggerInterface;
@@ -16,7 +16,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-class StarController extends JitsiAdminController
+class StarController extends deboAdminController
 {
     public function __construct(ManagerRegistry $managerRegistry, TranslatorInterface $translator, LoggerInterface $logger, ParameterBagInterface $parameterBag, private StarService $starService)
     {

@@ -15,12 +15,12 @@ class UserProvider implements UserProviderInterface
     /**
      * UserProvider constructor.
      * @param EntityManagerInterface $entityManager
-     * @internal param Client $httpClient
-     * @internal param UserOptionService $userOptionService
-     * @internal param ProjectService $projectService
-     * @internal param SessionService $sessionService
-     * @internal param Session $session
-     * @internal param UserOptionService $userOptionsService
+     * @Internal param Client $httpClient
+     * @Internal param UserOptionService $userOptionService
+     * @Internal param ProjectService $projectService
+     * @Internal param SessionService $sessionService
+     * @Internal param Session $session
+     * @Internal param UserOptionService $userOptionsService
      */
     public function __construct(EntityManagerInterface $entityManager)
     {
@@ -53,7 +53,7 @@ class UserProvider implements UserProviderInterface
      *
      * It is up to the implementation to decide if the user data should be
      * totally reloaded (e.g. from the database), or if the UserInterface
-     * object can just be merged into some internal array of users/identity
+     * object can just be merged into some Internal array of users/identity
      * map.
      *
      * @param UserInterface $user

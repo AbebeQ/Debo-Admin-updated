@@ -1,14 +1,14 @@
 
-![](docs/images/jitsi-admin-docker.png)
+![](docs/images/debo-admin-docker.png)
 
-# Jitsi Manager
+# debo Manager
 
 [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-v2.0%20adopted-ff69b4.svg)](code_of_conduct.md)
-[![Crowdin](https://badges.crowdin.net/jitsi-admin/localized.svg)](https://crowdin.com/project/jitsi-admin)
+[![Crowdin](https://badges.crowdin.net/debo-admin/localized.svg)](https://crowdin.com/project/debo-admin)
 
-Jitsi-Admin is now available as docker installation
+debo-Admin is now available as docker installation
 ## Why?
-the jitsi-admin is getting bigger and bigger.
+the debo-admin is getting bigger and bigger.
 first we started just with an apache server. Then the keycloak came to make authentification easier. BUt the installation getting harder and harder.
 
 Now we added mercure rocks hub to enable real time communication.
@@ -21,14 +21,14 @@ We suggest to clone it into a persistant directory.
 
 ```
 cd /var/www
-git clone https://github.com/H2-invent/jitsi-admin.git
-cd jitsi-admin
+git clone https://github.com/teamdebo/debo-admin.git
+cd debo-admin
 ```
-From here you can decide if you want to use the jitsi-admin only for local testing or if you want to run it with a real Domain.
+From here you can decide if you want to use the debo-admin only for local testing or if you want to run it with a real Domain.
 
 **Important: The installation is not production ready. So you have to apply your own security rules**.
 
-#### Install local Jitsi-admin
+#### Install local debo-admin
 ##### Prerequisites
 * unused port 80
 * Docker and docker compose installed
@@ -45,7 +45,7 @@ Now you are going to be asked for a lot informations.
 * Then enter the local url you want to use to enter the application.
 * Enter you SMTP credentials
 
-Hin enter and wait. After some minutes just go to the browser and enter **http://<yourDomain>** and your jitsi-admin is up.
+Hin enter and wait. After some minutes just go to the browser and enter **http://<yourDomain>** and your debo-admin is up.
 
 ### Install with Letsencrypt
 ##### Prerequisites
@@ -65,7 +65,7 @@ Now you are going to be asked for a lot informations.
 * Enter you SMTP credentials
 
 Hin enter and wait.
-After some minutes just go to the browser and enter **https://<yourDomain>** and your jitsi-admin is up.
+After some minutes just go to the browser and enter **https://<yourDomain>** and your debo-admin is up.
 
 ### I want to visit and harden my keycloak
 

@@ -20,7 +20,7 @@ use Symfony\Component\Console\Question\ConfirmationQuestion;
 use Symfony\Component\Console\Question\Question;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 
-#[AsCommand(name: 'app:install', description: 'Jitsi admin installer')]
+#[AsCommand(name: 'app:install', description: 'debo admin installer')]
 class InstallerCommand extends Command
 {
     # region properties
@@ -75,8 +75,8 @@ class InstallerCommand extends Command
         );
 
         if (
-            $currentConfig->baseUrl() === 'https://dummy.com'
-            || $currentConfig->secret() === 'DUMMY'
+            $currentConfig->baseUrl() === 'https://debotest.com'
+            || $currentConfig->secret() === 'debotest'
         ) {
             return $this->createBasicConfig();
         }
@@ -95,10 +95,10 @@ class InstallerCommand extends Command
         );
 
         if (
-            $currentConfig->url() === 'http://dummy'
-            || $currentConfig->realm() === 'dummy'
-            || $currentConfig->clientId() === 'dummy'
-            || $currentConfig->clientSecret() === 'dummy'
+            $currentConfig->url() === 'http://debotest'
+            || $currentConfig->realm() === 'debotest'
+            || $currentConfig->clientId() === 'debotest'
+            || $currentConfig->clientSecret() === 'debotest'
         ) {
             return $this->createKeycloakConfig();
         }
@@ -111,8 +111,8 @@ class InstallerCommand extends Command
         $currentConfig = SmtpConfig::createFromDsnAndEmail($_ENV['MAILER_DSN'], $_ENV['DEFAULT_EMAIL']);
 
         if (
-            $currentConfig->dsn() === 'smtp://dummy_user:dummy_password@dummy_host:465'
-            || $currentConfig->sender() === 'dummy@dummy.dummy'
+            $currentConfig->dsn() === 'smtp://debotest_user:debotest_password@debotest_host:465'
+            || $currentConfig->sender() === 'debotest@debotest.debotest'
         ) {
             return $this->createSmtpConfig();
         }
@@ -123,7 +123,7 @@ class InstallerCommand extends Command
     private function getDBConfig(): DbConfig
     {
         $currentDbConfig = DbConfig::createFromDsn($_ENV['DATABASE_URL']);;
-        if ($currentDbConfig->dsn() === 'mysql://dummy_user:dummy_password@dummy_host:3306/dummy_dbName?serverVersion=5.7') {
+        if ($currentDbConfig->dsn() === 'mysql://debotest_user:debotest_password@debotest_host:3306/debotest_dbName?serverVersion=5.7') {
             return $this->createDbConfig();
         }
 
@@ -212,7 +212,7 @@ class InstallerCommand extends Command
     {
         return $this->askForKeycloakConfig(
             defaultVersion: 21,
-            defaultRealm: 'jitsi-admin',
+            defaultRealm: 'debo-admin',
             defaultUrl: null,
             defaultClientId: 'clientId',
             defaultClientSecret: 'clientSecret',
@@ -232,14 +232,14 @@ class InstallerCommand extends Command
 
     private function createDbConfig(): DbConfig
     {
-        $dbExistsQuestion = $this->getConfirmationQuestion('Do you want to use an external database? If you don\'t have a database and want the internal database please select N ', false);
+        $dbExistsQuestion = $this->getConfirmationQuestion('Do you want to use an external database? If you don\'t have a database and want the Internal database please select N ', false);
 
         if ($this->ask($dbExistsQuestion)) {
             return $this->askForDbConfig(
                 defaultServerVersion: '5.7',
                 defaultHost: 'localhost',
                 defaultPort: 3306,
-                defaultDatabase: 'jitsi-admin',
+                defaultDatabase: 'debo-admin',
                 defaultUsername: 'root',
                 defaultPassword: 'root',
             );
@@ -374,7 +374,7 @@ class InstallerCommand extends Command
         ?string $defaultSecret,
     ): BasicConfig
     {
-        $baseUrlQuestion = $this->getQuestion('Enter the base url of the Jitsi-Admin', $defaultBaseUrl);
+        $baseUrlQuestion = $this->getQuestion('Enter the base url of the debo-Admin', $defaultBaseUrl);
 
         return BasicConfig::createFromParameters(
             baseUrl: $this->askForUrl($baseUrlQuestion),
@@ -446,7 +446,7 @@ class InstallerCommand extends Command
 
         $this->output->writeln('<error>Invalid URL</error>' . PHP_EOL);
         $this->output->writeln('<comment>A valid format would be:</comment>' . PHP_EOL);
-        $this->output->writeln('<href=https://jitsi-admin.de>https://jitsi-admin.de</>' . PHP_EOL);
+        $this->output->writeln('<href=https://debo-admin.com>https://debo-admin.com</>' . PHP_EOL);
 
         return $this->askForUrl($question, ++$attempt);
     }
@@ -489,7 +489,7 @@ class InstallerCommand extends Command
             'AWAY_TIME=5' . PHP_EOL,
         ];
 
-        file_put_contents(filename: $this->projectDir . 'installer' . DIRECTORY_SEPARATOR . 'jitsi-admin.conf', data: $lines);
+        file_put_contents(filename: $this->projectDir . 'installer' . DIRECTORY_SEPARATOR . 'debo-admin.conf', data: $lines);
     }
     # endregion file_editing
 }

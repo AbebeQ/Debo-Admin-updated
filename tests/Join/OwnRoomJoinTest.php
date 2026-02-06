@@ -20,7 +20,7 @@ class OwnRoomJoinTest extends WebTestCase
         $crawler = $client->request('GET', '/myRoom/start/' . $room->getUid());
         $urlGen = $this->getContainer()->get(UrlGeneratorInterface::class);
 
-        $url = $urlGen->generate('join_index_no_slug', ['snack' => 'Der Beitritt ist nur von ' . $room->getStart()->modify('-30min')->format('d.m.Y H:i T') . ' bis ' . $room->getEnddate()->format('d.m.Y H:i T') . ' möglich']);
+        $url = $urlGen->generate('join_index_no_slug', ['snack' => 'Entry possible from {from} to {to} ' . $room->getStart()->modify('-30min')->format('d.m.Y H:i T') . ' bis ' . $room->getEnddate()->format('d.m.Y H:i T') . ' possible']);
         self::assertTrue($client->getResponse()->isRedirect());
     }
 
@@ -75,13 +75,13 @@ class OwnRoomJoinTest extends WebTestCase
         $crawler = $client->request('GET', '/myRoom/start/' . $room->getUid());
         $this->assertResponseIsSuccessful();
         $this->assertSelectorTextContains('.joinPageHeader', $room->getName());
-        $buttonCrawlerNode = $crawler->selectButton('Beitreten');
+        $buttonCrawlerNode = $crawler->selectButton('Join with browser');
         $form = $buttonCrawlerNode->form();
         $form['join_my_room[name]'] = 'Test User 123';
         $client->submit($form);
         $urlGenerator = self::getContainer()->get(UrlGeneratorInterface::class);
         $this->assertTrue($client->getResponse()->isRedirect($urlGenerator->generate('room_waiting', ['name' => 'Test User 123', 'uid' => $room->getUid(), 'type' => 'b'])));
-        $buttonCrawlerNode = $crawler->selectButton('Mit der Elektron-App beitreten');
+        $buttonCrawlerNode = $crawler->selectButton('Join with the desktop app');
         $form = $buttonCrawlerNode->form();
         $form['join_my_room[name]'] = 'Test User 123';
         $client->submit($form);
@@ -92,7 +92,7 @@ class OwnRoomJoinTest extends WebTestCase
     {
         $client = static::createClient();
         $userRepo = $this->getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $client->loginUser($user);
         $room = $this->getRoomByName('Room with Start and no Participants list');
         $room->setStart((new \DateTime())->modify('+15min'));
@@ -103,7 +103,7 @@ class OwnRoomJoinTest extends WebTestCase
         $crawler = $client->request('GET', '/myRoom/start/' . $room->getUid());
         $this->assertResponseIsSuccessful();
         $this->assertSelectorTextContains('.joinPageHeader', $room->getName());
-        $buttonCrawlerNode = $crawler->selectButton('Mit der Elektron-App beitreten');
+        $buttonCrawlerNode = $crawler->selectButton('Join with the desktop app');
         $form = $buttonCrawlerNode->form();
         $form['join_my_room[name]'] = 'Test User 123';
         $client->submit($form);
@@ -112,7 +112,7 @@ class OwnRoomJoinTest extends WebTestCase
         $this->assertTrue($client->getResponse()->isRedirect($urlGenService->joinUrl('a', $room, 'Test User 123', true)));
 
 
-        $buttonCrawlerNode = $crawler->selectButton('Beitreten');
+        $buttonCrawlerNode = $crawler->selectButton('Join with browser');
         $form = $buttonCrawlerNode->form();
         $form['join_my_room[name]'] = 'Test User 123';
         $client->submit($form);
@@ -128,7 +128,7 @@ class OwnRoomJoinTest extends WebTestCase
         $client = static::createClient();
         $manager = self::getContainer()->get(EntityManagerInterface::class);
         $userRepo = $this->getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $client->loginUser($user);
         $room = $this->getRoomByName('Room with Start and no Participants list');
 
@@ -144,7 +144,7 @@ class OwnRoomJoinTest extends WebTestCase
         $crawler = $client->request('GET', '/myRoom/start/' . $room->getUid());
         $this->assertResponseIsSuccessful();
         $this->assertSelectorTextContains('.joinPageHeader', $room->getName());
-        $buttonCrawlerNode = $crawler->selectButton('Mit der Elektron-App beitreten');
+        $buttonCrawlerNode = $crawler->selectButton('Join with the desktop app');
         $form = $buttonCrawlerNode->form();
         $form['join_my_room[name]'] = 'Test User 123';
         $client->submit($form);
@@ -153,7 +153,7 @@ class OwnRoomJoinTest extends WebTestCase
         $this->assertTrue($client->getResponse()->isRedirect($urlGenService->joinUrl('a', $room, 'Test User 123', true)));
 
 
-        $buttonCrawlerNode = $crawler->selectButton('Beitreten');
+        $buttonCrawlerNode = $crawler->selectButton('Join with browser');
         $form = $buttonCrawlerNode->form();
         $form['join_my_room[name]'] = 'Test User 123';
         $client->submit($form);
@@ -235,7 +235,7 @@ class OwnRoomJoinTest extends WebTestCase
         $this->assertResponseIsSuccessful();
         $this->assertSelectorTextContains('.joinPageHeader', $room->getName());
 
-        $buttonCrawlerNode = $crawler->selectButton('Mit der Elektron-App beitreten');
+        $buttonCrawlerNode = $crawler->selectButton('Join with the desktop app');
         $form = $buttonCrawlerNode->form();
         $form['join_my_room[name]'] = 'Test User 123';
         $client->submit($form);
@@ -246,10 +246,10 @@ class OwnRoomJoinTest extends WebTestCase
         self::assertIsInt(sizeof($lobbyUSer), 1);
 
         self::assertStringContainsString("var type = 'a';", $client->getResponse()->getContent());
-        self::assertStringContainsString(" <script src='https://meet.jit.si2/external_api.js'></script>", $client->getResponse()->getContent());
+        self::assertStringContainsString(" <script src='https://debo.com2/external_api.js'></script>", $client->getResponse()->getContent());
         self::assertStringNotContainsString("jwt", $client->getResponse()->getContent());
 
-        $buttonCrawlerNode = $crawler->selectButton('Beitreten');
+        $buttonCrawlerNode = $crawler->selectButton('Join with browser');
         $form = $buttonCrawlerNode->form();
         $form['join_my_room[name]'] = 'Test User 123';
         $client->submit($form);
@@ -258,7 +258,7 @@ class OwnRoomJoinTest extends WebTestCase
 
         self::assertResponseIsSuccessful();
         self::assertStringContainsString("var type = 'b';", $client->getResponse()->getContent());
-        self::assertStringContainsString(" <script src='https://meet.jit.si2/external_api.js'></script>", $client->getResponse()->getContent());
+        self::assertStringContainsString(" <script src='https://debo.com2/external_api.js'></script>", $client->getResponse()->getContent());
         self::assertStringNotContainsString("jwt", $client->getResponse()->getContent());
     }
 
@@ -266,7 +266,7 @@ class OwnRoomJoinTest extends WebTestCase
     {
         $client = static::createClient();
         $userRepo = $this->getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $client->loginUser($user);
         $room = $this->getRoomByName('Room with Start and no Participants list and Lobby Activated');
         $room->setStart((new \DateTime())->modify('+15min'));
@@ -278,7 +278,7 @@ class OwnRoomJoinTest extends WebTestCase
         $this->assertResponseIsSuccessful();
         $this->assertSelectorTextContains('.joinPageHeader', $room->getName());
 
-        $buttonCrawlerNode = $crawler->selectButton('Mit der Elektron-App beitreten');
+        $buttonCrawlerNode = $crawler->selectButton('Join with the desktop app');
         $form = $buttonCrawlerNode->form();
         $form['join_my_room[name]'] = 'Test User 123';
         $client->submit($form);
@@ -293,7 +293,7 @@ class OwnRoomJoinTest extends WebTestCase
         self::assertStringContainsString(" roomName: '" . $room->getUid() . "'", $client->getResponse()->getContent());
         self::assertStringContainsString('room/lobby/start/moderator/a/' . $room->getUidReal(), $client->getResponse()->getContent());
 
-        $buttonCrawlerNode = $crawler->selectButton('Beitreten');
+        $buttonCrawlerNode = $crawler->selectButton('Join with browser');
         $form = $buttonCrawlerNode->form();
         $form['join_my_room[name]'] = 'Test User 123';
         $client->submit($form);
@@ -312,7 +312,7 @@ class OwnRoomJoinTest extends WebTestCase
         $client = static::createClient();
         $manager = self::getContainer()->get(EntityManagerInterface::class);
         $userRepo = $this->getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $client->loginUser($user);
         $room = $this->getRoomByName('Room with Start and no Participants list and Lobby Activated');
 
@@ -329,7 +329,7 @@ class OwnRoomJoinTest extends WebTestCase
         $this->assertResponseIsSuccessful();
         $this->assertSelectorTextContains('.joinPageHeader', $room->getName());
 
-        $buttonCrawlerNode = $crawler->selectButton('Mit der Elektron-App beitreten');
+        $buttonCrawlerNode = $crawler->selectButton('Join with the desktop app');
         $form = $buttonCrawlerNode->form();
         $form['join_my_room[name]'] = 'Test User 123';
         $client->submit($form);
@@ -343,7 +343,7 @@ class OwnRoomJoinTest extends WebTestCase
         self::assertStringContainsString(" roomName: 'a38d63dc4ce308b7a5a296d4f3a42c29/" . $room->getUid() . "'", $client->getResponse()->getContent());
         self::assertStringContainsString('room/lobby/start/moderator/a/' . $room->getUidReal(), $client->getResponse()->getContent());
 
-        $buttonCrawlerNode = $crawler->selectButton('Beitreten');
+        $buttonCrawlerNode = $crawler->selectButton('Join with browser');
         $form = $buttonCrawlerNode->form();
         $form['join_my_room[name]'] = 'Test User 123';
         $client->submit($form);
@@ -362,7 +362,7 @@ class OwnRoomJoinTest extends WebTestCase
     {
         $client = static::createClient();
         $userRepo = $this->getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $client->loginUser($user);
         $room = $this->getRoomByName('This Room has no participants and fixed room');
         $em = self::getContainer()->get(EntityManagerInterface::class);
@@ -372,7 +372,7 @@ class OwnRoomJoinTest extends WebTestCase
         $this->assertResponseIsSuccessful();
         $this->assertSelectorTextContains('.joinPageHeader', $room->getName());
 
-        $buttonCrawlerNode = $crawler->selectButton('Mit der Elektron-App beitreten');
+        $buttonCrawlerNode = $crawler->selectButton('Join with the desktop app');
         $form = $buttonCrawlerNode->form();
         $form['join_my_room[name]'] = 'Test User 123';
         $client->submit($form);
@@ -380,7 +380,7 @@ class OwnRoomJoinTest extends WebTestCase
         $urlGenService = self::getContainer()->get(RoomService::class);
         $this->assertTrue($client->getResponse()->isRedirect($urlGenService->joinUrl('a', $room, 'Test User 123', true)));
 
-        $buttonCrawlerNode = $crawler->selectButton('Beitreten');
+        $buttonCrawlerNode = $crawler->selectButton('Join with browser');
         $form = $buttonCrawlerNode->form();
         $form['join_my_room[name]'] = 'Test User 123';
         $client->submit($form);
@@ -395,7 +395,7 @@ class OwnRoomJoinTest extends WebTestCase
         $client = static::createClient();
         $manager = self::getContainer()->get(EntityManagerInterface::class);
         $userRepo = $this->getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $client->loginUser($user);
         $room = $this->getRoomByName('This Room has no participants and fixed room');
 
@@ -410,7 +410,7 @@ class OwnRoomJoinTest extends WebTestCase
         $this->assertResponseIsSuccessful();
         $this->assertSelectorTextContains('.joinPageHeader', $room->getName());
 
-        $buttonCrawlerNode = $crawler->selectButton('Mit der Elektron-App beitreten');
+        $buttonCrawlerNode = $crawler->selectButton('Join with the desktop app');
         $form = $buttonCrawlerNode->form();
         $form['join_my_room[name]'] = 'Test User 123';
         $client->submit($form);
@@ -418,7 +418,7 @@ class OwnRoomJoinTest extends WebTestCase
         $urlGenService = self::getContainer()->get(RoomService::class);
         $this->assertTrue($client->getResponse()->isRedirect($urlGenService->joinUrl('a', $room, 'Test User 123', true)));
 
-        $buttonCrawlerNode = $crawler->selectButton('Beitreten');
+        $buttonCrawlerNode = $crawler->selectButton('Join with browser');
         $form = $buttonCrawlerNode->form();
         $form['join_my_room[name]'] = 'Test User 123';
         $client->submit($form);
@@ -439,7 +439,7 @@ class OwnRoomJoinTest extends WebTestCase
         $em = self::getContainer()->get(EntityManagerInterface::class);
         $crawler = $client->request('GET', '/myRoom/start/' . $room->getUid().'?name=dGVzdCB1c2VyIFJhdW0gWFk=');
         $this->assertResponseIsSuccessful();
-        $buttonCrawlerNode = $crawler->selectButton('Beitreten');
+        $buttonCrawlerNode = $crawler->selectButton('Join with browser');
         $form = $buttonCrawlerNode->form();
         $value = $form->getValues();
         $this->assertEquals('test user Raum XY', $value['join_my_room[name]']);
@@ -457,7 +457,7 @@ class OwnRoomJoinTest extends WebTestCase
         $this->assertResponseIsSuccessful();
         $this->assertSelectorTextContains('.joinPageHeader', $room->getName());
 
-        $buttonCrawlerNode = $crawler->selectButton('Mit der Elektron-App beitreten');
+        $buttonCrawlerNode = $crawler->selectButton('Join with the desktop app');
         $form = $buttonCrawlerNode->form();
         $form['join_my_room[name]'] = 'Test User 123';
         $client->submit($form);
@@ -465,7 +465,7 @@ class OwnRoomJoinTest extends WebTestCase
         $urlGenService = self::getContainer()->get(RoomService::class);
         $this->assertTrue($client->getResponse()->isRedirect($urlGenService->joinUrl('a', $room, 'Test User 123', false)));
 
-        $buttonCrawlerNode = $crawler->selectButton('Beitreten');
+        $buttonCrawlerNode = $crawler->selectButton('Join with browser');
         $form = $buttonCrawlerNode->form();
         $form['join_my_room[name]'] = 'Test User 123';
         $client->submit($form);
@@ -493,7 +493,7 @@ class OwnRoomJoinTest extends WebTestCase
         $this->assertResponseIsSuccessful();
         $this->assertSelectorTextContains('.joinPageHeader', $room->getName());
 
-        $buttonCrawlerNode = $crawler->selectButton('Mit der Elektron-App beitreten');
+        $buttonCrawlerNode = $crawler->selectButton('Join with the desktop app');
         $form = $buttonCrawlerNode->form();
         $form['join_my_room[name]'] = 'Test User 123';
         $client->submit($form);
@@ -501,7 +501,7 @@ class OwnRoomJoinTest extends WebTestCase
         $urlGenService = self::getContainer()->get(RoomService::class);
         $this->assertTrue($client->getResponse()->isRedirect($urlGenService->joinUrl('a', $room, 'Test User 123', false)));
 
-        $buttonCrawlerNode = $crawler->selectButton('Beitreten');
+        $buttonCrawlerNode = $crawler->selectButton('Join with browser');
         $form = $buttonCrawlerNode->form();
         $form['join_my_room[name]'] = 'Test User 123';
         $client->submit($form);
@@ -517,14 +517,14 @@ class OwnRoomJoinTest extends WebTestCase
     {
         $client = static::createClient();
         $userRepo = $this->getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $client->loginUser($user);
         $room = $this->getRoomByName('This Room has no participants and fixed room and Lobby activated');
         $crawler = $client->request('GET', '/myRoom/start/' . $room->getUid());
         $this->assertResponseIsSuccessful();
         $this->assertSelectorTextContains('.joinPageHeader', $room->getName());
 
-        $buttonCrawlerNode = $crawler->selectButton('Mit der Elektron-App beitreten');
+        $buttonCrawlerNode = $crawler->selectButton('Join with the desktop app');
         $form = $buttonCrawlerNode->form();
         $form['join_my_room[name]'] = 'Test User 123';
         $client->submit($form);
@@ -534,13 +534,13 @@ class OwnRoomJoinTest extends WebTestCase
         $lobbyUSer = $lobbyRepo->findBy(['showName' => 'Test User 123']);
         self::assertIsInt(sizeof($lobbyUSer), 1);
         self::assertStringContainsString("jwt: '" . $urlGenService->generateJwt($room, $user, 'Test User 123'), $client->getResponse()->getContent());
-        self::assertStringNotContainsString('Bitte warten Sie. Der Moderator wurde informiert und lässt Sie eintreten.', $client->getResponse()->getContent());
+        self::assertStringNotContainsString('Please stand-by. The moderator has been informed and will let you in.', $client->getResponse()->getContent());
         self::assertStringContainsString("displayName: 'Test User 123'", $client->getResponse()->getContent());
 //        self::assertStringContainsString(" roomName: 'a38d63dc4ce308b7a5a296d4f3a42c29/" . $room->getUid() . "'", $client->getResponse()->getContent());
         self::assertStringContainsString(" roomName: '" . $room->getUid() . "'", $client->getResponse()->getContent());
         self::assertStringContainsString('room/lobby/start/moderator/a/' . $room->getUidReal(), $client->getResponse()->getContent());
 
-        $buttonCrawlerNode = $crawler->selectButton('Beitreten');
+        $buttonCrawlerNode = $crawler->selectButton('Join with browser');
         $form = $buttonCrawlerNode->form();
         $form['join_my_room[name]'] = 'Test User 123';
         $client->submit($form);
@@ -549,7 +549,7 @@ class OwnRoomJoinTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertStringNotContainsString('room/lobby/start/moderator/a/' . $room->getUidReal(), $client->getResponse()->getContent());
         self::assertStringContainsString("jwt: '" . $urlGenService->generateJwt($room, $user, 'Test User 123'), $client->getResponse()->getContent());
-        self::assertStringNotContainsString('Bitte warten Sie. Der Moderator wurde informiert und lässt Sie eintreten.', $client->getResponse()->getContent());
+        self::assertStringNotContainsString('Please stand-by. The moderator has been informed and will let you in.', $client->getResponse()->getContent());
         self::assertStringContainsString("displayName: 'Test User 123'", $client->getResponse()->getContent());
 //        self::assertStringContainsString(" roomName: 'a38d63dc4ce308b7a5a296d4f3a42c29/" . $room->getUid() . "'", $client->getResponse()->getContent());
         self::assertStringContainsString(" roomName: '" . $room->getUid() . "'", $client->getResponse()->getContent());
@@ -560,7 +560,7 @@ class OwnRoomJoinTest extends WebTestCase
         $client = static::createClient();
         $manager = self::getContainer()->get(EntityManagerInterface::class);
         $userRepo = $this->getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $client->loginUser($user);
         $room = $this->getRoomByName('This Room has no participants and fixed room and Lobby activated');
 
@@ -572,7 +572,7 @@ class OwnRoomJoinTest extends WebTestCase
         $this->assertResponseIsSuccessful();
         $this->assertSelectorTextContains('.joinPageHeader', $room->getName());
 
-        $buttonCrawlerNode = $crawler->selectButton('Mit der Elektron-App beitreten');
+        $buttonCrawlerNode = $crawler->selectButton('Join with the desktop app');
         $form = $buttonCrawlerNode->form();
         $form['join_my_room[name]'] = 'Test User 123';
         $client->submit($form);
@@ -582,13 +582,13 @@ class OwnRoomJoinTest extends WebTestCase
         $lobbyUSer = $lobbyRepo->findBy(['showName' => 'Test User 123']);
         self::assertIsInt(sizeof($lobbyUSer), 1);
         self::assertStringContainsString("jwt: '" . $urlGenService->generateJwt($room, $user, 'Test User 123'), $client->getResponse()->getContent());
-        self::assertStringNotContainsString('Bitte warten Sie. Der Moderator wurde informiert und lässt Sie eintreten.', $client->getResponse()->getContent());
+        self::assertStringNotContainsString('Please stand-by. The moderator has been informed and will let you in.', $client->getResponse()->getContent());
         self::assertStringContainsString("displayName: 'Test User 123'", $client->getResponse()->getContent());
         self::assertStringContainsString(" roomName: 'a38d63dc4ce308b7a5a296d4f3a42c29/" . $room->getUid() . "'", $client->getResponse()->getContent());
 
         self::assertStringContainsString('room/lobby/start/moderator/a/' . $room->getUidReal(), $client->getResponse()->getContent());
 
-        $buttonCrawlerNode = $crawler->selectButton('Beitreten');
+        $buttonCrawlerNode = $crawler->selectButton('Join with browser');
         $form = $buttonCrawlerNode->form();
         $form['join_my_room[name]'] = 'Test User 123';
         $client->submit($form);
@@ -597,7 +597,7 @@ class OwnRoomJoinTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertStringNotContainsString('room/lobby/start/moderator/a/' . $room->getUidReal(), $client->getResponse()->getContent());
         self::assertStringContainsString("jwt: '" . $urlGenService->generateJwt($room, $user, 'Test User 123'), $client->getResponse()->getContent());
-        self::assertStringNotContainsString('Bitte warten Sie. Der Moderator wurde informiert und lässt Sie eintreten.', $client->getResponse()->getContent());
+        self::assertStringNotContainsString('Please stand-by. The moderator has been informed and will let you in.', $client->getResponse()->getContent());
         self::assertStringContainsString("displayName: 'Test User 123'", $client->getResponse()->getContent());
         self::assertStringContainsString(" roomName: 'a38d63dc4ce308b7a5a296d4f3a42c29/" . $room->getUid() . "'", $client->getResponse()->getContent());
 
@@ -612,7 +612,7 @@ class OwnRoomJoinTest extends WebTestCase
         $this->assertResponseIsSuccessful();
         $this->assertSelectorTextContains('.joinPageHeader', $room->getName());
 
-        $buttonCrawlerNode = $crawler->selectButton('Mit der Elektron-App beitreten');
+        $buttonCrawlerNode = $crawler->selectButton('Join with the desktop app');
         $form = $buttonCrawlerNode->form();
         $form['join_my_room[name]'] = 'Test User 123';
         $client->submit($form);
@@ -623,11 +623,11 @@ class OwnRoomJoinTest extends WebTestCase
         self::assertIsInt(sizeof($lobbyUSer), 1);
 
         self::assertStringContainsString("var type = 'a';", $client->getResponse()->getContent());
-        self::assertStringContainsString(" <script src='https://meet.jit.si2/external_api.js'></script>", $client->getResponse()->getContent());
-        self::assertStringContainsString('Bitte warten Sie. Der Moderator wurde informiert und lässt Sie eintreten.', $client->getResponse()->getContent());
+        self::assertStringContainsString(" <script src='https://debo.com2/external_api.js'></script>", $client->getResponse()->getContent());
+        self::assertStringContainsString('Please stand-by. The moderator has been informed and will let you in.', $client->getResponse()->getContent());
         self::assertStringNotContainsString("jwt", $client->getResponse()->getContent());
 
-        $buttonCrawlerNode = $crawler->selectButton('Beitreten');
+        $buttonCrawlerNode = $crawler->selectButton('Join with browser');
         $form = $buttonCrawlerNode->form();
         $form['join_my_room[name]'] = 'Test User 123';
         $client->submit($form);
@@ -636,8 +636,8 @@ class OwnRoomJoinTest extends WebTestCase
 
         self::assertResponseIsSuccessful();
         self::assertStringContainsString("var type = 'b';", $client->getResponse()->getContent());
-        self::assertStringContainsString('Bitte warten Sie. Der Moderator wurde informiert und lässt Sie eintreten.', $client->getResponse()->getContent());
-        self::assertStringContainsString(" <script src='https://meet.jit.si2/external_api.js'></script>", $client->getResponse()->getContent());
+        self::assertStringContainsString('Please stand-by. The moderator has been informed and will let you in.', $client->getResponse()->getContent());
+        self::assertStringContainsString(" <script src='https://debo.com2/external_api.js'></script>", $client->getResponse()->getContent());
         self::assertStringNotContainsString("jwt", $client->getResponse()->getContent());
     }
     public function getRoomByName($name)

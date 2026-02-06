@@ -15,14 +15,14 @@ class PublicConferenceControllerTest extends WebTestCase
         $client = static::createClient();
         $publicConference = self::getContainer()->get(PublicConferenceService::class);
         $serverRepo = self::getContainer()->get(ServerRepository::class);
-        $server = $serverRepo->findOneBy(['url' => 'meet.jit.si']);
+        $server = $serverRepo->findOneBy(['url' => 'debo.com']);
         $publicConferenceController = self::getContainer()->get(PublicConferenceController::class);
         $publicConferenceController->setServer($server);
         $crawler = $client->request('GET', '/m');
 
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('h1', 'Ein Meetling starten');
-        $buttonCrawlerNode = $crawler->selectButton('Los gehts!');
+        $this->assertSelectorTextContains('h1', 'A debo start');
+        $buttonCrawlerNode = $crawler->selectButton('Let us go!');
         $form = $buttonCrawlerNode->form();
         $publicConferenceController->setServer($server);
         $client->submit(
@@ -38,7 +38,7 @@ class PublicConferenceControllerTest extends WebTestCase
         $client = static::createClient();
         $publicConference = self::getContainer()->get(PublicConferenceService::class);
         $serverRepo = self::getContainer()->get(ServerRepository::class);
-        $server = $serverRepo->findOneBy(['url' => 'meet.jit.si']);
+        $server = $serverRepo->findOneBy(['url' => 'debo.com']);
         $publicConferenceController = self::getContainer()->get(PublicConferenceController::class);
         $publicConferenceController->setServer($server);
         $room = $publicConference->createNewRoomFromName('testMyRoom', $server);
@@ -53,7 +53,7 @@ class PublicConferenceControllerTest extends WebTestCase
         $client = static::createClient();
         $publicConference = self::getContainer()->get(PublicConferenceService::class);
         $serverRepo = self::getContainer()->get(ServerRepository::class);
-        $server = $serverRepo->findOneBy(['url' => 'meet.jit.si']);
+        $server = $serverRepo->findOneBy(['url' => 'debo.com']);
         $publicConferenceController = self::getContainer()->get(PublicConferenceController::class);
         $publicConferenceController->setServer($server);
 

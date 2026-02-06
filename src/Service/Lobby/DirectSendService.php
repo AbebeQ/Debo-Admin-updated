@@ -59,7 +59,7 @@ class DirectSendService
             $data[ 'closeAfter'] = $closeAfterMs;
         }
         $update = new Update($topic, json_encode($data));
-        return $this->publisher->publish($update);
+        return $this->sendUpdate($update);
     }
 
     public function sendMessage($topic, $message, string $from)
@@ -70,7 +70,7 @@ class DirectSendService
             'from' => $from
         ];
         $update = new Update($topic, json_encode($data));
-        return $this->publisher->publish($update);
+        return $this->sendUpdate($update);
     }
 
     public function sendReloadPage($topic, $timeout)
@@ -80,7 +80,7 @@ class DirectSendService
             'timeout' => $timeout,
         ];
         $update = new Update($topic, json_encode($data));
-        return $this->publisher->publish($update);
+        return $this->sendUpdate($update);
     }
 
     public function sendBrowserNotification($topic, $title, $message, $pushMessage, $id, $color, $closeAfterMs = null)
@@ -97,7 +97,7 @@ class DirectSendService
             $data[ 'closeAfter'] = $closeAfterMs;
         }
         $update = new Update($topic, json_encode($data));
-        return $this->publisher->publish($update);
+        return $this->sendUpdate($update);
     }
 
     public function sendCleanBrowserNotification($topic, $id)
@@ -107,7 +107,7 @@ class DirectSendService
             'messageId' => $id,
         ];
         $update = new Update($topic, json_encode($data));
-        return $this->publisher->publish($update);
+        return $this->sendUpdate($update);
     }
 
     public function sendModal($topic, $content)
@@ -144,10 +144,10 @@ class DirectSendService
         return $this->sendUpdate($update);
     }
 
-    public function sendNewJitsiMeeting($topic, $options)
+    public function sendNewdeboMeeting($topic, $options)
     {
         $data = [
-            'type' => 'newJitsi',
+            'type' => 'newdebo',
             'options' => $options,
         ];
         $update = new Update($topic, json_encode($data));
@@ -201,8 +201,8 @@ class DirectSendService
             $this->logger->debug('send Message via Websocket:', ['topic' => $update->getTopics(), 'data' => $update->getData()]);
             $res = $this->publisher->publish($update);
             return true;
-        } catch (RuntimeException $e) {
-            $this->logger->error('Mercure Hub not available: ' . $e->getMessage());
+        } catch (\Exception $e) {
+            $this->logger->error('Mercure Hub failure: ' . $e->getMessage());
             return false;
         }
     }

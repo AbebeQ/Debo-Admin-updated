@@ -3,7 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\Rooms;
-use App\Helper\JitsiAdminController;
+use App\Helper\deboAdminController;
 use App\Service\Summary\CreateSummaryService;
 use App\UtilsHelper;
 use Symfony\Component\HttpFoundation\Request;
@@ -11,7 +11,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Annotation\Route;
 
-class DownloadSummaryController extends JitsiAdminController
+class DownloadSummaryController extends deboAdminController
 {
     #[Route('room/download/summary', name: 'app_download_sumary')]
     public function index(Request $request, CreateSummaryService $createSummaryService)

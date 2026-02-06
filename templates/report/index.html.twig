@@ -2,8 +2,13 @@
     <div class="modal-content">
 
         <div class="modal-header  light-blue darken-3 white-text">
-            <h5 class="modal-title">{{ title }}</h5>
-            <button type="button" class="btn-close" data-mdb-dismiss="modal" aria-label="Close"></button>
+            <h5 class="modal-title" style="font-size: clamp(1rem, 3vw, 1.25rem);">{{ title }}</h5>
+            <div>
+                <a href="{{ path('app_report_pdf', {'id': room.id}) }}" class="btn btn-sm btn-light me-2" target="_blank">
+                    <i class="fas fa-file-pdf"></i> PDF
+                </a>
+                <button type="button" class="btn-close" data-mdb-dismiss="modal" aria-label="Close"></button>
+            </div>
         </div>
         <div class="modal-body">
             <div class="mb-2">

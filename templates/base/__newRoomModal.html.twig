@@ -92,7 +92,7 @@
                                     {{ form_row(form.timeZone) }}
 
                                     <a tabindex="0" data-mdb-toggle="popover" data-mdb-trigger="focus"
-                                       data-mdb-content="{{ 'Wählen Sie hier die Zeitzone aus in welcher das Meeting geplant werden soll. Benutzer in anderen Zeitzonen erhalten die Konferenz in Ihrer lokalen Zeitzone.'|trans }}"><i
+                                       data-mdb-content="{{ 'Please select the timezone for the meeting. Users in other timezones will receive the conference in their local timezone.'|trans }}"><i
                                                 class="fa fa-question-circle"></i></a>
                                 </div>
 
@@ -116,7 +116,7 @@
                     {% if laf_roomsMoreOptionsCollapsed == 1 %}
                     <a data-mdb-toggle="collapse" class=" caretdown" href="#collapseExample" aria-expanded="false"
                        aria-controls="collapseExample">
-                        {{ 'Erweiterte Optionen'|trans }}
+                        {{ 'Advanced Options'|trans }}
                     </a>
                     <div class="collapse" id="collapseExample">
                         {% endif %}
@@ -130,7 +130,7 @@
                                         {{ form_row(form.scheduleMeeting) }}
 
                                         <a tabindex="0" data-mdb-toggle="popover" data-mdb-trigger="focus"
-                                           data-mdb-content="{{ 'Es wird eine Terminumfrage erstellt, keine Konferenz.'|trans }}"><i
+                                           data-mdb-content="{{ 'A poll is created, no conference.'|trans }}"><i
                                                     class="fa fa-question-circle"></i></a>
                                     </div>
                                 {% endif %}
@@ -140,7 +140,7 @@
                                         {{ form_row(form.onlyRegisteredUsers) }}
 
                                         <a tabindex="0" data-mdb-toggle="popover" data-mdb-trigger="focus"
-                                           data-mdb-content="{{ 'Nur Nutzer, welche einen Account auf der Plattform haben können diesem Meeting beitreten. Es ist somit der Benutzername und das Passwort erforderlich. Damit wird ein zusätzlicher Schutz eingeführt.'|trans }}"><i
+                                           data-mdb-content="{{ 'Only users, which have an account on the platform, can join the meeting. Username and password are. This is an additional protection.'|trans }}"><i
                                                     class="fa fa-question-circle"></i></a>
                                     </div>
                                 {% endif %}
@@ -149,7 +149,7 @@
                                         {{ form_row(form.public) }}
 
                                         <a tabindex="0" data-mdb-toggle="popover" data-mdb-trigger="focus"
-                                           data-mdb-content="{{ 'Es wird ein Link erstellt, welchen Sie weitergeben können. Über diesen Link können sich Teilnehmer, selber auf die Teilnehmerliste eintragen. Sie können die Teilnerliste bearbeiten und Teilnehmer entfernen.'|trans }}"><i
+                                           data-mdb-content="{{ 'A link will be generated, which can be distributed. With this link, participants can self-subscribe to the participants list. You can edit the list and remove participants.'|trans }}"><i
                                                     class="fa fa-question-circle"></i></a>
                                     </div>
                                 {% endif %}
@@ -161,7 +161,7 @@
                                                     {{ form_row(form.maxParticipants) }}
 
                                                     <a tabindex="0" data-mdb-toggle="popover" data-mdb-trigger="focus"
-                                                       data-mdb-content="{{ 'Maximale Anzahl an Teilnehmer, die sich per Selbsteinschreibung bei der Konferenz anmelden können'|trans }}"><i
+                                                       data-mdb-content="{{ 'Maximum number of participants that can self-subscribe to the conference'|trans }}"><i
                                                                 class="fa fa-question-circle"></i></a>
                                                 </div>
                                                 {% if form.waitinglist is defined %}
@@ -170,7 +170,7 @@
 
                                                         <a tabindex="0" data-mdb-toggle="popover"
                                                            data-mdb-trigger="focus"
-                                                           data-mdb-content="{{ 'Wenn es eine begrenzte Anzahl von Teilnehmer gibt dann können sich Teilnehmer auf einer Warteliste einschreiben und der Moderator kann diese manuell akzeptieren'|trans }}"><i
+                                                           data-mdb-content="{{ 'When there is a limited number of participants, it is possible to subscribe to a waiting list and the moderator can accept them manually'|trans }}"><i
                                                                     class="fa fa-question-circle"></i></a>
                                                     </div>
                                                 {% endif %}
@@ -185,7 +185,7 @@
                                         {{ form_row(form.showRoomOnJoinpage) }}
 
                                         <a tabindex="0" data-mdb-toggle="popover" data-mdb-trigger="focus"
-                                           data-mdb-content="{{ 'Auf der Beitretenseite eines Servers wird diese Konferenz angezeigt.'|trans }}"><i
+                                           data-mdb-content="{{ 'The conference is shown on the join-page of the server.'|trans }}"><i
                                                     class="fa fa-question-circle"></i></a>
                                     </div>
                                 {% endif %}
@@ -198,7 +198,7 @@
                                                 {{ form_row(form.dissallowScreenshareGlobal) }}
 
                                                 <a tabindex="0" data-mdb-toggle="popover" data-mdb-trigger="focus"
-                                                   data-mdb-content="{{ 'Teilnehmer dürfen Ihren Bildschirm nicht teilen. Dies kann in der Teilnehmerübersicht für jeden Teilnehmer individuell angepasst werden'|trans }}"><i
+                                                   data-mdb-content="{{ 'Participants are not allowed to share their screen. This can be set per participant on the participant-list'|trans }}"><i
                                                             class="fa fa-question-circle"></i></a>
                                             </div>
                                         </div>
@@ -209,7 +209,7 @@
                                         {{ form_row(form.totalOpenRooms) }}
 
                                         <a tabindex="0" data-mdb-toggle="popover" data-mdb-trigger="focus"
-                                           data-mdb-content="{{ 'Es gibt keine Teilnehmerliste. Die Teilnehmer können der Konferenz durch den generierten Link beitreten.'|trans }}">
+                                           data-mdb-content="{{ 'There is no participant-list. The participants can join the conference with the generated link.'|trans }}">
                                             <i class="fa fa-question-circle"></i>
                                         </a>
                                     </div>
@@ -219,7 +219,7 @@
                                     {{ form_row(form.allowMaybeOption) }}
 
                                     <a tabindex="0" data-mdb-toggle="popover" data-mdb-trigger="focus"
-                                       data-mdb-content="{{ 'Teilnehmer können bei der Abstimmung mit "Vielleicht" abstimmen.'|trans }}">
+                                       data-mdb-content="{{ 'Participants can vote “Subject to change” in the voting.'|trans }}">
                                         <i class="fa fa-question-circle"></i>
                                     </a>
                                 </div>
@@ -259,7 +259,7 @@
                 {% endif %}
         </div>
         <div class="modal-footer">
-            <button href="#" id="saveRoom" class="btn btn-primary">{{ 'Speichern'|trans }}</button>
+            <button href="#" id="saveRoom" class="btn btn-primary">{{ 'Save'|trans }}</button>
         </div>
     </div>
 </div>

@@ -1,6 +1,6 @@
 {% extends 'email/base.html.twig' %}
 {% block header %}
-    -- {{ 'Serienvideokonferenz geändert'|trans }}
+    -- {{ 'Repeating videoconference changed'|trans }}
 {% endblock %}
 
 {% block content %}
@@ -8,16 +8,16 @@
         {{ room.name }}
     </h4>
     <b>
-        {{'Hallo!'|trans}}
+        {{'Hello!'|trans}}
     </b>
     <p>
-      {% trans with {'{name}': room.name} %}Der Serientermin {name} wurde geändert. Sie erhalten vor jedem Termin eine E-Mail mit dem Link zur Einwahl.{% endtrans %}
+      {% trans with {'{name}': room.name} %}The repeating appointment {name} was edited. You will receive an email with a link to join before every appointment.{% endtrans %}
     </p>
     <p>
-        {% trans  %}Die angehängte ics Datei enthält alle Termine der Serie als neuen Kalender.{% endtrans %}
+        {% trans  %}The attached ics file contains all the dates of the Series as a new calendar.{% endtrans %}
     </p>
     <p>
-        {% trans  %}Es wird empfohlen die iCal Funktion des Jitsi-Admins zu nutzen.{% endtrans %}
+        {% trans  %}It is recommended to use the iCal function of debo-Admin.{% endtrans %}
     </p>
     {% include 'email/__roomInfo.html.twig' %}
 

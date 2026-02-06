@@ -2,7 +2,7 @@
 
 namespace App\Controller\api;
 
-use App\Helper\JitsiAdminController;
+use App\Helper\deboAdminController;
 use App\Service\api\CheckAuthorizationService;
 use App\Service\Callout\CallOutSessionAPIDialService;
 use App\Service\Callout\CallOutSessionAPIHoldService;
@@ -18,7 +18,7 @@ use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 #[Route('/api/v1/call/out', name: 'callout_api_')]
-class CalloutAPIController extends JitsiAdminController
+class CalloutAPIController extends deboAdminController
 {
     private string $token;
 

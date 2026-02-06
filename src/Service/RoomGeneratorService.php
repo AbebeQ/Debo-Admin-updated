@@ -43,9 +43,9 @@ class RoomGeneratorService
         $room->setModerator($user);
         $room->setCreator($user);
         $room->setSequence(0);
-        $room->setUidReal(md5(uniqid('h2-invent', true)));
-        $room->setUidModerator(md5(uniqid('h2-invent', true)));
-        $room->setUidParticipant(md5(uniqid('h2-invent', true)));
+        $room->setUidReal(md5(uniqid('teamdebo', true)));
+        $room->setUidModerator(md5(uniqid('teamdebo', true)));
+        $room->setUidParticipant(md5(uniqid('teamdebo', true)));
         // here we set the default values
         $room->setPersistantRoom($this->themeService->getApplicationProperties(InputSettings::PERSISTENT_ROOMS_DEFAULT));
         $room->setOnlyRegisteredUsers($this->themeService->getApplicationProperties(InputSettings::ONLY_REGISTERED_DEFAULT));

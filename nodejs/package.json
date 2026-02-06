@@ -1,5 +1,5 @@
 {
-  "name": "jitsi-admin-websocket",
+  "name": "debo-admin-websocket",
   "version": "1.0.0",
   "description": "",
   "main": "websocket.js",

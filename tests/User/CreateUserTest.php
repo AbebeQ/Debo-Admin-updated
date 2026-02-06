@@ -21,12 +21,12 @@ class CreateUserTest extends KernelTestCase
         self::assertEquals('lastname', $user->getLastName());
         self::assertEquals('testme testme@mail.com firstname lastname', $user->getIndexer());
 
-        $user = $userCreator->createUser('testmeert@mail.com', 'test@local.de', 'firstname', 'lastname');
-        self::assertEquals('test@local.de', $user->getEmail());
-        self::assertEquals('test@local.de', $user->getUsername());
+        $user = $userCreator->createUser('testmeert@mail.com', 'debo@local.com', 'firstname', 'lastname');
+        self::assertEquals('debo@local.com', $user->getEmail());
+        self::assertEquals('debo@local.com', $user->getUsername());
         self::assertEquals('Test', $user->getFirstName());
         self::assertEquals('User', $user->getLastName());
-        self::assertEquals('test@local.de test@local.de test user test1 1234 0123456789', $user->getIndexer());
+        self::assertEquals('debo@local.com debo@local.com test user test1 1234 0123456789', $user->getIndexer());
 
 
         $userRepo = self::getContainer()->get(UserRepository::class);

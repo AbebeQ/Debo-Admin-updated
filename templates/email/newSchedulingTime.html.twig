@@ -8,14 +8,14 @@
         {{ room.name }}
     </h4>
     <b>
-        {{'Hallo!'|trans}}
+        {{'Hello!'|trans}}
     </b>
     <p>
         {% trans with {'{url}': room.server.serverName} %}scheduling.new.schedulingTime.text{% endtrans %}
     </p>
 
     <p>
-        <a href="{{ absolute_url(path('schedule_public_main',{'scheduleId':room.schedulings[0].uid,'userId':user.uid})) }}">{{ 'Klicken Sie hier um über den optimalen Termin abzustimmen.'|trans }}</a>
+        <a href="{{ absolute_url(path('schedule_public_main',{'scheduleId':room.schedulings[0].uid,'userId':user.uid})) }}">{{ 'Click here to vote for the appointment.'|trans }}</a>
     </p>
 
     <p>

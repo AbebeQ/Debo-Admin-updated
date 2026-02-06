@@ -89,13 +89,13 @@ class CallOutSessionAPIHoldService
         $this->entityManager->flush();
         $this->sendMessage($calloutSession->getRoom(), $message);
         $this->toModeratorWebsocketService->refreshLobbyByRoom($calloutSession->getRoom());
-        $sipRaumnummer = $calloutSession->getRoom()->getCallerRoom();
+        $sipRoomnumber = $calloutSession->getRoom()->getCallerRoom();
         $pin = $this->entityManager->getRepository(CallerId::class)->findOneBy(['room' => $calloutSession->getRoom(), 'user' => $calloutSession->getUser()]);
 
         return [
             'status' => 'ON_HOLD',
             'pin' => $pin->getCallerId(),
-            'room_number' => $sipRaumnummer->getCallerId(),
+            'room_number' => $sipRoomnumber->getCallerId(),
             'links' => [
                 'back' => $this->urlGenerator->generate('callout_api_back', ['calloutSessionId' => $calloutSession->getUid()])
             ]

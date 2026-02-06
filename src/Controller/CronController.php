@@ -2,7 +2,7 @@
 
 namespace App\Controller;
 
-use App\Helper\JitsiAdminController;
+use App\Helper\deboAdminController;
 use App\Service\ReminderService;
 use App\Service\UserService;
 use Psr\Log\LoggerInterface;
@@ -14,7 +14,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\KernelInterface;
 use Symfony\Component\Routing\Annotation\Route;
 
-class CronController extends JitsiAdminController
+class CronController extends deboAdminController
 {
     /**
      * @Route("/cron/remember", name="cron_remember")
@@ -22,8 +22,8 @@ class CronController extends JitsiAdminController
     public function updateCronAkademie(Request $request, LoggerInterface $logger, UserService $userService, ReminderService $reminderService)
     {
         if ($request->get('token') !== $this->getParameter('cronToken')) {
-            $message = ['error' => true, 'hinweis' => 'Token fehlerhaft', 'token' => $request->get('token'), 'ip' => $request->getClientIp()];
-            $logger->error($message['hinweis'], $message);
+            $message = ['error' => true, 'notice' => 'Token Errorhaft', 'token' => $request->get('token'), 'ip' => $request->getClientIp()];
+            $logger->error($message['notice'], $message);
             return new JsonResponse($message);
         }
         $filter = null;
@@ -46,8 +46,8 @@ class CronController extends JitsiAdminController
     public function updateCronRun(Request $request, LoggerInterface $logger, KernelInterface $kernel)
     {
         if ($request->get('token') !== $this->getParameter('cronToken')) {
-            $message = ['error' => true, 'hinweis' => 'Token fehlerhaft', 'token' => $request->get('token'), 'ip' => $request->getClientIp()];
-            $logger->error($message['hinweis'], $message);
+            $message = ['error' => true, 'notice' => 'Token Errorhaft', 'token' => $request->get('token'), 'ip' => $request->getClientIp()];
+            $logger->error($message['notice'], $message);
             return new JsonResponse($message);
         }
 

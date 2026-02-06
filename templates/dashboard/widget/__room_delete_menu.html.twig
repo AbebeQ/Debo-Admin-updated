@@ -3,13 +3,13 @@
            href="{{ path('room_remove',{'room':room.id}) }}"
            data-text="{{ 'confirm.delete.room'|trans }}">
             <i class="fa fa-trash"></i>
-            {{ 'Löschen'|trans }}</a></li>
+            {{ 'Delete'|trans }}</a></li>
 {% else %}
     <li><a class="dropdown-item btn-darkred confirmHref"
            href="{{ path('room_user_remove',{'room':room.id, 'user':app.user.id}) }}"
            data-text="{{ 'confirm.delete.room'|trans }}">
             <i class="fa fa-trash"></i>
-            {{ 'Löschen'|trans }}</a></li>
+            {{ 'Delete'|trans }}</a></li>
 {% endif %}
 
 

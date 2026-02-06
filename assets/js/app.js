@@ -4,7 +4,7 @@
  */
 import '../css/app.scss';
 
-//import(/* webpackChunkName: "H2" */ '../css/app.scss');
+import(/* webpackChunkName: "H2" */ '../css/app.scss');
 import $ from 'jquery';
 
 
@@ -24,7 +24,7 @@ import {initKeycloakGroups} from './keyCloakGroupsInit';
 import {initAddressGroupSearch, initListSearch} from './addressGroup';
 import {initSearchUser} from './searchUser';
 import {initRefreshDashboard} from './refreshDashboard';
-import {initdateTimePicker} from '@holema/h2datetimepicker';
+ import {initdateTimePicker} from '@holema/h2datetimepicker';
 import {initAjaxSend} from './confirmation'
 import {attach, init} from 'node-waves'
 import {initNewRoomModal} from './newRoom'

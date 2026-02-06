@@ -4,7 +4,7 @@ namespace App\Controller;
 
 use App\Entity\Rooms;
 use App\Entity\User;
-use App\Helper\JitsiAdminController;
+use App\Helper\deboAdminController;
 use App\Service\Callout\CalloutService;
 use App\Service\Lobby\ToModeratorWebsocketService;
 use App\Service\RoomAddService;
@@ -21,7 +21,7 @@ use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 #[Route('/room/callout/', name: 'sip_call_out_')]
-class SipCallOutController extends JitsiAdminController
+class SipCallOutController extends deboAdminController
 {
     public function __construct(
         ManagerRegistry                     $managerRegistry,

@@ -1,11 +1,6 @@
 <?php
 
-/**
- * Created by PhpStorm.
- * User: Emanuel
- * Date: 03.10.2019
- * Time: 19:01
- */
+
 
 namespace App\Service;
 
@@ -47,7 +42,7 @@ class UserNewRoomAddService
     {
         $url = $this->urlGenerator->generateUrl($room, $user);
         $content = $this->twig->render('email/addUser.html.twig', ['user' => $user, 'room' => $room, 'url' => $url]);
-        $subject = $this->translator->trans('[Videokonferenz] Neue Einladung zur Videokonferenz {name}', ['{name}' => $room->getName()]);
+        $subject = $this->translator->trans('[VideoConference] New Invitation to video conference {name}', ['{name}' => $room->getName()]);
         $ics = $this->notificationService->createIcs($room, $user, $url, 'REQUEST');
         $attachement[] = ['type' => 'text/calendar', 'filename' => substr(UtilsHelper::slugify($room->getName()), 0, 10) . '.ics', 'body' => $ics];
         $this->notificationService->sendNotification($content, $subject, $user, $room->getServer(), $room, $attachement);
@@ -55,7 +50,7 @@ class UserNewRoomAddService
             $this->pushService->generatePushNotification(
                 $subject,
                 $this->translator->trans(
-                    'Sie wurden zu der Videokonferenz {name} von {organizer} eingeladen.',
+                    'You have been invited to the videoconference {name} by {organizer}.',
                     ['{organizer}' => $room->getModerator()->getFormatedName($this->parameterBag->get('laf_showName')),
                         '{name}' => $room->getName()]
                 ),
@@ -80,13 +75,13 @@ class UserNewRoomAddService
     {
         $url = $this->urlGenerator->generateUrl($room, $user);
         $content = $this->twig->render('email/addUser.html.twig', ['user' => $user, 'room' => $room, 'url' => $url]);
-        $subject = $this->translator->trans('[Videokonferenz] Neue Einladung zur Videokonferenz {name}', ['{name}' => $room->getName()]);
+        $subject = $this->translator->trans('[VideoConference] New Invitation to video conference {name}', ['{name}' => $room->getName()]);
         $this->notificationService->sendNotification($content, $subject, $user, $room->getServer(), $room);
         if ($room->getModerator() !== $user) {
             $this->pushService->generatePushNotification(
                 $subject,
                 $this->translator->trans(
-                    'Sie wurden zu der Videokonferenz {name} von {organizer} eingeladen.',
+                    'You have been invited to the videoconference {name} by {organizer}.',
                     ['{organizer}' => $room->getModerator()->getFormatedName($this->parameterBag->get('laf_showName')),
                         '{name}' => $room->getName()]
                 ),
@@ -111,13 +106,13 @@ class UserNewRoomAddService
     {
 
         $content = $this->twig->render('email/scheduleMeeting.html.twig', ['user' => $user, 'room' => $room,]);
-        $subject = $this->translator->trans('[Terminplanung] Neue Einladung zur Terminplanung {name}', ['{name}' => $room->getName()]);
+        $subject = $this->translator->trans('[Click here to go to the poll] There is a new invitation to Click here to go to the poll {name}', ['{name}' => $room->getName()]);
         $this->notificationService->sendNotification($content, $subject, $user, $room->getServer(), $room);
         if ($room->getModerator() !== $user) {
             $this->pushService->generatePushNotification(
                 $subject,
                 $this->translator->trans(
-                    'Sie wurden zu der Terminplanung {name} von {organizer} eingeladen.',
+                    'You have been invited to find a date {name} by {organizer}.',
                     ['{organizer}' => $room->getModerator()->getFormatedName($this->parameterBag->get('laf_showName')),
                         '{name}' => $room->getName()]
                 ),
@@ -140,13 +135,13 @@ class UserNewRoomAddService
     function addWaitinglist(User $user, Rooms $room)
     {
         $content = $this->twig->render('email/waitingList.html.twig', ['user' => $user, 'room' => $room]);
-        $subject = $this->translator->trans('[Videokonferenz] Hinzugefügt zur Warteliste');
+        $subject = $this->translator->trans('[VideoConference] Added to the waiting list');
         $this->notificationService->sendNotification($content, $subject, $user, $room->getServer(), $room);
         if ($room->getModerator() !== $user) {
             $this->pushService->generatePushNotification(
                 $subject,
                 $this->translator->trans(
-                    'Sie wurden auf die Warteliste für:  {name} hinzugefügt ',
+                    'You have been added to the waiting list for: {name} ',
                     ['{name}' => $room->getName()]
                 ),
                 $user,

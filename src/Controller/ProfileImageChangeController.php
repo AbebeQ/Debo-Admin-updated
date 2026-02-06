@@ -6,11 +6,13 @@ use App\Entity\User;
 use App\Form\Type\ProfileImageType;
 use App\Form\Type\SecondEmailType;
 use App\Form\Type\TimeZoneType;
-use App\Helper\JitsiAdminController;
+use App\Helper\deboAdminController;
 use App\Service\ThemeService;
 use Doctrine\Persistence\ManagerRegistry;
 use http\Exception\InvalidArgumentException;
 use Psr\Log\LoggerInterface;
+use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
+use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 use Symfony\Component\HttpFoundation\Request;
@@ -20,17 +22,21 @@ use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-class ProfileImageChangeController extends JitsiAdminController
+class ProfileImageChangeController extends deboAdminController
 {
+    private TokenStorageInterface $tokenStorage;
+
     public function __construct(
         ManagerRegistry $managerRegistry,
         TranslatorInterface $translator,
         LoggerInterface $logger,
         ParameterBagInterface $parameterBag,
+        TokenStorageInterface $tokenStorage,
     private ThemeService $themeService,
     )
     {
         parent::__construct($managerRegistry, $translator, $logger, $parameterBag);
+        $this->tokenStorage = $tokenStorage;
     }
 
     /**
@@ -38,7 +44,7 @@ class ProfileImageChangeController extends JitsiAdminController
      */
     public function index(Request $request, TranslatorInterface $translator): Response
     {
-        if ($this->themeService->getApplicationProperties('LAF_HIDE_PROFILEPICTURE') === 1){
+        if ($this->themeService->getApplicationProperties('LAF_HIDE_ProfilePICTURE') === 1){
             throw new NotFoundHttpException('This function is not allowed here');
         }
         $user = $this->getUser();
@@ -87,7 +93,12 @@ class ProfileImageChangeController extends JitsiAdminController
                 $em = $this->doctrine->getManager();
                 $em->persist($user);
                 $em->flush();
-                $user = $this->getUser();
+                // refresh security token so app.user reflects the updated profile picture
+                $refreshed = $this->doctrine->getRepository(User::class)->find($user->getId());
+                if ($refreshed) {
+                    $token = new UsernamePasswordToken($refreshed, null, 'main', $refreshed->getRoles());
+                    $this->tokenStorage->setToken($token);
+                }
                 if ($user->getProfilePicture() && !$user->getProfilePicture()->getDocumentFileName()) {
                     $user->setProfilePicture(null);
                     $em->persist($user);
@@ -96,14 +107,14 @@ class ProfileImageChangeController extends JitsiAdminController
             }
         } catch (\InvalidArgumentException $exception) {
             $logger->error($exception->getMessage());
-            $this->addFlash('danger', $translator->trans('Ungültige Email. Bitte überprüfen Sie ihre Emailadresse.'));
+            $this->addFlash('danger', $translator->trans('Invalid email. Please check your email address.'));
             return $this->redirectToRoute('dashboard');
         } catch (\Exception $exception) {
             $logger->error($exception->getMessage());
-            $this->addFlash('danger', $translator->trans('Fehler'));
+            $this->addFlash('danger', $translator->trans('Error'));
             return $this->redirectToRoute('dashboard');
         }
-        $this->addFlash('success', $translator->trans('CC-E-Mails erfolgreich geändert auf: {secondEmails}', ['{secondEmails}' => $user->getSecondEmail()]));
+        $this->addFlash('success', $translator->trans('Personal settings changed successfully', ['{secondEmails}' => $user->getSecondEmail()]));
         return $this->redirectToRoute('dashboard');
     }
 }

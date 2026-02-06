@@ -10,10 +10,10 @@ on:
 
 jobs:
   artifact:
-    uses: h2-invent/jitsi-admin/.github/workflows/task-artifact.yml@devops
+    uses: teamdebo/debo-admin/.github/workflows/task-artifact.yml@devops
 
   test:
-    uses: h2-invent/jitsi-admin/.github/workflows/task-test.yml@devops
+    uses: teamdebo/debo-admin/.github/workflows/task-test.yml@devops
     needs:
       - artifact
 
@@ -69,12 +69,12 @@ jobs:
   upload_dockerhub_main:
     needs:
       - test
-    uses: h2-invent/jitsi-admin/.github/workflows/task-upload-docker-hub.yml@devops
+    uses: teamdebo/debo-admin/.github/workflows/task-upload-docker-hub.yml@devops
     with:
-      reponame: 'h2invent/jitsi-admin-main'
+      reponame: 'h2invent/debo-admin-main'
       dockerfile_path: './Dockerfile'
       directory: '.'
-      version: "h2invent/jitsi-admin-main:dev-ci-unstable-${{github.run_number}}"
+      version: "h2invent/debo-admin-main:dev-ci-unstable-${{github.run_number}}"
     secrets:
       dockerhub_password: ${{ secrets.DOCKERHUB_TOKEN }}
       dockerhub_username: ${{ secrets.DOCKERHUB_USERNAME }}
@@ -82,12 +82,12 @@ jobs:
   upload_dockerhub_websocket:
     needs:
       - test
-    uses: h2-invent/jitsi-admin/.github/workflows/task-upload-docker-hub.yml@devops
+    uses: teamdebo/debo-admin/.github/workflows/task-upload-docker-hub.yml@devops
     with:
-      reponame: 'h2invent/jitsi-admin-websocket'
+      reponame: 'h2invent/debo-admin-websocket'
       dockerfile_path: './nodejs/Dockerfile'
       directory: './nodejs'
-      version: "h2invent/jitsi-admin-websocket:dev-ci-unstable-${{github.run_number}}"
+      version: "h2invent/debo-admin-websocket:dev-ci-unstable-${{github.run_number}}"
     secrets:
       dockerhub_password: ${{ secrets.DOCKERHUB_TOKEN }}
       dockerhub_username: ${{ secrets.DOCKERHUB_USERNAME }}

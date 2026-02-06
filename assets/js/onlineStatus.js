@@ -1,29 +1,47 @@
-import {sendViaWebsocket} from "./websocket";
-import {categorySort} from "./addressGroup"
+import { sendViaWebsocket } from "./websocket";
+import { categorySort } from "./addressGroup"
 
 var status;
 var login = true;
-var profillLine = null;
+var profilelLine = null;
 
 export function initStatus() {
-    if (!document.getElementById('onlineSelector')) {
+    var selectors = document.querySelectorAll('.onlineSelector-btn');
+    if (selectors.length === 0) {
         return;
     }
-    profillLine = document.getElementById('onlineSelector').closest('.profile').querySelector('.profileLine');
-    status = profillLine ? profillLine.dataset.status : null;
 
-    $('.changeStatus').click(function (e) {
+    selectors.forEach(selector => {
+        var closestProfile = selector.closest('.profile');
+        var pLine = closestProfile ? closestProfile.querySelector('.profileLine') : null;
+        if (pLine && !status) {
+            status = pLine.dataset.status;
+        }
+    });
+
+    $('.changeStatus').off('click').on('click', function (e) {
         e.preventDefault();
         var href = this.getAttribute('href');
         if (href !== '#') {
             $.get(href);
         }
-        var target = this.closest('.profile').querySelector('.profileLine');
-        profillLine.dataset.status = this.dataset.status;
-        document.getElementById('onlineSelector').innerHTML = this.innerText;
+
         status = this.dataset.status;
+
+        // Update all profile instances
+        document.querySelectorAll('.profile').forEach(profile => {
+            var target = profile.querySelector('.profileLine');
+            if (target) {
+                target.dataset.status = status;
+            }
+            var switcher = profile.querySelector('.onlineSelector-btn');
+            if (switcher) {
+                switcher.innerHTML = `<span class="statusText">${this.innerText}</span>`;
+            }
+        });
+
         setStatus();
-    })
+    });
 }
 
 export function setStatus() {
@@ -74,16 +92,23 @@ function cleanFilterArr($input) {
 }
 
 export function setMyStatus(status) {
-    var switcher = document.getElementById('onlineSelector')
-    if (switcher) {
-        profillLine.dataset.status = status;
+    var switchers = document.querySelectorAll('.onlineSelector-btn');
+    var profileLines = document.querySelectorAll('.profileLine');
+
+    profileLines.forEach(pLine => {
+        pLine.dataset.status = status;
+    });
+
+    if (switchers.length > 0) {
         var query = '.changeStatus[data-status="' + status + '"]';
-        var source = document.querySelector(query)
-        var text = source.innerText;
-
-        switcher.innerHTML = text;
+        var source = document.querySelector(query);
+        if (source) {
+            var text = source.innerText;
+            switchers.forEach(switcher => {
+                switcher.innerHTML = `<span class="statusText">${text}</span>`;
+            });
+        }
     }
-
 }
 
 export function getMyStatus() {

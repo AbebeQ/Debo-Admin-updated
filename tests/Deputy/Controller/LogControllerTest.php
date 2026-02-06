@@ -15,7 +15,7 @@ class LogControllerTest extends WebTestCase
     {
         $client = static::createClient();
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $master = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $master = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $deputy = $userRepo->findOneBy(['email' => 'test@local2.de']);
         $client->loginUser($master);
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
@@ -28,7 +28,7 @@ class LogControllerTest extends WebTestCase
         $crawler = $client->request('GET', '/room/change/log?room_id=' . $room->getId());
 
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('.modal-header', 'Änderungshistorie');
+        $this->assertSelectorTextContains('.modal-header', 'Change history');
         self::assertEquals(0, $crawler->filter('.card')->count());
     }
 
@@ -36,7 +36,7 @@ class LogControllerTest extends WebTestCase
     {
         $client = static::createClient();
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $master = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $master = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $deputy = $userRepo->findOneBy(['email' => 'test@local2.de']);
         $client->loginUser($deputy);
         $deputyService = self::getContainer()->get(DeputyService::class);
@@ -50,7 +50,7 @@ class LogControllerTest extends WebTestCase
 
 
         $crawler = $client->request('GET', '/room/new?id=' . $room->getId());
-        $buttonCrawlerNode = $crawler->selectButton('Speichern');
+        $buttonCrawlerNode = $crawler->selectButton('Save');
         $form = $buttonCrawlerNode->form();
         $form['room[name]'] = 'Änderung durch Deputy';
         $client->submit($form);
@@ -60,7 +60,7 @@ class LogControllerTest extends WebTestCase
         $crawler = $client->request('GET', '/room/change/log?room_id=' . $room->getId());
 
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('.modal-header', 'Änderungshistorie');
+        $this->assertSelectorTextContains('.modal-header', 'Change history');
         self::assertEquals(1, $crawler->filter('.card')->count());
         $logRepo = self::getContainer()->get(LogRepository::class);
         $log = $logRepo->findAll();
@@ -73,7 +73,7 @@ class LogControllerTest extends WebTestCase
     {
         $client = static::createClient();
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $master = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $master = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $deputy = $userRepo->findOneBy(['email' => 'test@local2.de']);
         $client->loginUser($deputy);
         $roomRepo = self::getContainer()->get(RoomsRepository::class);

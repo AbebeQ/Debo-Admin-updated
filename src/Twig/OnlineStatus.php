@@ -33,14 +33,20 @@ class OnlineStatus extends AbstractExtension
         ];
     }
 
-    public function getOnlineStatus(User $user)
+    public function getOnlineStatus(?User $user)
     {
+        if ($user === null) {
+            return 'offline';
+        }
 
         return $this->onlineStatusService->getUserStatus(user: $user) === 1 ? 'online' : 'offline';
     }
 
-    public function getOnlineStatusString(User $user)
+    public function getOnlineStatusString(?User $user)
     {
+        if ($user === null) {
+            return $this->translator->trans('status.offline');
+        }
 
         $state =  $this->onlineStatusService->getUserStatus(user: $user);
         return $state === 1?$this->translator->trans('status.online'):$this->translator->trans('status.offline');

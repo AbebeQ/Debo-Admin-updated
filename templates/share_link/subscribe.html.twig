@@ -5,7 +5,7 @@
         {% set locale =  app.request.locale %}
         <p>  {% if room.scheduleMeeting %}
 
-                {{ 'Einen Termin finden'|trans }}
+                {{ 'Create an appointment poll'|trans }}
             {% else %}
 
                 {{ room.start|format_date(pattern="EEEE",locale=locale) }},
@@ -13,13 +13,13 @@
                 {{ room.start|date('H:i') }} - {{ room.endDate|date('H:i') }}
         {% endif %}</p>
         {% if room.maxParticipants is null %}
-            {% trans with {'{spaces}':room.maxParticipants - room.user|length} %}Unbegrenzte Teilnehmerzahl{% endtrans %}
+            {% trans with {'{spaces}':room.maxParticipants - room.user|length} %}Unlimited number of participants{% endtrans %}
         {% elseif room.maxParticipants - room.user|length >1 %}
-            {% trans with {'{spaces}':room.maxParticipants - room.user|length} %}Noch {spaces} Plätze frei{% endtrans %}
+            {% trans with {'{spaces}':room.maxParticipants - room.user|length} %}{spaces} free seats{% endtrans %}
         {% elseif room.maxParticipants - room.user|length == 1 %}
-            {% trans with {'{spaces}':room.maxParticipants - room.user|length} %}Noch ein Platz frei{% endtrans %}
+            {% trans with {'{spaces}':room.maxParticipants - room.user|length} %}Only one seat free{% endtrans %}
         {% elseif room.maxParticipants - room.user|length <= 0 and room.waitinglist == true %}
-            {% trans %}Warteliste{% endtrans %}
+            {% trans %}Waiting list{% endtrans %}
         {% endif %}
     </div>
 
@@ -32,7 +32,7 @@
     {% if room.maxParticipants - room.user|length >0 or room.waitinglist == true or room.maxParticipants is null %}
 
             <p class="text-center text-md-start">
-                {{ 'Melden Sie sich an und schreiben Sie sich auf der Teilnehmerliste ein'|trans }}
+                {{ 'Log in here and sign up for the list of participants'|trans }}
             </p>
             {{ form_start(form) }}
             {{ form_row(form.firstName) }}
@@ -42,7 +42,7 @@
             <div class="row form-group">
 
                 <div class="col-12">
-                    {{ include('join/__datenschutz.html.twig',{'server':server,'dataPrivacy':dataPrivacy}) }}
+                    {{ include('join/__privacynotee.html.twig',{'server':server,'dataPrivacy':dataPrivacy}) }}
 
                 </div>
             </div>
@@ -55,7 +55,7 @@
         {{ form_end(form) }}
     {% else %}
 
-            <h3 class="text-center ">{% trans with {'{spaces}':room.maxParticipants - room.user|length} %}Keine Plätze mehr frei{% endtrans %}</h3>
+            <h3 class="text-center ">{% trans with {'{spaces}':room.maxParticipants - room.user|length} %}No more free seats{% endtrans %}</h3>
 
 
 

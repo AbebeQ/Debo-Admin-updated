@@ -1,4 +1,4 @@
-<div class="card card-body mb-1 text-lg-start text-center triggerHide mb-3
+<div class="card card-body stat-card mb-1 text-lg-start text-center triggerHide mb-3
 {% if room.start is not null and room.startTimestamp-600 < timestamp and room.startTimestamp > timestamp %} awayBorder {% endif %} {% if runningRooms is defined and room in runningRooms %} olineBorder {% endif %}"
      id="room_card{{ room.uidReal }}">
     <div class="row">
@@ -20,13 +20,13 @@
     {% if room.start is not null and room.startTimestamp-600 < timestamp and room.startTimestamp > timestamp %}
         <div class="showTime bg-away">
             {% set time = (( room.startTimestamp - timestamp)/60)|number_format(0) %}
-{% trans with {'{time}': time} %}Startet in {time} min {% endtrans %}
+{% trans with {'{time}': time} %}Starts in {time} min {% endtrans %}
         </div>
     {% endif %}
     {% if runningRooms is defined and room in runningRooms %}
         <div class="showTime bg-online">
             {% set time = (( room.startTimestamp - timestamp)/60)|number_format(0) %}
-            {{ 'Jetzt'|trans }}
+            {{ 'Now'|trans }}
         </div>
     {% endif %}
 

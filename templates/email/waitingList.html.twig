@@ -1,6 +1,6 @@
 {% extends 'email/base.html.twig' %}
 {% block header %}
-   {{ 'Sie sind auf der Warteliste'|trans }}
+   {{ 'You are on the waiting list'|trans }}
 {% endblock %}
 
 {% block content %}
@@ -8,11 +8,11 @@
         {{ room.name }}
     </h4>
     <b>
-        {{'Hallo!'|trans}}
+        {{'Hello!'|trans}}
     </b>
     <p>
         {% trans with {'{name}': room.name|escape} %}
-            Sie sind auf der Warteliste für die Konferenz {name} eingetragen.
+            You have been added to the waiting list of conference {name}.
         {% endtrans %}
     </p>
     <p>
@@ -25,8 +25,8 @@
         {{ 'Name'|trans }}: {{ room.name }}
     </b>
     <p>{{ 'Moderator'|trans }}: {{ room.moderator.firstName }} {{ room.moderator.lastName }}<br>
-        {{ 'Datum'|trans }}: {{ room.start|date('d.m.Y') }}<br>
-        {{ 'Startzeit'|trans }}: {{ room.start|date('H:i') }}<br>
-        {{ 'Geplante Dauer'|trans }}: {{ room.duration }} {{ 'Minuten'|trans }}</p>
+        {{ 'Date'|trans }}: {{ room.start|date('d.m.Y') }}<br>
+        {{ 'Start time'|trans }}: {{ room.start|date('H:i') }}<br>
+        {{ 'Estimated duration'|trans }}: {{ room.duration }} {{ 'Minutes'|trans }}</p>
 
 {% endblock %}

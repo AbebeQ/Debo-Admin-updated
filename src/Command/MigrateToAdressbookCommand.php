@@ -46,7 +46,7 @@ class MigrateToAdressbookCommand extends Command
             $this->em->flush();
         }
 
-        $io->success('You genereated ' . $counterCOnnections . ' Adressentries with ' . $counterUser . ' Users');
+        $io->success('You genereated ' . $counterCOnnections . ' Adress entries with ' . $counterUser . ' Users');
 
         return Command::SUCCESS;
     }

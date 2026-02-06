@@ -1,6 +1,6 @@
 {
-  "id": "jitsiadmin",
-  "realm": "jitsiadmin",
+  "id": "deboadmin",
+  "realm": "deboadmin",
   "notBefore": 0,
   "defaultSignatureAlgorithm": "RS256",
   "revokeRefreshToken": false,
@@ -47,7 +47,7 @@
     "realm": [
       {
         "id": "1e39316e-9362-40fd-b36e-98cdbaa88206",
-        "name": "default-roles-jitsiadmin",
+        "name": "default-roles-deboadmin",
         "description": "${role_default-roles}",
         "composite": true,
         "composites": {
@@ -63,7 +63,7 @@
           }
         },
         "clientRole": false,
-        "containerId": "jitsiadmin",
+        "containerId": "deboadmin",
         "attributes": {}
       },
       {
@@ -72,7 +72,7 @@
         "description": "${role_uma_authorization}",
         "composite": false,
         "clientRole": false,
-        "containerId": "jitsiadmin",
+        "containerId": "deboadmin",
         "attributes": {}
       },
       {
@@ -81,7 +81,7 @@
         "description": "${role_offline-access}",
         "composite": false,
         "clientRole": false,
-        "containerId": "jitsiadmin",
+        "containerId": "deboadmin",
         "attributes": {}
       }
     ],
@@ -298,7 +298,7 @@
           "attributes": {}
         }
       ],
-      "jitsiadmin": [],
+      "deboadmin": [],
       "security-admin-console": [],
       "admin-cli": [],
       "account-console": [],
@@ -407,11 +407,11 @@
   ],
   "defaultRole": {
     "id": "1e39316e-9362-40fd-b36e-98cdbaa88206",
-    "name": "default-roles-jitsiadmin",
+    "name": "default-roles-deboadmin",
     "description": "${role_default-roles}",
     "composite": true,
     "clientRole": false,
-    "containerId": "jitsiadmin"
+    "containerId": "deboadmin"
   },
   "defaultGroups": [
     "/all"
@@ -477,13 +477,13 @@
       "clientId": "account",
       "name": "${client_account}",
       "rootUrl": "${authBaseUrl}",
-      "baseUrl": "/realms/jitsiadmin/account/",
+      "baseUrl": "/realms/deboadmin/account/",
       "surrogateAuthRequired": false,
       "enabled": true,
       "alwaysDisplayInConsole": false,
       "clientAuthenticatorType": "client-secret",
       "redirectUris": [
-        "/realms/jitsiadmin/account/*"
+        "/realms/deboadmin/account/*"
       ],
       "webOrigins": [],
       "notBefore": 0,
@@ -508,13 +508,13 @@
       "clientId": "account-console",
       "name": "${client_account-console}",
       "rootUrl": "${authBaseUrl}",
-      "baseUrl": "/realms/jitsiadmin/account/",
+      "baseUrl": "/realms/deboadmin/account/",
       "surrogateAuthRequired": false,
       "enabled": true,
       "alwaysDisplayInConsole": false,
       "clientAuthenticatorType": "client-secret",
       "redirectUris": [
-        "/realms/jitsiadmin/account/*"
+        "/realms/deboadmin/account/*"
       ],
       "webOrigins": [],
       "notBefore": 0,
@@ -602,19 +602,19 @@
     },
     {
       "id": "e0d7a685-a075-4834-a6ca-cb40d734f4af",
-      "clientId": "jitsiadmin",
-      "rootUrl": "<clientUrl>",
-      "adminUrl": "<clientUrl>",
+      "clientId": "deboadmin",
+      "rootUrl": "http://localhost",
+      "adminUrl": "http://localhost",
       "surrogateAuthRequired": false,
       "enabled": true,
       "alwaysDisplayInConsole": false,
       "clientAuthenticatorType": "client-secret",
-      "secret": "<clientsecret>",
+      "secret": "OTE2MmMzZTE5MzQwYjM3NDMyMDBmYjRl",
       "redirectUris": [
-        "<clientUrl>/*"
+        "http://localhost/*"
       ],
       "webOrigins": [
-        "<clientUrl>"
+        "http://localhost"
       ],
       "notBefore": 0,
       "bearerOnly": false,
@@ -698,13 +698,13 @@
       "clientId": "security-admin-console",
       "name": "${client_security-admin-console}",
       "rootUrl": "${authAdminUrl}",
-      "baseUrl": "/admin/jitsiadmin/console/",
+      "baseUrl": "/admin/deboadmin/console/",
       "surrogateAuthRequired": false,
       "enabled": true,
       "alwaysDisplayInConsole": false,
       "clientAuthenticatorType": "client-secret",
       "redirectUris": [
-        "/admin/jitsiadmin/console/*"
+        "/admin/deboadmin/console/*"
       ],
       "webOrigins": [
         "+"
@@ -1024,16 +1024,16 @@
       "protocolMappers": [
         {
           "id": "4743649d-3337-4669-a6b4-53213195a6e2",
-          "name": "zoneinfo",
+          "name": "zoNofo",
           "protocol": "openid-connect",
           "protocolMapper": "oidc-usermodel-attribute-mapper",
           "consentRequired": false,
           "config": {
             "userinfo.token.claim": "true",
-            "user.attribute": "zoneinfo",
+            "user.attribute": "zoNofo",
             "id.token.claim": "true",
             "access.token.claim": "true",
-            "claim.name": "zoneinfo",
+            "claim.name": "zoNofo",
             "jsonType.label": "String"
           }
         },
@@ -1255,13 +1255,14 @@
     "strictTransportSecurity": "max-age=31536000; includeSubDomains"
   },
   "smtpServer": {
-    "password": "<smtpPassword>",
-    <smtpEncyption>
+    "password": "password",
+     "ssl": "false",
+"starttls": "false",
     "auth": "true",
-    "port": "<smtpPort>",
-    "host": "<smtpHost>",
-    "from": "<smtpFrom>",
-    "user": "<smtpUser>"
+    "port": "587",
+    "host": "localhost",
+    "from": "debo@local.com",
+    "user": "username"
   },
   "loginTheme": "keycloak",
   "accountTheme": "keycloak",
@@ -1443,7 +1444,7 @@
       }
     ]
   },
-  "internationalizationEnabled": false,
+  "InternalationalizationEnabled": false,
   "supportedLocales": [],
   "authenticationFlows": [
     {
@@ -2071,9 +2072,9 @@
       "config": {}
     },
     {
-      "alias": "UPDATE_PROFILE",
+      "alias": "UPDATE_Profile",
       "name": "Update Profile",
-      "providerId": "UPDATE_PROFILE",
+      "providerId": "UPDATE_Profile",
       "enabled": true,
       "defaultAction": false,
       "priority": 40,

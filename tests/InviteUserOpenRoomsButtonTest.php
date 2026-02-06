@@ -17,12 +17,12 @@ class InviteUserOpenRoomsButtonTest extends WebTestCase
     {
         $client = static::createClient();
         $userRepo = $this->getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $client->loginUser($user);
         $room = $this->getRoomByName('This Room has no participants and fixed room and Lobby activated');
         $crawler = $client->request('GET', '/myRoom/start/' . $room->getUid());
 
-        $buttonCrawlerNode = $crawler->selectButton('Beitreten');
+        $buttonCrawlerNode = $crawler->selectButton('Join with browser');
         $form = $buttonCrawlerNode->form();
         $form['join_my_room[name]'] = 'Test User 123';
         $client->submit($form);

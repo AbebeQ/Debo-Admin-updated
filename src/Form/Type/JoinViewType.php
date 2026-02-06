@@ -1,11 +1,6 @@
 <?php
 
-/**
- * Created by PhpStorm.
- * User: Emanuel
- * Date: 17.09.2019
- * Time: 20:29
- */
+
 
 namespace App\Form\Type;
 
@@ -31,14 +26,14 @@ class JoinViewType extends AbstractType
     {
 
         $builder
-            ->add('uid', TextType::class, ['attr' => ['placeholder' => 'label.konferenzId'], 'label' => false, 'required' => true, 'translation_domain' => 'form'])
+            ->add('uid', TextType::class, ['attr' => ['placeholder' => 'label.ConferenceId'], 'label' => false, 'required' => true, 'translation_domain' => 'form'])
             ->add('email', TextType::class, ['attr' => ['placeholder' => 'label.email'], 'label' => false, 'required' => true, 'translation_domain' => 'form'])
             ->add('name', TextType::class, ['attr' => ['placeholder' => 'label.name'], 'label' => false, 'required' => true, 'translation_domain' => 'form']);
         if ($this->themeService->getApplicationProperties('start_dropdown_allow_app')) {
-            $builder->add('joinApp', SubmitType::class, ['attr' => ['class' => 'btn btn-primary btn-block '], 'label' => 'label.beitretenApp', 'translation_domain' => 'form']);
+            $builder->add('joinApp', SubmitType::class, ['attr' => ['class' => 'btn btn-primary btn-block '], 'label' => 'label.Join with browserApp', 'translation_domain' => 'form']);
         }
         if ($this->themeService->getApplicationProperties('start_dropdown_allow_browser')) {
-            $builder->add('joinBrowser', SubmitType::class, ['attr' => ['class' => 'btn btn-primary btn-block '], 'label' => 'label.beitretenBrowser', 'translation_domain' => 'form']);
+            $builder->add('joinBrowser', SubmitType::class, ['attr' => ['class' => 'btn btn-primary btn-block '], 'label' => 'label.Join with browserBrowser', 'translation_domain' => 'form']);
         }
     }
 

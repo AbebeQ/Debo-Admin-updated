@@ -7,7 +7,7 @@ use App\Entity\Rooms;
 use App\Form\Type\NewMemberType;
 use App\Form\Type\RepeaterType;
 use App\Form\Type\RoomType;
-use App\Helper\JitsiAdminController;
+use App\Helper\deboAdminController;
 use App\Service\RemoveRoomService;
 use App\Service\RepeaterService;
 use App\Service\RoomAddService;
@@ -24,7 +24,7 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-class RepeaterController extends JitsiAdminController
+class RepeaterController extends deboAdminController
 {
     /**
      * @Route("/room/repeater/new", name="repeater_new")
@@ -46,12 +46,12 @@ class RepeaterController extends JitsiAdminController
             if ($form->isSubmitted() && $form->isValid()) {
                 $repeater = $form->getData();
                 if (!$repeaterService->checkData($repeater)) {
-                    $snack = $this->translator->trans('Fehler, Bitte füllen Sie alle Felder aus');
+                    $snack = $this->translator->trans('Error, please fill all fields');
                     $this->addFlash('danger', $snack);
                     return $this->redirectToRoute('dashboard');
                 }
                 if ($repeater->getRepetation() > $parameterBag->get('laf_max_repeat')) {
-                    $snack = $this->translator->trans('Sie dürfen nur maximal {amount} Wiederholungen angeben', ['{amount}' => $parameterBag->get('laf_max_repeat')]);
+                    $snack = $this->translator->trans('Only {amount} repetitions are allowed', ['{amount}' => $parameterBag->get('laf_max_repeat')]);
                     $this->addFlash('danger', $snack);
                     return $this->redirectToRoute('dashboard');
                 }
@@ -71,13 +71,13 @@ class RepeaterController extends JitsiAdminController
                 $repeaterService->cleanRepeater($repeater);
                 $repeater = $repeaterService->createNewRepeater($repeater);
                 $repeaterService->addUserRepeat($repeater);
-                $repeaterService->sendEMail($repeater, 'email/repeaterNew.html.twig', $this->translator->trans('Eine neue Serienvideokonferenz wurde erstellt'), ['room' => $repeater->getPrototyp()]);
-                $snack = $this->translator->trans('Sie haben Erfolgreich einen Serientermin erstellt');
+                $repeaterService->sendEMail($repeater, 'email/repeaterNew.html.twig', $this->translator->trans('A new repeating videoconference was scheduled'), ['room' => $repeater->getPrototyp()]);
+                $snack = $this->translator->trans('You have successfully created a repeating appointment');
                 $this->addFlash('success', $snack);
                 return $this->redirectToRoute('dashboard');
             }
         } catch (\Exception $exception) {
-            $snack = $this->translator->trans('Fehler, Bitte kontrollieren Sie ihre Daten.');
+            $snack = $this->translator->trans('Error. Please check your data.');
             $this->addFlash('danger', $snack);
             return $this->redirectToRoute('dashboard');
         }
@@ -107,12 +107,12 @@ class RepeaterController extends JitsiAdminController
             if ($form->isSubmitted() && $form->isValid()) {
                 $repeater = $form->getData();
                 if (!$repeaterService->checkData($repeater)) {
-                    $snack = $this->translator->trans('Fehler, Bitte füllen Sie alle Felder aus');
+                    $snack = $this->translator->trans('Error, please fill all fields');
                     $this->addFlash('danger', $snack);
                     return $this->redirectToRoute('dashboard');
                 }
                 if ($repeater->getRepetation() > $parameterBag->get('laf_max_repeat')) {
-                    $snack = $this->translator->trans('Sie dürfen nur maximal {amount} Wiederholungen angeben', ['{amount}' => $parameterBag->get('laf_max_repeat')]);
+                    $snack = $this->translator->trans('Only {amount} repetitions are allowed', ['{amount}' => $parameterBag->get('laf_max_repeat')]);
                     $this->addFlash('danger', $snack);
                     return $this->redirectToRoute('dashboard');
                 }
@@ -122,13 +122,13 @@ class RepeaterController extends JitsiAdminController
                 $repeater = $repeaterService->cleanRepeater($repeater);
                 $repeater = $repeaterService->createNewRepeater($repeater);
                 $repeaterService->addUserRepeat($repeater);
-                $repeaterService->sendEMail($repeater, 'email/repeaterEdit.html.twig', $this->translator->trans('Die Serienvideokonferenz {name} wurde bearbeitet', ['{name}' => $repeater->getPrototyp()->getName()]), ['room' => $repeater->getPrototyp()]);
-                $snack = $this->translator->trans('Sie haben erfolgreich einen Serientermin bearbeitet');
+                $repeaterService->sendEMail($repeater, 'email/repeaterEdit.html.twig', $this->translator->trans('The repeating conference {name} was edited.', ['{name}' => $repeater->getPrototyp()->getName()]), ['room' => $repeater->getPrototyp()]);
+                $snack = $this->translator->trans('You have successfully edited a repeating appointment');
                 $this->addFlash('success', $snack);
                 return $this->redirectToRoute('dashboard');
             }
         } catch (\Exception $exception) {
-            $snack = $this->translator->trans('Fehler, Bitte kontrollieren Sie ihre Daten.');
+            $snack = $this->translator->trans('Error. Please check your data.');
             $this->addFlash('danger', $snack);
             return $this->redirectToRoute('dashboard');
         }
@@ -154,7 +154,7 @@ class RepeaterController extends JitsiAdminController
             $repeater,
             'email/repeaterRemoveUser.html.twig',
             $this->translator->trans(
-                'Die Serienvideokonferenz {name} wurde gelöscht',
+                'The repeating conference {name} was deleted',
                 ['{name}' => $repeater->getPrototyp()->getName()]
             ),
             ['room' => $repeater->getPrototyp()],
@@ -170,7 +170,7 @@ class RepeaterController extends JitsiAdminController
         $repeater->setPrototyp(null);
         $em->persist($repeater);
         $em->flush();
-        $snack = $this->translator->trans('Sie haben Erfolgreich einen Serientermin gelöscht');
+        $snack = $this->translator->trans('You have successfully deleted a repeating appointment');
         $this->addFlash('success', $snack);
         return $this->redirectToRoute('dashboard');
     }
@@ -180,7 +180,7 @@ class RepeaterController extends JitsiAdminController
      */
     public function editPrototype(Request $request, RepeaterService $repeaterService, ServerUserManagment $serverUserManagment): Response
     {
-        $title = $this->translator->trans('Alle Serienelement der Serie bearbeiten');
+        $title = $this->translator->trans('Edit all elements of the Series');
         $extra = null;
         $edit = true;
         $servers = $serverUserManagment->getServersFromUser($this->getUser());
@@ -188,7 +188,7 @@ class RepeaterController extends JitsiAdminController
         $serverChhose = $room->getServer();
         if ($request->get('type') === 'single') {
             $room->setRepeaterRemoved(true);
-            $title = $this->translator->trans('Nur dieses Serienelement bearbeiten');
+            $title = $this->translator->trans('Edit only this Series element');
         } elseif ($request->get('type') === 'all') {
             $extra = $this->translator->trans('repeater.edit.warning');
             $room = $room->getRepeater() !== null ? $room->getRepeater()->getPrototyp() : $room;
@@ -218,7 +218,7 @@ class RepeaterController extends JitsiAdminController
             if ($form->isSubmitted() && $form->isValid()) {
                 $em = $this->doctrine->getManager();
                 $room = $form->getData();
-                if ($room->getRepeaterRemoved()) {//this is a single room. So we take the room out of the series
+                if ($room->getRepeaterRemoved()) {//this is a single room. So we take the room out of the Series
                     $room->setEnddate((clone $room->getStart())->modify('+' . $room->getDuration() . 'min'));
                     $em->persist($room);
                     $em->flush();
@@ -226,18 +226,18 @@ class RepeaterController extends JitsiAdminController
                     $repeater->getPrototyp()->setSequence(($repeater->getPrototyp()->getSequence()) + 1);
                     $em->persist($repeater);
                     $em->persist($room);
-                    $repeaterService->sendEMail($repeater, 'email/repeaterEdit.html.twig', $this->translator->trans('Die Serienvideokonferenz {name} wurde bearbeitet', ['{name}' => $repeater->getPrototyp()->getName()]), ['room' => $repeater->getPrototyp()]);
-                    $snack = $this->translator->trans('Sie haben erfolgreich einen Termin aus einer Terminserie bearbeitet');
+                    $repeaterService->sendEMail($repeater, 'email/repeaterEdit.html.twig', $this->translator->trans('The repeating conference {name} was edited.', ['{name}' => $repeater->getPrototyp()->getName()]), ['room' => $repeater->getPrototyp()]);
+                    $snack = $this->translator->trans('You have successfully edited an appointment from a repeating appointment');
                     $res = $this->generateUrl('dashboard', ['snack' => $snack, 'color' => 'success']);
                     return new JsonResponse(['error' => false, 'redirectUrl' => $res]);
                 }
-                //here we generate a new series. For this we take the old room Prototype and create a new series from it
+                //here we generate a new Series. For this we take the old room Prototype and create a new Series from it
                 $snack = $repeaterService->replaceRooms($room);
                 $res = $this->generateUrl('dashboard', ['snack' => $snack, 'color' => 'success']);
                 return new JsonResponse(['error' => false, 'redirectUrl' => $res]);
             }
         } catch (\Exception $exception) {
-            $snack = $this->translator->trans('Fehler, Bitte kontrollieren Sie ihre Daten.');
+            $snack = $this->translator->trans('Error. Please check your data.');
             $this->addFlash('danger', $snack);
             $res = $this->generateUrl('dashboard');
             return new JsonResponse(['error' => false, 'redirectUrl' => $res]);

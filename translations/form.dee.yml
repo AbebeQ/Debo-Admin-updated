@@ -1,0 +1,173 @@
+label.ConferenceId: Conference ID
+label.email: Email
+label.name: Your name
+
+label.NewParticipantsAddress: Enter email addresses of new PARTICIPANTS
+label.SendInvitationEmail: Send invitation email
+label.EnterModeratorEmail: Enter email address of moderator
+help.NoMultipleEmail: Multiple email addresses can be added at once. Each email address has to be written into a new line.
+label.AddOrganizer: Add organizer
+label.ConferenceServer: meetdebo Server
+label.ConferenceName: Conference name
+label.start: Start
+label.choosedateandtimenow: Choose the starting date and time for the conference
+label.Conferenceduration: Conference duration
+label.OnlySignedUpUsersJoin: Only signed up users can join this conference.
+label.Save: Save
+label.allowNotShureOption: 'Provide a "Not sure" Option'
+option.15min: 15 minutes
+option.30min: 30 minutes
+option.45min: 45 minutes
+option.60min: 1 hour
+option.75min: 1:15 hours
+option.90min: 1:30 hours
+option.105min: 1:45 hours
+option.120min: 2 hours
+option.150min: 2:30 hours
+option.180min: 3 hours
+option.210min: 3:30 hours
+option.240min: 4 hours
+option.270min: 4:30 hours
+option.300min: 5 hours
+option.330min: 5:30 hours
+option.360min: 6 hours
+option.390min: 6:30 hours
+option.420min: 7 hours
+option.450min: 7:30 hours
+option.480min: 8 hours
+option:
+  monday: Monday
+  tuesday: Tuesday
+  wednesday: Wednesday
+  thursday: Thursday
+  friday: Friday
+  saturday: Saturday
+  sunday: Sunday
+  weekly: Weekly
+  daily: Daily
+  montly: Monthly
+  yearly: Yearly
+  montlyRelative: Monthly relative
+  yearlyRelative: Yearly relative
+  first: First
+  second: Second
+  third: Third
+  fourth: Fourth
+  fifth: Fifth
+  last: Last
+  january: January
+  february: February
+  march: March
+  april: April
+  may: May
+  june: June
+  july: July
+  august: August
+  september: September
+  october: October
+  november: November
+  december: December
+  user: In user claim
+  root: In root claim
+
+lable.serverUrl: meetdebo Server URL
+label.appId: App-ID
+label.appSecret: App-Secret
+label.createAnAppointment: Create an appointment poll
+help:
+  serverUrl: Enter without "https://" (such as debo.com)
+  featureEnalbeByJwt: The plugin "Enable Feature By JWT" has to be enabled on the jitsi meet server. If not, JWT will not be recognized correctly from the server
+  help.emailTextfeld: Multiple email addresses can be added at once. Each email address has to be written into a new line.
+  serverName: Please enter the server name. This will be shown to the participants.
+  secondEmail: All emails to my default email address should be sent to this additional email addresses (comma-separated).
+  corsHeader: If a CORS or frame-ancestor header is set, that does not point to this URL, it is not possible to use debo-iFrame API. This causes loss of some functionality.
+  jigasiApiUrl: Enter URL to Jigasi API which will be used for getting conference pin. It usually ends with "ConferenceManager".
+  jigasiNumberUrl: 'Enter the dial-in number here in JSON format. To do this, these must be entered as they are entered in Jigasi in the "numbers.json" (e.g.: {"message":"Dial-in numbers","numbers":{"ETH":["09113/092345"]}, "numbersEnabled":true}).'
+  jigasiProsodyDomain: Enter prosody domain. Usually it has pattern "conference.domain.topdomain".
+  disallowFirefox: Firefox browser is disabled. All participants joining with firefox will be redirected to a chromium based browser.
+  enforceE2e: The “end-to-end encryption” security feature is enforced in every conference on this debo server.
+  allowIp: Only the specified IP address or IP ranges may be used by the Join conference. IP ranges must be specified in the notation 10.10.10.10/24. More IPs or ranges can be entered separated by commas.
+  deboEventSyncUrl: Here you can specify another debo admin who has saved the corresponding debo event syncs for SIP requests. Only the base URL needs to be specified. This function requires debo-admin version >0.77.x
+  disableFilmstripe: Disable filmstripe in debo
+  disableChat: Deactivate and hide chat in debo
+  disableWhiteboard: Deactivate whiteboard during a conference
+  disableEtherpad: Deactivate Etherpad during a conference
+  prefixRoomUidWithHash: The conference uid is prefixed with the server slug and the server ID as a hash. This can be used to distinguish between different V-servers in the nginx web server.
+
+label:
+  Join with browserApp: Join with the desktop app
+  Join with browserBrowser: Join with browser
+  serverSmtpHostName: SMTP Hostname
+  serverSmtpHostPort:  SMTP Port
+  serverSmtpEncryption:  Encryption
+  serverSmtpUsername: SMTP Username
+  serverSmtpPassword: SMTP password
+  serverSmtpSenderEmail: From E-Mail
+  serverSmtpSenderName: Sender name
+  serverLintLogo: Link to logo
+  serverPrivacyPolicy: Privacy policy for this server
+  serverEmailHeader: Individual email subject
+  serverEmailBody: Individual email content
+  serverLicenseKey: Enter Debo-Admin license key
+  apiKey: API-Key for this server
+  agenda: Short agenda for this meeting (markdown)
+  staticBackgroundColor: Show static color instead of pictures on joinpage..
+  schowStaticBackgroundColor: Show static color instead of pictures on joinpage..
+  featureEnalbeByJwt: '"Enable Feature by JWT" plugin is active on the server.'
+  dissallowScreenshareGlobal: Only moderators are allowed to share screen.
+  dissallowPrivateMessage: Only moderators are allowed to send private messages to participants.
+  puplicRoom: Enable invitation links
+  showRoomOnJoinpage: Show conference on joinpage
+  subscribe: Subscribe
+  firstname: firstname
+  lastname: lastname
+  maxParticipants: Allow maximum number of participants
+  waitinglist: Activate waiting list
+  help.ParticipantsAndModeratorEmails: Enter email addresses of new MODERATORS
+  weekday: Weekday
+  repetation: Ends after x appointments
+  repeatType: Seriespattern
+  repeaterDays: Repeat after x days
+  repeaterWeeks: Repeat after x weeks
+  repeatMontly: Repeat after x month
+  repeatYearly: Repeat after x years
+  montlyRelativeNumber: X-th weekday in month
+  montlyRelativeWeekday: Weekday
+  montlyRelativeMonth: Month
+  repeaterRemoved: Edit only this element, not the series
+  persistantRoom: This conference has no date and is permanently available.
+  totalOpenRooms: Participants deactivated. Enter with participants-link
+  totalOpenRoomsOpenTime: Room-opening-time
+  addressgroupName: Group Name
+  addressgroupMember: Group Members
+  jwtModeratorPosition: Moderator position in JWT token
+  timezone: Timezone
+  serverName: Servername
+  lobby: Activate lobby
+  secondEmail: CC Email
+  profileImage: Profile picture (Shown in meetdebo meeting)
+  corsHeader:  CORS-Header oder frame-ancestor Header
+  tag: Category
+  serverBackgroundImage: Server Background Image
+  jigasiApiUrl: Jigasi ConferenceMapper-URL
+  jigasiNumberUrl: Jigasi Dial-in numbers im JSON-Format
+  jigasiProsodyDomain: Jigasi Prosody Domain
+  go: Let us go!
+  moderator: Select organizer
+  disallowFirefox: Firefox is disabled on this meetdebo server
+  enforceE2e: Force end to end
+  allowIp: IPs or IP range which the Join conference is allowed to use
+  maxUser: Maximum number of participants
+  deboEventSyncUrl: debo-Event-Sync Relais URL
+  disableFilmstripe: Disable filmstrip
+  disableChat: Disable Chat
+  disableWhiteboard: Disable whiteboard
+  disableEtherpad: Disable Etherpad
+  prefixRoomUidWithHash: Room-Uid with Server-Hash prefixes
+choice:
+  tls: STARTTLS/TLS
+  ssl: SSL
+  none: none
+placeholder:
+  maxParticipants: No Limitation
+  chooseTime: Pick date and time

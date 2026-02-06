@@ -55,12 +55,12 @@ class CalloutSessionAPIService
                 'sip_room_number' => $roomId->getCallerId(),
                 'sip_pin' => $pin->getCallerId(),
                 'display_name' => $this->translator->trans(
-                    'Sie wurden von {name} eingeladen',
+                    'You were invited by {name}',
                     ['{name}' => $calloutSession->getInvitedFrom()->getFormatedName($this->themeService->getApplicationProperties('laf_showNameFrontend'))
                     ]
                 ),
                 'tag' => $calloutSession->getRoom()->getTag() ? $calloutSession->getRoom()->getTag()->getTitle() : null,
-                'organisator' => $calloutSession->getRoom()->getModerator()->getFormatedName($this->themeService->getApplicationProperties('laf_showNameFrontend')),
+                'Organizer' => $calloutSession->getRoom()->getModerator()->getFormatedName($this->themeService->getApplicationProperties('laf_showNameFrontend')),
                 'title' => $calloutSession->getRoom()->getName(),
                 'links' => [
                     'dial' => $this->urlGenerator->generate(

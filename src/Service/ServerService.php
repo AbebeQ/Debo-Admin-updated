@@ -1,17 +1,13 @@
 <?php
 
-/**
- * Created by PhpStorm.
- * User: andreas.holzmann
- * Date: 06.06.2020
- * Time: 19:01
- */
+
 
 namespace App\Service;
 
 use App\Entity\Rooms;
 use App\Entity\Server;
 use App\Entity\User;
+use App\Service\PushService;
 use App\UtilsHelper;
 use Doctrine\ORM\EntityManagerInterface;
 use Firebase\JWT\JWT;
@@ -28,7 +24,7 @@ class ServerService
     private $twig;
     private $translator;
 
-    public function __construct(TranslatorInterface $translator, EntityManagerInterface $entityManager, Environment $environment, LoggerInterface $logger, NotificationService $notificationService)
+    public function __construct(TranslatorInterface $translator, EntityManagerInterface $entityManager, Environment $environment, LoggerInterface $logger, NotificationService $notificationService, private PushService $pushService)
     {
         $this->em = $entityManager;
         $this->logger = $logger;
@@ -40,8 +36,9 @@ class ServerService
     function addPermission(Server $server, User $user)
     {
         $content = $this->twig->render('email/serverPermission.html.twig', ['user' => $user, 'server' => $server]);
-        $subject = $this->translator->trans('[Serverorganisation] Sie wurden zu einem Jitsi-Meet-Server hinzugefügt');
+        $subject = $this->translator->trans('[Serverorganization] Your name was added to a meet-debo server');
         $this->notification->sendNotification($content, $subject, $user, $server);
+        $this->pushService->createServerPermissionAddedNotification($user, $server->getServerName());
 
         return true;
     }

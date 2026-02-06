@@ -17,7 +17,7 @@ services:
       - "traefik.enable=true"
       - "traefik.http.routers.api.entryPoints=traefik"
       - "traefik.http.routers.api.rule=PathPrefix(`/api`) || PathPrefix(`/dashboard`)"
-      - "traefik.http.routers.api.service=api@internal"
+      - "traefik.http.routers.api.service=api@Internal"
       - "traefik.http.routers.api.middlewares=api-auth"
       - "traefik.http.middlewares.api-auth.basicauth.users=test:$$apr1$$H6uskkkW$$IgXLP6ewTrSuBkTrqE8wj/" # test:test
 
@@ -68,12 +68,12 @@ services:
       PHP_INI_POST_MAX_SIZE: 8M
       APP_ENV: dev
       APP_DEBUG: 1
-      DATABASE_URL: mysql://jitsiadmin:${JITSI_ADMIN_PW}@${RANDOMTAG}db-ja:3306/jitsiadmin
+      DATABASE_URL: mysql://deboadmin:${debo_ADMIN_PW}@${RANDOMTAG}db-ja:3306/deboadmin
       MAILER_TRANSPORT: smtp
-      OAUTH_KEYCLOAK_CLIENT_ID: jitsiadmin
+      OAUTH_KEYCLOAK_CLIENT_ID: deboadmin
       OAUTH_KEYCLOAK_CLIENT_SECRET: ${OAUTH_KEYCLOAK_CLIENT_SECRET}
       OAUTH_KEYCLOAK_SERVER: ${HTTP_METHOD}://${PUBLIC_URL}/keycloak
-      OAUTH_KEYCLOAK_REALM: jitsiadmin
+      OAUTH_KEYCLOAK_REALM: deboadmin
       MERCURE_URL: http://websocket-ja:3000/.well-known/mercure
       MERCURE_PUBLIC_URL: ${HTTP_METHOD}://${PUBLIC_URL}
       MERCURE_JWT_SECRET: ${MERCURE_JWT_SECRET}

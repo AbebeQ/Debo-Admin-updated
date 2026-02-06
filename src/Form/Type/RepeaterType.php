@@ -1,11 +1,6 @@
 <?php
 
-/**
- * Created by PhpStorm.
- * User: Emanuel
- * Date: 17.09.2019
- * Time: 20:29
- */
+
 
 namespace App\Form\Type;
 
@@ -138,10 +133,10 @@ class RepeaterType extends AbstractType
                     'option.june' => 5,
                     'option.july' => 6,
                     'option.august' => 7,
-                    'option.septembre' => 8,
-                    'option.octobre' => 9,
-                    'option.novembre' => 10,
-                    'option.decembre' => 11,
+                    'option.september' => 8,
+                    'option.october' => 9,
+                    'option.november' => 10,
+                    'option.december' => 11,
 
                 ],
                     'label' => 'label.montlyRelativeMonth',
@@ -149,7 +144,7 @@ class RepeaterType extends AbstractType
             )
             ->add('repeatYearlyRelativeHowOften', NumberType::class, ['label' => false, 'required' => false, 'attr' => ['placeholder' => 'label.repeatYearly'], 'translation_domain' => 'form'])
             ->add('repetation', NumberType::class, ['label' => false, 'required' => true, 'attr' => ['placeholder' => 'label.repetation'], 'translation_domain' => 'form'])
-            ->add('submit', SubmitType::class, ['attr' => ['class' => 'btn btn-outline-primary'], 'label' => 'label.speichern', 'translation_domain' => 'form']);
+            ->add('submit', SubmitType::class, ['attr' => ['class' => 'btn btn-outline-primary'], 'label' => 'label.Save', 'translation_domain' => 'form']);
     }
 
     public function configureOptions(OptionsResolver $resolver)

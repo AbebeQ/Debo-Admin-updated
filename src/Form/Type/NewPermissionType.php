@@ -1,11 +1,6 @@
 <?php
 
-/**
- * Created by PhpStorm.
- * User: Emanuel
- * Date: 17.09.2019
- * Time: 20:29
- */
+
 
 namespace App\Form\Type;
 
@@ -22,8 +17,8 @@ class NewPermissionType extends AbstractType
     {
 
         $builder
-            ->add('member', TextareaType::class, ['required' => false, 'label' => 'label.organisatorhinzufuegen', 'help' => 'help.emailTextfeld', 'translation_domain' => 'form'])
-            ->add('submit', SubmitType::class, ['attr' => ['class' => 'btn btn-outline-primary'], 'label' => 'label.organisatorhinzufuegen', 'translation_domain' => 'form']);
+            ->add('member', TextareaType::class, ['required' => false, 'label' => 'label.AddOrganizer', 'help' => 'help.NoMultipleEmail', 'translation_domain' => 'form'])
+            ->add('submit', SubmitType::class, ['attr' => ['class' => 'btn btn-outline-primary'], 'label' => 'label.AddOrganizer', 'translation_domain' => 'form']);
     }
 
     public function configureOptions(OptionsResolver $resolver)

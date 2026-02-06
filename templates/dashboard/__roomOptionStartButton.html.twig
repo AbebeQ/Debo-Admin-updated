@@ -2,38 +2,40 @@
 {% if getApplicationProperties('start_dropdown_allow_app') == 1 and getApplicationProperties('start_dropdown_allow_browser') == 1 %}
     <div class="dropdown d-none d-lg-block ">
         <button class="caretdown btn btn-primary dropdown-toggle start-dropdown" type="button"
+                style="background-color: var(--btn-primary) !important; border-color: var(--btn-primary) !important;"
                 id="dropdownMenu1"
                 data-mdb-toggle="dropdown" data-offset="-20,0" aria-haspopup="true"
-                aria-expanded="false">{{ 'Starten'|trans }}
+                aria-expanded="false">{{ 'Start'|trans }}
         </button>
         <ul class="dropdown-menu p-1" aria-labelledby="dropdownMenu1">
             <li><a class="dropdown-item {% if getApplicationProperties('LAF_USE_MULTIFRAME') == 1 %}startIframe start-iframe{% endif %}" data-bordercolor="{{ room.tag?room.tag.backgroundColor:'' }}" data-roomname="{{ room.name }}" {% if isOpen is not null %}data-iframetoast="{{ isOpen }}"{% endif %}
 
-                   href="{{ path('room_join',{'t':'b','room':room.id}) }}" target="_blank">{{ 'Im Browser'|trans }}</a>
+                   href="{{ path('room_join',{'t':'b','room':room.id}) }}" target="_blank">{{ 'In Browser'|trans }}</a>
             </li>
-            <li><a class="dropdown-item start-app" title="In der Electron Jitsi Meet App" rel=opener
-                   href="{{ path('room_join',{'t':'a','room':room.id}) }}" target="_blank">{{ 'In der App'|trans }}</a>
+            <li><a class="dropdown-item start-app" title="In der Electron meet debo App" rel=opener
+                   href="{{ path('room_join',{'t':'a','room':room.id}) }}" target="_blank">{{ 'In app'|trans }}</a>
             </li>
         </ul>
     </div>
 {% elseif getApplicationProperties('start_dropdown_allow_app') == 1 %}
     <div class="d-none d-lg-block ">
         <a class="btn btn-primary start-app"
+           style="background-color: var(--btn-primary) !important; border-color: var(--btn-primary) !important;"
            href="{{ path('room_join',{'t':'a','room':room.id}) }}" rel=opener
-           target="_blank">{{ 'Starten'|trans }}</a>
+           target="_blank">{{ 'Start'|trans }}</a>
     </div>
 {% elseif getApplicationProperties('start_dropdown_allow_browser') == 1 %}
     <div class="d-none d-lg-block {% if getApplicationProperties('LAF_USE_MULTIFRAME') == 1 %}start-iframe{% endif %}">
         <a class="btn btn-primary {% if getApplicationProperties('LAF_USE_MULTIFRAME') == 1 %}startIframe{% endif %}" data-roomname="{{ room.name }}" {% if isOpen is not null %}data-iframetoast="{{ isOpen }}"{% endif %}
-
+           style="background-color: var(--btn-primary) !important; border-color: var(--btn-primary) !important;"
            href="{{ path('room_join',{'t':'b','room':room.id}) }}" rel=opener
-           target="_blank">{{ 'Starten'|trans }}</a>
+           target="_blank">{{ 'Start'|trans }}</a>
     </div>
 {% endif %}
 
 <div class="d-block d-lg-none {% if getApplicationProperties('LAF_USE_MULTIFRAME') == 1 %}start-iframe{% endif %}">
     <a class="btn btn-primary {% if getApplicationProperties('LAF_USE_MULTIFRAME') == 1 %}startIframe{% endif %}" data-roomname="{{ room.name }}" {% if isOpen is not null %}data-iframetoast="{{ isOpen }}"{% endif %}
-
+       style="background-color: var(--btn-primary) !important; border-color: var(--btn-primary) !important;"
        href="{{ path('room_join',{'t':'b','room':room.id}) }}" rel=opener
-       target="_blank">{{ 'Starten'|trans }}</a>
+       target="_blank">{{ 'Start'|trans }}</a>
 </div>

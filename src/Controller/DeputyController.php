@@ -3,7 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\User;
-use App\Helper\JitsiAdminController;
+use App\Helper\deboAdminController;
 use App\Service\Deputy\DeputyService;
 use Doctrine\Persistence\ManagerRegistry;
 use Psr\Log\LoggerInterface;
@@ -13,7 +13,7 @@ use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 #[Route('/room/deputy', name: 'app_deputy_')]
-class DeputyController extends JitsiAdminController
+class DeputyController extends deboAdminController
 {
     public function __construct(
         ManagerRegistry       $managerRegistry,
@@ -32,7 +32,7 @@ class DeputyController extends JitsiAdminController
         $user = $this->getUser();
         $deputy = $this->doctrine->getRepository(User::class)->findOneBy(['uid' => $deputyUid]);
         if (!in_array($deputy, $user->getAddressbook()->toArray())) {
-            $this->addFlash('danger', $this->translator->trans('Diese Aktion ist nicht erlaubt.'));
+            $this->addFlash('danger', $this->translator->trans('This action is not allowed.'));
         } else {
             $res = $this->deputyService->toggleDeputy($user, $deputy);
             $this->addFlash('success', $res === DeputyService::$IS_DEPUTY ? $this->translator->trans('deputy.message.added') : $this->translator->trans('deputy.message.removed'));

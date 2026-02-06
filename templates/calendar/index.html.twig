@@ -1,0 +1,951 @@
+{% extends 'base.html.twig' %}
+
+{% block page_title %}{% trans %}Calendar{% endtrans %}{% endblock %}
+
+{% block body %}
+<div class="calendar-container" style="margin: 20px;">
+    {# Page Header #
+
+    {# Ethiopian Date Display - Only shown when Amharic is selected #}
+    {% if ethiopianDate %}
+    <div class="ethiopian-date-display stat-card mb-4" style="padding: 1.5rem;">
+        <h3 class="stat-label mb-3" style="display: flex; align-items: center; justify-content: center; gap: 1rem;">
+            <i class="bi bi-calendar3" style="color: var(--primary-500);"></i>
+            {% trans %}Today in Ethiopian Calendar:{% endtrans %}
+        </h3>
+        <div id="currentEthiopianDate" class="stat-number" style="font-size: clamp(2rem, 8vw, 2.5rem); display: inline-block;">
+            {{ ethiopianDate }}
+        </div>
+    </div>
+    {% endif %}
+
+    {# Custom Ethiopian Calendar Container #}
+    <div id="ethiopian-calendar-container" style="display: none;" class="stat-card p-0 overflow-hidden">
+        <div class="calendar-header mb-0 d-flex justify-content-between align-items-center" style="background: var(--sidebar-bg); padding: 1.5rem;">
+            <div class="d-flex gap-2">
+                <button class="btn btn-primary btn-sm ripple" id="ethPrevBtn">
+                    <i class="bi bi-chevron-left"></i> ያለፈ
+                </button>
+                <button class="btn btn-primary btn-sm ripple" id="ethNextBtn">
+                     ቀጣይ <i class="bi bi-chevron-right"></i>
+                </button>
+                <button class="btn btn-outline-light btn-sm ms-2 ripple" id="ethTodayBtn">ዛሬ</button>
+            </div>
+            <h3 id="ethCalendarTitle" class="m-0 text-white" style="font-size: clamp(1.2rem, 4vw, 1.5rem); font-weight: 600; font-family: 'Plus Jakarta Sans', sans-serif;"></h3>
+            <div>
+            </div>
+        </div>
+
+        <div class="calendar-grid-wrapper">
+            <div class="eth-calendar-header-row" style="background: var(--primary-600);">
+                <div class="day-header">እሁድ</div>
+                <div class="day-header">ሰኞ</div>
+                <div class="day-header">ማክሰኞ</div>
+                <div class="day-header">ረቡዕ</div>
+                <div class="day-header">ሐሙስ</div>
+                <div class="day-header">አርብ</div>
+                <div class="day-header">ቅዳሜ</div>
+            </div>
+            <div id="ethiopian-calendar-grid" class="eth-calendar-grid" style="background: var(--grey-200); border: none;">
+                {# Grid will be generated here #}
+            </div>
+        </div>
+    </div>
+
+    <div class="calendar-layout" style="display: flex; justify-content: space-between; gap: 20px;" id="gregorian-calendar-layout">
+        {# Calendar Sidebar #}
+        <div class="calendar-sidebar stat-card" style="flex: 1 1 25%; padding: 1.5rem; text-align: left;">
+            <h3 class="stat-label mb-3" style="text-align: left;">{% trans %}Conferences{% endtrans %}</h3>
+            <div class="events-list">
+                {% for event in currentEvents %}
+                    <div class="event-item stat-card mb-2" style="background: var(--primary-600); padding: 0.75rem; border-radius: var(--border-radius-sm); border: 1px solid rgba(255,255,255,0.1);">
+                        <div class="event-title" style="font-weight: 600; color: white;">
+                            {{ event.title }}
+                        </div>
+                        <div class="event-date" style="font-size: 0.875rem; color: rgba(255,255,255,0.7);">
+                            {{ event.formatted_date }}
+                        </div>
+                    </div>
+                {% else %}
+                    <div style="color: var(--grey-400); text-align: center; padding: 2rem;">
+                        <i class="bi bi-calendar-x d-block fs-1 mb-2"></i>
+                        {% trans %}No upcoming conferences{% endtrans %}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        {# Calendar #}
+        <div class="calendar-main stat-card p-0 overflow-hidden" style="flex: 1 1 75%;">
+            <div id="calendar" style="height: 75vh;" data-create-url="{{ path('calendar_event_create') }}" data-events-url="{{ path('calendar_events') }}"></div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Ethiopian Calendar Styles */
+.eth-calendar-header-row {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 1px;
+    background: var(--primary-600);
+    border-radius: 8px 8px 0 0;
+    overflow: hidden;
+}
+
+.day-header {
+    padding: 10px;
+    text-align: center;
+    color: var(--grey-100);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.eth-calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 1px;
+    background: var(--xtra-border);
+    border: 1px solid var(--xtra-border);
+    border-top: none;
+}
+
+.eth-day-cell {
+    background: var(--grey-100);
+    min-height: 120px;
+    padding: 8px;
+    position: relative;
+    cursor: default;
+    transition: background 0.2s;
+}
+
+.eth-day-cell:hover {
+    background: var(--sidebar-hover);
+}
+
+.eth-day-cell.today {
+    background: var(--primary-50);
+}
+
+.eth-day-cell.other-month {
+    background: var(--grey-50);
+    color: var(--grey-400);
+}
+
+.eth-date-number {
+    font-weight: 700;
+    color: var(--primary-500);
+    margin-bottom: 5px;
+    display: inline-block;
+    width: 25px;
+    height: 25px;
+    line-height: 25px;
+    text-align: center;
+    border-radius: 50%;
+}
+
+.eth-day-cell.today .eth-date-number {
+    background: var(--accent-500);
+    color: white;
+}
+
+.eth-event {
+    background: var(--primary-600);
+    color: white;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    margin-bottom: 2px;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-left: 3px solid var(--primary-800);
+}
+
+.eth-event:hover {
+    background: var(--primary-700);
+}
+</style>
+
+{# Create Conference Modal #}
+<div class="modal fade" id="createConferenceModal" tabindex="-1" aria-labelledby="createConferenceModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="createConferenceModalLabel">
+                    <i class="bi bi-plus-circle me-2"></i>
+                    {% trans %}Create New Conference{% endtrans %}
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="{% trans %}Close{% endtrans %}"></button>
+            </div>
+            <div class="modal-body" id="conferenceModalContent">
+                {# Form will be loaded here via AJAX #}
+                <div class="text-center py-4">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">{% trans %}Loading{% endtrans %}...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.calendar-container {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* FullCalendar Customization */
+.fc {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+    background: transparent !important;
+}
+
+.fc-theme-bootstrap5 .fc-scrollgrid {
+    border: none !important;
+}
+
+.fc-header-toolbar {
+    background: var(--sidebar-bg) !important;
+    color: white !important;
+    padding: 1.5rem !important;
+    border-bottom: 1px solid rgba(255,255,255,0.1) !important;
+    margin-bottom: 0 !important;
+}
+
+.fc-toolbar-title {
+    color: white !important;
+    font-weight: 700 !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+.fc-button {
+    background: var(--primary-500) !important;
+    border: none !important;
+    color: white !important;
+    border-radius: var(--border-radius-sm) !important;
+    font-weight: 600 !important;
+    text-transform: capitalize !important;
+    padding: 0.5rem 1rem !important;
+    transition: all var(--transition) !important;
+}
+
+.fc-button:hover {
+    background: var(--primary-600) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.fc-button-active {
+    background: var(--accent-500) !important;
+}
+
+.fc-daygrid-event {
+    background: var(--primary-600) !important;
+    border: none !important;
+    border-radius: 4px !important;
+    padding: 2px 4px !important;
+}
+
+.fc-daygrid-day-number {
+    color: var(--grey-700) !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+}
+
+[data-bs-theme="dark"] .fc-daygrid-day-number {
+    color: var(--grey-400) !important;
+}
+
+.fc-col-header-cell-cushion {
+    color: var(--grey-600) !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+    padding: 10px !important;
+    text-decoration: none !important;
+}
+
+.event-item {
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.event-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .calendar-layout {
+        flex-direction: column;
+    }
+    
+    .calendar-sidebar,
+    .calendar-main {
+        flex: 1 1 100%;
+    }
+}
+</style>
+
+{# FullCalendar CSS #}
+<link href='https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css' rel='stylesheet' />
+
+<script>
+// Global error handler to catch undefined variables
+window.addEventListener('error', function(e) {
+    if (e.error && e.error.message && e.error.message.includes('topic')) {
+        console.warn('Topic variable error detected in external script. This may not affect calendar functionality.');
+        // Prevent the error from stopping other scripts
+        e.preventDefault();
+    }
+});
+
+// Function to detect current language
+function getCurrentLanguage() {
+    return document.documentElement.lang || 'en';
+}
+
+// Function to get calendar locale configuration
+function getCalendarLocale() {
+    const currentLang = getCurrentLanguage();
+    
+    if (currentLang === 'am' || currentLang === 'amh') {
+        return {
+            code: 'am',
+            week: {
+                dow: 0, // Sunday as first day of week
+                doy: 6  // First week of year contains Jan 1st
+            },
+            buttonText: {
+                prev: 'ያለፈ',
+                next: 'ቀጣይ',
+                today: 'ዛሬ',
+                month: 'ወር',
+                week: 'ሳምንት',
+                day: 'ቀን',
+                list: 'ዝርዝር'
+            },
+            weekText: 'ሳም',
+            allDayText: 'ሙሉ ቀን',
+            moreLinkText: 'ተጨማሪ',
+            noEventsText: 'ምንም ክስተት የለም'
+        };
+    } else {
+        // Default English configuration
+        return {
+            code: 'en',
+            buttonText: {
+                prev: 'Prev',
+                next: 'Next',
+                today: 'Today',
+                month: 'Month',
+                week: 'Week',
+                day: 'Day',
+                list: 'List'
+            }
+        };
+    }
+}
+
+// Safe console logging
+function safeLog(message, data = null) {
+    if (typeof console !== 'undefined' && console.log) {
+        if (data) {
+            console.log(message, data);
+        } else {
+            console.log(message);
+        }
+    }
+}
+</script>
+
+<script src='https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js'></script>
+
+<script>
+// Wait for DOM to be fully ready
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCalendar);
+} else {
+    initCalendar();
+}
+
+// --- Ethiopian Calendar Logic ---
+class EthiopianDateUtils {
+    constructor() {
+        this.months = [
+            'መስከረም', 'ጥቅምት', 'ህዳር', 'ታህሳስ', 'ጥር', 'የካቲት', 
+            'መጋቢት', 'ሚያዚያ', 'ግንቦት', 'ሰኔ', 'ሐምሌ', 'ነሐሴ', 'ጳጉሜ'
+        ];
+        
+        // Anchor: Dec 16, 2025 GC = Tahsas 7, 2018 EC
+        this.REF_GC_YEAR = 2025;
+        this.REF_GC_MONTH = 11; // 0-indexed (Dec is 11)
+        this.REF_GC_DAY = 16;
+        
+        this.REF_EC_YEAR = 2018;
+        this.REF_EC_MONTH = 4; // Tahsas (1-indexed for logic consistency)
+        this.REF_EC_DAY = 7;
+    }
+
+    // Convert JS Date (Gregorian) to Ethiopian: {year, month, day}
+    toEthiopian(jsDate) {
+        // Normalize to midnight to avoid Rounding errors in afternoon
+        const targetDate = new Date(jsDate.getFullYear(), jsDate.getMonth(), jsDate.getDate());
+        const refDate = new Date(this.REF_GC_YEAR, this.REF_GC_MONTH, this.REF_GC_DAY);
+        
+        // Calculate diff in days
+        const oneDay = 24 * 60 * 60 * 1000;
+        const diffDays = Math.round((targetDate - refDate) / oneDay);
+        
+        let eYear = this.REF_EC_YEAR;
+        let eMonth = this.REF_EC_MONTH;
+        let eDay = this.REF_EC_DAY;
+
+        if (diffDays >= 0) {
+            this._addDays(eYear, eMonth, eDay, diffDays, (y, m, d) => { eYear=y; eMonth=m; eDay=d; });
+        } else {
+            this._subDays(eYear, eMonth, eDay, Math.abs(diffDays), (y, m, d) => { eYear=y; eMonth=m; eDay=d; });
+        }
+        
+        return { year: eYear, month: eMonth, day: eDay };
+    }
+
+    // Convert Ethiopian {year, month, day} to JS Date (Gregorian)
+    toGregorian(year, month, day) {
+        // Calculate days difference from reference Ethiopian date
+        let diffDays = 0;
+        
+        // Create copies for iteration
+        let cYear = this.REF_EC_YEAR;
+        let cMonth = this.REF_EC_MONTH;
+        let cDay = this.REF_EC_DAY;
+        
+        // Determine direction
+        const isFuture = (year > cYear) || (year === cYear && month > cMonth) || (year === cYear && month === cMonth && day >= cDay);
+        
+        // Simple day-by-day iteration (robust & sufficient for calendar range)
+        while (cYear !== year || cMonth !== month || cDay !== day) {
+             if (isFuture) {
+                 cDay++;
+                 if (cDay > this.getDaysInMonth(cYear, cMonth)) {
+                     cDay = 1;
+                     cMonth++;
+                     if (cMonth > 13) {
+                         cMonth = 1;
+                         cYear++;
+                     }
+                 }
+                 diffDays++;
+             } else {
+                 cDay--;
+                 if (cDay < 1) {
+                     cMonth--;
+                     if (cMonth < 1) {
+                         cMonth = 13;
+                         cYear--;
+                     }
+                     cDay = this.getDaysInMonth(cYear, cMonth);
+                 }
+                 diffDays--;
+             }
+        }
+        
+        const gcRef = new Date(this.REF_GC_YEAR, this.REF_GC_MONTH, this.REF_GC_DAY);
+        gcRef.setDate(gcRef.getDate() + diffDays);
+        return gcRef;
+    }
+
+    getDaysInMonth(year, month) {
+        if (month === 13) {
+            // Updated Leap Year Logic: Year % 4 === 0 -> 6 days
+            return (year % 4 === 0) ? 6 : 5;
+        }
+        return 30;
+    }
+
+    getMonthName(monthIndex) {
+        return this.months[monthIndex - 1];
+    }
+    
+    // Internal helper to add days
+    _addDays(year, month, day, daysToAdd, callback) {
+        while (daysToAdd > 0) {
+            let daysInMonth = this.getDaysInMonth(year, month);
+            let remaining = daysInMonth - day;
+
+            if (daysToAdd <= remaining) {
+                day += daysToAdd;
+                daysToAdd = 0;
+            } else {
+                daysToAdd -= (remaining + 1);
+                day = 1;
+                month++;
+                if (month > 13) {
+                    month = 1;
+                    year++;
+                }
+            }
+        }
+        callback(year, month, day);
+    }
+
+    _subDays(year, month, day, daysToSub, callback) {
+        while (daysToSub > 0) {
+            if (daysToSub < day) {
+                day -= daysToSub;
+                daysToSub = 0;
+            } else {
+                daysToSub -= day;
+                month--;
+                if (month < 1) {
+                    month = 13;
+                    year--;
+                }
+                day = this.getDaysInMonth(year, month);
+            }
+        }
+        callback(year, month, day);
+    }
+}
+
+class EthiopianCalendarRenderer {
+    constructor(containerId, events) {
+        this.container = document.getElementById(containerId);
+        this.grid = document.getElementById('ethiopian-calendar-grid');
+        this.title = document.getElementById('ethCalendarTitle');
+        this.utils = new EthiopianDateUtils();
+        this.events = events; // Array of {start, title, id} (Gregorian ISO strings)
+        
+        // Initial state: Today
+        this.currentEthDate = this.utils.toEthiopian(new Date());
+        this.viewYear = this.currentEthDate.year;
+        this.viewMonth = this.currentEthDate.month;
+
+        this.initControls();
+    }
+    
+    initControls() {
+        document.getElementById('ethPrevBtn').addEventListener('click', () => this.changeMonth(-1));
+        document.getElementById('ethNextBtn').addEventListener('click', () => this.changeMonth(1));
+        document.getElementById('ethTodayBtn').addEventListener('click', () => {
+             const now = this.utils.toEthiopian(new Date());
+             this.viewYear = now.year;
+             this.viewMonth = now.month;
+             this.render();
+        });
+    }
+    
+    changeMonth(delta) {
+        this.viewMonth += delta;
+        if (this.viewMonth > 13) {
+            this.viewMonth = 1;
+            this.viewYear++;
+        } else if (this.viewMonth < 1) {
+            this.viewMonth = 13;
+            this.viewYear--;
+        }
+        this.render();
+    }
+
+    render() {
+        if (!this.grid) return;
+        this.grid.innerHTML = '';
+        this.title.textContent = `${this.utils.getMonthName(this.viewMonth)} ${this.viewYear}`;
+
+        // Get days in current month
+        const daysInMonth = this.utils.getDaysInMonth(this.viewYear, this.viewMonth);
+        
+        // Calculate start day of week using robust toGregorian
+        const firstDayGreg = this.utils.toGregorian(this.viewYear, this.viewMonth, 1);
+        const startDow = firstDayGreg.getDay(); // 0 = Sunday
+
+        // Fill empty slots
+        for (let i = 0; i < startDow; i++) {
+            const cell = document.createElement('div');
+            cell.className = 'eth-day-cell other-month';
+            this.grid.appendChild(cell);
+        }
+
+        // Fill days
+        for (let i = 1; i <= daysInMonth; i++) {
+             const cell = document.createElement('div');
+             cell.className = 'eth-day-cell';
+             
+             // Check if today
+             const nowEth = this.utils.toEthiopian(new Date());
+             if (this.viewYear === nowEth.year && this.viewMonth === nowEth.month && i === nowEth.day) {
+                 cell.classList.add('today');
+             }
+
+             // Add number
+             cell.innerHTML = `<div class="eth-date-number">${i}</div>`;
+             
+             // Find events for this day
+             this.events.forEach(event => {
+                 // Parse start date safely (handle Y-m-d H:i:s space)
+                 let dateStr = event.start;
+                 if (dateStr && dateStr.indexOf('T') === -1 && dateStr.indexOf(' ') > -1) {
+                     dateStr = dateStr.replace(' ', 'T');
+                 }
+                 
+                 const eventDate = new Date(dateStr);
+                 
+                 // Skip invalid dates
+                 if (isNaN(eventDate.getTime())) return;
+                 
+                 const eventEth = this.utils.toEthiopian(eventDate);
+                 
+                 if (eventEth.year === this.viewYear && eventEth.month === this.viewMonth && eventEth.day === i) {
+                     const eventEl = document.createElement('div');
+                     eventEl.className = 'eth-event';
+                     eventEl.textContent = event.title;
+                     eventEl.title = event.title;
+                     eventEl.onclick = (e) => {
+                         e.stopPropagation();
+                         if(confirm(`እርግጠኛ ነህ ክስተቱን '${event.title}' ማጥፋት ትፈልጋለህ?`)) {
+                             deleteEvent(event.id);
+                         } 
+                     };
+                     cell.appendChild(eventEl);
+                 }
+             });
+             
+             // Add click to create
+             cell.onclick = () => {
+                 // Calculate Gregorian date for this cell
+                 const selectedDate = this.utils.toGregorian(this.viewYear, this.viewMonth, i);
+                 // Format YYYY-MM-DD
+                 const year = selectedDate.getFullYear();
+                 const month = String(selectedDate.getMonth() + 1).padStart(2, '0');
+                 const day = String(selectedDate.getDate()).padStart(2, '0');
+                 const dateStr = `${year}-${month}-${day}`;
+                 
+                 openCreateModal(dateStr); 
+             };
+
+             this.grid.appendChild(cell);
+        }
+    }
+    
+    getStartDayOfWeek(year, month) {
+        // Ref: 2018-04-07 (Eth) was Tuesday (2) (Dec 16 2025)
+        const refYear = 2018;
+        const refMonth = 4;
+        const refDay = 7;
+        const refDow = 2; // Tuesday
+        
+        // Count days between Ref and Target(year, month, 1)
+        // This is a simplified day counter
+        let totalDays = 0;
+        
+        // 1. Move years
+        // We need to know days in each year.
+        // Eth year is 365 or 366.
+        // Year Y has 366 if Y % 4 == 0.
+        
+        const isFuture = (year > refYear) || (year === refYear && month > refMonth);
+        
+        // Naive iteration for robustness (performance is fine for <100 years)
+        let cYear = refYear;
+        let cMonth = refMonth;
+        let cDay = refDay;
+        
+        // Helper to advance one day
+        const advance = () => {
+             cDay++;
+             if (cDay > this.utils.getDaysInMonth(cYear, cMonth)) {
+                 cDay = 1;
+                 cMonth++;
+                 if (cMonth > 13) {
+                     cMonth = 1;
+                     cYear++;
+                 }
+             }
+             totalDays++;
+        };
+        
+        // Helper to retreat one day
+        const retreat = () => {
+             cDay--;
+             if (cDay < 1) {
+                 cMonth--;
+                 if (cMonth < 1) {
+                     cMonth = 13;
+                     cYear--;
+                 }
+                 cDay = this.utils.getDaysInMonth(cYear, cMonth);
+             }
+             totalDays--;
+        }
+
+        if (year > refYear || (year === refYear && month >= refMonth)) {
+             while (cYear !== year || cMonth !== month || cDay !== 1) {
+                 advance();
+             }
+             return (refDow + totalDays) % 7;
+        } else {
+             while (cYear !== year || cMonth !== month || cDay !== 1) {
+                 retreat();
+             }
+             // negative modulo fix
+             let dow = (refDow + totalDays) % 7;
+             return dow < 0 ? dow + 7 : dow;
+        }
+    }
+}
+
+function initCalendar() {
+    safeLog('Initializing calendar...');
+    
+    try {
+        const isAmharic = getCurrentLanguage() === 'am' || getCurrentLanguage() === 'amh';
+        
+        if (isAmharic) {
+            // Hide Gregorian, Show Ethiopian
+            document.getElementById('gregorian-calendar-layout').style.display = 'none';
+            document.getElementById('ethiopian-calendar-container').style.display = 'block';
+            
+            // Initializing Ethiopian Calendar
+            // Fetch events first
+            const eventsUrl = document.getElementById('calendar')?.dataset?.eventsUrl || '{{ path('calendar_events') }}';
+            fetch(eventsUrl, {
+                headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json'}
+            })
+            .then(res => res.json())
+            .then(events => {
+                // Pass container ID, not the element itself
+                const ethCalendar = new EthiopianCalendarRenderer('ethiopian-calendar-container', events);
+                ethCalendar.render();
+                // Expose for refresh
+                window.ethCalendarInstance = ethCalendar; 
+            })
+            .catch(err => console.error('Error loading events', err));
+
+        } else {
+            // Initialize FullCalendar for non-Amharic languages
+            initFullCalendar();
+        }
+        
+    } catch(e) {
+        console.error(e);
+    }
+}
+
+// Extracted FullCalendar Logic (Original `initCalendar` content)
+function initFullCalendar() {
+        var calendarEl = document.getElementById('calendar');
+        
+        if (!calendarEl) {
+            console.error('Calendar element not found');
+            return;
+        }
+
+        var createModalElement = document.getElementById('createConferenceModal');
+        var createModal = createModalElement ? new bootstrap.Modal(createModalElement) : null;
+        var selectedDate = null;
+        
+        // Get calendar locale based on current language
+        const calendarLocale = getCalendarLocale();
+
+        // Initialize calendar with correct configuration
+        var calendar = new FullCalendar.Calendar(calendarEl, {
+            themeSystem: 'bootstrap5',
+            headerToolbar: {
+                left: 'prev,next today',
+                center: 'title',
+                right: 'dayGridMonth,timeGridWeek,timeGridDay,listMonth'
+            },
+            initialView: 'dayGridMonth',
+            editable: true,
+            selectable: true,
+            selectMirror: true,
+            dayMaxEvents: true,
+            
+            // Use custom locale for Amharic, default for others
+            locale: getCurrentLanguage() === 'am' ? calendarLocale : 'en',
+            
+            // Event handlers
+            select: function(info) {
+                selectedDate = info.start;
+                openCreateModal();
+                calendar.unselect();
+            },
+
+            eventClick: function(info) {
+                const message = getCurrentLanguage() === 'am' ?
+                    `እርግጠኛ ነህ ክስተቱን '${info.event.title}' ማጥፋት ትፈልጋለህ?` :
+                    `Are you sure you want to delete the event '${info.event.title}'?`;
+                    
+                if (confirm(message)) {
+                    deleteEvent(info.event.id);
+                }
+            },
+
+            events: function(fetchInfo, successCallback, failureCallback) {
+                safeLog('Loading events from server...');
+                
+                // Load events from server with robust error handling
+                fetch('{{ path('calendar_events') }}', {
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'Accept': 'application/json'
+                    },
+                    credentials: 'same-origin'
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                    }
+                    return response.json();
+                })
+                .then(events => {
+                    safeLog('Events loaded successfully', events);
+                    successCallback(Array.isArray(events) ? events : []);
+                })
+                .catch(error => {
+                    console.error('Error loading calendar events:', error);
+                    // Provide empty array to prevent calendar from breaking
+                    successCallback([]);
+                    
+                    // Show user-friendly error message
+                    showNotification(
+                        getCurrentLanguage() === 'am' ? 
+                            'የስብሰባዎች ዝርዝር መጫን አልተሳካም' : 
+                            'Failed to load events', 
+                        'error'
+                    );
+                });
+            },
+
+            eventDidMount: function(info) {
+                // Add custom styling to events
+                if (info.el) {
+                    info.el.style.background = info.event.backgroundColor || 'var(--primary-500)';
+                    info.el.style.borderColor = info.event.borderColor || 'var(--primary-600)';
+                    info.el.style.color = 'white';
+                }
+            }
+        });
+
+        calendar.render();
+        safeLog('Calendar rendered successfully');
+        
+        // Expose openCreateModal for global access
+        window.openCalendarModal = openCreateModal;
+}
+
+// --- Shared Helper Functions ---
+
+var sharedCreateModal = null; // Store modal instance globally
+
+function getCreateModal() {
+    if (!sharedCreateModal) {
+        var el = document.getElementById('createConferenceModal');
+        if (el) sharedCreateModal = new bootstrap.Modal(el);
+    }
+    return sharedCreateModal;
+}
+
+function openCreateModal(dateStr = null) {
+    safeLog('Opening create conference modal...');
+    
+    let url = '{{ path('calendar_event_create') }}';
+    if (dateStr) {
+        url += `?date=${dateStr}`;
+    }
+    
+    // Load form via AJAX
+    fetch(url, {
+        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+        credentials: 'same-origin'
+    })
+    .then(response => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.json();
+    })
+    .then(data => {
+        if (data && data.content) {
+            document.getElementById('conferenceModalContent').innerHTML = data.content;
+            initializeConferenceForm();
+            getCreateModal()?.show();
+        }
+    })
+    .catch(error => {
+        console.error('Error loading form:', error);
+        showNotification('Error loading form', 'error');
+    });
+}
+
+function initializeConferenceForm() {
+    const form = document.getElementById('conferenceForm');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(form);
+            
+            fetch('{{ path('calendar_event_create') }}', {
+                method: 'POST',
+                body: formData,
+                headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                credentials: 'same-origin'
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    // Refresh calendar logic
+                    // If eth calendar:
+                    if (window.ethCalendarInstance) {
+                         window.location.reload(); 
+                    } else {
+                        // FullCalendar
+                         window.location.reload(); 
+                    }
+                    getCreateModal()?.hide();
+                    showNotification('Conference created successfully!', 'success');
+                }
+            })
+            .catch(err => console.error(err));
+        });
+    }
+}
+
+function deleteEvent(eventId) {
+    if (!eventId) return;
+    
+    fetch(`/calendar/event/${eventId}/delete`, {
+        method: 'DELETE',
+        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+        credentials: 'same-origin'
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            showNotification('Event deleted successfully!', 'success');
+            setTimeout(() => window.location.reload(), 500); // Simple refresh
+        }
+    })
+    .catch(err => console.error(err));
+}
+
+function showNotification(message, type) {
+    const alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
+    const alert = document.createElement('div');
+    alert.className = `alert ${alertClass} alert-dismissible fade show`;
+    alert.innerHTML = `
+        ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    `;
+    
+    const container = document.querySelector('.calendar-container');
+    if (container) {
+        container.prepend(alert);
+        setTimeout(() => alert.remove(), 5000);
+    }
+}
+</script>
+
+{% endblock %}

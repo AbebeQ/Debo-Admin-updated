@@ -1,11 +1,6 @@
 <?php
 
-/**
- * Created by PhpStorm.
- * User: Emanuel
- * Date: 03.10.2019
- * Time: 19:01
- */
+
 
 namespace App\Service;
 
@@ -41,22 +36,22 @@ class NotificationService
         if ($rooms->getModerator() !== $user) {
             $organizer = $rooms->getModerator()->getEmail();
         } else {
-            $organizer = 'moderator' . '@' . 'jitsi-admin' . '.de';
+            $organizer = 'moderator' . '@' . 'debo-admin' . '.de';
             $this->ics->setIsModerator(true);
         }
         $this->ics->setTimezoneStart(clone($rooms->getStart()));
         if ($user->getTimeZone()) {
             $this->ics->setTimezoneId($user->getTimeZone());
         }
-        $description = $this->translator->trans('Sie wurden zu einer Videokonferenz auf dem Jitsi Server {server} hinzugefügt.', ['{server}' => $rooms->getServer()->getServerName()]) .
+        $description = $this->translator->trans('You have been added to a videoconference.', ['{server}' => $rooms->getServer()->getServerName()]) .
             '\n\n' .
-            $this->translator->trans('Über den beigefügten Link können Sie ganz einfach zur Videokonferenz beitreten.\nName: {name} \nModerator: {moderator} ', ['{name}' => $rooms->getName(), '{moderator}' => $rooms->getModerator()->getFirstName() . ' ' . $rooms->getModerator()->getLastName()])
+            $this->translator->trans('Please join the videoconference via attached link.\nName: {name} \nModerator: {moderator} ', ['{name}' => $rooms->getName(), '{moderator}' => $rooms->getModerator()->getFirstName() . ' ' . $rooms->getModerator()->getLastName()])
             . ($rooms->getAgenda() ? '\n\n' . $this->translator->trans('Agenda') . ':\n' . implode('\n', explode("\r\n", $rooms->getAgenda())) . '\n\n' : '\n\n') .
-            $this->translator->trans('Folgende Daten benötigen Sie um der Konferenz beizutreten:\nKonferenz ID: {id} \nIhre E-Mail-Adresse: {email}', ['{id}' => $rooms->getUid(), '{email}' => $user->getEmail()])
+            $this->translator->trans('You will need this information to join the conference:\nConference Id: {id} \nYour email address: {email}', ['{id}' => $rooms->getUid(), '{email}' => $user->getEmail()])
             . '\n\n' .
             $url .
             '\n\n' .
-            $this->translator->trans('Sie erhalten diese E-Mail, weil Sie zu einer Videokonferenz eingeladen wurden.');
+            $this->translator->trans('You are receiving this email because you have been invited to a video conference.');
 
 
         if ($this->jigasiService->getRoomPin($rooms) && $this->jigasiService->getNumber($rooms)) {
@@ -73,7 +68,7 @@ class NotificationService
         $this->ics->add(
             [
                 'uid' => md5($rooms->getUid()),
-                'location' => $this->translator->trans('Jitsi Konferenz'),
+                'location' => $this->translator->trans('debo conference'),
                 'description' => $description,
                 'dtstart' => $rooms->getStartwithTimeZone($user)->format('Ymd') . "T" . $rooms->getStartwithTimeZone($user)->format("His"),
                 'dtend' => $rooms->getEndwithTimeZone($user)->format('Ymd') . "T" . $rooms->getEndwithTimeZone($user)->format("His"),

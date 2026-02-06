@@ -21,14 +21,14 @@ class EventSyncRelaisControllerTest extends WebTestCase
         $httpClientMock = $this->createMock(HttpClientInterface::class);
 
 
-        // Beispiel Response
+        // Example response
         $responseMock = $this->createMock(ResponseInterface::class);
         $responseMock->method('toArray')->willReturn(['status' => 'ROOM_STARTED']);
 
-        // Konfiguriere den HttpClientMock, um die Response zurückzugeben
+        // Configure the HttpClientMock to return the response
         $httpClientMock->method('request')->willReturn($responseMock);
 
-        // Erstelle das Service-Objekt mit dem HttpClientMock
+        // Create the service object with the HttpClientMock
         $conferenceMapperService = self::getContainer()->get(ConferenceMapperService::class);
         $conferenceMapperService->setHttpClient($httpClientMock);
         $manager = self::getContainer()->get(EntityManagerInterface::class);
@@ -39,7 +39,7 @@ class EventSyncRelaisControllerTest extends WebTestCase
             ->setCallerId('555555')
             ->setCreatedAt(new \DateTime());
         $room->setUid('testUID1234');
-        $room->getServer()->setJitsiEventSyncUrl('http://example.com')->setJigasiProsodyDomain('test.prosody.com');
+        $room->getServer()->setdeboEventSyncUrl('http://example.com')->setJigasiProsodyDomain('test.prosody.com');
         $manager->persist($room);
         $manager->persist($callerRoom);
         $manager->flush();
@@ -49,7 +49,7 @@ class EventSyncRelaisControllerTest extends WebTestCase
 
         $this->assertResponseIsSuccessful();
         self::assertEquals(
-            '{"state":"STARTED","jwt":"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJqaXRzaV9hZG1pbiIsImlzcyI6ImppdHNpSWQiLCJzdWIiOiJtZWV0LmppdC5zaTIiLCJyb29tIjoidGVzdHVpZDEyMzQiLCJjb250ZXh0Ijp7InVzZXIiOnsibmFtZSI6IlVzZXIsIFRlc3QsIHRlc3RAbG9jYWwuZGUifX0sIm1vZGVyYXRvciI6ZmFsc2V9.wwuEkSrJwS86IEi-3QIXV30StotROOmgLYS1nU3IjuY","room_name":"testuid1234@test.prosody.com","display_name":"User, Test, test@local.de"}'
+            '{"state":"STARTED","jwt":"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJqaXRzaV9hZG1pbiIsImlzcyI6ImppdHNpSWQiLCJzdWIiOiJtZWV0LmppdC5zaTIiLCJyb29tIjoidGVzdHVpZDEyMzQiLCJjb250ZXh0Ijp7InVzZXIiOnsibmFtZSI6IlVzZXIsIFRlc3QsIHRlc3RAbG9jYWwuZGUifX0sIm1vZGVyYXRvciI6ZmFsc2V9.wwuEkSrJwS86IEi-3QIXV30StotROOmgLYS1nU3IjuY","room_name":"testuid1234@test.prosody.com","display_name":"User, Test, debo@local.com"}'
             , $client->getResponse()->getContent()
         );
 
@@ -62,14 +62,14 @@ class EventSyncRelaisControllerTest extends WebTestCase
         $httpClientMock = $this->createMock(HttpClientInterface::class);
 
 
-        // Beispiel Response
+        // Example response
         $responseMock = $this->createMock(ResponseInterface::class);
         $responseMock->method('toArray')->willReturn(['status' => 'ROOM_ClOSED']);
 
-        // Konfiguriere den HttpClientMock, um die Response zurückzugeben
+        // Configure the HttpClientMock to return the response
         $httpClientMock->method('request')->willReturn($responseMock);
 
-        // Erstelle das Service-Objekt mit dem HttpClientMock
+        // Create the service object with the HttpClientMock
         $conferenceMapperService = self::getContainer()->get(ConferenceMapperService::class);
         $conferenceMapperService->setHttpClient($httpClientMock);
         $manager = self::getContainer()->get(EntityManagerInterface::class);
@@ -79,7 +79,7 @@ class EventSyncRelaisControllerTest extends WebTestCase
         $callerRoom->setRoom($room)
             ->setCallerId('555555')
             ->setCreatedAt(new \DateTime());
-        $room->getServer()->setJitsiEventSyncUrl('http://example.com');
+        $room->getServer()->setdeboEventSyncUrl('http://example.com');
         $manager->persist($room);
         $manager->persist($callerRoom);
         $manager->flush();

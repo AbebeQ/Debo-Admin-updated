@@ -1,6 +1,6 @@
 {% extends 'email/base.html.twig' %}
 {% block header %}
-    {{ 'Terminplanung abgesagt'|trans }}
+    {{ 'Appointment poll cancelled'|trans }}
 {% endblock %}
 
 {% block content %}
@@ -8,11 +8,11 @@
         {{ room.name }}
     </h4>
     <b>
-        {{'Hallo!'|trans}}
+        {{'Hello!'|trans}}
     </b>
     <p>
         {% trans with {'{name}': room.name|escape} %}
-            Die Terminplanung {name} wurde abgesagt.
+            The Click here to go to the poll was canceled by {name}.
         {% endtrans %}
     </p>
     <b>

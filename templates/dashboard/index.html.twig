@@ -30,7 +30,7 @@
 
         <!-- Tabs navs -->
         <div class="d-block">
-            <ul class="nav-mat nav-mat-tabs mb-3 " id="ex1" data-swipe="#ex1-content">
+            <ul class="nav-mat nav-mat-tabs mb-3 nav-tabs-fixed" id="ex1" data-swipe="#ex1-content">
                 <li class="nav-mat-item mat-active ripple">
                     <a
                             class="nav-mat-link"
@@ -41,7 +41,8 @@
                             aria-controls="ex1-tabs-1"
                             aria-selected="true"
                     ><i class="fas fa-calendar"></i> <span
-                                class="d-none d-lg-block">{{ 'Zukünftige Konferenzen'|trans }}</span></a>
+                                class="d-none d-lg-block">{{ 'Future conferences'|trans }}</span> <span class="category-count-badge permanent">({{ roomsFuture|length }})</span></a>
+                                
                 </li>
                 <li class="nav-mat-item ripple">
                     <a
@@ -53,7 +54,7 @@
                             aria-controls="ex1-tabs-3"
                             aria-selected="true"
                     ><i class="fas fa-thumbtack"></i><span
-                                class="d-none d-lg-block"> {{ 'Feste Konferenzen'|trans }}</span></a>
+                                class="d-none d-lg-block"> {{ 'Permanent Conferences'|trans }}</span><span class="category-count-badge permanent">({{ persistantRooms|length }})</span></a>
                 </li>
                 <li class="nav-mat-item ripple">
                     <a
@@ -65,7 +66,18 @@
                             aria-controls="ex1-tabs-2"
                             aria-selected="false"
                     ><i class="fas fa-history"></i><span
-                                class="d-none d-lg-block"> {{ 'Vergangene Konferenzen'|trans }}</span></a>
+                                class="d-none d-lg-block"> {{ 'Past Conferences'|trans }}</span><span class="category-count-badge permanent">({{ roomsPast|length }})</span></a>
+                </li>
+                <li class="nav-mat-item ripple">
+                    <a
+                            class="nav-mat-link"
+                            id="ex1-tab-0-tab"
+
+                            href="#ex1-tabs-0"
+                            role="tab"
+                            aria-controls="ex1-tabs-0"
+                            aria-selected="false"
+                    ><i class="fas fa-star"></i><span class="d-none d-lg-block"> {{ 'Favorite Conferences'|trans }}</span><span class="category-count-badge permanent">({{ favorite|length }})</span></a>
                 </li>
             </ul>
         </div>
@@ -74,13 +86,13 @@
         <!-- Tabs navs -->
 
         <!-- Tabs content -->
-    <div class="row w-100 m-0">
+    <div class="row w-100 m-0" >
         {% if input_settings_allow_sheduling == 1 %}
             <div class="col-md-6 mb-3 p-0 pe-md-1 ps-md-1">
                 <a href="{{ path('room_new') }}" class="loadContent dashboardBtn"
                    id="createNewConference">
                     <div class=" btn-block btn-primary btn btn-dashboard">
-                            {{ 'Eine Konferenz planen'|trans }}
+                            {{ 'Plan a conference'|trans }}
                     </div>
                 </a>
             </div>
@@ -89,7 +101,7 @@
             <div class="col-md-6 mb-3 p-0 pe-md-0 ps-md-1">
                 <a href="{{ path('schedule_admin_new') }}" class="loadContent dashboardBtn">
                     <div class=" btn-block btn btn-outline-primary btn-dashboard">
-                            {{ 'Einen Termin finden'|trans }}
+                            {{ 'Create an appointment poll'|trans }}
                     </div>
                 </a>
             </div>
@@ -97,6 +109,57 @@
     </div>
 
         <div class="tab-content" id="ex1-content" data-swipe="#ex1">
+            <div class="tab-content-watch">
+                <div class="tab-pane fade" id="ex1-tabs-0" aria-labelledby="ex1-tab-0">
+
+                    <h4 style="padding-top: 16px" class="h4-responsive pl-xl-3">{{ 'Favorite Conferences'|trans }}</h4>
+
+                    {% if favorite|length == 0 %}
+                        <div class="card card-body">
+                            <p class="text-center">{{ 'No favorites yet.'|trans }}</p>
+                        </div>
+                    {% else %}
+
+                        <h5 class="pl-xl-3">{{ 'Future conferences'|trans }}</h5>
+                        {% set cnt = 0 %}
+                        {% for room in favorite %}
+                            {% if room.persistantRoom != true and (room not in roomsPast) %}
+                                {% include 'dashboard/__roomCard.html.twig' with {'room':room} %}
+                                {% set cnt = cnt + 1 %}
+                            {% endif %}
+                        {% endfor %}
+                        {% if cnt == 0 %}
+                            <div class="card card-body mb-2"><p class="text-center">{{ 'No future favorites.'|trans }}</p></div>
+                        {% endif %}
+
+                        <h5 class="pl-xl-3">{{ 'Permanent Conferences'|trans }}</h5>
+                        {% set cnt = 0 %}
+                        {% for room in favorite %}
+                            {% if room.persistantRoom == true %}
+                                {% include 'dashboard/__roomCard.html.twig' with {'room':room} %}
+                                {% set cnt = cnt + 1 %}
+                            {% endif %}
+                        {% endfor %}
+                        {% if cnt == 0 %}
+                            <div class="card card-body mb-2"><p class="text-center">{{ 'No permanent favorites.'|trans }}</p></div>
+                        {% endif %}
+
+                        <h5 class="pl-xl-3">{{ 'Past Conferences'|trans }}</h5>
+                        {% set cnt = 0 %}
+                        {% for room in favorite %}
+                            {% if room in roomsPast %}
+                                {% include 'dashboard/__roomPast.html.twig' with {'room':room} %}
+                                {% set cnt = cnt + 1 %}
+                            {% endif %}
+                        {% endfor %}
+                        {% if cnt == 0 %}
+                            <div class="card card-body mb-2"><p class="text-center">{{ 'No past favorites.'|trans }}</p></div>
+                        {% endif %}
+
+                    {% endif %}
+
+                </div>
+            </div>
             <div class="tab-content-watch mat-active">
                 <div
                         class="tab-pane fade show mat-active"
@@ -106,14 +169,14 @@
 
                     {% if myScheduledMeeting(app.user)|length > 0 %}
 
-                        <h4 style="padding-top: 16px" class="h4-responsive pl-xl-3"> {{ 'Einen Termin finden'|trans }}</h4>
+                        <h4 style="padding-top: 16px" class="h4-responsive pl-xl-3"> {{ 'Create an appointment poll'|trans }}</h4>
                         {% for r in myScheduledMeeting(app.user) %}
                             {% include 'dashboard/__roomCard.html.twig' with {'room':r} %}
                         {% endfor %}
                     {% endif %}
                     <hr>
                     <h4 style="padding-top: 16px"
-                        class="h4-responsive pl-xl-3">{{ 'Meine Videokonferenzen'|trans }} </h4>
+                        class="h4-responsive pl-xl-3">{{ 'My videoconferences'|trans }} </h4>
                     {% if  roomsFuture |length == 0 %}
                         <div class="card card-body">
                             <p class="text-center">
@@ -121,18 +184,18 @@
                             </p>
                         </div>
                     {% elseif todayRooms |length == 0 %}
-                        <h4 style="padding-top: 16px" class="h4-responsive pl-xl-3">{{ 'Heute'|trans }} </h4>
+                        <h4 style="padding-top: 16px" class="h4-responsive pl-xl-3">{{ 'Today'|trans }} </h4>
                         <div class="card card-body">
-                            <p class="text-center">{{ 'Heute steht keine Jitsi Meet Konferenz an.'|trans }}</p>
+                            <p class="text-center">{{ 'There are no conferences today in meetdebo.'|trans }}</p>
                         </div>
                     {% endif %}
                     {% set locale =  app.request.locale %}
                     {% for date in roomsFuture %}
                         <h4 style="padding-top: 16px" class="day h4-responsive pl-xl-3">
                             {% if today|date('Y-m-d',false) == date[0].startwithTimeZone(app.user)|date('Y-m-d',false) %}
-                                {{ 'Heute'|trans }}
+                                {{ 'Today'|trans }}
                             {% elseif tomorrow|date('Y-m-d',false) == date[0].startwithTimeZone(app.user)|date('Y-m-d',false) %}
-                                {{ 'Morgen'|trans }}
+                                {{ 'Tomorrow'|trans }}
                             {% else %}
                                 {{ date[0].startwithTimeZone(app.user)|format_date(pattern="EEEE",locale=locale, timezone=null) }},
                                 {{ date[0].startwithTimeZone(app.user)|format_datetime('long', 'none', locale=locale, timezone=null) }}
@@ -151,7 +214,7 @@
                     <div id="ex1-tabs-2-init">
                         {% if roomsPast |length == 0 %}
                             <div class="card card-body">
-                                <p class="text-center">{{ 'Aktuell sind keine vergangenen Konferenzen vorhanden.'|trans }}</p>
+                                <p class="text-center">{{ 'No past conferences available.'|trans }}</p>
                             </div>
                         {% endif %}
                         {% for room in roomsPast %}
@@ -167,7 +230,7 @@
             <div class="tab-content-watch">
                 <div class="tab-pane fade" id="ex1-tabs-3" aria-labelledby="ex1-tab-3">
 
-                    <h4 style="padding-top: 16px" class="h4-responsive pl-xl-3">{{ 'Feste Konferenzen'|trans }} </h4>
+                    <h4 style="padding-top: 16px" class="h4-responsive pl-xl-3">{{ 'Permanent Conferences'|trans }} </h4>
                     {% if persistantRooms|length > 0 %}
                         {% for r in persistantRooms %}
                             {% include 'dashboard/__roomCard.html.twig' with {'room':r} %}
@@ -179,11 +242,4 @@
         <!-- Tabs content -->
 
 
-{% endblock %}
-{% block javascripts %}
-    <script>
-        var topic ={{ mercure(['personal/'~app.user.uid])|json_encode(constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_HEX_TAG'))|raw }};
-        var websocketTopics = "{{ getJwtforWebsocket(['personal/'~app.user.uid],app.user) }}";
-        var websocketUrl = "{{ getUrlforWebsocket() }}";
-    </script>
 {% endblock %}

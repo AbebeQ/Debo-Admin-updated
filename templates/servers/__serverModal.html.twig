@@ -7,24 +7,25 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="h4-responsive w-100"
-                    id="myModalLabel">{% trans %}Jitsi-Meet-Servereinstellungen{% endtrans %}</h4>
+                    id="myModalLabel">{% trans %}meet debo server settings{% endtrans %}</h4>
                 <button type="button" class="btn-close" data-mdb-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 {% if laf_CreateServerOpenToEveryone == 1 or (laf_keycloakGroupToCreateServer in app.user.groups) %}
                     <a href="{{ path('servers_add') }}" data-mdb-dismiss="modal"
-                       class="btn btn-primary btn-block mb-3 loadContent">{{ 'Server hinzufügen'|trans }}</a>
+                       class="btn btn-primary btn-block mb-3 loadContent">{{ 'Add your server'|trans }}</a>
                 {% else %}
                     <p>
                         {% trans %}
-                            Bei Fragen wenden Sie sich an ihren Administrator
+                            For further questions, ask your administrator
 
                         {% endtrans %}
                     </p>
 
                     <p><a href="mailto:{{ laf_administratorEmail }}">{{ laf_administratorEmail }}</a></p>
                 {% endif %}
-                {% for server in servers%}
+                {% if servers is defined and servers is not empty %}
+                {% for server in servers %}
                     <div class="card card-body mb-1 ">
                         <div class="row">
 
@@ -42,14 +43,14 @@
                                 {% if server.administrator == app.user %}
 
                                         <a href="{{ path('servers_enterprise',{'id':server.id}) }}" data-mdb-dismiss="modal"
-                                           class="loadContent btn btn-outline-primary btn-block mb-3">{{ 'Enterprise Einstellungen'|trans }}
+                                           class="loadContent btn btn-outline-primary btn-block mb-3">{{ 'Enterprise Settings'|trans }}
                                         </a>
                                         <br>
                                         <a href="{{ path('server_check_email',{'id':server.id}) }}">
-                                             {{ 'Teste SMTP'|trans }}</a>
+                                             {{ 'Test SMTP'|trans }}</a>
                                         <br>
                                         <a href="{{ path('join_index',{'slug':server.slug}) }}" target="_blank">
-                                             {{ 'Meine Join-Seite'|trans }}
+                                             {{ 'My join page'|trans }}
                                         </a>
                                         <br>
                                         <hr>
@@ -59,24 +60,24 @@
 
                                 {% if server.administrator == app.user %}
                                     <a href="{{ path('servers_add',{'id':server.id}) }}" data-mdb-dismiss="modal"
-                                       class="loadContent btn btn-outline-primary btn-block">{{ 'Bearbeiten'|trans }}</a>
+                                       class="loadContent btn btn-outline-primary btn-block">{{ 'Edit'|trans }}</a>
                                     <br>
                                     <a href="{{ path('server_add_user',{'id':server.id}) }}" data-mdb-dismiss="modal"
-                                       class="loadContent btn btn-outline-primary btn-block">{{ 'Organisatoren'|trans }}</a>
+                                       class="loadContent btn btn-outline-primary btn-block">{{ 'Organizers'|trans }}</a>
                                     <br>
                                     <a href="{{ path('admin_server',{'server':server.id}) }}" data-mdb-dismiss="modal"
-                                       class="loadContent btn btn-outline-primary btn-block">{{ 'Statistiken'|trans }}</a>
+                                       class="loadContent btn btn-outline-primary btn-block">{{ 'Statistics'|trans }}</a>
                                     <br>
                                     <a href="{{ path('server_delete',{'id':server.id}) }}" data-mdb-dismiss="modal"
                                        class="confirmHref  btn btn-outline-danger btn-block"
                                        data-text="{{ 'confirm.delete.server'|trans }}">
-                                        {{ 'Server löschen'|trans }}
+                                        {{ 'Delete server'|trans }}
                                     </a>
 
                                 {% else %}
                                     {% if server in app.user.servers %}
                                         <a href="{{ path('admin_server',{'server':server.id}) }}" data-mdb-dismiss="modal"
-                                           class="loadContent">{{ 'Statistiken'|trans }}</a><br>
+                                           class="loadContent">{{ 'Statistics'|trans }}</a><br>
                                         <a class="confirmHref"
                                            data-text="{{ 'confirm.delete.server'|trans }}"
                                            href="{{ path('server_user_remove',{'id':server.id,'user':app.user.id}) }}"><i
@@ -90,6 +91,7 @@
                     </div>
                     </div>
                 {% endfor %}
+                 {% endif %}
             </div>
         </div>
     </div>

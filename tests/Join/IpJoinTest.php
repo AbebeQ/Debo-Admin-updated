@@ -15,7 +15,7 @@ class IpJoinTest extends WebTestCase
         $userRepository = static::getContainer()->get(UserRepository::class);
         $manager = self::getContainer()->get(EntityManagerInterface::class);
         // retrieve the test user
-        $testUser = $userRepository->findOneByUsername('test@local.de');
+        $testUser = $userRepository->findOneByUsername('debo@local.com');
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
         $room = $roomRepo->findOneBy(['name' => 'TestMeeting: 1']);
         $room->setMaxUser(0);
@@ -25,7 +25,7 @@ class IpJoinTest extends WebTestCase
         $client->loginUser($testUser);
         $crawler = $client->request('GET', '/room/join/b/' . $room->getId());
         $this->assertEquals(200, $client->getResponse()->getStatusCode());
-        self::assertSelectorTextContains('.joinPageHeader','Zu viele Teilnehmenden');
+        self::assertSelectorTextContains('.joinPageHeader','Too many participants');
     }
     public function testBlockedIp(): void
     {
@@ -33,7 +33,7 @@ class IpJoinTest extends WebTestCase
         $userRepository = static::getContainer()->get(UserRepository::class);
         $manager = self::getContainer()->get(EntityManagerInterface::class);
         // retrieve the test user
-        $testUser = $userRepository->findOneByUsername('test@local.de');
+        $testUser = $userRepository->findOneByUsername('debo@local.com');
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
         $room = $roomRepo->findOneBy(['name' => 'TestMeeting: 1']);
         $server = $room->getServer();
@@ -44,7 +44,7 @@ class IpJoinTest extends WebTestCase
         $client->loginUser($testUser);
         $crawler = $client->request('GET', '/room/join/b/' . $room->getId());
         $this->assertEquals(200, $client->getResponse()->getStatusCode());
-        self::assertSelectorTextContains('.joinPageHeader','Zugriff nicht erlaubt');
+        self::assertSelectorTextContains('.joinPageHeader','Access not allowed');
     }
     public function testAllowedIp(): void
     {
@@ -52,7 +52,7 @@ class IpJoinTest extends WebTestCase
         $userRepository = static::getContainer()->get(UserRepository::class);
         $manager = self::getContainer()->get(EntityManagerInterface::class);
         // retrieve the test user
-        $testUser = $userRepository->findOneByUsername('test@local.de');
+        $testUser = $userRepository->findOneByUsername('debo@local.com');
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
         $room = $roomRepo->findOneBy(['name' => 'TestMeeting: 1']);
         $server = $room->getServer();
@@ -72,7 +72,7 @@ class IpJoinTest extends WebTestCase
         $userRepository = static::getContainer()->get(UserRepository::class);
         $manager = self::getContainer()->get(EntityManagerInterface::class);
         // retrieve the test user
-        $testUser = $userRepository->findOneByUsername('test@local.de');
+        $testUser = $userRepository->findOneByUsername('debo@local.com');
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
         $room = $roomRepo->findOneBy(['name' => 'TestMeeting: 1']);
         $room->setMaxUser(1);

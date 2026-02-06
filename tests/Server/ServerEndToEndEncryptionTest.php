@@ -22,7 +22,7 @@ class ServerEndToEndEncryptionTest extends WebTestCase
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
         $this->rooms = $roomRepo->findOneBy(['name' => 'TestMeeting: 0']);
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $this->moderator = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $this->moderator = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $this->participant = $userRepo->findOneBy(['email' => 'test@local2.de']);
     }
 
@@ -30,7 +30,7 @@ class ServerEndToEndEncryptionTest extends WebTestCase
     {
 
         $serverrepo = self::getContainer()->get(ServerRepository::class);
-        $server = $serverrepo->findOneBy(['url' => 'meet.jit.si']);
+        $server = $serverrepo->findOneBy(['url' => 'debo.com']);
         $manager = self::getContainer()->get(EntityManagerInterface::class);
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
         $this->rooms = $roomRepo->findOneBy(['name' => 'TestMeeting: 0']);
@@ -42,7 +42,7 @@ class ServerEndToEndEncryptionTest extends WebTestCase
     {
 
         $serverrepo = self::getContainer()->get(ServerRepository::class);
-        $server = $serverrepo->findOneBy(['url' => 'meet.jit.si']);
+        $server = $serverrepo->findOneBy(['url' => 'debo.com']);
         $server->setEnforceE2e(true);
         $manager = self::getContainer()->get(EntityManagerInterface::class);
         $manager->persist($server);
@@ -58,7 +58,7 @@ class ServerEndToEndEncryptionTest extends WebTestCase
     {
 
         $serverrepo = self::getContainer()->get(ServerRepository::class);
-        $server = $serverrepo->findOneBy(['url' => 'meet.jit.si']);
+        $server = $serverrepo->findOneBy(['url' => 'debo.com']);
         $manager = self::getContainer()->get(EntityManagerInterface::class);
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
         $this->rooms = $roomRepo->findOneBy(['name' => 'TestMeeting: 0']);
@@ -70,7 +70,7 @@ class ServerEndToEndEncryptionTest extends WebTestCase
     {
 
         $serverrepo = self::getContainer()->get(ServerRepository::class);
-        $server = $serverrepo->findOneBy(['url' => 'meet.jit.si']);
+        $server = $serverrepo->findOneBy(['url' => 'debo.com']);
         $server->setEnforceE2e(true);
         $manager = self::getContainer()->get(EntityManagerInterface::class);
         $manager->persist($server);
@@ -87,7 +87,7 @@ class ServerEndToEndEncryptionTest extends WebTestCase
     {
 
         $serverrepo = self::getContainer()->get(ServerRepository::class);
-        $server = $serverrepo->findOneBy(['url' => 'meet.jit.si']);
+        $server = $serverrepo->findOneBy(['url' => 'debo.com']);
         $manager = self::getContainer()->get(EntityManagerInterface::class);
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
         $this->rooms = $roomRepo->findOneBy(['name' => 'TestMeeting: 0']);
@@ -97,12 +97,12 @@ class ServerEndToEndEncryptionTest extends WebTestCase
         self::assertStringContainsString('lobbyCard',$this->client->getResponse()->getContent());
         self::assertStringContainsString('var enforceE2Eencryption = false;',$this->client->getResponse()->getContent());
     }
-    //Hier are the rooms with the lobby
+    //here are the rooms with the lobby
     public function testlobbyRoomActiveE2EnforcementModerator(): void
     {
 
         $serverrepo = self::getContainer()->get(ServerRepository::class);
-        $server = $serverrepo->findOneBy(['url' => 'meet.jit.si']);
+        $server = $serverrepo->findOneBy(['url' => 'debo.com']);
         $server->setEnforceE2e(true);
         $manager = self::getContainer()->get(EntityManagerInterface::class);
         $manager->persist($server);
@@ -120,22 +120,22 @@ class ServerEndToEndEncryptionTest extends WebTestCase
     {
 
         $serverrepo = self::getContainer()->get(ServerRepository::class);
-        $server = $serverrepo->findOneBy(['url' => 'meet.jit.si']);
+        $server = $serverrepo->findOneBy(['url' => 'debo.com']);
         $manager = self::getContainer()->get(EntityManagerInterface::class);
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
         $this->rooms = $roomRepo->findOneBy(['name' => 'TestMeeting: 0']);
         $this->rooms->setLobby(true);
         $this->client->loginUser($this->participant);
         $crawler = $this->client->request('GET','/room/join/b/'.$this->rooms->getId());
-        self::assertStringContainsString('Bitte warten Sie. Der Moderator wurde informiert und lässt Sie eintreten.',$this->client->getResponse()->getContent());
+        self::assertStringContainsString('Please stand-by. The moderator has been informed and will let you in.',$this->client->getResponse()->getContent());
         self::assertStringContainsString('var enforceE2Eencryption = false;',$this->client->getResponse()->getContent());
     }
-    //Hier are the rooms with the lobby
+    //here are the rooms with the lobby
     public function testlobbyRoomActiveE2EnforcementParticipant(): void
     {
 
         $serverrepo = self::getContainer()->get(ServerRepository::class);
-        $server = $serverrepo->findOneBy(['url' => 'meet.jit.si']);
+        $server = $serverrepo->findOneBy(['url' => 'debo.com']);
         $server->setEnforceE2e(true);
         $manager = self::getContainer()->get(EntityManagerInterface::class);
         $manager->persist($server);
@@ -146,14 +146,14 @@ class ServerEndToEndEncryptionTest extends WebTestCase
         $this->rooms->setLobby(true);
         $this->client->loginUser($this->participant);
         $crawler = $this->client->request('GET','/room/join/b/'.$this->rooms->getId());
-        self::assertStringContainsString('Bitte warten Sie. Der Moderator wurde informiert und lässt Sie eintreten.',$this->client->getResponse()->getContent());
+        self::assertStringContainsString('Please stand-by. The moderator has been informed and will let you in.',$this->client->getResponse()->getContent());
         self::assertStringContainsString('var enforceE2Eencryption = true;',$this->client->getResponse()->getContent());
     }
     public function testPublicRoomActiveE2Enforcement(): void
     {
 
         $serverrepo = self::getContainer()->get(ServerRepository::class);
-        $server = $serverrepo->findOneBy(['url' => 'meet.jit.si']);
+        $server = $serverrepo->findOneBy(['url' => 'debo.com']);
         $server->setEnforceE2e(true);
         $manager = self::getContainer()->get(EntityManagerInterface::class);
         $manager->persist($server);
@@ -168,7 +168,7 @@ class ServerEndToEndEncryptionTest extends WebTestCase
     {
 
         $serverrepo = self::getContainer()->get(ServerRepository::class);
-        $server = $serverrepo->findOneBy(['url' => 'meet.jit.si']);
+        $server = $serverrepo->findOneBy(['url' => 'debo.com']);
         $this->client->loginUser($this->participant);
         $crawler = $this->client->request('GET','/m/thisIsATest');
         self::assertStringContainsString('var enforceE2Eencryption = false;',$this->client->getResponse()->getContent());

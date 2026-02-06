@@ -19,7 +19,7 @@ class RoomGeneratorServiceTest extends KernelTestCase
         $userRepo = self::getContainer()->get(UserRepository::class);
 
 
-        $user = $userRepo->findOneBy(['username' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['username' => 'debo@local.com']);
         $room = $roomGen->createRoom($user);
         self::assertTrue($room->getLobby());
         self::assertFalse($room->getPersistantRoom());
@@ -38,9 +38,9 @@ class RoomGeneratorServiceTest extends KernelTestCase
         $this->assertSame('test', $kernel->getEnvironment());
         $roomGen = self::getContainer()->get(RoomGeneratorService::class);
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['username' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['username' => 'debo@local.com']);
         $serverRepo = self::getContainer()->get(ServerRepository::class);
-        $server = $serverRepo->findOneBy(['url' => 'meet.jit.si']);
+        $server = $serverRepo->findOneBy(['url' => 'debo.com']);
         $tagRepo = self::getContainer()->get(TagRepository::class);
         $tag = $tagRepo->findOneBy(['title' => 'Test Tag Enabled']);
         $room = $roomGen->createRoom($user, $server);
@@ -62,9 +62,9 @@ class RoomGeneratorServiceTest extends KernelTestCase
         $this->assertSame('test', $kernel->getEnvironment());
         $roomGen = self::getContainer()->get(RoomGeneratorService::class);
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['username' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['username' => 'debo@local.com']);
         $serverRepo = self::getContainer()->get(ServerRepository::class);
-        $server = $serverRepo->findOneBy(['url' => 'meet.jit.si3']);
+        $server = $serverRepo->findOneBy(['url' => 'debo.com3']);
         $room = $roomGen->createRoom($user, $server);
         self::assertTrue($room->getLobby());
         self::assertFalse($room->getPersistantRoom());
@@ -84,10 +84,10 @@ class RoomGeneratorServiceTest extends KernelTestCase
         $this->assertSame('test', $kernel->getEnvironment());
         $roomGen = self::getContainer()->get(RoomGeneratorService::class);
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $user2 = $userRepo->findOneBy(['email' => 'test@local2.de']);
         $serverRepo = self::getContainer()->get(ServerRepository::class);
-        $server = $serverRepo->findOneBy(['url' => 'meet.jit.si']);
+        $server = $serverRepo->findOneBy(['url' => 'debo.com']);
         $room = $roomGen->createRoom($user, $server);
         $room->setName('test');
         self::assertEquals(1, sizeof($room->getUser()));

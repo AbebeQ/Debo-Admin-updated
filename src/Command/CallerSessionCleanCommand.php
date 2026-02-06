@@ -16,7 +16,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 
 #[AsCommand(
     name: 'app:caller:session:clean',
-    description: 'This Command is a special purpose command for a very specific use case. don`t use it until you are asked to do so, by the jitsi-admin support team',
+    description: 'This Command is a special purpose command for a very specific use case. don`t use it until you are asked to do so, by the debo-admin support team',
 )]
 class CallerSessionCleanCommand extends Command
 {

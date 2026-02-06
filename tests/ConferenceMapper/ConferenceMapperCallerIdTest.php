@@ -19,7 +19,7 @@ class ConferenceMapperCallerIdTest extends KernelTestCase
         $confMapperService = self::getContainer()->get(ConferenceMapperService::class);
         $id = '0123456789';
         $user = $confMapperService->findNameFromCallerId($id);
-        self::assertEquals('test@local.de', $user->getEmail());
+        self::assertEquals('debo@local.com', $user->getEmail());
     }
 
     public function testfindNoUserByCallerId(): void

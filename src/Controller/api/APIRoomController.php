@@ -4,7 +4,7 @@ namespace App\Controller\api;
 
 use App\Entity\Rooms;
 use App\Entity\Server;
-use App\Helper\JitsiAdminController;
+use App\Helper\deboAdminController;
 use App\Service\api\KeycloakService;
 use App\Service\api\RoomService;
 use App\Service\LicenseService;
@@ -16,7 +16,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 
-class APIRoomController extends JitsiAdminController
+class APIRoomController extends deboAdminController
 {
     /**
      * @Route("/api/v1/room", name="api_room_create",methods={"POST"})
@@ -46,7 +46,7 @@ class APIRoomController extends JitsiAdminController
         $name = $request->get('name');
         //we are looking for the server with the Email and the ServerUrl
 
-        //If there is no server, then we take the default server which is accessabl for all jitsi admin users
+        //If there is no server, then we take the default server which is accessabl for all debo admin users
 
         // We initialize the Room with the data;
         try {
@@ -55,7 +55,7 @@ class APIRoomController extends JitsiAdminController
             return new JsonResponse(['error' => true]);
         }
 
-        return new JsonResponse(['error' => false, 'uid' => $room->getUidReal(), 'text' => 'Meeting erfolgreich angelegt']);
+        return new JsonResponse(['error' => false, 'uid' => $room->getUidReal(), 'text' => 'Meeting created successfully']);
     }
 
     /**
@@ -76,7 +76,7 @@ class APIRoomController extends JitsiAdminController
             return new JsonResponse(['error' => true, 'text' => 'No Server found']);
         }
         $roomService->deleteRoom($room);
-        return new JsonResponse(['error' => false, 'text' => 'Erfolgreich gelöscht']);
+        return new JsonResponse(['error' => false, 'text' => 'Meeting deleted successfully']);
     }
 
     /**
@@ -101,13 +101,13 @@ class APIRoomController extends JitsiAdminController
         // skip beyond "Bearer "
         $apiKey = substr($apiKey, 7);
         $server = $this->doctrine->getRepository(Server::class)->findServerWithEmailandUrl($serverUrl, $room->getModerator()->getEmail(), $apiKey);
-        //If there is no server, then we take the default server which is accessabl for all jitsi admin users
+        //If there is no server, then we take the default server which is accessabl for all debo admin users
         if (!$server) {
             return new JsonResponse(['error' => true, 'text' => 'No Server found']);
         }
         // We initialize the Room with the data;
         $room = $roomService->editRoom($room, $server, $start, $duration, $name);
-        return new JsonResponse(['error' => false, 'uid' => $room->getUidReal(), 'text' => 'Meeting erfolgreich geändert']);
+        return new JsonResponse(['error' => false, 'uid' => $room->getUidReal(), 'text' => 'Meeting changed successfully']);
     }
 
     /**

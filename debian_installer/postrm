@@ -1,5 +1,5 @@
 #!/bin/bash
-rm -rf /var/www/jitsi-admin
+rm -rf /var/www/debo-admin
 rm -rf /usr/local/bin/websocket
 
 systemctl reload apache2

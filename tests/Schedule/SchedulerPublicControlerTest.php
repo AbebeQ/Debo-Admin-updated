@@ -14,14 +14,14 @@ class SchedulerPublicControlerTest extends WebTestCase
         $client = static::createClient();
 
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
-        $umfrage = $roomRepo->findOneBy(['name' => 'Termin finden: 0']);
+        $umfrage = $roomRepo->findOneBy(['name' => 'Find an appointment: 0']);
         self::assertEquals(5, count($umfrage->getSchedulings()[0]->getSchedulingTimes()));
         $user = $umfrage->getUser()[1];
 
 
         $crawler = $client->request('GET', '/scheduler/public/creator/?user_id=' . $user->getUid() . '&room_id=' . $umfrage->getUid());
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('.modal-title', 'Terminplaner');
+        $this->assertSelectorTextContains('.modal-title', 'Appointment poll tool');
         assertEquals(5, $crawler->filter('.list-group-item')->count());
     }
 
@@ -30,7 +30,7 @@ class SchedulerPublicControlerTest extends WebTestCase
         $client = static::createClient();
 
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
-        $umfrage = $roomRepo->findOneBy(['name' => 'Termin finden: 0']);
+        $umfrage = $roomRepo->findOneBy(['name' => 'Find an appointment: 0']);
         self::assertEquals(5, count($umfrage->getSchedulings()[0]->getSchedulingTimes()));
         $user = $umfrage->getUser()[1];
 
@@ -45,7 +45,7 @@ class SchedulerPublicControlerTest extends WebTestCase
         $client = static::createClient();
 
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
-        $umfrage = $roomRepo->findOneBy(['name' => 'Termin finden: 0']);
+        $umfrage = $roomRepo->findOneBy(['name' => 'Find an appointment: 0']);
         self::assertEquals(5, count($umfrage->getSchedulings()[0]->getSchedulingTimes()));
         $user = $umfrage->getUser()[1];
 
@@ -60,7 +60,7 @@ class SchedulerPublicControlerTest extends WebTestCase
         $client = static::createClient();
 
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
-        $umfrage = $roomRepo->findOneBy(['name' => 'Termin finden: 0']);
+        $umfrage = $roomRepo->findOneBy(['name' => 'Find an appointment: 0']);
         self::assertEquals(5, count($umfrage->getSchedulings()[0]->getSchedulingTimes()));
         $user = $umfrage->getUser()[1];
         $date = (new \DateTime())->modify('+10days');
@@ -68,7 +68,7 @@ class SchedulerPublicControlerTest extends WebTestCase
         $crawler = $client->request('GET', '/scheduler/public/creator/add?user_id=' . $user->getUid() . '&room_id=' . $umfrage->getUid() . '&date=' . $date->format('Y-m-d H:i'));
         self::assertEquals(json_encode(['error' => false]), $client->getResponse()->getContent());
         $this->assertEquals(200, $client->getResponse()->getStatusCode());
-        $umfrage = $roomRepo->findOneBy(['name' => 'Termin finden: 0']);
+        $umfrage = $roomRepo->findOneBy(['name' => 'Find an appointment: 0']);
         $schedule = $umfrage->getSchedulings()[0];
         $em = self::getContainer()->get(EntityManagerInterface::class);
         $em->refresh($umfrage);
@@ -77,11 +77,11 @@ class SchedulerPublicControlerTest extends WebTestCase
         $this->assertEmailCount(2);
         $email = $this->getMailerMessage();
 
-        $this->assertEmailHtmlBodyContains($email, 'Es wurde ein neuer Terminvorschlag hinzugefügt.');
+        $this->assertEmailHtmlBodyContains($email, 'A new date proposal was added.');
 
         $crawler = $client->request('GET', '/scheduler/public/creator/?user_id=' . $user->getUid() . '&room_id=' . $umfrage->getUid());
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('.modal-title', 'Terminplaner');
+        $this->assertSelectorTextContains('.modal-title', 'Appointment poll tool');
         assertEquals(6, $crawler->filter('.list-group-item')->count());
     }
 
@@ -90,7 +90,7 @@ class SchedulerPublicControlerTest extends WebTestCase
         $client = static::createClient();
 
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
-        $umfrage = $roomRepo->findOneBy(['name' => 'Termin finden: 0']);
+        $umfrage = $roomRepo->findOneBy(['name' => 'Find an appointment: 0']);
         self::assertEquals(5, count($umfrage->getSchedulings()[0]->getSchedulingTimes()));
         $user = $umfrage->getUser()[1];
         $date = (new \DateTime())->modify('+10days');
@@ -104,7 +104,7 @@ class SchedulerPublicControlerTest extends WebTestCase
         $client = static::createClient();
 
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
-        $umfrage = $roomRepo->findOneBy(['name' => 'Termin finden: 0']);
+        $umfrage = $roomRepo->findOneBy(['name' => 'Find an appointment: 0']);
         self::assertEquals(5, count($umfrage->getSchedulings()[0]->getSchedulingTimes()));
         $user = $umfrage->getUser()[1];
         $date = (new \DateTime())->modify('+10days');
@@ -118,7 +118,7 @@ class SchedulerPublicControlerTest extends WebTestCase
         $client = static::createClient();
 
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
-        $umfrage = $roomRepo->findOneBy(['name' => 'Termin finden: 0']);
+        $umfrage = $roomRepo->findOneBy(['name' => 'Find an appointment: 0']);
         self::assertEquals(5, count($umfrage->getSchedulings()[0]->getSchedulingTimes()));
         $user = $umfrage->getUser()[1];
         $date = (new \DateTime())->modify('+10days');

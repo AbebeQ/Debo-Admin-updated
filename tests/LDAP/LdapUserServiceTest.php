@@ -280,11 +280,11 @@ class LdapUserServiceTest extends WebTestCase
         );
         $this->assertEquals(
             1,
-            $crawler->filter('p:contains("Geplant von: AA, 45689, Maus, Maike")')->count()
+            $crawler->filter('p:contains("Scheduled by: AA, 45689, Maus, Maike")')->count()
         );
         $this->assertEquals(
             1,
-            $crawler->filter('.badge:contains("Organisator")')->count()
+            $crawler->filter('.badge:contains("Organizer")')->count()
         );
     }
 
@@ -510,7 +510,7 @@ class LdapUserServiceTest extends WebTestCase
         $room = $roomRepo->findOneBy(['name' => 'TestMeeting: 0']);
         $ldapUserService = $container->get(LdapUserService::class);
         $em = self::getContainer()->get(EntityManagerInterface::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $user2 = $userRepo->findOneBy(['email' => 'test@local2.de']);
         $user2->addAddressbook($user);
         $user->addAddressbook($user2);
@@ -570,7 +570,7 @@ class LdapUserServiceTest extends WebTestCase
         self::assertEquals(1, sizeof($user2->getAddressbook()));
         $ldapUserService->deleteUser($user);
         self::assertEquals(0, sizeof($user2->getAddressbook()));
-        self::assertNull($userRepo->findOneBy(['email' => 'test@local.de']));
+        self::assertNull($userRepo->findOneBy(['email' => 'debo@local.com']));
     }
 
     private function getParam()

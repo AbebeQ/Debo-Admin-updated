@@ -28,14 +28,14 @@ class AnalyticsService
     {
         $average = 0;
         $averageCounter = 0;
-        $res = ['data' => 'jitsi-admin'];
+        $res = ['data' => 'debo-admin'];
         $rooms = $this->entityManager->getRepository(Rooms::class)->findAll();
         $res['rooms'] = count($rooms);
         $users = $this->entityManager->getRepository(User::class)->findAll();
         $res['users'] = count($users);
         $usersKC = $this->entityManager->getRepository(User::class)->findUsersWithKC();
         $res['kcUser'] = count($usersKC);
-        $res['jitsiadmin_version'] = $this->parameterBag->get('laF_version');
+        $res['deboadmin_version'] = $this->parameterBag->get('laF_version');
         $openRooms = $this->entityManager->getRepository(Rooms::class)->findBy(['totalOpenRooms' => true]);
         $res['openRooms'] = count($openRooms);
         $url = [];
@@ -78,7 +78,7 @@ class AnalyticsService
                     $res = false;
                     $this->httpClient->request(
                         'POST',
-                        'https://stats.jitsi-admin.de/analytics',
+                        'https://stats.debo-admin.com/analytics',
                         [
                             'body' => [
                                 'data' => json_encode($data)

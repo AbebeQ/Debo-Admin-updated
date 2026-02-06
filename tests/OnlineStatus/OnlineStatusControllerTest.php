@@ -11,7 +11,7 @@ class OnlineStatusControllerTest extends WebTestCase
     {
         $client = static::createClient();
         $userrepo = self::getContainer()->get(UserRepository::class);
-        $user = $userrepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userrepo->findOneBy(['email' => 'debo@local.com']);
         $client->loginUser($user);
         $crawler = $client->request('GET', '/room/online/status?status=1');
         $this->assertResponseIsSuccessful();
@@ -23,7 +23,7 @@ class OnlineStatusControllerTest extends WebTestCase
     {
         $client = static::createClient();
         $userrepo = self::getContainer()->get(UserRepository::class);
-        $user = $userrepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userrepo->findOneBy(['email' => 'debo@local.com']);
         $client->loginUser($user);
         $crawler = $client->request('GET', '/room/online/status?status=0');
         $this->assertResponseIsSuccessful();

@@ -45,7 +45,7 @@ class CheckIpServiceTest extends TestCase
     }
 
     public function testMinMaxIP() {
-        // Testen mit der niedrigsten und höchsten möglichen IP-Adresse
+        // Testen mit der niedrigsten und höchsten possibleen IP-Adresse
         $this->assertTrue($this->checkIPService->isIPInRange('0.0.0.0', '0.0.0.0/0'));
         $this->assertTrue($this->checkIPService->isIPInRange('255.255.255.255', '0.0.0.0/0'));
     }

@@ -11,7 +11,7 @@ class DeputyControllerTest extends WebTestCase
     {
         $client = static::createClient();
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $master = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $master = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $deputy = $userRepo->findOneBy(['email' => 'test@local2.de']);
         $client->loginUser($master);
         $crawler = $client->request('GET', '/room/dashboard');
@@ -20,18 +20,18 @@ class DeputyControllerTest extends WebTestCase
         self::assertResponseRedirects('/room/dashboard');
         $crawler = $client->request('GET', '/room/dashboard');
         self::assertEquals(1, $crawler->filter('.isDeputy')->count());
-        self::assertEquals(1, $crawler->filter('.snackbar:contains("Vertreter erfolgreich hinzugefügt.")')->count());
+        self::assertEquals(1, $crawler->filter('.snackbar:contains("Representative successfully added.")')->count());
         $crawler = $client->request('GET', '/room/deputy/toggle/' . $deputy->getUid());
         self::assertResponseRedirects('/room/dashboard');
         $crawler = $client->request('GET', '/room/dashboard');
         self::assertEquals(0, $crawler->filter('.isDeputy')->count());
-        self::assertEquals(1, $crawler->filter('.snackbar:contains("Vertreter erfolgreich entfernt.")')->count());
+        self::assertEquals(1, $crawler->filter('.snackbar:contains("Representative successfully removed.")')->count());
     }
     public function testNotInAdressook(): void
     {
         $client = static::createClient();
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $master = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $master = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $deputy = $userRepo->findOneBy(['email' => 'test@local4.de']);
         $client->loginUser($master);
         $crawler = $client->request('GET', '/room/dashboard');
@@ -40,6 +40,6 @@ class DeputyControllerTest extends WebTestCase
         self::assertResponseRedirects('/room/dashboard');
         $crawler = $client->request('GET', '/room/dashboard');
         self::assertEquals(0, $crawler->filter('.isDeputy')->count());
-        self::assertEquals(1, $crawler->filter('.snackbar:contains("Diese Aktion ist nicht erlaubt.")')->count());
+        self::assertEquals(1, $crawler->filter('.snackbar:contains("This action is not allowed.")')->count());
     }
 }

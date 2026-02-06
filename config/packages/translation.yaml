@@ -1,9 +1,9 @@
 framework:
-    default_locale: de
+    default_locale: en
     translator:
         default_path: '%kernel.project_dir%/translations/default'
         path:
             - '%kernel.project_dir%/translations/'
             - '%kernel.project_dir%/translations/custom'
         fallbacks:
-            - de
+            - en

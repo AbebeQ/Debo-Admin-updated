@@ -4,11 +4,9 @@ security:
             algorithm: auto
     enable_authenticator_manager: true
 
-
-
     role_hierarchy:
         ROLE_SUPER_ADMIN: ROLE_ADMIN
-        ROLE_ADMIN:       [ROLE_ALLOWED_TO_SWITCH]
+        ROLE_ADMIN: [ROLE_ALLOWED_TO_SWITCH]
 
     # https://symfony.com/doc/current/security.html#where-do-users-come-from-user-providers
     providers:
@@ -26,23 +24,24 @@ security:
             pattern: ^/
             switch_user: true
             logout:
-                path:   app_logout
+                path: app_logout
                 target: index
             custom_authenticators:
                 - App\Security\KeycloakAuthenticator
-
 
     # Easy way to control access for large sections of your site
     # Note: Only the *first* access control that matches will be used
     access_control:
         - { path: /backend/, role: ROLE_ADMIN }
-        - { path: /login$, role: PUBLIC_ACCESS  }
-        - { path: /jitsi/, role: PUBLIC_ACCESS  }
-        - { path: /api/, role: PUBLIC_ACCESS  }
-        - { path: /cron/, role: PUBLIC_ACCESS  }
-        - { path: /health/, role: PUBLIC_ACCESS  }
-        - { path: /register, role: PUBLIC_ACCESS  }
-        - { path: /room/lobby/, role: PUBLIC_ACCESS  }
+        - { path: /login$, role: PUBLIC_ACCESS }
+        - { path: /debo/, role: PUBLIC_ACCESS }
+        # Temporarily allow public access to search for debugging
+        # - { path: /api/search, role: ROLE_USER }
+        - { path: /api/, role: PUBLIC_ACCESS }
+        - { path: /cron/, role: PUBLIC_ACCESS }
+        - { path: /health/, role: PUBLIC_ACCESS }
+        - { path: /register, role: PUBLIC_ACCESS }
+        - { path: /room/lobby/, role: PUBLIC_ACCESS }
         - { path: /room/, role: ROLE_USER }
         - { path: /join, role: PUBLIC_ACCESS }
         - { path: /server/, role: ROLE_USER }

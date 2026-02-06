@@ -5,16 +5,16 @@ import {initStartWhiteboard} from "./startWhiteboard";
 import * as mdb from 'mdb-ui-kit'; // lib
 import ClipboardJS from 'clipboard'
 import {initStartIframe} from "./createConference";
-import {jitsiController} from "./pauseJitsi";
-import {jitsiErrorHandling} from "./jitsiErrorHandling";
+import {deboController} from "./pausedebo";
+import {deboErrorHandling} from "./deboErrorHandling";
 import {checkFirefox} from "./checkFirefox";
 import {ConferenceUtils} from "./ConferenceUtils";
 
 var frameId;
-let api = new JitsiMeetExternalAPI(domain, options);
+let api = new deboMeetExternalAPI(domain, options);
 var joined = false;
 var pauseController;
-var jitsiErrorController;
+var deboErrorController;
 var avatarUrl = null;
 var displayName = null;
 var myId = null;
@@ -47,8 +47,8 @@ api.addListener('videoConferenceJoined', function (e) {
     myId = e.id;
     roomName = e.roomName;
     isBreakout = e.breakoutRoom;
-    pauseController = new jitsiController(api,displayName,avatarUrl,myId, roomName,isBreakout);
-    jitsiErrorController= new jitsiErrorHandling(api);
+    pauseController = new deboController(api,displayName,avatarUrl,myId, roomName,isBreakout);
+    deboErrorController= new deboErrorHandling(api);
     conferenceUtils.initConferencePostJoin();
 
 
@@ -74,7 +74,7 @@ api.addListener('videoConferenceJoined', function (e) {
     }
 })
 
-var iframe = document.querySelector('#jitsiConferenceFrame0');
+var iframe = document.querySelector('#deboConferenceFrame0');
 iframe.style.height = '100%';
 
 window.addEventListener('message', function (e) {
@@ -94,7 +94,7 @@ window.addEventListener('message', function (e) {
 
 
 window.onmessage = function (event) {
-    if (event.data === "jitsi-closed") {
+    if (event.data === "debo-closed") {
         window.onbeforeunload = null;
         window.close();
     }

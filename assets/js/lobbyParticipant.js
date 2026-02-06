@@ -18,8 +18,8 @@ import {enterMeeting, leaveMeeting, socket} from './websocket';
 import {initModeratorIframe, close, inIframe, showPlayPause} from './moderatorIframe'
 import {initStarSend} from "./endModal";
 import {initStartWhiteboard} from "./startWhiteboard";
-import {checkDeviceinList} from './jitsiUtils'
-import {jitsiController} from "./pauseJitsi";
+import {checkDeviceinList} from './deboUtils'
+import {deboController} from "./pausedebo";
 import {initSocialIcons} from "./createSocialButtons";
 import {moveTag} from "./moveTag";
 import {ConferenceUtils} from "./ConferenceUtils";
@@ -35,11 +35,11 @@ initNotofication(closeForAll);
 initAjaxSend(confirmTitle, confirmCancel, confirmOk);
 
 function checkCloseParticipant() {
-    echoOff();//echo ausschlaten wenn ncoh an
-    stopWebcam();//Webcam auschalten
-    var res = askHangup();//prüfen ob der Teilenhmer in einer Konferenz ist, und wenn, dann fragen ob die Konferenz beendet werden soll
-    if (!res) {//wenn nciht neachgefragt werden muss (Der Teilnehmer ist noch nicht in der Konferenz, sondern erst in der lobby)
-        // sende ein LEavmeeting an den Websocket und sende ein CloaseMe an das Parent
+    echoOff();//exclude echo if not on
+    stopWebcam();//Turn off webcam
+    var res = askHangup();//check whether the participant is in a conference, and if so, then ask whether the conference should be finished
+    if (!res) {//if there is no need to ask (the participant is still not in the conference, but in the lobby)
+       // send a LEavmeeting to the websocket and send a CloaseMe to the parent
         closeBrowser();
         leaveMeeting();
         close();
@@ -59,7 +59,7 @@ function initMercure() {
 
     socket.on('mercure', function (inData) {
         var data = JSON.parse(inData)
-        if (data.type === 'newJitsi') {
+        if (data.type === 'newdebo') {
             userAccepted(data);
         } else if (data.type === 'redirect') {
 
@@ -74,26 +74,26 @@ window.onbeforeunload = function (e) {
     return null;
 };
 
-function closeBrowser() {
-    fetch(browserLeave)
-        .then(response => {
-            if (inIframe()) {
-                close()
-            } else {
-                try {
-                    window.close();
-                    location.href = "/";
-                }catch (e) {
-                    window.location.href = "/";
-                }
-            }
+// function closeBrowser() {
+//     fetch(browserLeave)
+//         .then(response => {
+//             if (inIframe()) {
+//                 close()
+//             } else {
+//                 try {
+//                     window.close();
+//                     location.href = "/";
+//                 }catch (e) {
+//                     window.location.href = "/";
+//                 }
+//             }
 
-        });
+//         });
 
-    for (var i = 0; i < 500000000; i++) {
-    }
+//     for (var i = 0; i < 500000000; i++) {
+//     }
 
-}
+// }
 
 initCircle();
 var counter = 0;
@@ -127,7 +127,7 @@ $('.leave').click(function (e) {
     closeBrowser();
 })
 
-function initJitsiMeet(data) {
+function initdeboMeet(data) {
     cameraLable = webcamArr[choosenId];
     microphoneLabel = micArr[micId];
     stopWebcam();
@@ -137,7 +137,7 @@ function initJitsiMeet(data) {
     $('body').prepend('<div id="frame"></div>');
 
     var frameDIv = $('#frame');
-    $('#logo_image').prop('href', '#').addClass('stick').prependTo('#jitsiWindow');
+    $('#logo_image').prop('href', '#').addClass('stick').prependTo('#deboWindow');
     frameDIv.prepend($(data.options.parentNode));
     moveTag(frameDIv)
     $('#window').remove();
@@ -157,7 +157,7 @@ function initJitsiMeet(data) {
     if (typeof options.userInfo.displayName !== 'undefined'){
         displayName = options.userInfo.displayName;
     }
-    api = new JitsiMeetExternalAPI(data.options.domain, options);
+    api = new deboMeetExternalAPI(data.options.domain, options);
     conferenceUtils = new ConferenceUtils(api);
     conferenceUtils.initConferencePreJoin();
     api.addListener('chatUpdated', function (e) {
@@ -174,7 +174,7 @@ function initJitsiMeet(data) {
         initStartWhiteboard();
         showPlayPause();
         conferenceUtils.initConferencePostJoin();
-        var pauseController = new jitsiController(api,displayName,avatarUrl);
+        var pauseController = new deboController(api,displayName,avatarUrl);
         window.onbeforeunload = function (e) {
             return 'Do you really want to leave this conference';
         }
@@ -273,7 +273,7 @@ function userAccepted(data) {
         }, 1)
         if (counter < 0) {
             clearInterval(interval);
-            initJitsiMeet(dataSucess);
+            initdeboMeet(dataSucess);
         }
         $('#lobby_participant_counter').text(counter);
     }, 1000);
@@ -287,7 +287,7 @@ function userAccepted(data) {
             $('.textAllow').remove();
             $(this).text(text);
         } else {
-            initJitsiMeet(dataSucess);
+            initdeboMeet(dataSucess);
         }
     })
 }

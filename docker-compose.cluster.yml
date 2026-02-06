@@ -1,6 +1,6 @@
 version: '3.8'
 
-x-app-common: &jitsi_admin_app
+x-app-common: &debo_admin_app
   build: .
   environment:
     APACHE_DOCUMENT_ROOT: "public/"
@@ -8,7 +8,7 @@ x-app-common: &jitsi_admin_app
     PHP_INI_MEMORY_LIMIT: "1G"
     PHP_EXTENSION_LDAP: 1
     PHP_EXTENSION_INTL: 1
-    DATABASE_URL: mysql://jitsiadmin:${JITSI_ADMIN_PW}@${RANDOMTAG}db-ja:3306/jitsiadmin
+    DATABASE_URL: mysql://deboadmin:${debo_ADMIN_PW}@${RANDOMTAG}db-ja:3306/deboadmin
     MERCURE_URL: http://${RANDOMTAG}websocket-ja:3000/.well-known/mercure
     MERCURE_PUBLIC_URL: ${HTTP_METHOD}://${PUBLIC_URL}
     MERCURE_JWT_SECRET: ${MERCURE_JWT_SECRET}
@@ -44,10 +44,10 @@ services:
       - caddy_config:/config
     networks:
       - default
-      - jitsi-admin
+      - debo-admin
 
   whiteboard-ja:
-    build: https://github.com/H2-invent/materialWhitebophir.git
+    build: https://github.com/teamdebo/materialWhitebophir.git
     restart: unless-stopped
     environment:
       AUTH_SECRET_KEY: '${MERCURE_JWT_SECRET}'
@@ -91,9 +91,9 @@ services:
       - "traefik.http.routers.etherpad-ja-${RANDOMTAG}.tls.certresolver=letsencrypt"
 
 
-  #Here is the Jitsi-Admin app
+  #Here is the debo-Admin app
   app-ja:
-    <<: *jitsi_admin_app
+    <<: *debo_admin_app
     hostname: ${RANDOMTAG}app-ja
     restart: unless-stopped
     healthcheck:
@@ -113,12 +113,12 @@ services:
       PHP_EXTENSION_INTL: 1
       PHP_INI_UPLOAD_MAX_FILESIZE: 8M
       PHP_INI_POST_MAX_SIZE: 8M
-      DATABASE_URL: mysql://jitsiadmin:${JITSI_ADMIN_PW}@${RANDOMTAG}db-ja:3306/jitsiadmin
+      DATABASE_URL: mysql://deboadmin:${debo_ADMIN_PW}@${RANDOMTAG}db-ja:3306/deboadmin
       MAILER_TRANSPORT: smtp
-      OAUTH_KEYCLOAK_CLIENT_ID: jitsiadmin
+      OAUTH_KEYCLOAK_CLIENT_ID: deboadmin
       OAUTH_KEYCLOAK_CLIENT_SECRET: ${OAUTH_KEYCLOAK_CLIENT_SECRET}
       OAUTH_KEYCLOAK_SERVER: ${HTTP_METHOD}://${PUBLIC_URL}/keycloak
-      OAUTH_KEYCLOAK_REALM: jitsiadmin
+      OAUTH_KEYCLOAK_REALM: deboadmin
       MERCURE_URL: http://${RANDOMTAG}websocket-ja:3000/.well-known/mercure
       MERCURE_PUBLIC_URL: ${HTTP_METHOD}://${PUBLIC_URL}
       MERCURE_JWT_SECRET: ${MERCURE_JWT_SECRET}
@@ -158,10 +158,10 @@ services:
 
     networks:
       - default
-      - jitsi-admin
+      - debo-admin
 
   app-queu:
-    <<: *jitsi_admin_app
+    <<: *debo_admin_app
     restart: unless-stopped
     deploy:
       mode: replicated
@@ -174,7 +174,7 @@ services:
       - theme_data:/var/www/html/theme
     networks:
       - default
-      - jitsi-admin
+      - debo-admin
 
   db-ja:
     image: mariadb:latest
@@ -189,7 +189,7 @@ services:
       - mariadb:/var/lib/mysql
       - ./docker/docker-entrypoint-initdb.d:/docker-entrypoint-initdb.d
     networks:
-      - jitsi-admin
+      - debo-admin
 
 
   keycloak-ja:
@@ -225,7 +225,7 @@ services:
       - ./docker/keycloak/:/opt/keycloak/data/import
     networks:
       - default
-      - jitsi-admin
+      - debo-admin
 
 volumes:
   mariadb:
@@ -240,5 +240,5 @@ networks:
   default:
     name: gateway
 
-  jitsi-admin:
-    internal: true
+  debo-admin:
+    Internal: true

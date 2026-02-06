@@ -6,8 +6,8 @@
 <body style="margin: 0" >
 
 
-<div id="jitsiWrapper">
-    <div class="w-100" id="jitsiWindow">
+<div id="deboWrapper">
+    <div class="w-100" id="deboWindow">
 
     </div>
 </div>
@@ -16,23 +16,23 @@
     <script src='https://{{ serverUrl }}/external_api.js'></script>
     <script>
         if({{ cors }}){
-            window.location.replace("{{ weiterleitung }}");
+            window.location.replace("{{ Forwarding }}");
         }
         const domain = '{{ serverUrl }}';
         const options = {
             roomName: 'testRoom',
             width: '100%',
             height: 700,
-            parentNode: document.querySelector('#jitsiWindow'),
+            parentNode: document.querySelector('#deboWindow'),
             userInfo: {
                 displayName: 'testUser'
             }
         };
         var conferenzeName = 'TestRoom';
 
-        api = new JitsiMeetExternalAPI(domain, options);
+        api = new deboMeetExternalAPI(domain, options);
 
-        var iframe = document.querySelector('#jitsiConferenceFrame0');
+        var iframe = document.querySelector('#deboConferenceFrame0');
         iframe.style.height = '100vh';
     </script>
 

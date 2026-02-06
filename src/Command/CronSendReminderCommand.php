@@ -24,7 +24,7 @@ class CronSendReminderCommand extends Command
     {
 
         $this
-            ->addOption('host_url', 'u', InputOption::VALUE_OPTIONAL, 'Set the server-domain from which you want to send the reminder. this is a komma seperated list. Write null to send from a room with host_url null leave blank to send from all host_url')
+            ->addOption('host_url', 'u', InputOption::VALUE_OPTIONAL, 'Set the server-domain from which you want to send the reminder. this is a comma seperated list. Write null to send from a room with host_url null leave blank to send from all host_url')
             ->setDescription('Send a reminder to all users which are in a room in the next 10 min');
     }
 
@@ -47,16 +47,16 @@ class CronSendReminderCommand extends Command
         }
         $res = $this->reminderService->sendReminder($filter);
 
-        $io->writeln('Hinweis: ' . $res['hinweis']);
-        $io->writeln('Konferenzen: ' . $res['Konferenzen']);
+        $io->writeln('Notice: ' . $res['notice']);
+        $io->writeln('Conferences: ' . $res['Conferences']);
         $io->writeln('Emails: ' . $res['Emails']);
-        $io->writeln('Datum: ' . (new \DateTime())->format('d.m.Y'));
-        $io->writeln('Zeit: ' . (new \DateTime())->format('H:i'));
+        $io->writeln('Date: ' . (new \DateTime())->format('d.m.Y'));
+        $io->writeln('Time: ' . (new \DateTime())->format('H:i'));
         if (!$res['error']) {
-            $io->success('Erfolgreich versandt');
+            $io->success('Sent successfully');
             return Command::SUCCESS;
         } else {
-            $io->error('Fehler');
+            $io->error('Error');
             return Command::FAILURE;
         }
     }

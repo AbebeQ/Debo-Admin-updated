@@ -46,12 +46,12 @@ class SubcriptionService
     {
         $res = ['error' => true];
         if ($rooms->getMaxParticipants() && (sizeof($rooms->getUser()->toArray()) >= $rooms->getMaxParticipants()) && $rooms->getWaitinglist() != true) {
-            $res['text'] = $this->translator->trans('Die maximale Teilnehmeranzahl ist bereits erreicht.');
+            $res['text'] = $this->translator->trans('Maximum number of participants reached.');
             $res['color'] = 'danger';
             return $res;
         }
         if (!filter_var($userData['email'], FILTER_VALIDATE_EMAIL)) {
-            $res['text'] = $this->translator->trans('Ungültige Email. Bitte überprüfen Sie ihre Emailadresse.');
+            $res['text'] = $this->translator->trans('Invalid email. Please check your email address.');
             $res['color'] = 'danger';
             return $res;
         }
@@ -65,10 +65,10 @@ class SubcriptionService
         $subscriber = $this->em->getRepository(Subscriber::class)->findOneBy(['room' => $rooms, 'user' => $user]);
 
         if ($subscriber) {
-            $res['text'] = $this->translator->trans('Sie haben sich bereits angemeldet. Bite bestätigen sie noch ihre Anmeldung durch klick auf den Link in der Email.');
+            $res['text'] = $this->translator->trans('You already signed up. Please confirm your participation by clicking the link in the email you received.');
             $res['color'] = 'danger';
         } elseif (in_array($rooms, $user->getRooms()->toArray())) {
-            $res['text'] = $this->translator->trans('Sie haben sich bereits angemeldet.');
+            $res['text'] = $this->translator->trans('You have already registered.');
             $res['color'] = 'danger';
         } else {
             $res = $this->createNewSubscriber($user, $rooms);
@@ -85,7 +85,7 @@ class SubcriptionService
             }
             $this->notifier->sendNotification(
                 $this->twig->render('email/subscriptionToRoom.html.twig', ['room' => $rooms, 'subsription' => $subscriber]),
-                $this->translator->trans('[Videokonferenz] Bestätigung ihrer Anmeldung zur Konferenz: {name}', ['{name}' => $rooms->getName()]),
+                $this->translator->trans('[Videoconference] Please confirm your registration to conference: {name}', ['{name}' => $rooms->getName()]),
                 $user,
                 $rooms->getServer(),
                 $rooms
@@ -102,18 +102,18 @@ class SubcriptionService
      */
     public function acceptSub(?Subscriber $subscriber)
     {
-        $res['message'] = $this->translator->trans('Danke für die Anmeldung. ');
-        $res['title'] = $this->translator->trans('Erfolgreich bestätigt');
+        $res['message'] = $this->translator->trans('Thank you for your subscription. ');
+        $res['title'] = $this->translator->trans('Verification successful');
         if (!$subscriber) {
-            $res['message'] = $this->translator->trans('Dieser Link ist ungültig. Wahrscheinlich wurde er bereits bestätigt.');
-            $res['title'] = $this->translator->trans('Fehler');
+            $res['message'] = $this->translator->trans('Invalid link. Maybe it was already acknowledged.');
+            $res['title'] = $this->translator->trans('Error');
             return $res;
         }
 
 
         if ($subscriber->getRoom()->getMaxParticipants() != null && sizeof($subscriber->getRoom()->getUser()) >= $subscriber->getRoom()->getMaxParticipants() && $subscriber->getRoom()->getWaitinglist() != true) {
-            $res['message'] = $this->translator->trans('Die maximale Teilnehmeranzahl ist bereits erreicht.');
-            $res['title'] = $this->translator->trans('Fehler');
+            $res['message'] = $this->translator->trans('Maximum number of participants reached.');
+            $res['title'] = $this->translator->trans('Error');
             return $res;
         }
 
@@ -128,8 +128,8 @@ class SubcriptionService
                 $this->em->flush();
             }
         } catch (\Exception $exception) {
-            $res['message'] = $this->translator->trans('Fehler, Bitte klicken Sie den link erneut an.');
-            $res['title'] = $this->translator->trans('Fehler');
+            $res['message'] = $this->translator->trans('Error. Please click the link again.');
+            $res['title'] = $this->translator->trans('Error');
         }
 
         return $res;
@@ -147,7 +147,7 @@ class SubcriptionService
         $subscriber->setUser($user)->setRoom($rooms)->setUid(md5(uniqid()));
         $this->em->persist($subscriber);
         $this->em->flush();
-        $res['text'] = $this->translator->trans('Vielen Dank für die Anmeldung. Bitte bestätigen Sie Ihre Emailadresse in der Email, die wir ihnen zugeschickt haben.');
+        $res['text'] = $this->translator->trans('Thank you for signing up. Please confirm your email address with the mail, we sent you.');
         $res['color'] = 'success';
         $res['error'] = false;
         $res['sub'] = $subscriber;
@@ -166,7 +166,7 @@ class SubcriptionService
         $waitingList->setUser($user)->setRoom($rooms)->setCreatedAt(new \DateTime());
         $this->em->persist($waitingList);
         $this->em->flush();
-        $res['text'] = $this->translator->trans('Vielen Dank für die Anmeldung. Bitte bestätigen Sie Ihre Emailadresse in der Email, die wir ihnen zugeschickt haben.');
+        $res['text'] = $this->translator->trans('Thank you for signing up. Please confirm your email address with the mail, we sent you.');
         $res['color'] = 'success';
         $res['error'] = false;
         $this->userService->addWaitinglist($user, $rooms);

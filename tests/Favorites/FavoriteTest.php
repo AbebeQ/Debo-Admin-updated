@@ -16,7 +16,7 @@ class FavoriteTest extends WebTestCase
         $userRepository = static::getContainer()->get(UserRepository::class);
         $manager = self::getContainer()->get(EntityManagerInterface::class);
         // retrieve the test user
-        $testUser = $userRepository->findOneBy(['email' => 'test@local.de']);
+        $testUser = $userRepository->findOneBy(['email' => 'debo@local.com']);
         $client->loginUser($testUser);
         $roomRepo = $this->getContainer()->get(RoomsRepository::class);
         $room = $roomRepo->findOneBy(['name' => 'TestMeeting: 1']);
@@ -33,11 +33,11 @@ class FavoriteTest extends WebTestCase
         );
         $this->assertEquals(
             1,
-            $crawler->filter('.favorites .dropdown-item:contains("In der App")')->count()
+            $crawler->filter('.favorites .dropdown-item:contains("In app")')->count()
         );
         $this->assertEquals(
             1,
-            $crawler->filter('.favorites .dropdown-item:contains("Starten")')->count()
+            $crawler->filter('.favorites .dropdown-item:contains("Start")')->count()
         );
 
         $testUser = $userRepository->findOneBy(['email' => 'test@local2.de']);
@@ -47,7 +47,7 @@ class FavoriteTest extends WebTestCase
             0,
             $crawler->filter('.favorites:contains("TestMeeting: 1")')->count()
         );
-        $testUser = $userRepository->findOneBy(['email' => 'test@local.de']);
+        $testUser = $userRepository->findOneBy(['email' => 'debo@local.com']);
         $client->loginUser($testUser);
 
         $crawler = $client->request('GET', $urlGenerator->generate('room_favorite_toogle', ['uid' => $room->getUidReal()]));
@@ -76,15 +76,15 @@ class FavoriteTest extends WebTestCase
         );
         $this->assertEquals(
             0,
-            $crawler->filter('.favorites .dropdown-item:contains("In der App")')->count()
+            $crawler->filter('.favorites .dropdown-item:contains("In app")')->count()
         );
         $this->assertEquals(
             0,
-            $crawler->filter('.favorites .dropdown-item:contains("Im Browser")')->count()
+            $crawler->filter('.favorites .dropdown-item:contains("In Browser")')->count()
         );
         $this->assertEquals(
             0,
-            $crawler->filter('.favorites .badge:contains("Läuft gerade")')->count()
+            $crawler->filter('.favorites .badge:contains("In progress")')->count()
         );
         $crawler = $client->request('GET', $urlGenerator->generate('room_favorite_toogle', ['uid' => $room->getUidReal()]));
         $this->assertTrue($client->getResponse()->isRedirect($urlGenerator->generate('dashboard')));
@@ -99,7 +99,7 @@ class FavoriteTest extends WebTestCase
         $userRepository = static::getContainer()->get(UserRepository::class);
         $manager = self::getContainer()->get(EntityManagerInterface::class);
         // retrieve the test user
-        $testUser = $userRepository->findOneBy(['email' => 'test@local.de']);
+        $testUser = $userRepository->findOneBy(['email' => 'debo@local.com']);
         $client->loginUser($testUser);
         $roomRepo = $this->getContainer()->get(RoomsRepository::class);
         $room = $roomRepo->findOneBy(['name' => 'Running Room']);
@@ -120,11 +120,11 @@ class FavoriteTest extends WebTestCase
         );
         $this->assertEquals(
             1,
-            $crawler->filter('.favorites .dropdown-item:contains("In der App")')->count()
+            $crawler->filter('.favorites .dropdown-item:contains("In app")')->count()
         );
         $this->assertEquals(
             1,
-            $crawler->filter('.favorites .dropdown-item:contains("Starten")')->count()
+            $crawler->filter('.favorites .dropdown-item:contains("Start")')->count()
         );
 
         $testUser = $userRepository->findOneBy(['email' => 'test@local2.de']);
@@ -134,7 +134,7 @@ class FavoriteTest extends WebTestCase
             0,
             $crawler->filter('.favorites:contains("Running Room")')->count()
         );
-        $testUser = $userRepository->findOneBy(['email' => 'test@local.de']);
+        $testUser = $userRepository->findOneBy(['email' => 'debo@local.com']);
         $client->loginUser($testUser);
 
         $crawler = $client->request('GET', $urlGenerator->generate('room_favorite_toogle', ['uid' => $room->getUidReal()]));
@@ -149,7 +149,7 @@ class FavoriteTest extends WebTestCase
         $userRepository = static::getContainer()->get(UserRepository::class);
         $manager = self::getContainer()->get(EntityManagerInterface::class);
         // retrieve the test user
-        $testUser = $userRepository->findOneBy(['email' => 'test@local.de']);
+        $testUser = $userRepository->findOneBy(['email' => 'debo@local.com']);
         $client->loginUser($testUser);
         $roomRepo = $this->getContainer()->get(RoomsRepository::class);
         $room = $roomRepo->findOneBy(['name' => 'Room Yesterday']);
@@ -170,7 +170,7 @@ class FavoriteTest extends WebTestCase
         $userRepository = static::getContainer()->get(UserRepository::class);
         $manager = self::getContainer()->get(EntityManagerInterface::class);
         // retrieve the test user
-        $testUser = $userRepository->findOneBy(['email' => 'test@local.de']);
+        $testUser = $userRepository->findOneBy(['email' => 'debo@local.com']);
         $client->loginUser($testUser);
         $roomRepo = $this->getContainer()->get(RoomsRepository::class);
         $room = $roomRepo->findOneBy(['name' => 'This is a fixed room']);

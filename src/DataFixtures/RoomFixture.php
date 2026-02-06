@@ -27,7 +27,7 @@ class RoomFixture extends Fixture
 
         // create a user
         $user = new \App\Entity\User();
-        $user->setEmail('test@local.de');
+        $user->setEmail('debo@local.com');
         $user->setCreatedAt(new \DateTime());
         $user->setKeycloakId('123456');
         $user->setFirstName('Test');
@@ -35,11 +35,11 @@ class RoomFixture extends Fixture
         $user->setRegisterId(123456);
         $user->setSpezialProperties(['ou' => 'Test1', 'departmentNumber' => '1234', 'telephoneNumber' => '0123456789']);
         $user->setTimeZone('Europe/Berlin');
-        $user->setUuid('lksdhflkjdsljflkjds');
-        $user->setUid('kljlsdkjflkjdslfjsjkldlkjsdflkj');
-        $user->setUsername('test@local.de');
+        $user->setUuid('abcdefghijklmnop');
+        $user->setUid('qrstuvwxyzabcdefghijklmnopqrst');
+        $user->setUsername('debo@local.com');
         $user->setCreatedAt(new \DateTime());
-        $user->setIndexer('test@local.de test@local.de test user test1 1234 0123456789');
+        $user->setIndexer('debo@local.com debo@local.com test user test1 1234 0123456789');
         $manager->persist($user);
 
 
@@ -52,9 +52,9 @@ class RoomFixture extends Fixture
         $user2->setRegisterId(123456);
         $user2->setSpezialProperties(['ou' => 'Test2', 'departmentNumber' => '1234', 'telephoneNumber' => '9876543210',]);
         $user2->setTimeZone('Europe/Berlin');
-        $user2->setUuid('lksdhflkjdsljflhjkkjds');
-        $user2->setUid('kljlsdkjflkjddfgslfjsdlkjsdflkj');
-        $user2->setUsername('test2@local.de');
+        $user2->setUuid('uvwxyzabcdefghijkl');
+        $user2->setUid('mnopqrstuvwxyzabcdefghijklmnop');
+        $user2->setUsername('debo2@local.com');
         $user2->setCreatedAt(new \DateTime());
         $user2->setIndexer('test@local2.de test@local2.de test2 user2 test2 1234 9876543210');
         $manager->persist($user2);
@@ -69,8 +69,8 @@ class RoomFixture extends Fixture
         $userLDAP->setRegisterId(123456);
         $userLDAP->setSpezialProperties(['ou' => 'AA', 'departmentNumber' => '45689', 'telephoneNumber' => '987654321012',]);
         $userLDAP->setTimeZone('Europe/Berlin');
-        $userLDAP->setUuid('dfsdffscxv');
-        $userLDAP->setUid('kljlsdkjflkjxcvvxcxcvddfgslfjsdlkjsdflkj');
+        $userLDAP->setUuid('qrstuvwxy');
+        $userLDAP->setUid('zabcdefghijklmnopqrstuvwxyzabcdefghijklmn');
         $userLDAP->setUsername('ldapUser@local.de');
         $userLDAP->setCreatedAt(new \DateTime());
         $userLDAP->setIndexer('ldapuser@local.de ldapuser@local.de ldapuser ldap aa 45689 987654321012');
@@ -85,28 +85,28 @@ class RoomFixture extends Fixture
 
 
         $user3 = new \App\Entity\User();
-        $user3->setEmail('test@local3.de');
-        $user3->setUsername('test@local3.de');
+        $user3->setEmail('debo@local3.com');
+        $user3->setUsername('debo@local3.com');
         $user3->setCreatedAt(new \DateTime());
         $user3->setRegisterId(123456);
         $user3->setCreatedAt(new \DateTime());
-        $user3->setUid('kjsdfhkjds');
-        $user3->setIndexer('test@local3.de test@local3.de');
+        $user3->setUid('opqrstuvw');
+        $user3->setIndexer('debo@local3.com debo@local3.com');
         $manager->persist($user3);
 
         $user4 = new \App\Entity\User();
-        $user4->setEmail('test@local4.de');
-        $user4->setUsername('test@local4.de');
+        $user4->setEmail('debo@local4.com');
+        $user4->setUsername('debo@local4.com');
         $user4->setCreatedAt(new \DateTime());
         $user4->setRegisterId(123456);
         $user4->setCreatedAt(new \DateTime());
-        $user4->setUid('bjhxbcvuzcbxv7');
-        $user4->setIndexer('test@local4.de test@local4.de');
+        $user4->setUid('xyzabcdefghijkl');
+        $user4->setIndexer('debo@local4.com debo@local4.com');
         $manager->persist($user4);
 
         // create a user
         $user5 = new \App\Entity\User();
-        $user5->setEmail('test@australia.de');
+        $user5->setEmail('debo@foreign.com');
         $user5->setCreatedAt(new \DateTime());
         $user5->setKeycloakId('123456');
         $user5->setFirstName('Test');
@@ -114,26 +114,26 @@ class RoomFixture extends Fixture
         $user5->setRegisterId(123456);
         $user5->setSpezialProperties(['ou' => 'Test1', 'departmentNumber' => '1234', 'telephoneNumber' => '0123456789']);
         $user5->setTimeZone('Australia/Lindeman');
-        $user5->setUuid('lksdhflkjdsljflkjds');
-        $user5->setUid('kljlsdkjflkjdslfjsjkldlkjsdflkj');
-        $user5->setUsername('test@australia.de');
+        $user5->setUuid('abcdefghijklmnop');
+        $user5->setUid('qrstuvwxyzabcdefghijklmnopqrst');
+        $user5->setUsername('debo@foreign.com');
         $user5->setCreatedAt(new \DateTime());
-        $user5->setIndexer('test@australia.de test@australia.de test user test1 1234 0123456789');
+        $user5->setIndexer('debo@foreign.com debo@foreign.com test user test1 1234 0123456789');
         $manager->persist($user5);
 
         $user6 = new \App\Entity\User();
-        $user6->setEmail('test@noTimeZone.de');
+        $user6->setEmail('debo@noTimeZone.com');
         $user6->setCreatedAt(new \DateTime());
         $user6->setKeycloakId('123456');
         $user6->setFirstName('Test');
         $user6->setLastName('User');
         $user6->setRegisterId(123456);
         $user6->setSpezialProperties(['ou' => 'Test1', 'departmentNumber' => '1234', 'telephoneNumber' => '0123456789']);
-        $user6->setUuid('lksdhflkjdsljflkjds');
-        $user6->setUid('kljlsdkjflkjdslfjsjkldlkjsdflkj');
-        $user6->setUsername('test@noTimeZone.de');
+        $user6->setUuid('abcdefghijklmnop');
+        $user6->setUid('qrstuvwxyzabcdefghijklmnopqrst');
+        $user6->setUsername('debo@noTimeZone.com');
         $user6->setCreatedAt(new \DateTime());
-        $user6->setIndexer('test@noTimeZone.de test@noTimeZone.de test user test1 1234 0123456789');
+        $user6->setIndexer('debo@noTimeZone.com debo@noTimeZone.com test user test1 1234 0123456789');
         $manager->persist($user6);
 
         $user->addAddressbook($user2);
@@ -157,24 +157,24 @@ class RoomFixture extends Fixture
 
         $group = new AddressGroup();
         $group->setLeader($user);
-        $group->setIndexer('testgruppe');
+        $group->setIndexer('testgroup');
         $group->setCreatedAt(new \DateTimeImmutable());
         $group->addMember($user2);
         $group->addMember($user3);
-        $group->setName('Testgruppe');
+        $group->setName('testgroup');
         $manager->persist($group);
         $manager->persist($user);
         $manager->flush();
 
         //create a server
         $serverOriginal = new Server();
-        $serverOriginal->setUrl('meet.jit.si');
+        $serverOriginal->setUrl('debo.com');
         $serverOriginal->setAdministrator($user);
         $serverOriginal->addUser($user);
         $serverOriginal->setSlug('test');
         $serverOriginal->setLogoUrl('https://test.test');
-        $serverOriginal->setAppSecret('jitsiSecret');
-        $serverOriginal->setAppId('jitsiId');
+        $serverOriginal->setAppSecret('deboSecret');
+        $serverOriginal->setAppId('deboId');
         $serverOriginal->setJwtModeratorPosition(0);
         $serverOriginal->setPrivacyPolicy('https://privacy.dev');
         $serverOriginal->setServerName('Server without License');
@@ -183,7 +183,7 @@ class RoomFixture extends Fixture
         $manager->flush();
 
         $server = new Server();
-        $server->setUrl('meet.jit.si3');
+        $server->setUrl('debo.com3');
         $server->setAdministrator($user);
         $server->addUser($user);
         $server->setSlug('test');
@@ -198,20 +198,20 @@ class RoomFixture extends Fixture
         $manager->flush();
 
         $license = new License();
-        $license->setUrl('meet.jit.si2');
-        $license->setLicense('{"signature":"4b1e1205ad1a492f33646c2f499c11b0252335b16da64d60804f6e0a5ca55b4c811bbad8faf0c3aef41a51ee94b5f93d4d2f5852e35a557280f06794bccbd5ee4cdd8e894f5d474f36b6127f77198a0a28cf369c447963f45b41ada180de36e309ea18b060dadfae53599118443c849cd86b78907d05ef5f376075c6bb7063682fbd05df57d3ec74b72b14f89bf2dc3defa8a2181bb12f0b5feef1e8cc731606b0e6c28a9e0d39c46d04cad228ab825457d79f8ec4047f5b8476fba742e18778b1934076767cc0e6fb874e865d1ac6ae5034282a9952c6091cf9f0bf16739c72c52e7e2d00ecad797cc3cc30f841dc3d0c51134a2a5200a40cec93c76e32038beaf4210973f3c946da8aeb06cb9c09d6bbb3e9137a5d88f3bf38f9ecfdab02117edc054161d2345ccc9d15bd9c59e696998e9d102d77ca2548f872a44f3150f81b24a28e741ee85ae99b24fd1938d5bcf906016ccf09a4f20da468113181b3b4653b2eff5ffc628692dd720c62fd063f5baa13c1a9ab60e88cc462efa15612bbbed1780a9c46ce851f422c7e5dd861f1aa7304d3cb87331d12e67496b39703d3e62f8305381343ee54f6dde8718a83581a12edceedbc0543f1ae226c1ae4acdaaa2ed09191593164dd2635319c09da53803d26a5cf14a84fb35a73d8688fdad251e33ed4719ee9d4281247d0cb1adfa62b220257e396a061d5598a4a401551dc","entry":{"valid_until":"2024-07-04","server_url":"meet.jit.si2","license_key":"f5c627f7ac98bef45fcfdd5fcade0246"}}');
+        $license->setUrl('debo.com2');
+        $license->setLicense('{"signature":"4b1e1205ad1a492f33646c2f499c11b0252335b16da64d60804f6e0a5ca55b4c811bbad8faf0c3aef41a51ee94b5f93d4d2f5852e35a557280f06794bccbd5ee4cdd8e894f5d474f36b6127f77198a0a28cf369c447963f45b41ada180de36e309ea18b060dadfae53599118443c849cd86b78907d05ef5f376075c6bb7063682fbd05df57d3ec74b72b14f89bf2dc3defa8a2181bb12f0b5feef1e8cc731606b0e6c28a9e0d39c46d04cad228ab825457d79f8ec4047f5b8476fba742e18778b1934076767cc0e6fb874e865d1ac6ae5034282a9952c6091cf9f0bf16739c72c52e7e2d00ecad797cc3cc30f841dc3d0c51134a2a5200a40cec93c76e32038beaf4210973f3c946da8aeb06cb9c09d6bbb3e9137a5d88f3bf38f9ecfdab02117edc054161d2345ccc9d15bd9c59e696998e9d102d77ca2548f872a44f3150f81b24a28e741ee85ae99b24fd1938d5bcf906016ccf09a4f20da468113181b3b4653b2eff5ffc628692dd720c62fd063f5baa13c1a9ab60e88cc462efa15612bbbed1780a9c46ce851f422c7e5dd861f1aa7304d3cb87331d12e67496b39703d3e62f8305381343ee54f6dde8718a83581a12edceedbc0543f1ae226c1ae4acdaaa2ed09191593164dd2635319c09da53803d26a5cf14a84fb35a73d8688fdad251e33ed4719ee9d4281247d0cb1adfa62b220257e396a061d5598a4a401551dc","entry":{"valid_until":"2024-07-04","server_url":"debo.com2","license_key":"f5c627f7ac98bef45fcfdd5fcade0246"}}');
         $license->setValidUntil(new \DateTime('2024-07-04'));
         $license->setLicenseKey('f5c627f7ac98bef45fcfdd5fcade0246');
         $manager->persist($license);
         $manager->flush();
         $server = new Server();
-        $server->setUrl('meet.jit.si2');
+        $server->setUrl('debo.com2');
         $server->setAdministrator($user);
         $server->addUser($user);
         $server->setSlug('test2');
         $server->setLogoUrl('https://test.img');
-        $server->setAppSecret('jitsiSecret');
-        $server->setAppId('jitsiId');
+        $server->setAppSecret('deboSecret');
+        $server->setAppId('deboId');
         $server->setJwtModeratorPosition(0);
         $server->setLicenseKey('f5c627f7ac98bef45fcfdd5fcade0246');
         $server->setApiKey('TestApi');
@@ -272,7 +272,7 @@ class RoomFixture extends Fixture
             $room->setUidReal('987654321' . $i);
             $room->setSlug('test');
             $room->setScheduleMeeting(true);
-            $room->setName('Termin finden: ' . $i);
+            $room->setName('Find an appointment: ' . $i);
             $room->setSequence(0);
             $room->setServer($server);
             $selectDate = new Scheduling();
@@ -311,7 +311,7 @@ class RoomFixture extends Fixture
             $room->setUid('97531' . $i);
             $room->setSlug('test');
             $room->setScheduleMeeting(false);
-            $room->setName('TestMeeting_Amerika: ' . $i);
+            $room->setName('TestMeeting_America: ' . $i);
             $room->setSequence(0);
             $room->setServer($server);
             $manager->persist($room);
@@ -432,7 +432,7 @@ class RoomFixture extends Fixture
         $roomStatus->setCreated(true)
             ->setRoomCreatedAt(new \DateTime())
             ->setRoom($room)
-            ->setJitsiRoomId('test@test.de')
+            ->setdeboRoomId('debo@test.com')
             ->setUpdatedAt(new \DateTime())
             ->setCreatedAt(new \DateTime());
         $manager->persist($roomStatus);
@@ -441,8 +441,8 @@ class RoomFixture extends Fixture
         $roomStatusPart = new RoomStatusParticipant();
         $roomStatusPart->setEnteredRoomAt(new \DateTime())
             ->setInRoom(true)
-            ->setParticipantId('inderKonferenz@test.de')
-            ->setParticipantName('in der Konferenz')
+            ->setParticipantId('inderConference@test.com')
+            ->setParticipantName('In the conference')
             ->setRoomStatus($roomStatus)
             ->setEnteredRoomAt(new \DateTime());
         $manager->persist($roomStatusPart);
@@ -450,8 +450,8 @@ class RoomFixture extends Fixture
         $roomStatusPart = new RoomStatusParticipant();
         $roomStatusPart->setEnteredRoomAt(new \DateTime())
             ->setInRoom(false)
-            ->setParticipantId('inderKonferenz3@test.de')
-            ->setParticipantName('aus der Konferenz 1 Stunde')
+            ->setParticipantId('inderConference3@test.com')
+            ->setParticipantName('from the conference 1 hour')
             ->setRoomStatus($roomStatus)
             ->setEnteredRoomAt(new \DateTime())
             ->setLeftRoomAt((new \DateTime())->modify('+1hour'));
@@ -461,8 +461,8 @@ class RoomFixture extends Fixture
         $roomStatusPart = new RoomStatusParticipant();
         $roomStatusPart->setEnteredRoomAt(new \DateTime())
             ->setInRoom(false)
-            ->setParticipantId('inderKonferenz3@test.de')
-            ->setParticipantName('aus der Konferenz 1 Tag')
+            ->setParticipantId('inderConference3@test.com')
+            ->setParticipantName('1 day from the conference')
             ->setRoomStatus($roomStatus)
             ->setEnteredRoomAt(new \DateTime())
             ->setLeftRoomAt((new \DateTime())->modify('+1day'));
@@ -474,7 +474,7 @@ class RoomFixture extends Fixture
         $roomStatus->setCreated(true)
             ->setRoomCreatedAt((new \DateTime())->modify('-2hours'))
             ->setRoom($room)
-            ->setJitsiRoomId('test@test.de')
+            ->setdeboRoomId('debo@test.com')
             ->setUpdatedAt(new \DateTime())
             ->setCreatedAt(new \DateTime())
             ->setDestroyed(true)
@@ -486,8 +486,8 @@ class RoomFixture extends Fixture
         $roomStatusPart->setEnteredRoomAt((new \DateTime())->modify('-2hours'))
             ->setInRoom(false)
             ->setLeftRoomAt((new \DateTime())->modify('-1hour'))
-            ->setParticipantId('inderKonferenz@test.de')
-            ->setParticipantName('beim letzen mal')
+            ->setParticipantId('inderConference@test.com')
+            ->setParticipantName('the last time')
             ->setRoomStatus($roomStatus)
             ->setEnteredRoomAt(new \DateTime())
             ->setDominantSpeakerTime(11100000);
@@ -703,19 +703,19 @@ class RoomFixture extends Fixture
 
         $predefined1 = new PredefinedLobbyMessages();
         $predefined1->setActive(true)
-            ->setText('Bitte warten!')
+            ->setText('Please wait!')
             ->setCreatedAt(new \DateTime())
             ->setPriority(0);
         $manager->persist($predefined1);
         $predefined2 = new PredefinedLobbyMessages();
         $predefined2->setActive(false)
-            ->setText('Bitte warten/Disabled!')
+            ->setText('Please wait/Disabled!')
             ->setCreatedAt(new \DateTime())
             ->setPriority(1);
         $manager->persist($predefined2);
         $predefined3 = new PredefinedLobbyMessages();
         $predefined3->setActive(true)
-            ->setText('Wir haben andere Themen!')
+            ->setText('We have other topics!')
             ->setCreatedAt(new \DateTime())
             ->setPriority(2);
 

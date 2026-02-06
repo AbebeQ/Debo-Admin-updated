@@ -1,11 +1,6 @@
 <?php
 
-/**
- * Created by PhpStorm.
- * User: Emanuel
- * Date: 17.09.2019
- * Time: 20:29
- */
+
 
 namespace App\Form\Type;
 
@@ -21,9 +16,9 @@ class NewMemberType extends AbstractType
     {
 
         $builder
-            ->add('member', TextareaType::class, ['required' => false, 'label' => 'label.teilnehmerEmailhinzufuegen', 'help' => 'help.emailTextfeld', 'translation_domain' => 'form'])
-            ->add('moderator', TextareaType::class, ['required' => false, 'label' => 'label.teilnehmerEmailhinzufuegenModerator', 'help' => 'help.teilnehmerEmailhinzufuegenModerator', 'translation_domain' => 'form'])
-            ->add('submit', SubmitType::class, ['attr' => ['class' => 'btn btn-primary'], 'label' => 'label.teilnehmerSpeichern', 'translation_domain' => 'form']);
+            ->add('member', TextareaType::class, ['required' => false, 'label' => 'label.NewParticipantsAddress', 'help' => 'help.NoMultipleEmail', 'translation_domain' => 'form'])
+            ->add('moderator', TextareaType::class, ['required' => false, 'label' => 'label.EnterModeratorEmail', 'help' => 'help.NoMultipleEmail', 'translation_domain' => 'form'])
+            ->add('submit', SubmitType::class, ['attr' => ['class' => 'btn btn-primary'], 'label' => 'label.SendInvitationEmail', 'translation_domain' => 'form']);
     }
 
     public function configureOptions(OptionsResolver $resolver)

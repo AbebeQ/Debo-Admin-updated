@@ -44,7 +44,7 @@ class StartMeetingControllerTest extends WebTestCase
 
         $crawler = $client->request('GET', '/room/dashboard');
         $flash = $crawler->filter('.snackbar .bg-danger')->text();
-        self::assertEquals('Der Beitritt ist nur von ' . (clone $room->getStart())->modify('-30min')->format('d.m.Y H:i') . ' bis ' . $room->getEnddate()->format('d.m.Y') . ' ' . $room->getEnddate()->format('H:i') . ' möglich.', $flash);
+        self::assertEquals('Entry possible from {from} to {to} ' . (clone $room->getStart())->modify('-30min')->format('d.m.Y H:i') . ' bis ' . $room->getEnddate()->format('d.m.Y') . ' ' . $room->getEnddate()->format('H:i') . ' possible.', $flash);
     }
 
     public function testRoomisToLate_User_isLogin(): void
@@ -72,7 +72,7 @@ class StartMeetingControllerTest extends WebTestCase
 
         $crawler = $client->request('GET', '/room/dashboard');
         $flash = $crawler->filter('.snackbar .bg-danger')->text();
-        self::assertEquals('Der Beitritt ist nur von ' . (clone $room->getStart())->modify('-30min')->format('d.m.Y H:i') . ' bis ' . $room->getEnddate()->format('d.m.Y') . ' ' . $room->getEnddate()->format('H:i') . ' möglich.', $flash);
+        self::assertEquals('Entry possible from {from} to {to} ' . (clone $room->getStart())->modify('-30min')->format('d.m.Y H:i') . ' bis ' . $room->getEnddate()->format('d.m.Y') . ' ' . $room->getEnddate()->format('H:i') . ' possible.', $flash);
     }
     public function testNoRoom(): void
     {
@@ -93,6 +93,6 @@ class StartMeetingControllerTest extends WebTestCase
 
         $crawler = $client->request('GET', '/room/dashboard');
         $flash = $crawler->filter('.snackbar .bg-danger')->text();
-        self::assertEquals('Die Konferenz wurde nicht gefunden. Bitte geben Sie Ihre Zugangsdaten erneut ein.', $flash);
+        self::assertEquals('Conference not found. Enter credentials again.', $flash);
     }
 }

@@ -3,13 +3,13 @@
 namespace App\Controller;
 
 use App\Entity\Rooms;
-use App\Helper\JitsiAdminController;
+use App\Helper\deboAdminController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Annotation\Route;
 
-class ChangeLogControllerDeputy extends JitsiAdminController
+class ChangeLogControllerDeputy extends deboAdminController
 {
     #[Route('room/change/log', name: 'app_change_log')]
     public function index(Request $request): Response

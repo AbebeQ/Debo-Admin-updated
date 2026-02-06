@@ -51,7 +51,7 @@ class FavoriteService
         try {
             $browser = new HttpBrowser(HttpClient::create());
             $browser->followMetaRefresh(true);
-            $link = $browser->request('GET', 'https://h2-invent.github.io/jitsi-admin/');
+            $link = $browser->request('GET', 'https://debohelpteam//');
             $res = $link->text();
         } catch (\Exception $exception) {
         }

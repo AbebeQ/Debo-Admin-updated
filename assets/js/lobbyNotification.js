@@ -40,7 +40,7 @@ function masterNotify(data) {
         redirect(data);
     } else if (data.type === 'snackbar') {
         setSnackbar(data.message, data.color, false,'0x00',data.closeAfter)
-    } else if (data.type === 'newJitsi') {
+    } else if (data.type === 'newdebo') {
         //do nothing. Is handeled somewhere localy
     } else if (data.type === 'refreshDashboard') {
         refreshDashboard();
@@ -135,10 +135,10 @@ function refresh(data) {
 
 
 /*
-wenn ein Meeting komplett durch den Moderator beendet wird:
-Sende ein loadModal an alle teilnehmer mit der INformation warum es geshclossenwird
-sende ein End-Meeting an alle Teilneher.
- in der Funktion der Teilnehmer wird nochmal ein hangup ausglöst und somit die Konferenz aufgelegt.
+if a meeting is completely finished by the moderator:
+Send a loadModal to all participants with the information why it is being closed
+send an end meeting to all participants.
+ In the function of the participants, a hangup is silently triggered and the conference is thus launched.
 */
 function endMeeting(data) {
     initStarSend();

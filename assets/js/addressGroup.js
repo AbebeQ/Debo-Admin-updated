@@ -1,6 +1,6 @@
 import $ from "jquery";
 import _ from "lodash/array";
-import {getCookie, setCookie} from './cookie'
+import { getCookie, setCookie } from './cookie'
 
 function initAddressGroupSearch() {
     $("#searchAddressGroup").on("keyup", function () {
@@ -20,7 +20,7 @@ function searchUSers(inputField) {
     var value = $(inputField).val().toLowerCase();
     var $list = $(inputField).closest('.textarea').find('.adressbookline');
     $list.filter(function () {
-        if (!$(this).data('indexer')){
+        if (!$(this).data('indexer')) {
             return;
         }
         var indexer = $(this).data('indexer').toLowerCase();
@@ -44,11 +44,16 @@ function initAddressbook() {
         var position = $($(this).data('target')).offset().top;
         var textarea = $('#adressbookModalTabContent').find('.content')[0];
         var actPosition = textarea.scrollTop;
+        var modal = document.getElementById('modalAdressbook');
+        var modalHeader = modal ? modal.querySelector('.modal-header') : null;
+        var topbar = modal ? modal.querySelector('.topbar') : null;
+        var navTabs = modal ? modal.querySelector('.nav-mat-tabs') : null;
+
         var diff = position
             + actPosition
-            - document.getElementById('modalAdressbook').querySelector('.modal-header').clientHeight
-            - document.getElementById('modalAdressbook').querySelector('.topbar').clientHeight
-            - document.getElementById('modalAdressbook').querySelector('.nav-mat-tabs').clientHeight - 13;
+            - (modalHeader ? modalHeader.clientHeight : 0)
+            - (topbar ? topbar.clientHeight : 0)
+            - (navTabs ? navTabs.clientHeight : 0) - 13;
 
         $('#adressbookModalTabContent').find('.content').animate({
             scrollTop: diff
@@ -81,15 +86,15 @@ function initCategoryFilter() {
 
     for (var i = 0; i < $checkboxLine.length; i++) {
         var tmp = $checkboxLine[i];
-        tmp.addEventListener('click',function (e) {
+        tmp.addEventListener('click', function (e) {
             e.stopPropagation();
-            if (e.srcElement.matches('input')||e.srcElement.matches('label')){
+            if (e.srcElement.matches('input') || e.srcElement.matches('label')) {
                 return null;
             }
             var ele = e.currentTarget.querySelector('input');
-            if (ele.checked){
+            if (ele.checked) {
                 ele.checked = false;
-            }else {
+            } else {
                 ele.checked = true;
             }
             categorySort();
@@ -124,7 +129,7 @@ function categorySort() {
     }
     var filterArr = checked.length === 0 ? [['all']] : checked
     var content = document.getElementById('adressbookModalTabContent');
-    if (!content){
+    if (!content) {
         return false;
     }
     var $list = content.querySelectorAll('.adressbookline');
@@ -141,7 +146,7 @@ function categorySort() {
             } else {
                 $list[k].classList.remove('addressbookCategorieHidden')
             }
-        }catch (e) {
+        } catch (e) {
 
         }
     }
@@ -200,4 +205,4 @@ function findRegister(register) {
     }
 }
 
-export {initAddressGroupSearch, initListSearch, categorySort};
+export { initAddressGroupSearch, initListSearch, categorySort };

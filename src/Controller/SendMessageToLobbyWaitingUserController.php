@@ -3,7 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\Rooms;
-use App\Helper\JitsiAdminController;
+use App\Helper\deboAdminController;
 use App\Service\Lobby\SendMessageToWaitingUser;
 use Doctrine\Persistence\ManagerRegistry;
 use PHPUnit\Util\Json;
@@ -17,7 +17,7 @@ use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 #[Route('/room/lobby/message', name: 'lobby_send_message')]
-class SendMessageToLobbyWaitingUserController extends JitsiAdminController
+class SendMessageToLobbyWaitingUserController extends deboAdminController
 {
     #[Route('/send', name: '_to_waitinguser', methods: 'POST')]
     public function index(SendMessageToWaitingUser $sendMessageToWaitingUser, Request $request): Response

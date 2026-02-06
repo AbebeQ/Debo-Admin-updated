@@ -1,4 +1,4 @@
-import {api} from "./jitsiUtils";
+import {api} from "./deboUtils";
 
 var gDevices;
 export function initSocialIcons(api) {

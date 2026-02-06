@@ -100,7 +100,7 @@ class CallerSessionTest extends KernelTestCase
         $status = new RoomStatus();
         $status->setRoom($room)
             ->setCreatedAt(new \DateTime())
-            ->setJitsiRoomId('test')
+            ->setdeboRoomId('test')
             ->setCreated(true)
             ->setRoomCreatedAt(new \DateTime())
             ->setUpdatedAt(new \DateTime());
@@ -143,7 +143,7 @@ class CallerSessionTest extends KernelTestCase
         $status = new RoomStatus();
         $status->setRoom($room)
             ->setCreatedAt(new \DateTime())
-            ->setJitsiRoomId('test')
+            ->setdeboRoomId('test')
             ->setCreated(true)
             ->setRoomCreatedAt(new \DateTime())
             ->setUpdatedAt(new \DateTime());
@@ -151,7 +151,7 @@ class CallerSessionTest extends KernelTestCase
         $manager->flush();
         $roomPart = new RoomStatusParticipant();
         $roomPart->setInRoom(true)
-            ->setParticipantId('test@test.de')
+            ->setParticipantId('debo@test.com')
             ->setEnteredRoomAt(new \DateTime())
             ->setRoomStatus($status)
             ->setParticipantName('test 1234');
@@ -194,7 +194,7 @@ class CallerSessionTest extends KernelTestCase
         $status = new RoomStatus();
         $status->setRoom($room)
             ->setCreatedAt(new \DateTime())
-            ->setJitsiRoomId('test')
+            ->setdeboRoomId('test')
             ->setCreated(true)
             ->setRoomCreatedAt(new \DateTime())
             ->setUpdatedAt(new \DateTime())
@@ -244,7 +244,7 @@ class CallerSessionTest extends KernelTestCase
         $status = new RoomStatus();
         $status->setRoom($room)
             ->setCreatedAt(new \DateTime())
-            ->setJitsiRoomId('test')
+            ->setdeboRoomId('test')
             ->setCreated(true)
             ->setRoomCreatedAt(new \DateTime())
             ->setUpdatedAt(new \DateTime());
@@ -361,7 +361,7 @@ class CallerSessionTest extends KernelTestCase
                 'status_of_meeting' => 'STARTED',
                 "message" => [],
                 'room_name' => $room->getUid(),
-                'displayname' => 'User, Test, test@local.de',
+                'displayname' => 'User, Test, debo@local.com',
                 'jwt' => $roomService->generateJwt($session->getCaller()->getRoom(), $session->getCaller()->getUser(), $session->getShowName()),
                 'links' => [
                     'session' => $urlGen->generate('caller_session', ['session_id' => $session->getSessionId()]),
@@ -401,7 +401,7 @@ class CallerSessionTest extends KernelTestCase
                 'status_of_meeting' => 'STARTED',
                 'room_name' => $room->getUid(),
                 "message" => [],
-                'displayname' => 'User, Test, test@local.de',
+                'displayname' => 'User, Test, debo@local.com',
                 'jwt' => $roomService->generateJwt($session->getCaller()->getRoom(), $session->getCaller()->getUser(), $session->getShowName()),
                 'links' => [
                     'session' => $urlGen->generate('caller_session', ['session_id' => $session->getSessionId()]),
@@ -597,7 +597,7 @@ class CallerSessionTest extends KernelTestCase
         $status = new RoomStatus();
         $status->setRoom($room)
             ->setCreatedAt(new \DateTime())
-            ->setJitsiRoomId('test')
+            ->setdeboRoomId('test')
             ->setCreated(true)
             ->setRoomCreatedAt(new \DateTime())
             ->setUpdatedAt(new \DateTime());
@@ -610,7 +610,7 @@ class CallerSessionTest extends KernelTestCase
                 'number_of_participants' => 0,
                 'status_of_meeting' => 'STARTED',
                 "message" => [],
-                'displayname' => 'User, Test, test@local.de',
+                'displayname' => 'User, Test, debo@local.com',
                 'jwt' => $roomService->generateJwt($session->getCaller()->getRoom(), $session->getCaller()->getUser(), $session->getShowName()),
                 'links' => [
                     'session' => $urlGen->generate('caller_session', ['session_id' => $session->getSessionId()]),
@@ -651,7 +651,7 @@ class CallerSessionTest extends KernelTestCase
             'http://localhost:3000/.well-known/mercure',
             new StaticTokenProvider('test'),
             function (Update $update): string {
-                self::assertEquals('{"type":"message","message":"test Nachricht","from":"Test1, 1234, User, Test"}', $update->getData());
+                self::assertEquals('{"type":"message","message":"test message","from":"Test1, 1234, User, Test"}', $update->getData());
                 self::assertEquals(['lobby_WaitingUser_websocket/c4ca4238a0b923820dcc509a6f75849b'], $update->getTopics());
                 return 'id';
             }
@@ -661,7 +661,7 @@ class CallerSessionTest extends KernelTestCase
         $message = $messageRepo->findAll();
         $sendMessage = self::getContainer()->get(SendMessageToWaitingUser::class);
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
 
         $waitingUSerRepo = self::getContainer()->get(LobbyWaitungUserRepository::class);
         $waitingUser = $waitingUSerRepo->findOneBy(['uid' => md5(1)]);
@@ -677,10 +677,10 @@ class CallerSessionTest extends KernelTestCase
         $em->persist($waitingUser);
         $em->flush();
 
-        self::assertEquals(true, $sendMessage->sendMessage(md5(1), 'test Nachricht', $user));
+        self::assertEquals(true, $sendMessage->sendMessage(md5(1), 'test message', $user));
 
         $callerSessionRepo = self::getContainer()->get(CallerSessionRepository::class);
         $callerSession2 = $callerSessionRepo->findOneBy(['sessionId' => 'test']);
-        assertEquals(['uid' => $callerSession2->getMessageUid(), 'message' => 'test Nachricht'], $sessionService->createMessageElement($callerSession));
+        assertEquals(['uid' => $callerSession2->getMessageUid(), 'message' => 'test message'], $sessionService->createMessageElement($callerSession));
     }
 }

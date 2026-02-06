@@ -12,7 +12,7 @@ class AddressbookFavoriteControllerTest extends WebTestCase
         $client = static::createClient();
         $userRepository = static::getContainer()->get(UserRepository::class);
         $crawler = $client->request('GET', '/');
-        $testUser = $userRepository->findOneByUsername('test@local.de');
+        $testUser = $userRepository->findOneByUsername('debo@local.com');
         $user2 = $userRepository->findOneBy(['email' => 'test@local2.de']);
         $client->loginUser($testUser);
         $crawler = $client->request('GET', '/room/dashboard');
@@ -22,13 +22,13 @@ class AddressbookFavoriteControllerTest extends WebTestCase
         self::assertResponseRedirects('/room/dashboard');
         $crawler = $client->request('GET', '/room/dashboard');
         self::assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('.snackbar', 'Sie haben Test2, 1234, User2, Test2 erfolgreich als Favorit hinzugefügt.');
+        $this->assertSelectorTextContains('.snackbar', 'You have successfully added Test2, 1234, User2, Test2 as a favorite.');
         self::assertEquals(2, $crawler->filter('.isAddressbookFavorite')->count());
         $crawler = $client->request('GET', '/room/adressbook/favorite/' . $user2->getUid());
         self::assertResponseRedirects('/room/dashboard');
         $crawler = $client->request('GET', '/room/dashboard');
         self::assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('.snackbar', 'Sie haben Test2, 1234, User2, Test2 als Favorit entfernt.');
+        $this->assertSelectorTextContains('.snackbar', 'You have removed Test2, 1234, User2, Test2 as favorite.');
         self::assertEquals(0, $crawler->filter('.isAddressbookFavorite')->count());
     }
 }

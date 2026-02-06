@@ -39,7 +39,7 @@ class RoomService
         $room->setUid(rand(01, 99) . time());
         $room->setModerator($user);
         $room->setSequence(0);
-        $room->setUidReal(md5(uniqid('h2-invent', true)));
+        $room->setUidReal(md5(uniqid('teamdebo', true)));
         $room->setStart($start);
         $room->setEnddate((clone $room->getStart())->modify('+ ' . $room->getDuration() . ' minutes'));
         $room->setServer($server);
@@ -114,7 +114,7 @@ class RoomService
             return ['error' => true, 'text' => 'User incorrect'];
         }
 
-        return ['uid' => $room->getUidReal(), 'user' => $email, 'error' => false, 'text' => 'Teilnehmer ' . $email . ' erfolgreich gelöscht'];
+        return ['uid' => $room->getUidReal(), 'user' => $email, 'error' => false, 'text' => 'Participants ' . $email . ' Meeting deleted successfully'];
     }
 
     public function addUserToRoom(?Rooms $room, $email): array
@@ -136,7 +136,7 @@ class RoomService
             $this->em->flush();
         }
 
-        return ['uid' => $room->getUidReal(), 'user' => $email, 'error' => false, 'text' => 'Teilnehmer ' . $email . ' erfolgreich hinzugefügt'];
+        return ['uid' => $room->getUidReal(), 'user' => $email, 'error' => false, 'text' => 'Participants ' . $email . ' erfolgreich hinzugefügt'];
     }
 
     public function generateRoomInfo(Rooms $room): array
@@ -152,7 +152,7 @@ class RoomService
         }
         $res['timeZone'] = $room->getTimeZoneAuto();
         $res['error'] = false;
-        $res['teilnehmer'] = $user;
+        $res['Participants'] = $user;
         $res['start'] = $room->getStart()->format('Y-m-dTH:i:s');
         $res['end'] = $room->getEnddate()->format('Y-m-dTH:i:s');
         $res['duration'] = $room->getDuration();

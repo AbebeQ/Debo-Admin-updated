@@ -63,8 +63,8 @@ class AdhocMeetingService
         }
         $room->setEnddate((clone $now)->modify('+ 1 hour'));
         $room->setDuration(60);
-        $room->setName($this->translator->trans('Konferenz mit {n}', ['{n}' => $creator->getFormatedName($this->parameterBag->get('laf_showName'))]));
-        $room->setSecondaryName($this->translator->trans('Konferenz mit {n}', ['{n}' => $reciever->getFormatedName($this->parameterBag->get('laf_showName'))]));
+        $room->setName($this->translator->trans('Conference with {n}', ['{n}' => $creator->getFormatedName($this->parameterBag->get('laf_showName'))]));
+        $room->setSecondaryName($this->translator->trans('Conference with {n}', ['{n}' => $reciever->getFormatedName($this->parameterBag->get('laf_showName'))]));
         $this->em->persist($room);
         $this->em->flush();
         $reciever->addRoom($room);
@@ -87,7 +87,7 @@ class AdhocMeetingService
             $this->translator->trans('addhock.notification.pushMessage', ['{name}' => $creator->getFormatedName($this->parameterBag->get('laf_showName'))]),
             $this->urlGen->generate('room_join', ['room' => $room->getId(), 't' => 'b']),
             $room->getSecondaryName() ? : $room->getName(),
-            $this->translator->trans('Hier beitreten'),
+            $this->translator->trans('Enter here'),
         );
         $this->directSendService->sendCallAdhockmeeding(
             $this->translator->trans('addhock.notification.title'),

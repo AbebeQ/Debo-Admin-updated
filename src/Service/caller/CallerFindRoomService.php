@@ -47,7 +47,7 @@ class CallerFindRoomService
             'startTime' => $caller->getRoom()->getStartTimestamp(),
             'endTime' => $caller->getRoom()->getEndTimestamp(),
             'roomName' => $caller->getRoom()->getName(),
-            //todo hier die url rein
+            //todo here die url rein
             'links' => ['pin' => $this->urlGen->generate('caller_pin', ['roomId' => $id])]
         ];
     }

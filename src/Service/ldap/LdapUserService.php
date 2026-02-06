@@ -85,7 +85,7 @@ class LdapUserService
 
     /**
      * This function connects all users in the Database with the adressbook of all available other users.
-     * So everyon can search for everyone in the whole jitsi-admin system
+     * So everyon can search for everyone in the whole debo-admin system
      *
      */
     public function connectUserwithAllUSersInAdressbock()

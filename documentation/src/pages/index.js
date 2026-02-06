@@ -18,7 +18,7 @@ function HomepageHeader() {
           <Link
             className="button button--secondary button--lg"
             to="/docs/intro">
-            Install your Jitsi-Admin in 5min ⏱️
+            Install your debo-Admin in 5min ⏱️
           </Link>
         </div>
       </div>

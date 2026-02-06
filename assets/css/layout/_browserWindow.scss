@@ -1,5 +1,5 @@
 
-.jitsiadminiframe {
+.deboadminiframe {
   position: absolute;
   transform: translate(50px, 50px);
   width: 500px;
@@ -70,7 +70,7 @@
 }
 
 .blackMode {
-  .jitsiadminiframe {
+  .deboadminiframe {
     border: 8px solid $black_background;
 
     .headerBar {

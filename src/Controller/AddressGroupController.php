@@ -4,7 +4,7 @@ namespace App\Controller;
 
 use App\Entity\AddressGroup;
 use App\Form\Type\AddressGroupType;
-use App\Helper\JitsiAdminController;
+use App\Helper\deboAdminController;
 use App\Service\IndexGroupsService;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -12,7 +12,7 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-class AddressGroupController extends JitsiAdminController
+class AddressGroupController extends deboAdminController
 {
     /**
      * @Route("room/address/group/new", name="address_group_new")
@@ -22,13 +22,13 @@ class AddressGroupController extends JitsiAdminController
         $addressgroup = new AddressGroup();
         $addressgroup->setCreatedAt(new \DateTimeImmutable());
         $addressgroup->setLeader($this->getUser());
-        $title = $translator->trans('Neue Kontaktgruppe erstellen');
+        $title = $translator->trans('Create contact group');
         if ($request->get('id')) {
             $addressgroup = $this->doctrine->getRepository(AddressGroup::class)->findOneBy(['id' => $request->get('id')]);
             if ($addressgroup->getLeader() !== $this->getUser()) {
                 throw new NotFoundHttpException('Not Found');
             }
-            $title = $translator->trans('Kontaktgruppe bearbeiten');
+            $title = $translator->trans('Edit contact group');
         }
         $form = $this->createForm(AddressGroupType::class, $addressgroup, ['user' => $this->getUser(), 'action' => $this->generateUrl('address_group_new', ['id' => $addressgroup->getId()])]);
 
@@ -41,11 +41,11 @@ class AddressGroupController extends JitsiAdminController
                 $em = $this->doctrine->getManager();
                 $em->persist($addressgroup);
                 $em->flush();
-                $this->addFlash('success', $translator->trans('Kontaktgruppe erfolgreich angelegt'));
+                $this->addFlash('success', $translator->trans('Contact group successfully created'));
                 return $this->redirectToRoute('dashboard');
             }
         } catch (\Exception $e) {
-            $snack = $translator->trans('Fehler, Bitte kontrollieren Sie ihre Daten.');
+            $snack = $translator->trans('Error. Please check your data.');
             $this->addFlash('danger', $snack);
             return $this->redirectToRoute('dashboard');
         }
@@ -71,7 +71,7 @@ class AddressGroupController extends JitsiAdminController
         $em = $this->doctrine->getManager();
         $em->remove($addressgroup);
         $em->flush();
-        $this->addFlash('success', $translator->trans('Kontaktgruppe gelöscht'));
+        $this->addFlash('success', $translator->trans('Contact group deleted'));
         return $this->redirectToRoute('dashboard');
     }
 }

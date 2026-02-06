@@ -4,7 +4,7 @@ namespace App\Controller;
 
 use App\Entity\LobbyWaitungUser;
 use App\Entity\Rooms;
-use App\Helper\JitsiAdminController;
+use App\Helper\deboAdminController;
 use App\Service\caller\CallerSessionService;
 use App\Service\CheckLobbyPermissionService;
 use App\Service\Lobby\DirectSendService;
@@ -21,7 +21,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-class LobbyModeratorController extends JitsiAdminController
+class LobbyModeratorController extends deboAdminController
 {
     private $toModerator;
     private $toParticipant;
@@ -79,7 +79,7 @@ class LobbyModeratorController extends JitsiAdminController
         $roomL = $this->doctrine->getRepository(Rooms::class)->findOneBy(['uidReal' => $room]);
         if (!$this->checkLobbyPermissionService->checkPermissions($roomL, $this->getSessionUser($request->getSession()))) {
             $this->logger->log('error', 'User trys to enter room which he is no moderator of', ['room' => $roomL->getId(), 'user' => $this->getUser()->getUserIdentifier()]);
-            $this->addFlash('danger', $this->translator->trans('Fehler'));
+            $this->addFlash('danger', $this->translator->trans('Error'));
             return $this->redirectToRoute('dashboard');
         }
         $url = $roomService->join($roomL, $this->getUser(), $t, $this->getSessionUser($request->getSession())->getFormatedName($this->parameterBag->get('laf_showNameInConference')));

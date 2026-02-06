@@ -3,14 +3,14 @@
        href="{{ path('room_add_moderator',{'room':room.id,'user':user.id}) }}"
        data-text="
                                     {% if roomPermissions(user,room).moderator == false %}
-                                    {{ 'Wollen Sie den Teilnehmer wirklich zum Moderator ernennen?'|trans }}
+                                    {{ 'Do you really want to grant moderator permission to this participant?'|trans }}
                                     {% else %}
-                                    {{ 'Wollen Sie den Teilnehmer wirklich als  Moderator entfernen?'|trans }}
+                                    {{ 'Do you really want to remove moderator permission from this participant?'|trans }}
                                     {% endif %}
 "
        data-target="#atendeeList"
        data-url="{{ path('room_add_user',{'room':room.id}) }}"
-       data-mdb-toggle="tooltip" data-boundary="viewport" title="{{ 'Zum Moderator ernennen'|trans }}"
+       data-mdb-toggle="tooltip" data-boundary="viewport" title="{{ 'Grant moderator permission'|trans }}"
     ><i class="fa fa-crown"></i> {{ 'Moderator'|trans }}</a>
 
 
@@ -19,17 +19,17 @@
         <a class="directSend dropdown-item {% if roomPermissions(user,room).shareDisplay == true %}bg-success{% endif %}"
            href="{{ path('change_permissions_screenShare',{'room':room.id,'user':user.id}) }}"
            data-text="
-{% if roomPermissions(user,room).shareDisplay == false %}{{ 'Diesem Nutzer erlauben seinen Bildschirm zu teilen'|trans }}
+{% if roomPermissions(user,room).shareDisplay == false %}{{ 'Allow this user to share screen'|trans }}
 {% else %}
-{{ 'Diesem Nutzer nicht mehr erlauben seinen Bildschirm zu teilen'|trans }}
+{{ 'Do not allow this user to share screen any more'|trans }}
 {% endif %}
 "
            data-target="#atendeeList"
 
            data-url="{{ path('room_add_user',{'room':room.id}) }}"
-           data-mdb-toggle="tooltip" data-boundary="viewport" title="{{ 'Erlauben seinen Desktop zu teilen'|trans }}"
+           data-mdb-toggle="tooltip" data-boundary="viewport" title="{{ 'Grant desktop sharing permission'|trans }}"
         ><i
-                    class="fas fa-desktop"></i> {{ 'Erlauben seinen Desktop zu teilen'|trans }}</a>
+                    class="fas fa-desktop"></i> {{ 'Grant desktop sharing permission'|trans }}</a>
     {% endif %}
 
 
@@ -37,15 +37,15 @@
         <a class="directSend dropdown-item {% if roomPermissions(user,room).privateMessage == true %}bg-success{% endif %}"
            href="{{ path('change_permissions_privateMessage',{'room':room.id,'user':user.id}) }}"
            data-text="
-{% if roomPermissions(user,room).privateMessage == false %}{{ 'Diesem Nutzer erlauben private Nachrichten an andere Teilnehmer zu senden'|trans }}
+{% if roomPermissions(user,room).privateMessage == false %}{{ 'Allow this user to send private messages to other participants'|trans }}
 {% else %}
-{{ 'Diesem Nutzer nicht mehr erlauben private Nachrichten an andere Teilnehmer zu senden'|trans }}
+{{ 'Do not allow this user to send private messages to other participants any more'|trans }}
 {% endif %}
 "
            data-boundary="viewport"
            data-target="#atendeeList"
            data-url="{{ path('room_add_user',{'room':room.id}) }}"
-        ><i class="far fa-comments"></i> {{ 'Private Nachrichten'|trans }}</a>
+        ><i class="far fa-comments"></i> {{ 'Private Messages'|trans }}</a>
     {% endif %}
 
 

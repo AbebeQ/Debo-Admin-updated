@@ -54,8 +54,8 @@ function closeWindow() {
     if (inIframe()) {
         close();
     } else {
-        window.onbeforeunload = null;//setze die Anchfrage ob das Ffenster geshclossen werden soll
-        close();//schließe das Fenster wenn es ein Iframe ist
-        window.location.href = '/';// leite weiter an die Url in dem Comand
+        window.onbeforeunload = null;//set the request whether the window should be closed
+        close();//close the window if it is an iframe
+        window.location.href = '/';
     }
 }

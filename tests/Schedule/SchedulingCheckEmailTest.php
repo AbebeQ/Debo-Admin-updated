@@ -20,9 +20,9 @@ class SchedulingCheckEmailTest extends KernelTestCase
         $schedulingService = self::getContainer()->get(SchedulingService::class);
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user1 = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user1 = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $user2 = $userRepo->findOneBy(['email' => 'test@local2.de']);
-        $room = $roomRepo->findOneBy(['name' => 'Termin finden: 0']);
+        $room = $roomRepo->findOneBy(['name' => 'Find an appointment: 0']);
 
         self::assertFalse($schedulingService->checkIfUserVoted($room->getSchedulings()[0], $user1));
         $schedulingService->voteForSchedulingTime($user1, $room->getSchedulings()[0]->getSchedulingTimes()[0], 0);
@@ -40,10 +40,10 @@ class SchedulingCheckEmailTest extends KernelTestCase
         $schedulingService = self::getContainer()->get(SchedulingService::class);
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user1 = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user1 = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $user2 = $userRepo->findOneBy(['email' => 'test@local2.de']);
-        $user3 = $userRepo->findOneBy(['email' => 'test@local3.de']);
-        $room = $roomRepo->findOneBy(['name' => 'Termin finden: 0']);
+        $user3 = $userRepo->findOneBy(['email' => 'debo@local3.com']);
+        $room = $roomRepo->findOneBy(['name' => 'Find an appointment: 0']);
 
         self::assertFalse($schedulingService->checkIfAllUserVoted($room->getSchedulings()[0]));
         $schedulingService->voteForSchedulingTimeOnly($user1, $room->getSchedulings()[0]->getSchedulingTimes()[0], 0);
@@ -63,10 +63,10 @@ class SchedulingCheckEmailTest extends KernelTestCase
         $schedulingService = self::getContainer()->get(SchedulingService::class);
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user1 = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user1 = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $user2 = $userRepo->findOneBy(['email' => 'test@local2.de']);
-        $user3 = $userRepo->findOneBy(['email' => 'test@local3.de']);
-        $room = $roomRepo->findOneBy(['name' => 'Termin finden: 0']);
+        $user3 = $userRepo->findOneBy(['email' => 'debo@local3.com']);
+        $room = $roomRepo->findOneBy(['name' => 'Find an appointment: 0']);
 
         $schedulingService->sendEmailWhenAllFinish($room);
         self::assertEmailCount(0);

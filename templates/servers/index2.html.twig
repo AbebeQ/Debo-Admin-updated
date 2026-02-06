@@ -1,0 +1,1297 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'Debo Admin - Servers Management'|trans }}{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    
+    <!-- Additional CSS for servers management -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        {% block page_styles %}
+    :root {
+        --footer-height: 70px;
+    }
+    
+    .page-content {
+        padding-bottom: calc(var(--footer-height) + 2rem);
+    }
+    
+    /* Charts specific */
+    .chart-section {
+        background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.85) 100%);
+        backdrop-filter: blur(20px);
+        border-radius: var(--border-radius-lg);
+        padding: 2.5rem;
+        margin-bottom: 2.5rem;
+        box-shadow: var(--xtra-shadow);
+        border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    [data-bs-theme="dark"] .chart-section {
+        background: var(--grey-100);
+        border: 1px solid var(--xtra-border);
+    }
+    
+    .charts-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 2rem;
+        margin-bottom: 3rem;
+    }
+    
+    @media (max-width: 1200px) {
+        .charts-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+    
+    .chart-container {
+        position: relative;
+        height: 300px;
+        width: 100%;
+    }
+    
+    .range-selector {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .range-select {
+        border: 1px solid var(--xtra-border);
+        border-radius: var(--border-radius-sm);
+        background: var(--white);
+        color: var(--grey-700);
+        font-size: 0.9rem;
+        transition: all var(--transition);
+        font-weight: 500;
+    }
+
+    .range-select:focus {
+        outline: none;
+        border-color: var(--primary-400);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    
+    /* Servers Table */
+    .servers-section {
+        background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.85) 100%);
+        backdrop-filter: blur(20px);
+        border-radius: var(--border-radius-lg);
+        padding: 2.5rem;
+        box-shadow: var(--xtra-shadow);
+        border: 1px solid rgba(255,255,255,0.2);
+        overflow-x: auto;
+        margin-bottom: 2rem;
+    }
+
+    [data-bs-theme="dark"] .servers-section {
+        background: var(--grey-100);
+        border: 1px solid var(--xtra-border);
+    }
+    
+    .table-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+    
+    .table-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--grey-900);
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        margin: 0;
+    }
+    
+    .servers-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    
+    .servers-table th {
+        text-align: left;
+        padding: 1.25rem 1rem;
+        font-weight: 600;
+        color: var(--grey-500);
+        border-bottom: 1px solid var(--xtra-border);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    .servers-table td {
+        padding: 1.25rem 1rem;
+        color: var(--grey-700);
+        border-bottom: 1px solid var(--xtra-border);
+        vertical-align: middle;
+    }
+    
+    .servers-table tr:last-child td {
+        border-bottom: none;
+    }
+    
+    .server-name {
+        font-weight: 600;
+        color: var(--grey-900);
+    }
+    
+    .server-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        border-radius: 9999px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+    
+    .status-active {
+        background: rgba(16, 185, 129, 0.1);
+        color: var(--success-600);
+    }
+    
+    .status-warning {
+        background: rgba(245, 158, 11, 0.1);
+        color: var(--warning-600);
+    }
+    
+    .status-inactive {
+        background: rgba(220, 38, 38, 0.1);
+        color: var(--error-600);
+    }
+    
+    /* Fixed Footer - UPDATED to match sidebar/header glass morphism */
+    .app-footer {
+        height: var(--footer-height);
+        background: linear-gradient(135deg, rgba(2, 132, 199, 0.95) 0%, rgba(14, 165, 233, 0.85) 100%);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        color: white;
+        padding: 1rem 2.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        position: fixed;
+        bottom: 0;
+        left: var(--sidebar-width);
+        right: 0;
+        z-index: 900;
+        box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+        transition: all var(--transition);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    [data-bs-theme="dark"] .app-footer {
+        background: var(--sidebar-bg);
+        border-top: 1px solid var(--xtra-border);
+    }
+
+    /* When sidebar is collapsed */
+    .sidebar.collapsed ~ .main-content .app-footer {
+        left: var(--sidebar-collapsed);
+    }
+
+    /* Footer content styles - UPDATED for white text */
+    .footer-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    .footer-text {
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.9);
+        font-weight: 500;
+        text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+
+    .footer-links {
+        display: flex;
+        gap: 1.5rem;
+        align-items: center;
+    }
+
+    .footer-link {
+        color: rgba(255, 255, 255, 0.9);
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: all var(--transition);
+        padding: 0.5rem 0;
+        position: relative;
+        text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+
+    .footer-link::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: white;
+        transition: width var(--transition);
+    }
+
+    .footer-link:hover {
+        color: white;
+        transform: translateY(-1px);
+    }
+
+    .footer-link:hover::after {
+        width: 100%;
+    }
+    
+    /* Action Menu */
+    .menu-btn {
+        background: transparent;
+        border: none;
+        color: var(--grey-400);
+        cursor: pointer;
+        padding: 0.5rem;
+        border-radius: 50%;
+        transition: all var(--transition);
+    }
+    
+    .menu-btn:hover {
+        background: var(--grey-100);
+        color: var(--primary-500);
+    }
+    
+    .action-menu {
+        position: relative;
+    }
+    
+    /* Modal Styles */
+    .modal-right {
+        right: 0;
+        left: auto;
+    }
+    
+    .modal-full-height {
+        height: 100%;
+        margin: 0;
+    }
+    
+    .modal-content {
+        height: 100%;
+        border-radius: 0;
+        border: none;
+    }
+    
+    .modal-header {
+        border-bottom: 1px solid var(--xtra-border);
+        padding: 1.5rem;
+    }
+    
+    .modal-body {
+        padding: 1.5rem;
+        overflow-y: auto;
+    }
+    
+    /* Modal button styles */
+    .modal-body .btn-block {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 0.75rem 1rem;
+        margin-bottom: 0.5rem;
+        border-radius: var(--border-radius-sm);
+    }
+    
+    .modal-body .btn-outline-primary {
+        border: 1px solid var(--primary-500);
+        color: var(--primary-600);
+        transition: all var(--transition);
+    }
+    
+    .modal-body .btn-outline-primary:hover {
+        background: var(--primary-50);
+        color: var(--primary-700);
+    }
+    
+    .modal-body .btn-outline-danger {
+        border: 1px solid var(--error-500);
+        color: var(--error-600);
+        transition: all var(--transition);
+    }
+    
+    .modal-body .btn-outline-danger:hover {
+        background: var(--error-50);
+        color: var(--error-700);
+    }
+    
+    .modal-body .btn-outline-info {
+        border: 1px solid var(--info-500);
+        color: var(--info-600);
+        transition: all var(--transition);
+    }
+    
+    .modal-body .btn-outline-info:hover {
+        background: var(--info-50);
+        color: var(--info-700);
+    }
+    
+    .modal-body .btn-outline-success {
+        border: 1px solid var(--success-500);
+        color: var(--success-600);
+        transition: all var(--transition);
+    }
+    
+    .modal-body .btn-outline-success:hover {
+        background: var(--success-50);
+        color: var(--success-700);
+    }
+    
+    /* Empty State */
+    .empty-state {
+        padding: 4rem 2rem;
+        text-align: center;
+        color: var(--grey-500);
+    }
+
+    .empty-icon {
+        font-size: 4rem;
+        color: var(--grey-300);
+        margin-bottom: 1.5rem;
+        opacity: 0.7;
+    }
+
+    .empty-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--grey-600);
+        margin-bottom: 1rem;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .empty-description {
+        font-size: 1.1rem;
+        color: var(--grey-500);
+        margin-bottom: 2rem;
+        line-height: 1.6;
+    }
+    
+    /* Star Rating */
+    .star-rating {
+        display: flex;
+        gap: 2px;
+    }
+    
+    @media (max-width: 768px) {
+        .page-content {
+            padding-bottom: calc(var(--footer-height) + 1rem);
+        }
+        
+        .servers-section {
+            padding: 2rem;
+        }
+        
+        /* Standardized responsiveness via .table-responsive wrapper */
+        
+        .app-footer {
+            padding: 1rem 1.5rem;
+            left: 0;
+            flex-direction: column;
+            gap: 0.5rem;
+            height: auto;
+            min-height: var(--footer-height);
+        }
+
+        .footer-content {
+            flex-direction: column;
+            gap: 0.5rem;
+            text-align: center;
+        }
+
+        .footer-links {
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .modal-dialog {
+            width: 100%;
+            max-width: none;
+            margin: 0;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .footer-content {
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .footer-links {
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .footer-link {
+            font-size: 0.85rem;
+        }
+    }
+{% endblock %}
+    </style>
+{% endblock %}
+
+{% block scripts_head %}
+    {{ parent() }}
+    <script>
+        // Pass data to JavaScript
+        var serversData = {
+            servers: {{ serversJson|json_encode|raw }},
+            allRooms: {{ allRoomsJson|json_encode|raw }},
+            runningRooms: {{ runningRooms|json_encode|raw }},
+            totalServers: {{ totalServers }},
+            activeServers: {{ activeServers }},
+            inactiveServers: {{ inactiveServers }},
+            user: {
+                id: {{ user.id|default('null') }},
+                name: "{{ user.name|default('') }}",
+                email: "{{ user.email|default('') }}"
+            }
+        };
+    </script>
+{% endblock %}
+
+{% block body %}
+    <div class="servers-management" id="servers-management">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div>
+                <p class="page-subtitle">{% trans %}Manage Debo servers and configurations{% endtrans %}</p>
+            </div>
+        </div>
+
+        
+        <!-- Servers Table Section -->
+        <div class="servers-section">
+            <div class="table-header">
+                <h2 class="table-title">{% trans %}All Servers {% endtrans %} ({{totalServers}})</h2>
+                {% if laf_CreateServerOpenToEveryone == 1 or (laf_keycloakGroupToCreateServer in app.user.groups) %}
+                    {% if theme == false or theme.disableAddServer != true %}
+                        <a href="{{ path('servers_add') }}"  class="btn-primary me-2 me-sm-4 d-flex align-items-center"
+               data-mdb-toggle="modal"
+               data-mdb-target="#settings">
+                            <i class="fas fa-plus"></i>
+                            {% trans %}Add New Server{% endtrans %}
+                        </a>
+                       
+                    {% endif %}
+                    
+                {% endif %}
+            </div>
+            
+            {% if servers|length > 0 %}
+            <div class="table-responsive">
+                <table class="servers-table">
+                    <thead>
+                        <tr>
+                            <th>{% trans %}No.{% endtrans %}</th>
+                            <th>{% trans %}Name{% endtrans %}</th>
+                            <th style="min-width: 200px;">{% trans %}URL{% endtrans %}</th>
+                            <th>{% trans %}Moderator{% endtrans %}</th>
+                            <th>{% trans %}Status{% endtrans %}</th>
+                            <th>{% trans %}Stars Rating{% endtrans %}</th>
+                            <th>{% trans %}Actions{% endtrans %}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for server in servers %}
+                            <tr>
+                                <td>{{ loop.index }}</td>
+                                <td>
+                                    <span class="server-name">{{ server.name|default('Unnamed Server'|trans) }}</span>
+                                </td>
+                                <td style="word-break: break-all; max-width: 300px;">{{ server.url|default('N/A'|trans) }}</td>
+                                <td>{{ user.username|default('Unknown'|trans) }}</td>
+                                <td>
+                                    {% if server.status == 'Active' or server.status == 'active' %}
+                                        <span class="server-status status-active">
+                                            <i class="fas fa-check-circle"></i> {% trans %}Active{% endtrans %}
+                                        </span>
+                                    {% elseif server.status == 'Warning' or server.status == 'warning' %}
+                                        <span class="server-status status-warning">
+                                            <i class="fas fa-exclamation-triangle"></i> {% trans %}Warning{% endtrans %}
+                                        </span>
+                                    {% else %}
+                                        <span class="server-status status-inactive">
+                                            <i class="fas fa-times-circle"></i> {% trans %}Inactive{% endtrans %}
+                                        </span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <div class="star-rating">
+                                        {% for i in 1..5 %}
+                                            {% if i <= server.stars|default(0) %}
+                                                <i class="fas fa-star text-warning"></i>
+                                            {% else %}
+                                                <i class="far fa-star text-muted"></i>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="action-menu">
+                                        <button class="menu-btn" onclick="openServerModal({{ server.id }})">
+                                            <i class="fas fa-ellipsis-v"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+                <div class="empty-state">
+                    <div class="empty-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h3 class="empty-title">{% trans %}No Servers Found{% endtrans %}</h3>
+                    <p class="empty-description">{% trans %}Get started by adding your first server to manage conferences and users.{% endtrans %}</p>
+                    {% if laf_CreateServerOpenToEveryone == 1 or (laf_keycloakGroupToCreateServer in app.user.groups) %}
+                        {% if theme == false or theme.disableAddServer != true %}
+                            <a href="{{ path('servers_add') }}" class="btn-primary" style="margin-top: 20px;">
+                                <i class="fas fa-plus"></i>
+                                {% trans %}Add Your First Server{% endtrans %}
+                            </a>
+                        {% endif %}
+                    {% endif %}
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="charts-grid">
+            <!-- Server Usage Chart -->
+            <div class="chart-section">
+                <div class="section-header">
+                    <h2 class="section-title">{% trans %}Server Performance{% endtrans %}</h2>
+                    <div class="range-selector">
+                        <span>{% trans %}Last{% endtrans %}</span>
+                        <select class="range-select" id="serverRangeSelect">
+                            <option value="12_Month">12 {% trans %}Month{% endtrans %}</option>
+                            <option value="Month">{% trans %}Month{% endtrans %}</option>
+                            <option value="Week" id="LastWeek">{% trans %}Week{% endtrans %}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="serverChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Server Distribution -->
+            <div class="chart-section">
+                <div class="section-header">
+                    <h2 class="section-title">{% trans %}Rooms by Server{% endtrans %}</h2>
+                </div>
+                <div class="chart-container">
+                    <canvas id="distributionChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Server Modals -->
+    {% for server in servers %}
+    <!-- Server Settings Modal -->
+    <div class="modal fade right" id="serverModal{{ server.id }}" tabindex="-1" role="dialog" 
+         aria-labelledby="serverModalLabel{{ server.id }}" aria-hidden="true">
+        <div class="modal-dialog modal-full-height modal-right" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="h4-responsive w-100" id="serverModalLabel{{ server.id }}">
+                        {% trans %}Server Settings{% endtrans %}
+                    </h4>
+                    <button type="button" class="btn-close" data-mdb-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="card card-body mb-3">
+                        <h5 class="server-name mb-2">{{ server.name|default('Unnamed Server'|trans) }}</h5>
+                        {% if server.administrator.id == app.user.id %}
+                            <small class="text-muted">(ID #{{ server.id }})</small>
+                        {% endif %}
+                    </div>
+                    
+                    {% if server.administrator.id == app.user.id %}
+                        <!-- Administrator Options -->
+                        <a href="{{ path('servers_add', {'id': server.id}) }}" 
+                           data-mdb-dismiss="modal"
+                           class="btn btn-outline-primary btn-block mb-2 loadContent">
+                            <i class="fas fa-edit me-2"></i>{% trans %}Edit{% endtrans %}
+                        </a>
+                        
+                        <a href="{{ path('servers_enterprise', {'id': server.id}) }}" 
+                           data-mdb-dismiss="modal"
+                           class="btn btn-outline-primary btn-block mb-2 loadContent">
+                            <i class="fas fa-cog me-2"></i>{% trans %}Enterprise Settings{% endtrans %}
+                        </a>
+                        
+                        <a href="{{ path('server_add_user', {'id': server.id}) }}" 
+                           data-mdb-dismiss="modal"
+                           class="btn btn-outline-primary btn-block mb-2 loadContent">
+                            <i class="fas fa-user-plus me-2"></i>{% trans %}Add Organizers{% endtrans %}
+                        </a>
+                        
+                        <a href="{{ path('server_check_email', {'id': server.id}) }}" 
+                           class="btn btn-outline-primary btn-block mb-2">
+                            <i class="fas fa-envelope me-2"></i>{% trans %}Test SMTP{% endtrans %}
+                        </a>
+                        
+                        <hr class="my-3">
+                        
+                        <a href="{{ path('admin_server', {'server': server.id}) }}" 
+                           data-mdb-dismiss="modal"
+                           class="btn btn-outline-info btn-block mb-2 loadContent">
+                            <i class="fas fa-chart-bar me-2"></i>{% trans %}Statistics{% endtrans %}
+                        </a>
+                        
+                        <a href="{{ path('join_index', {'slug': server.slug}) }}" 
+                           target="_blank"
+                           class="btn btn-outline-success btn-block mb-3">
+                            <i class="fas fa-external-link-alt me-2"></i>{% trans %}My Join Page{% endtrans %}
+                        </a>
+                        
+                        <hr class="my-3">
+                        
+                        <a href="{{ path('server_delete', {'id': server.id}) }}" 
+                           data-mdb-dismiss="modal"
+                           class="confirmHref btn btn-outline-danger btn-block"
+                           data-text="{{ 'confirm.delete.server'|trans }}">
+                            <i class="fas fa-trash me-2"></i>{% trans %}Delete{% endtrans %}
+                        </a>
+                    {% else %}
+                        <!-- Non-Administrator Options -->
+                        <a href="{{ path('admin_server', {'server': server.id}) }}" 
+                           data-mdb-dismiss="modal"
+                           class="btn btn-outline-info btn-block mb-3 loadContent">
+                            <i class="fas fa-chart-bar me-2"></i>{% trans %}Statistics{% endtrans %}
+                        </a>
+                        
+                        <a href="{{ path('join_index', {'slug': server.slug}) }}" 
+                           target="_blank"
+                           class="btn btn-outline-success btn-block mb-3">
+                            <i class="fas fa-external-link-alt me-2"></i>{% trans %}Join Page{% endtrans %}
+                        </a>
+                        
+                        <hr class="my-3">
+                        
+                        <a class="confirmHref btn btn-outline-danger btn-block"
+                           href="{{ path('server_user_remove', {'id': server.id, 'user': serversData.user.id }) }}"
+                           data-text="{{ 'confirm.leave.server'|trans }}">
+                            <i class="fas fa-sign-out-alt me-2"></i>{% trans %}Leave Server{% endtrans %}
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <script>
+        // ============================================
+        // Server-specific JavaScript
+        // ============================================
+        
+        // Get Participant Count Helper
+        function getRoomParticipantCount(room) {
+            if (!room) return 0;
+            if (room.participants && Array.isArray(room.participants)) {
+                return room.participants.length;
+            } else if (room.participantCount) {
+                return room.participantCount;
+            } else if (room.user && Array.isArray(room.user)) {
+                return room.user.length;
+            } else if (room.subscribers && Array.isArray(room.subscribers)) {
+                return room.subscribers.length;
+            } else {
+                let count = 0;
+                if (room.userAttributes && Array.isArray(room.userAttributes)) {
+                    count += room.userAttributes.length;
+                }
+                if (room.moderator || room.moderator_id) {
+                    count += 1;
+                }
+                return count;
+            }
+        }
+
+        // Open Server Modal
+        function openServerModal(serverId) {
+            const modal = new bootstrap.Modal(document.getElementById(`serverModal${serverId}`));
+            modal.show();
+        }
+
+        // Server statistics functions
+        function generateServerChartData(range) {
+            const allRooms = window.serversData && window.serversData.allRooms ? window.serversData.allRooms : [];
+            let labels = [];
+            let serverUsageData = [];
+            let conferenceData = [];
+            let participantData = [];
+            
+            const now = new Date();
+            
+            // Parse created_at timestamps
+            const roomsWithCreatedAt = allRooms.map(room => {
+                let createdAtDate;
+                if (room.created_at) {
+                    if (typeof room.created_at === 'number') {
+                        createdAtDate = new Date(room.created_at * 1000);
+                    } else if (typeof room.created_at === 'string') {
+                        const parsed = new Date(room.created_at);
+                        createdAtDate = isNaN(parsed.getTime()) ? new Date() : parsed;
+                    } else {
+                        createdAtDate = new Date();
+                    }
+                } else if (room.start) {
+                     // Prioritize start time
+                     if (typeof room.start === 'number') {
+                        createdAtDate = new Date(room.start * 1000);
+                    } else {
+                        const parsed = new Date(room.start);
+                        createdAtDate = isNaN(parsed.getTime()) ? new Date() : parsed;
+                    }
+                } else {
+                    createdAtDate = new Date();
+                }
+                return { ...room, createdAtDate };
+            });
+
+            // Parse created_at timestamps for servers
+            const servers = window.serversData && window.serversData.servers ? window.serversData.servers : [];
+            const serversWithCreatedAt = servers.map(server => {
+                let createdAtDate = null;
+                if (server.created_at) {
+                    const parsed = new Date(server.created_at);
+                    createdAtDate = isNaN(parsed.getTime()) ? null : parsed;
+                }
+                 return { ...server, createdAtDate };
+            });
+
+            if (range === '12_Month') {
+                labels = [];
+                const monthNames = [
+                    '{% trans %}Jan{% endtrans %}', '{% trans %}Feb{% endtrans %}', '{% trans %}Mar{% endtrans %}', 
+                    '{% trans %}Apr{% endtrans %}', '{% trans %}May{% endtrans %}', '{% trans %}Jun{% endtrans %}', 
+                    '{% trans %}Jul{% endtrans %}', '{% trans %}Aug{% endtrans %}', '{% trans %}Sep{% endtrans %}', 
+                    '{% trans %}Oct{% endtrans %}', '{% trans %}Nov{% endtrans %}', '{% trans %}Dec{% endtrans %}'
+                ];
+                
+                // Initialize arrays for 12 buckets
+                conferenceData = [];
+                participantData = [];
+                serverUsageData = []; // Not used but kept for structure
+
+                // Generate buckets for last 12 months
+                for (let i = 11; i >= 0; i--) {
+                    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+                    labels.push(monthNames[d.getMonth()]);
+                    
+                    const bucketYear = d.getFullYear();
+                    const bucketMonth = d.getMonth();
+                    
+                    let confCount = 0;
+                    let partCount = 0;
+                    let serverCount = 0;
+                    
+                    roomsWithCreatedAt.forEach(room => {
+                        if (room.createdAtDate.getFullYear() === bucketYear && 
+                            room.createdAtDate.getMonth() === bucketMonth) {
+                            confCount++;
+                            partCount += getRoomParticipantCount(room);
+                        }
+                    });
+
+                    serversWithCreatedAt.forEach(server => {
+                         if (server.createdAtDate && 
+                            server.createdAtDate.getFullYear() === bucketYear && 
+                            server.createdAtDate.getMonth() === bucketMonth) {
+                             serverCount++;
+                         }
+                    });
+                    
+                    conferenceData.push(confCount);
+                    participantData.push(partCount);
+                    serverUsageData.push(serverCount);
+                }
+                
+            } else if (range === 'Month') {
+                // Last 30 days
+                labels = Array.from({length: 30}, (_, i) => {
+                    const d = new Date(now);
+                    d.setDate(d.getDate() - (29 - i));
+                    return (d.getMonth() + 1) + '/' + d.getDate();
+                });
+                
+                conferenceData = new Array(30).fill(0);
+                participantData = new Array(30).fill(0);
+                
+                serverUsageData = new Array(30).fill(0);
+
+                roomsWithCreatedAt.forEach(room => {
+                    // Strict 30 days matching
+                    for(let i=0; i<30; i++) {
+                        const targetDate = new Date(now);
+                        targetDate.setDate(targetDate.getDate() - (29 - i));
+                        
+                        if (room.createdAtDate.getDate() === targetDate.getDate() &&
+                            room.createdAtDate.getMonth() === targetDate.getMonth() && 
+                            room.createdAtDate.getFullYear() === targetDate.getFullYear()) {
+                                conferenceData[i]++;
+                                participantData[i] += getRoomParticipantCount(room);
+                        }
+                    }
+                });
+
+                serversWithCreatedAt.forEach(server => {
+                    if (!server.createdAtDate) return;
+                    
+                    // Strict 30 days matching
+                    for(let i=0; i<30; i++) {
+                        const targetDate = new Date(now);
+                        targetDate.setDate(targetDate.getDate() - (29 - i));
+                        
+                        if (server.createdAtDate.getDate() === targetDate.getDate() &&
+                            server.createdAtDate.getMonth() === targetDate.getMonth() && 
+                            server.createdAtDate.getFullYear() === targetDate.getFullYear()) {
+                                serverUsageData[i]++;
+                        }
+                    }
+                });
+                
+            } else if (range === 'Week') {
+                labels = Array.from({length: 7}, (_, i) => {
+                    const d = new Date(now);
+                    d.setDate(d.getDate() - (6 - i));
+                    const dayShort = d.toLocaleDateString('en-US', { weekday: 'short' });
+                    const dayMap = {
+                        'Sun': '{% trans %}Sun{% endtrans %}',
+                        'Mon': '{% trans %}Mon{% endtrans %}',
+                        'Tue': '{% trans %}Tue{% endtrans %}',
+                        'Wed': '{% trans %}Wed{% endtrans %}',
+                        'Thu': '{% trans %}Thu{% endtrans %}',
+                        'Fri': '{% trans %}Fri{% endtrans %}',
+                        'Sat': '{% trans %}Sat{% endtrans %}'
+                    };
+                    return dayMap[dayShort] || dayShort;
+                });
+                
+                conferenceData = new Array(7).fill(0);
+                participantData = new Array(7).fill(0);
+                serverUsageData = new Array(7).fill(0);
+
+                roomsWithCreatedAt.forEach(room => {
+                    // Check against last 7 days strictly
+                    for(let i=0; i<7; i++) {
+                        const targetDate = new Date(now);
+                        targetDate.setDate(targetDate.getDate() - (6 - i));
+                        
+                        if (room.createdAtDate.getDate() === targetDate.getDate() &&
+                            room.createdAtDate.getMonth() === targetDate.getMonth() && 
+                            room.createdAtDate.getFullYear() === targetDate.getFullYear()) {
+                                conferenceData[i]++;
+                                participantData[i] += getRoomParticipantCount(room);
+                        }
+                    }
+                });
+                serversWithCreatedAt.forEach(server => {
+                    if (!server.createdAtDate) return;
+                    
+                    // Check against last 7 days strictly
+                    for(let i=0; i<7; i++) {
+                        const targetDate = new Date(now);
+                        targetDate.setDate(targetDate.getDate() - (6 - i));
+                        
+                        if (server.createdAtDate.getDate() === targetDate.getDate() &&
+                            server.createdAtDate.getMonth() === targetDate.getMonth() && 
+                            server.createdAtDate.getFullYear() === targetDate.getFullYear()) {
+                                serverUsageData[i]++;
+                        }
+                    }
+                });
+            }
+            
+            return { labels, serverUsageData, conferenceData, participantData };
+        }
+
+        // Calculate server statistics
+        function calculateServerStats() {
+            const servers = window.serversData?.servers || [];
+            let totalConferences = 0;
+            let totalParticipants = 0;
+            
+            servers.forEach(server => {
+                // Count conferences per server
+                if (server.rooms && Array.isArray(server.rooms)) {
+                    totalConferences += server.rooms.length;
+                }
+                
+                // Count participants
+                if (server.participants) {
+                    totalParticipants += server.participants;
+                }
+            });
+            
+            // Update the DOM elements
+            const conferencesElement = document.getElementById('totalConferences');
+            const participantsElement = document.getElementById('totalParticipants');
+            
+            if (conferencesElement) {
+                conferencesElement.textContent = totalConferences;
+            }
+            if (participantsElement) {
+                participantsElement.textContent = totalParticipants;
+            }
+            
+            return {
+                totalConferences,
+                totalParticipants
+            };
+        }
+
+        // Handle confirmHref links
+        function setupConfirmHref() {
+            document.addEventListener('click', function(e) {
+                const confirmElement = e.target.closest('.confirmHref');
+                if (confirmElement) {
+                    e.preventDefault();
+                    const url = confirmElement.getAttribute('href');
+                    const message = confirmElement.getAttribute('data-text') || '{% trans %}Are you sure?{% endtrans %}';
+                    
+                    if (confirm(message)) {
+                        if (confirmElement.hasAttribute('data-mdb-dismiss')) {
+                            const modal = bootstrap.Modal.getInstance(confirmElement.closest('.modal'));
+                            if (modal) {
+                                modal.hide();
+                            }
+                        }
+                        window.location.href = url;
+                    }
+                }
+            });
+        }
+
+        // ============================================
+        // Enhanced Servers JavaScript
+        // ============================================
+        class EnhancedServers {
+            constructor() {
+                this.data = window.serversData || {};
+                this.currentRange = '12_Month';
+                this.chart = null;
+                this.distributionChart = null;
+
+                // Initialize
+                this.init();
+            }
+
+            init() {
+                this.calculateStats();
+                this.initCharts();
+                this.attachEventListeners();
+                setupConfirmHref();
+            }
+
+            calculateStats() {
+                calculateServerStats();
+            }
+
+            initCharts() {
+                this.initServerChart();
+                this.initDistributionChart();
+            }
+
+            initServerChart() {
+                const ctx = document.getElementById('serverChart').getContext('2d');
+                const chartData = generateServerChartData(this.currentRange);
+                
+                if (this.chart) {
+                    this.chart.destroy();
+                }
+
+                this.chart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: chartData.labels,
+                        datasets: [
+                            {
+                                label: '{% trans %}Participants{% endtrans %}',
+                                data: chartData.participantData,
+                                borderColor: getComputedStyle(document.documentElement).getPropertyValue('--primary-500').trim(),
+                                backgroundColor: getComputedStyle(document.documentElement).getPropertyValue('--primary-500').trim() + '20',
+                                tension: 0.4,
+                                fill: true,
+                                borderWidth: 3,
+                                pointRadius: 5,
+                                pointHoverRadius: 8,
+                                pointBackgroundColor: getComputedStyle(document.documentElement).getPropertyValue('--primary-500').trim(),
+                                pointBorderColor: '#ffffff',
+                                pointBorderWidth: 2
+                            },
+                            {
+                                label: '{% trans %}Conferences{% endtrans %}',
+                                data: chartData.conferenceData,
+                                borderColor: getComputedStyle(document.documentElement).getPropertyValue('--accent-500').trim(),
+                                backgroundColor: getComputedStyle(document.documentElement).getPropertyValue('--accent-500').trim() + '20',
+                                tension: 0.4,
+                                fill: false,
+                                borderWidth: 3,
+                                pointRadius: 5,
+                                pointHoverRadius: 8,
+                                pointBackgroundColor: getComputedStyle(document.documentElement).getPropertyValue('--accent-500').trim(),
+                                pointBorderColor: '#ffffff',
+                                pointBorderWidth: 2
+                            },
+                             {
+                                label: '{% trans %}Servers{% endtrans %}',
+                                data: chartData.serverUsageData,
+                                borderColor: getComputedStyle(document.documentElement).getPropertyValue('--success-500').trim(),
+                                backgroundColor: getComputedStyle(document.documentElement).getPropertyValue('--success-500').trim() + '20',
+                                tension: 0.4,
+                                fill: false,
+                                borderWidth: 3,
+                                pointRadius: 5,
+                                pointHoverRadius: 8,
+                                pointBackgroundColor: getComputedStyle(document.documentElement).getPropertyValue('--success-500').trim(),
+                                pointBorderColor: '#ffffff',
+                                pointBorderWidth: 2
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                                labels: {
+                                    color: getComputedStyle(document.documentElement).getPropertyValue('--grey-700').trim(),
+                                    usePointStyle: true,
+                                    padding: 20,
+                                    font: {
+                                        size: 12,
+                                        family: 'Inter'
+                                    }
+                                }
+                            },
+                            tooltip: {
+                                mode: 'index',
+                                intersect: false,
+                                backgroundColor: getComputedStyle(document.documentElement).getPropertyValue('--white').trim(),
+                                titleColor: getComputedStyle(document.documentElement).getPropertyValue('--grey-900').trim(),
+                                bodyColor: getComputedStyle(document.documentElement).getPropertyValue('--grey-700').trim(),
+                                borderColor: getComputedStyle(document.documentElement).getPropertyValue('--xtra-border').trim(),
+                                borderWidth: 1,
+                                padding: 12,
+                                boxPadding: 6,
+                                cornerRadius: 8
+                            }
+                        },
+                        scales: {
+                            x: {
+                                grid: {
+                                    color: getComputedStyle(document.documentElement).getPropertyValue('--xtra-border').trim(),
+                                    drawBorder: false
+                                },
+                                ticks: {
+                                    color: getComputedStyle(document.documentElement).getPropertyValue('--grey-500').trim(),
+                                    font: {
+                                        size: 11,
+                                        family: 'Inter'
+                                    }
+                                }
+                            },
+                            y: {
+                                grid: {
+                                    color: getComputedStyle(document.documentElement).getPropertyValue('--xtra-border').trim(),
+                                    drawBorder: false
+                                },
+                                ticks: {
+                                    color: getComputedStyle(document.documentElement).getPropertyValue('--grey-500').trim(),
+                                    font: {
+                                        size: 11,
+                                        family: 'Inter'
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            initDistributionChart() {
+                const ctx = document.getElementById('distributionChart').getContext('2d');
+                const servers = this.data.servers || [];
+                const allRooms = this.data.allRooms || [];
+
+                // Count rooms per server
+                const serverRoomCounts = {};
+                servers.forEach(server => {
+                    serverRoomCounts[server.id] = {
+                        name: server.name || server.serverName,
+                        count: 0
+                    };
+                });
+                
+                // Aggregate counts from allRooms
+                allRooms.forEach(room => {
+                    let serverId = null;
+                    
+                    // Check possible locations for server ID
+                    if (room.server && typeof room.server === 'object' && room.server.id) {
+                         serverId = room.server.id;
+                    } else if (room.server && typeof room.server !== 'object') {
+                         serverId = room.server; // Assume it's an ID
+                    } else if (room.server_id) {
+                        serverId = room.server_id;
+                    }
+                    
+                    if (serverId && serverRoomCounts[serverId]) {
+                        serverRoomCounts[serverId].count++;
+                    }
+                });
+
+                const labels = [];
+                const data = [];
+                const backgroundColors = [];
+                
+                // Populate labels, data, and colors for the chart
+                Object.values(serverRoomCounts).forEach(server => {
+                    if (server.count > 0) {
+                        labels.push(`${server.name} (${server.count})`);
+                        data.push(server.count);
+                        backgroundColors.push(`hsl(${Math.random() * 360}, 70%, 60%)`);
+                    }
+                });
+
+                if (data.length === 0) {
+                    // Handle case where there are no rooms to display
+                    labels.push('{% trans %}No Rooms{% endtrans %}');
+                    data.push(1);
+                    backgroundColors.push(getComputedStyle(document.documentElement).getPropertyValue('--grey-300').trim());
+                }
+
+                if (this.distributionChart) {
+                    this.distributionChart.destroy();
+                }
+
+                this.distributionChart = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            data: data,
+                            backgroundColor: backgroundColors,
+                            borderWidth: 3,
+                            borderColor: getComputedStyle(document.documentElement).getPropertyValue('--white').trim(),
+                            hoverOffset: 15
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: {
+                                    color: getComputedStyle(document.documentElement).getPropertyValue('--grey-700').trim(),
+                                    padding: 20,
+                                    font: {
+                                        size: 12,
+                                        family: 'Inter'
+                                    },
+                                    usePointStyle: true
+                                }
+                            }
+                        },
+                        cutout: '65%'
+                    }
+                });
+            }
+
+            attachEventListeners() {
+                // Theme change listener for charts
+                const observer = new MutationObserver((mutations) => {
+                    mutations.forEach((mutation) => {
+                        if (mutation.attributeName === 'data-bs-theme') {
+                            // Reinitialize charts with new theme
+                            setTimeout(() => {
+                                this.initCharts();
+                            }, 100);
+                        }
+                    });
+                });
+                
+                observer.observe(document.documentElement, { attributes: true });
+                
+                // Range selector change
+                const rangeSelect = document.getElementById('serverRangeSelect');
+                if (rangeSelect) {
+                    rangeSelect.addEventListener('change', (e) => {
+                        this.currentRange = e.target.value;
+                        this.initServerChart();
+                    });
+                }
+                
+                // Handle loadContent links
+                document.addEventListener('click', function(e) {
+                    const loadContentLink = e.target.closest('.loadContent');
+                    if (loadContentLink && loadContentLink.hasAttribute('data-mdb-dismiss')) {
+                        const modal = bootstrap.Modal.getInstance(loadContentLink.closest('.modal'));
+                        if (modal) {
+                            modal.hide();
+                        }
+                    }
+                });
+            }
+        }
+
+        // Initialize servers when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize enhanced servers
+            window.enhancedServers = new EnhancedServers();
+        });
+        
+        // Error handling
+        window.addEventListener('error', function(e) {
+            if (e.filename && (
+                e.filename.includes('ce97014f.js') ||
+                e.filename.includes('analytics') ||
+                e.filename.includes('tracking')
+            )) {
+                e.preventDefault();
+                return false;
+            }
+        });
+
+        window.addEventListener('unhandledrejection', function(event) {
+            const message = event.reason?.message || '';
+            const stack = event.reason?.stack || '';
+            
+            if (message.includes('Notification') || 
+                stack.includes('ce97014f.js') ||
+                message === 'undefined') {
+                event.preventDefault();
+                return false;
+            }
+        });
+    </script>
+{% endblock %}

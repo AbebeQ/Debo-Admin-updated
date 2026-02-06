@@ -1,0 +1,173 @@
+label.ConferenceId: የስብሰባ ID
+label.email: የ ኢሜል አድራሻ
+label.name: ስምዎት
+
+label.NewParticipantsAddress: የአዲስ ተሳታፊዎችን ኢሜይል አድራሻ ያስገቡ
+label.SendInvitationEmail: የግብዣ ኢሜይል ይላኩ
+label.EnterModeratorEmail: የአወያዩን ኢሜይል አድራሻ ያስገቡ
+help.NoMultipleEmail: በርካታ የኢሜይል አድራሻዎች በአንድ ጊዜ ሊታከሉ ይችላሉ። እያንዳንዱ የኢሜል አድራሻ ወደ አዲስ መስመር መፃፍ አለበት።
+label.AddOrganizer: አዘጋጅ ጨምር
+label.ConferenceServer: ሚት-ደቦ ሰርቨር
+label.ConferenceName: የኮንፈረንስ ስም
+label.start: ጀምር
+label.choosedateandtimenow: ኮንፍራንሱ የሚጀምርበትን ቀን እና ሰዓት ይምረጡ
+label.Conferenceduration: የስብሰባ ቆይታ
+label.OnlySignedUpUsersJoin: ይህንን ስብሰባ መቀላቀል የሚችሉት የተመዘገቡ ተጠቃሚዎች ብቻ ናቸው።
+label.Save: አስቀምጥ
+label.allowNotShureOption: '"እርግጠኛ አይደለሁም" የሚል አማራጭ አስቀምጥ'
+option.15min: 15 ደቂቃዎች
+option.30min: 30 ደቂቃዎች
+option.45min: 45 ደቂቃዎች
+option.60min: 1 ሰአት
+option.75min: 1:15 ሰዓታት
+option.90min: 1:30 ሰዓታት
+option.105min: 1:45 ሰዓታት
+option.120min: 2 ሰዓታት
+option.150min: 2:30 ሰዓታት
+option.180min: 3 ሰዓታት
+option.210min: 3:30 ሰዓታት
+option.240min: 4 ሰዓታት
+option.270min: 4:30 ሰዓታት
+option.300min: 5 ሰዓታት
+option.330min: 5:30 ሰዓታት
+option.360min: 6 ሰዓታት
+option.390min: 6:30 ሰዓታት
+option.420min: 7 ሰዓታት
+option.450min: 7:30 ሰዓታት
+option.480min: 8 ሰዓታት
+option:
+  monday: ሰኞ
+  tuesday: ማክሰኞ
+  wednesday: እሮብ
+  thursday: ሐሙስ
+  friday: አርብ
+  saturday: ቅዳሜ
+  sunday: እሁድ
+  weekly: በየሳምንቱ
+  daily: በየቀኑ
+  montly: ወርሃዊ
+  yearly: በየአመቱ
+  montlyRelative: በአንፃራዊነት ወርሃዊ
+  yearlyRelative: በአንፃራዊነት አመታዊ
+  first: አንደኛ
+  second: ሁለተኛ
+  third: ሶስተኛ
+  fourth: አራተኛ
+  fifth: አምስተኛ
+  last: የመጨረሻ
+  january: ጥር
+  february: የካቲት
+  march: መጋቢት
+  april: ሚያዚያ
+  may: ግንቦት
+  june: ሰኔ
+  july: ሀምሌ
+  august: ነሐሴ
+  september: መስከረም
+  october: ጥቅምት
+  november: ህዳር
+  december: ታህሳስ
+  user: በተጠቃሚ ፍላጎት
+  root: በተቆጣጣሪዎች ፍላጎት
+
+lable.serverUrl: የሚት-ደቦ ሰርቨር url
+label.appId: የመተግበሪያ ID
+label.appSecret: የመተግበሪያ ሚስጥር
+label.createAnAppointment: የቀጠሮ ምርጫ ይፍጠሩ
+help:
+  serverUrl: ያለ "https://" (እንደ debo.com ያለ) ያስገቡ
+  featureEnalbeByJwt: ተሰኪው "Enable Feature By JWT" በደቦ ሰርቨር ላይ መነሳት አለበት። ካልሆነ JWT ከሰርቨሩ በትክክል አይታወቅም
+  help.emailTextfeld: በርካታ የኢሜይል አድራሻዎች በአንድ ጊዜ ሊታከሉ ይችላሉ። እያንዳንዱ የኢሜል አድራሻ ወደ አዲስ መስመር መፃፍ አለበት።
+  serverName: እባክዎ ለተሳታፊዎች እንዲታይ የሰርቨሩን ስም አስገባ
+  secondEmail: ወደ ቀድሞ የኢሜል አድራሻዬ የሚላኩ ሁሉም ኢሜይሎች ወደዚህ ተጨማሪ የኢሜይል አድራሻዎች (በነጠላ ሰረዝ የተለዩ) መላክ አለባቸው
+  corsHeader: የ CORS ወይም የፍሬም አንሲስተር  አርዕስት ወደዚህ URL እንዳይጠቁም ተደርጎ ተስተካክሎዋል። ይህ አንዳንድ ተግባራትን ማጣት ያስከትላል
+  jigasiApiUrl: የኮንፈረንስ ፒን-ኮድ ለማግኘት የሚጠቅመውን URL ወደ Jigasi API አስገባ። ብዙውን ጊዜ መጨረሻው "ConferenceManager" ነው።
+  jigasiNumberUrl: 'የመደወያ ቁጥሩን እዚህ በJSON ቅርጸት ያስገቡ። ይህንን ለማድረግ በጂጋሲ ውስጥ በ"numbers.json" (ለምሳሌ፦ {"መልዕክት"፡"መደወያ ቁጥሮች"፣ቁጥር"፡{"ETH"፡["09113/092345" ውስጥ እንደገቡ መግባት አለባቸው። "]}፣ "numbersEnabled":true})።'
+  jigasiProsodyDomain: Enter prosody domain. Usually it has pattern "conference.domain.topdomain".
+  disallowFirefox: የፋየርፎክስ ብሮውዘር እየሰራ አይደለም። ከፋየርፎክስ ጋር የሚቀላቀሉ ሁሉም ተሳታፊዎች ወደ ክሮምሚየም መሰረት ወዳለው ብሮውዘር ይወሰዳሉ።
+  enforceE2e: የ«end-to-end encryption» በእያንዳንዱ ኮንፈረንስ በዚህ ደቦ ሰርቨር ላይ ተፈጻሚ ነው።
+  allowIp: የተገለጸውን የአይፒ አድራሻ ወይም የአይ ፒ ክልሎች ብቻ በመቀላቀል ኮንፈረንስ መጠቀም ይቻላል። የአይፒ ክልሎች በማስታወሻ 10.10.10.10/24 ውስጥ መገለጽ አለባቸው። ተጨማሪ አይፒዎች ወይም ክልሎች በነጠላ ሰረዞች ሊገቡ ይችላሉ።
+  deboEventSyncUrl: Here you can specify another debo admin who has saved the corresponding debo event syncs for SIP requests. Only the base URL needs to be specified. This function requires debo-admin version >0.77.x
+  disableFilmstripe: በደቦ ውስጥ ቪዲዮ መቅዳትን አጥፋ
+  disableChat: በደቦ ውስጥ የ"ቻት" ፊቸርን አጥፋ፣ ከ ስክሪኑ ላይም ደብቅ
+  disableWhiteboard: በደቦ ኮንፈረንስ ጊዜ የ"whitebord" ፊቸርን አጥፋ
+  disableEtherpad: በደቦ ኮንፈረንስ ጊዜ የ"ማስታወሻ" ፊቸርን አጥፋ
+  prefixRoomUidWithHash: The conference uid is prefixed with the server slug and the server ID as a hash. This can be used to distinguish between different V-servers in the nginx web server.
+
+label:
+  Join with browserApp: በዴስክቶፕ መተግበሪያ ይቀላቀሉ
+  Join with browserBrowser: ከብሮዘር ጋር ይቀላቀሉ
+  serverSmtpHostName: SMTP የአስጠቃሚው ስ
+  serverSmtpHostPort:  SMTP ፖርት
+  serverSmtpEncryption:  ምስጠራ
+  serverSmtpUsername: የ SMTP ተጠቃሚ ስም
+  serverSmtpPassword: የ SMTP ይለፍ ቃል
+  serverSmtpSenderEmail: ከኢሜይል
+  serverSmtpSenderName: የላኪ ስም
+  serverLintLogo: ከአርማ ጋር አገናኝ
+  serverPrivacyPolicy: ለዚህ ሰርቨር የግላዊ መመሪያ
+  serverEmailHeader: የግለሰብ ኢሜይል ርዕሰ ጉዳይ
+  serverEmailBody: የግለሰብ ኢሜይል ይዘት
+  serverLicenseKey: የደቦ ፍቃድ ቁልፍ ያስገቡ
+  apiKey: ለዚህ ሰርቨር API-Key
+  agenda: የዚህ ስብሰባ አጭር አጀንዳ (ምልክት)
+  staticBackgroundColor: Show static color instead of pictures on joinpage..
+  schowStaticBackgroundColor: Show static color instead of pictures on joinpage..
+  featureEnalbeByJwt: '"Enable Feature by JWT" ተሰኪን በሰርቨሩ ላይ አስነሳ.'
+  dissallowScreenshareGlobal: አወያዮች ብቻ ስክሪን እንዲያጋሩ ተፈቅዶላቸዋል።
+  dissallowPrivateMessage: ለተሳታፊዎች የግል መልዕክቶችን መላክ የሚፈቀደው አወያዮች ብቻ ናቸው።
+  puplicRoom: የግብዣ ሊንኮችን አሰራ
+  showRoomOnJoinpage: በመቀላቀል ገጽ ላይ ኮንፍረንሱን አሳይ
+  subscribe: ሰብስክራይብ ያድርጉ
+  firstname: የመጀመሪያ ስም
+  lastname: የአባት ስም
+  maxParticipants: ከፍተኛውን የተሳታፊዎች ብዛት ፍቀድ
+  waitinglist: የተጠባባቂ ዝርዝር አስጀምር
+  help.ParticipantsAndModeratorEmails: አዲሱን የአወያዮችን ኢሜይል አድራሻ አስገቡ
+  weekday: የስራ ቀን
+  repetation: ከ x ቀጠሮዎች በኋላ ያበቃል
+  repeatType: Seriespattern
+  repeaterDays: ከ x ቀናት በኋላ ይድገሙት
+  repeaterWeeks: ከ x ሳምንታት በኋላ ይድገሙት
+  repeatMontly: ከ x ወር በኋላ ይድገሙት
+  repeatYearly: ከ x ዓመታት በኋላ ይድገሙት
+  montlyRelativeNumber: በወር ውስጥ X-ኛ የስራ ቀን
+  montlyRelativeWeekday: የስራ ቀን
+  montlyRelativeMonth: ወር
+  repeaterRemoved: ተከታታዩን ሳይሆን ይህን አካል ብቻ ያስተካክሉ
+  persistantRoom: ይህ ስብሰባ ቀን የለውም እና ሁሌም በቋሚነት ይገኛል።
+  totalOpenRooms: በተሳታፊዎች-ሊንክ ብቻ አስገባ
+  totalOpenRoomsOpenTime: የሩም-የመክፈቻ ጊዜ
+  addressgroupName: የቡድን ስም
+  addressgroupMember: የቡድን አባላት
+  jwtModeratorPosition: በ JWT ቶከን ውስጥ የአወያይ ቦታ
+  timezone: ታይምዞን
+  serverName: የሰርቨር ስም
+  lobby: ሎቢን አሰራ
+  secondEmail: CC ኢሜይል
+  profileImage: ፕሮፋይል ሥዕል (በደቦ ስብሰባ ላይ ታይቷል።)
+  corsHeader:  CORS- ወይም የፍሬም አንሲስተር አርዕስት
+  tag: ምድብ
+  serverBackgroundImage: ሰርቨር ባግራዉንድ ምስል
+  jigasiApiUrl: Jigasi ConferenceMapper-URL
+  jigasiNumberUrl: Jigasi Dial-in numbers im JSON-Format
+  jigasiProsodyDomain: Jigasi Prosody Domain
+  go: እንጀምር
+  moderator: አዘጋጅ ምርጫ
+  disallowFirefox: ፋየርፎክስ ብሮውዘር አይሰራም
+  enforceE2e: '"end to end" ፊቸርን አስገድድ'
+  allowIp: የተፈቀደላቸው አይፒዎች ወይም የአይፒ ክልል
+  maxUser: ከፍተኛው የተሳታፊዎች ብዛት
+  deboEventSyncUrl: debo-Event-Sync Relais URL
+  disableFilmstripe: የቪዲዮ ቀረጻን አጥፋ
+  disableChat: ቻት አጥፋ
+  disableWhiteboard: whiteboard ን አጥፋ
+  disableEtherpad: ማስታወሻ መያዣውን አጥፋ
+  prefixRoomUidWithHash: Room-Uid with Server-Hash prefixes
+choice:
+  tls: STARTTLS/TLS
+  ssl: SSL
+  none: none
+placeholder:
+  maxParticipants: ገደብ የሌለው
+  chooseTime: ቀን እና ሰዓት ይምረጡ

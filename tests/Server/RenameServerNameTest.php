@@ -19,7 +19,7 @@ class RenameServerNameTest extends KernelTestCase
 
         $serverRepo = $this->getContainer()->get(ServerRepository::class);
         $userRepo = $this->getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $serverrename = $this->getContainer()->get(RenameServerService::class);
         $s = new Server();
         $s->setUrl('testRename.de');
@@ -50,7 +50,7 @@ class RenameServerNameTest extends KernelTestCase
         $em = $this->getContainer()->get(EntityManagerInterface::class);
         $serverRepo = $this->getContainer()->get(ServerRepository::class);
         $userRepo = $this->getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $serverrename = $this->getContainer()->get(RenameServerService::class);
         $s = new Server();
         $s->setUrl('testRename.de');

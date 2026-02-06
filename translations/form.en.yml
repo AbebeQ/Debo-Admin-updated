@@ -1,18 +1,19 @@
-label.konferenzId: Conference ID
+label.ConferenceId: Conference ID
 label.email: Email address
 label.name: Your name
-label.teilnehmerEmailhinzufuegen: Enter email addresses of new PARTICIPANTS
-label.teilnehmerSpeichern: Send invitation email
-label.emailModerator: Enter email address of organizer
-help.emailTextfeld: Multiple email addresses can be added at once. Each email address has to be written into a new line.
-label.organisatorhinzufuegen: Add organizer
-label.serverKonferenz: Jitsi meet server
-label.konferenzName: Conference name
+label.NewParticipantsAddress: Enter email addresses of new PARTICIPANTS
+label.SendInvitationEmail: Send invitation email
+label.EnterModeratorEmail: Enter email address of moderator
+help.NoMultipleEmail: Multiple email addresses can be added at once. Each email address has to be written into a new line.
+label.AddOrganizer: Add organizer
+label.ConferenceServer: meetdebo server
+label.ConferenceName: Conference name
 label.start: Start
-label.dauerKonferenz: Conference duration
-label.nurRegistriertenutzer: Only signed up users can join this conference.
-label.speichern: Save
-label.allowMaybeOption: '"Vielleicht"-Option anbieten'
+label.choosedateandtimenow: Choose the starting date and time for the conference
+label.Conferenceduration: Conference duration
+label.OnlySignedUpUsersJoin: Only signed up users can join this conference.
+label.Save: Save
+label.allowNotShureOption: 'Provide a "Not sure" Option'
 option.15min: 15 minutes
 option.30min: 30 minutes
 option.45min: 45 minutes
@@ -61,38 +62,38 @@ option:
   june: June
   july: July
   august: August
-  septembre: September
-  octobre: October
-  novembre: November
-  decembre: December
+  september: September
+  october: October
+  november: November
+  december: December
   user: In user claim
   root: In root claim
-lable.serverUrl: Jitsi Meet server url
+lable.serverUrl: meetdebo server url
 label.appId: App ID
 label.appSecret: App secret
-label.scheduleMeeting: Create an appointment poll
+label.createAnAppointment: Create an appointment poll
 help:
-  serverUrl: Enter without "https://" (such as meet.jit.si)
-  featureEnalbeByJwt: The plugin "Enable Feature By JWT" has to be enabled on the jitsi meet server. If not, JWT will not be recognized correctly from the server
-  teilnehmerEmailhinzufuegenModerator: Multiple email addresses can be added at once. Each email address has to be written into a new line.
+  serverUrl: Enter without "https://" (such as debo.com)
+  featureEnalbeByJwt: The plugin "Enable Feature By JWT" has to be enabled on the meetdebo server. If not, JWT will not be recognized correctly from the server
+  help.emailTextfeld: Multiple email addresses can be added at once. Each email address has to be written into a new line.
   serverName: Please enter the server name. This will be shown to the participants.
   secondEmail: All emails to my default email address should be sent to this additional email addresses (comma-separated).
-  corsHeader: If a CORS or frame-ancestor header is set, that does not point to this URL, it is not possible to use JITSI iFrame API. This causes loss of some functionality.
+  corsHeader: If a CORS or frame-ancestor header is set, that does not point to this URL, it is not possible to use debo iFrame API. This causes loss of some functionality.
   jigasiApiUrl: Enter URL to Jigasi API which will be used for getting conference pin. It usually ends with "ConferenceManager".
-  jigasiNumberUrl: 'Tragen Sie hier die Einwahlnummer im JSON Format ein. Dafür sind diese einzutragen wie sie in Jigasi in der "numbers.json" eingetragen sind.'
+  jigasiNumberUrl: 'Tragen Sie here die Einwahlnummer im JSON Format ein. Dafür sind diese einzutragen wie sie in Jigasi in der "numbers.json" eingetragen sind.'
   jigasiProsodyDomain: Enter prosody domain. Usually it has pattern "conference.domain.topdomain".
   disallowFirefox: Firefox browser is disabled. All participants joining with firefox will be redirected to a chromium based browser.
-  enforceE2e: Es wird die Sicherheitsfunktion "Ende-zu-Ende Verschlüsselung" in jeder Konferenz auf diesem Jitsi-Server erzwungen.
-  allowIp: Nur die angegebene IP-Adresse oder IP-Bereiche dürfen der Konferenz beitreten. IP-Bereiche müssen in der Notation 10.10.10.10/24 angegeben werden. Mehrere IPs oder Bereiche können kommasepariert eingetragen werden.
-  jitsiEventSyncUrl: Hier kann ein anderen Jitsi-Admin angegeben werden, welcher bei SIP-Anfragen die korespondierenden Jitsi-Event-Syncs gespeichert hat. Dabei ist nur die Base-Url anzugeben. Diese Funktion benötigt Jitsi-admin in der version >0.77.x
-  disableFilmstripe: Filmstripe in Jitsi deaktivieren
-  disableChat: Chat in Jitsi deaktivieren und ausblenden
-  disableWhiteboard: Whiteboard während einer Konferenz deaktivieren
-  disableEtherpad: Etherpad während einer Konferenz deaktivieren
-  prefixRoomUidWithHash: Die Konferenz-Uid wird mit dem Server-Slug und der Server-ID als Hash geprefixt. Dies kann verwendet werden um im nginx-Webserver zwischen unterschiedlichen V-Servern zu unterscheiden.
+  enforceE2e: The “end-to-end encryption” security feature is enforced in every conference on this debo server.
+  allowIp: Only the specified IP address or IP ranges may be used by the Join conference. IP ranges must be specified in the notation 10.10.10.10/24. More IPs or ranges can be entered separated by commas.
+  deboEventSyncUrl: Here you can specify another debo admin who has saved the corresponding debo event syncs for SIP requests. Only the base URL needs to be specified. This function requires debo-admin version >0.77.x
+  disableFilmstripe: Disable filmstripe in debo
+  disableChat: Deactivate and hide chat in debo
+  disableWhiteboard: Deactivate whiteboard during a conference
+  disableEtherpad: Deactivate Etherpad during a conference
+  prefixRoomUidWithHash: The conference uid is prefixed with the server slug and the server ID as a hash. This can be used to distinguish between different V-servers in the nginx web server.
 label:
-  beitretenApp: Join with electron app
-  beitretenBrowser: Join with browser
+  Join with browserApp: Join with electron app
+  Join with browserBrowser: Join with browser
   serverSmtpHostName: SMTP Hostname
   serverSmtpHostPort: SMTP Port
   serverSmtpEncryption: Encryption
@@ -104,7 +105,7 @@ label:
   serverPrivacyPolicy: Privacy policy for this server
   serverEmailHeader: Individual email subject
   serverEmailBody: Individual email content
-  serverLicenseKey: Enter Jitsi-Admin license key
+  serverLicenseKey: Enter debo-Admin license key
   apiKey: API-Key for this server
   agenda: Short agenda for this meeting (markdown)
   staticBackgroundColor: Show static color instead of pictures on joinpage.
@@ -115,11 +116,11 @@ label:
   puplicRoom: Enable invitation links
   showRoomOnJoinpage: Show conference on joinpage
   subscribe: Subscribe
-  vorname: Firstname
-  nachname: Lastname
+  firstname: Firstname
+  lastname: Lastname
   maxParticipants: Allow maximum number of participants
   waitinglist: Activate waiting list
-  teilnehmerEmailhinzufuegenModerator: Enter email addresses of new MODERATORS
+  help.ParticipantsAndModeratorEmails: Enter email addresses of new MODERATORS
   weekday: Weekday
   repetation: Ends after x appointments
   repeatType: Seriespattern
@@ -130,7 +131,7 @@ label:
   montlyRelativeNumber: X-th weekday in month
   montlyRelativeWeekday: Weekday
   montlyRelativeMonth: Month
-  repeaterRemoved: Edit only this element, not the series
+  repeaterRemoved: Edit only this element, not the Series
   persistantRoom: This conference has no date and is permanently available.
   totalOpenRooms: Participants deactivated. Enter with participants-link
   totalOpenRoomsOpenTime: Room-opening-time
@@ -141,8 +142,8 @@ label:
   serverName: Server Name
   lobby: Activate lobby
   secondEmail: CC Email
-  profilImage: Profile picture (Shown in Jitsi-Meet meeting)
-  corsHeader: CORS- or frame-ancestor header
+  profileImage: Profile picture (Shown in meet-meeting)
+  corsHeader: CORS-Header oder frame-ancestor Header
   tag: Category
   serverBackgroundImage: Server Background Image
   jigasiApiUrl: Jigasi ConferenceMapper-URL
@@ -150,16 +151,16 @@ label:
   jigasiProsodyDomain: Jigasi prosody domain
   go: Let's go!
   moderator: Select organizer
-  disallowFirefox: Firefox is disabled on this jitsi meer server
-  enforceE2e: Ende zu Ende erzwingen
-  allowIp: IPs oder IP Range welche der Konferenz beitreten dürfen
-  maxUser: Maximal Anzahl an Teilnehmenden
-  jitsiEventSyncUrl: Jitsi-Event-Sync Relais URL
-  disableFilmstripe: Filmstrip deaktivieren
-  disableChat: Chat deaktivieren
-  disableWhiteboard: Whiteboard deaktivieren
-  disableEtherpad: Etherpad deaktivieren
-  prefixRoomUidWithHash: Room-Uid mit Server-Hash prefixen
+  disallowFirefox: Firefox is disabled on this debo meer server
+  enforceE2e: Force end to end
+  allowIp: IPs or IP range which the Join conference is allowed to use
+  maxUser: Maximum number of participants
+  deboEventSyncUrl: debo-Event-Sync Relais URL
+  disableFilmstripe: Disable filmstrip
+  disableChat: Disable Chat
+  disableWhiteboard: Disable whiteboard
+  disableEtherpad: Disable Etherpad
+  prefixRoomUidWithHash: Room-Uid with Server-Hash prefixes
 choice:
   tls: STARTTLS/TLS
   ssl: SSL

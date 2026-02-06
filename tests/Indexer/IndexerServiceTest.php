@@ -16,13 +16,13 @@ class IndexerServiceTest extends KernelTestCase
         $this->assertSame('test', $kernel->getEnvironment());
         $indexer = self::getContainer()->get(IndexUserService::class);
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['username' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['username' => 'debo@local.com']);
         $index = $indexer->indexUser($user);
         self::assertEquals($user->getIndexer(), $index);
         self::assertNull($indexer->indexUser(null));
         $user->setSpezialProperties(null);
         $index = $indexer->indexUser($user);
-        self::assertEquals('test@local.de test@local.de test user', $index);
+        self::assertEquals('debo@local.com debo@local.com test user', $index);
         self::assertNull($indexer->indexUser(null));
     }
     public function testIndexerMobile(): void
@@ -32,13 +32,13 @@ class IndexerServiceTest extends KernelTestCase
         $this->assertSame('test', $kernel->getEnvironment());
         $indexer = self::getContainer()->get(IndexUserService::class);
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['username' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['username' => 'debo@local.com']);
         $index = $indexer->indexUser($user);
         self::assertEquals($user->getIndexer(), $index);
         self::assertNull($indexer->indexUser(null));
-        $user->setSpezialProperties(['mobile'=>'+49 (012) 0123456','email1'=>'email1@test.de']);
+        $user->setSpezialProperties(['mobile'=>'+49 (012) 0123456','email1'=>'email1@test.com']);
         $index = $indexer->indexUser($user);
-        self::assertEquals('test@local.de test@local.de test user 490120123456 email1@test.de', $index);
+        self::assertEquals('debo@local.com debo@local.com test user 490120123456 email1@test.com', $index);
         self::assertNull($indexer->indexUser(null));
     }
 }

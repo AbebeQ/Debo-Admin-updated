@@ -30,13 +30,13 @@ function setSnackbar(text, color, closeWithHover = false, id = '0x00',timeout=0)
     } else {
         Toastr.options.extendedTimeOut = 200;
     }
-    text = '<span id="jitsi_toastr_' + id + '"></span>' + text;
+    text = '<span id="debo_toastr_' + id + '"></span>' + text;
     Toastr[color](text)
 
 }
 
 function deleteToast(id) {
-    var tid = '#jitsi_toastr_' + id;
+    var tid = '#debo_toastr_' + id;
     if (document.querySelector(tid)) {
         var ele = document.querySelector(tid).closest('.toast');
         ele.remove();

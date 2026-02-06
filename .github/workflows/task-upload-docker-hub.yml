@@ -14,7 +14,7 @@ on:
     inputs:
       reponame:
         description: 'the image name of the docker hub image'
-        default: 'h2invent/jitsi-admin-main'
+        default: 'h2invent/debo-admin-main'
         required: true
         type: string
       directory:

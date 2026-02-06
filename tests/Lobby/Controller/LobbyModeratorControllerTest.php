@@ -116,15 +116,15 @@ class LobbyModeratorControllerTest extends WebTestCase
         $acceptUrl = $url->generate('lobby_moderator_accept', ['wUid' => $lobbyUser->getUid()]);
         self::assertNotNull($lobbyUSerRepo->findOneBy(['uid' => 'lkdsjhflkjlkdsjflkjdslkjflkjdslkjf']));
         $crawler = $client->request('GET', $acceptUrl);
-        self::assertEquals('{"error":false,"message":"Sie haben den Teilnehmer erfolgreich der Konferenz hinzugef\u00fcgt","color":"success"}', $client->getResponse()->getContent());
+        self::assertEquals('{"error":false,"message":"Sie haben den Participants erfolgreich der Conference hinzugef\u00fcgt","color":"success"}', $client->getResponse()->getContent());
         self::assertNull($lobbyUSerRepo->findOneBy(['uid' => 'lkdsjhflkjlkdsjflkjdslkjflkjdslkjf']));
         $crawler = $client->request('GET', $acceptUrl);
-        self::assertEquals('{"error":false,"message":"Diese*r Teilnehmende ist nicht mehr in der Lobby.","color":"warning"}', $client->getResponse()->getContent());
+        self::assertEquals('{"error":false,"message":"This participant is no longer in the lobby","color":"warning"}', $client->getResponse()->getContent());
         self::assertNull($lobbyUSerRepo->findOneBy(['uid' => 'lkdsjhflkjlkdsjflkjdslkjflkjdslkjf']));
         $this->assertResponseIsSuccessful();
         $client->loginUser($user2);
         $crawler = $client->request('GET', $acceptUrl);
-        self::assertEquals('{"error":false,"message":"Diese*r Teilnehmende ist nicht mehr in der Lobby.","color":"warning"}', $client->getResponse()->getContent());
+        self::assertEquals('{"error":false,"message":"This participant is no longer in the lobby","color":"warning"}', $client->getResponse()->getContent());
     }
 
     public function testDecline(): void
@@ -161,15 +161,15 @@ class LobbyModeratorControllerTest extends WebTestCase
         $acceptUrl = $url->generate('lobby_moderator_decline', ['wUid' => $lobbyUser->getUid()]);
         self::assertNotNull($lobbyUSerRepo->findOneBy(['uid' => 'lkdsjhflkjlkdsjflkjdslkjflkjdslkjf']));
         $crawler = $client->request('GET', $acceptUrl);
-        self::assertEquals('{"error":false,"message":"Dieser Teilnehmer hat keinen Zutritt zu der Konferenz","color":"success"}', $client->getResponse()->getContent());
+        self::assertEquals('{"error":false,"message":"This participant does not have access to the conference","color":"success"}', $client->getResponse()->getContent());
         self::assertNull($lobbyUSerRepo->findOneBy(['uid' => 'lkdsjhflkjlkdsjflkjdslkjflkjdslkjf']));
         $crawler = $client->request('GET', $acceptUrl);
-        self::assertEquals('{"error":false,"message":"Diese*r Teilnehmende ist nicht mehr in der Lobby.","color":"danger"}', $client->getResponse()->getContent());
+        self::assertEquals('{"error":false,"message":"This participant is no longer in the lobby","color":"danger"}', $client->getResponse()->getContent());
         self::assertNull($lobbyUSerRepo->findOneBy(['uid' => 'lkdsjhflkjlkdsjflkjdslkjflkjdslkjf']));
         $this->assertResponseIsSuccessful();
         $client->loginUser($user2);
         $crawler = $client->request('GET', $acceptUrl);
-        self::assertEquals('{"error":false,"message":"Diese*r Teilnehmende ist nicht mehr in der Lobby.","color":"danger"}', $client->getResponse()->getContent());
+        self::assertEquals('{"error":false,"message":"This participant is no longer in the lobby","color":"danger"}', $client->getResponse()->getContent());
     }
 
     public function testStartConference(): void
@@ -201,7 +201,7 @@ class LobbyModeratorControllerTest extends WebTestCase
         $crawler = $client->request('GET', '/room/dashboard');
         self::assertResponseIsSuccessful();
         $flashMessage = $crawler->filter('.snackbar')->text();
-        self::assertEquals($flashMessage, 'Fehler');
+        self::assertEquals($flashMessage, 'Error');
     }
     public function testAcceptAll(): void
     {
@@ -260,10 +260,10 @@ class LobbyModeratorControllerTest extends WebTestCase
         $this->assertSelectorNotExists('.callerVerified');
         $client->loginUser($user2);
         $crawler = $client->request('GET', $url->generate('lobby_moderator_accept_all', ['roomId' => $room->getUidReal()]));
-        self::assertEquals('{"error":false,"message":"Fehler, bitte laden Sie die Seite neu","color":"danger"}', $client->getResponse()->getContent());
+        self::assertEquals('{"error":false,"message":"Error, please reload the page","color":"danger"}', $client->getResponse()->getContent());
         $client->loginUser($moderator);
         $crawler = $client->request('GET', $url->generate('lobby_moderator_accept_all', ['roomId' => $room->getUidReal()]));
-        self::assertEquals('{"error":false,"message":"Alle Wartenden wurden erfolgreich zur Konferenz zugelassen.","color":"success"}', $client->getResponse()->getContent());
+        self::assertEquals('{"error":false,"message":"All waiters were successfully admitted to the conference.","color":"success"}', $client->getResponse()->getContent());
         $crawler = $client->request('GET', $url->generate('lobby_moderator', ['uid' => $room->getUidReal()]));
         self::assertEquals(0, $crawler->filter('.waitingUserCard')->count());
     }

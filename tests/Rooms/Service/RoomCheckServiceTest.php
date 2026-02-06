@@ -20,11 +20,11 @@ class RoomCheckServiceTest extends KernelTestCase
 //        $room->setPersistantRoom(true);
         $error = [];
         $checkService->checkRoom($room, $error);
-        self::assertEquals(['Fehler, bitte das Startdatum eingeben.', 'Fehler, bitte den Namen angeben.'], $error);
+        self::assertEquals(['Error, please enter the StartDate.', 'Error, please enter start name.'], $error);
         $room->setName('test123');
         $error = [];
         $checkService->checkRoom($room, $error);
-        self::assertEquals(['Fehler, bitte das Startdatum eingeben.'], $error);
+        self::assertEquals(['Error, please enter the start date.'], $error);
         $room->setStart(new \DateTime());
         $room->setDuration(60);
         $error = [];
@@ -39,7 +39,7 @@ class RoomCheckServiceTest extends KernelTestCase
         $room->setStart((new \DateTime())->modify('-70min'));
         $room->setDuration(60);
         $checkService->checkRoom($room, $error);
-        self::assertEquals(['Fehler, das Startdatum und das Enddatum liegen in der Vergangenheit.'], $error);
+        self::assertEquals(['Error, start and end date are in the past.'], $error);
 
         $error = [];
         $room->setStart((new \DateTime()));
@@ -77,7 +77,7 @@ class RoomCheckServiceTest extends KernelTestCase
             ->setDuration(60);
         $error = [];
         $checkService->checkRoom($room, $error);
-        self::assertEquals(['Fehler, das Startdatum und das Enddatum liegen in der Vergangenheit.'], $error);
+        self::assertEquals(['Error, start and end date are in the past.'], $error);
 
         $nowGermany = new \DateTime('now', new \DateTimeZone('Europe/Berlin'));
         $room = new  Rooms();
@@ -87,7 +87,7 @@ class RoomCheckServiceTest extends KernelTestCase
             ->setDuration(60);
         $error = [];
         $checkService->checkRoom($room, $error);
-        self::assertEquals(['Fehler, das Startdatum und das Enddatum liegen in der Vergangenheit.'], $error);
+        self::assertEquals(['Error, start and end date are in the past.'], $error);
 
 
         $nowGermany = new \DateTime('now', new \DateTimeZone('Europe/Berlin'));

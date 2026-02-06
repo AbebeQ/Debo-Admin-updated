@@ -17,7 +17,7 @@ class CalloutInviteControllerTest extends WebTestCase
         $userRepo = self::getContainer()->get(UserRepository::class);
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
         $room = $roomRepo->findOneBy(['name' => 'This is a room with Lobby']);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $client->loginUser($user);
         $invite = $userRepo->findOneBy(['email' => 'ldapUser@local.de']);
         $crawler = $client->request('POST', '/room/callout/invite/' . $room->getUidReal(), ['uid' => $invite->getEmail()]);
@@ -36,7 +36,7 @@ class CalloutInviteControllerTest extends WebTestCase
     {
         $client = static::createClient();
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $client->loginUser($user);
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
         $room = $roomRepo->findOneBy(['uidReal' => '561ghj984ssdfdf']);

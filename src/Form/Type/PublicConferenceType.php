@@ -1,10 +1,5 @@
 <?php
-/**
- * Created by PhpStorm.
- * User: Emanuel
- * Date: 17.09.2019
- * Time: 20:29
- */
+
 
 namespace App\Form\Type;
 
@@ -26,7 +21,7 @@ class PublicConferenceType extends AbstractType
     {
 
         $builder
-            ->add('roomName', TextType::class, ['attr' => ['placeholder' => 'label.konferenzName'], 'label' => false, 'required' => true, 'translation_domain' => 'form'])
+            ->add('roomName', TextType::class, ['attr' => ['placeholder' => 'label.ConferenceName'], 'label' => false, 'required' => true, 'translation_domain' => 'form'])
         ->add('submit', SubmitType::class,array('attr'=>array('class'=>'btn btn-primary'),'label' => 'label.go', 'translation_domain' => 'form'),);
     }
 

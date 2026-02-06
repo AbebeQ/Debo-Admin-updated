@@ -63,15 +63,15 @@ class RoomStatusRepository extends ServiceEntityRepository
             ->getQuery()
             ->getOneOrNullResult();
     }
-    public function findCreatedRoomsbyJitsiId($jitsiId): ?RoomStatus
+    public function findCreatedRoomsbydeboId($deboId): ?RoomStatus
     {
-        $id = explode('@', strrev($jitsiId), 2);
+        $id = explode('@', strrev($deboId), 2);
         $id = strrev($id[sizeof($id) - 1]);
         $qb = $this->createQueryBuilder('r');
 
         return $qb->andWhere($qb->expr()->isNull('r.destroyed'))
-            ->andWhere('r.jitsiRoomId LIKE :jitsiid')
-            ->setParameter('jitsiid', '%' . addcslashes($id, '%_') . '%')
+            ->andWhere('r.deboRoomId LIKE :deboid')
+            ->setParameter('deboid', '%' . addcslashes($id, '%_') . '%')
             ->getQuery()
             ->getOneOrNullResult();
     }
@@ -79,7 +79,7 @@ class RoomStatusRepository extends ServiceEntityRepository
     {
         $qb = $this->createQueryBuilder('r');
         return $qb
-            ->andWhere('r.jitsiRoomId LIKE :uid')
+            ->andWhere('r.deboRoomId LIKE :uid')
             ->setParameter('uid', '%' . $uid . '%')
             ->getQuery()
             ->getOneOrNullResult();

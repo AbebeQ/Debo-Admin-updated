@@ -66,7 +66,7 @@ class ServerUserManagment
         }
 
 
-        $default = $this->em->getRepository(Server::class)->find($this->parameter->get('default_jitsi_server_id'));
+        $default = $this->em->getRepository(Server::class)->find($this->parameter->get('default_debo_server_id'));
         //here we add the default group which is set in the env
         if ($default && !in_array($default, $servers)) {
             $servers[] = $default;

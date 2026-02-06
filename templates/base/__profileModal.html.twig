@@ -5,7 +5,7 @@
 
         <div class="modal-content  bg-color ">
             <div class="modal-header">
-                <h4 class="modal-title w-100" id="myModalLabel">{{ 'Profileinstellungen'|trans }}</h4>
+                <h4 class="modal-title w-100" id="myModalLabel">{{ 'Profile settings'|trans }}</h4>
                 <button type="button" class="btn-close" data-mdb-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
@@ -60,26 +60,14 @@
                         {% if theme == false  or (theme is not null and theme.profileAllowEdit == true  ) %}
                             <p class="mb-0"><a
                                         href="{{ path('connect_keycloak_edit') }}"
-                                        target="_blank">{% trans %}Profil bearbeiten{% endtrans %}</a></p>
+                                        target="_blank">{% trans %}Edit Profile{% endtrans %}</a></p>
                         {% endif %}
                         {% if theme == false  or (theme is not null and theme.profileAllowPasswortreset == true  ) %}
                             <p><a
                                         href="{{ path('connect_keycloak_password') }}"
-                                        target="_blank">{% trans %}Passwort ändern{% endtrans %}</a></p>
+                                        target="_blank">{% trans %}Change password{% endtrans %}</a></p>
                         {% endif %}
                     </div>
-                </div>
-
-
-                <div class="form-check form-switch">
-                    <input class="form-check-input switchDarkmode" type="checkbox" role="switch" id="switchDarkmode2"
-                            {{ app.request.cookies.get('DARK_MODE') }}
-                            {% if app.request.cookies.get('DARK_MODE') is defined and app.request.cookies.get('DARK_MODE') == 1 %}
-                    checked
-                            {% endif %}/>
-                    <label class="form-check-label" for="switchDarkmode2">
-                        {{ 'Darkmode'|trans }}</i>
-                    </label>
                 </div>
 
                 <a href="#" class="caretdown after"
@@ -104,7 +92,7 @@
                         </div>
                         <div class="input-group  mb-3">
                             <input type="number" id="awayTimeField" class="form-control"/>
-                            <span class="input-group-text">{{ 'Minuten'|trans }}</span>
+                            <span class="input-group-text">{{ 'Minutes'|trans }}</span>
                         </div>
                     </div>
                 </div>
@@ -142,7 +130,7 @@
                         <div class="col-lg-12 mt-3">
                             <div class="mb-3">
                                 <b>{{ 'iCal Link'|trans }}</b>
-                                <a href="https://h2-invent.com/post/howtos/ical-link-kalender-importieren">
+                                <a href="https://teamdebo.com/post/howtos/ical-link-kalender-importieren">
                                     {{ 'help.ical.Link'|trans }}
                                 </a>
                             </div>

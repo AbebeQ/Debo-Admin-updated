@@ -1,11 +1,6 @@
 <?php
 
-/**
- * Created by PhpStorm.
- * User: Emanuel
- * Date: 03.10.2019
- * Time: 19:01
- */
+
 
 namespace App\Service;
 
@@ -135,7 +130,7 @@ class UserService
     {
         $url = $this->generateUrl($room, $user);
         $content = $this->twig->render('email/rememberUser.html.twig', ['user' => $user, 'room' => $room, 'url' => $url]);
-        $subject = $this->translator->trans('[Erinnerung] Videokonferenz {room} startet gleich', ['{room}' => $room->getName()]);
+        $subject = $this->translator->trans('[Reminder] Videoconference {room} starts soon', ['{room}' => $room->getName()]);
         $this->notificationService->sendCron($content, $subject, $user, $room->getServer(), $room);
 
 
@@ -148,7 +143,7 @@ class UserService
         $this->pushService->generatePushNotification(
             $subject,
             $this->translator->trans(
-                'Die Videokonferenz {name} startet gleich.',
+                'Videoconference {name} starts soon.',
                 ['{organizer}' => $room->getModerator()->getFormatedName($this->parameterBag->get('laf_showNameFrontend')),
                     '{name}' => $room->getName()]
             ),

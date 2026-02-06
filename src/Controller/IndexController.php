@@ -1,11 +1,6 @@
 <?php
 
-/**
- * Created by PhpStorm.
- * User: andreas.holzmann
- * Date: 15.05.2020
- * Time: 09:15
- */
+
 
 namespace App\Controller;
 
@@ -13,7 +8,7 @@ use App\Entity\Rooms;
 use App\Entity\Server;
 use App\Entity\User;
 use App\Form\Type\JoinViewType;
-use App\Helper\JitsiAdminController;
+use App\Helper\deboAdminController;
 use App\Service\ThemeService;
 use Doctrine\Persistence\ManagerRegistry;
 use Psr\Log\LoggerInterface;
@@ -26,7 +21,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  * Class DashboardController
  * @package App\Controller
  */
-class IndexController extends JitsiAdminController
+class IndexController extends deboAdminController
 {
     public function __construct(ManagerRegistry $managerRegistry, TranslatorInterface $translator, LoggerInterface $logger, ParameterBagInterface $parameterBag, private ThemeService $themeService)
     {

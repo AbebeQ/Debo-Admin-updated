@@ -1,11 +1,6 @@
 <?php
 
-/**
- * Created by PhpStorm.
- * User: andreas.holzmann
- * Date: 06.06.2020
- * Time: 19:01
- */
+
 
 namespace App\Service;
 
@@ -29,13 +24,13 @@ class CronService
         $message = false;
 
         if ($request->get('token') !== $this->getParameter('cronToken')) {
-            $message = ['error' => true, 'hinweis' => 'Token fehlerhaft', 'token' => $request->get('token'), 'ip' => $request->getClientIp()];
-            $this->logger->error($message['hinweis'], $message);
+            $message = ['error' => true, 'notice' => 'Token Errorhaft', 'token' => $request->get('token'), 'ip' => $request->getClientIp()];
+            $this->logger->error($message['notice'], $message);
         }
 
         if ($this->getParameter('cronIPAdress') !== $request->getClientIp()) {
-            $message = ['error' => true, 'hinweis' => 'IP Adresse fuer Cron Jobs nicht zugelassen', 'ip' => $request->getClientIp()];
-            $this->logger->error($message['hinweis'], $message);
+            $message = ['error' => true, 'notice' => 'IP address not permitted for cron jobs', 'ip' => $request->getClientIp()];
+            $this->logger->error($message['notice'], $message);
         }
 
         return $message;

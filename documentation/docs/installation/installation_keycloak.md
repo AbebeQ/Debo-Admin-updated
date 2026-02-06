@@ -4,8 +4,8 @@ sidebar_position: 2
 
 # Installation Keycloak
 
-To login into the Jitsi-Admin the Keycloak SSO-Service is used.
-This means the Jitsi-Admin has no own user authentication mechanism.
+To login into the debo-Admin the Keycloak SSO-Service is used.
+This means the debo-Admin has no own user authentication mechanism.
 
 ## Step 1 — Install JDK
 Keycloak requires Java 8 or later versions to work. You can check and verify that Java is installed with the following command.

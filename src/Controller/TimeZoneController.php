@@ -4,7 +4,7 @@ namespace App\Controller;
 
 use App\Form\Type\RoomType;
 use App\Form\Type\TimeZoneType;
-use App\Helper\JitsiAdminController;
+use App\Helper\deboAdminController;
 use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -13,7 +13,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-class TimeZoneController extends JitsiAdminController
+class TimeZoneController extends deboAdminController
 {
     /**
      * @Route("/room/timezone/change", name="time_zone_change")
@@ -26,7 +26,7 @@ class TimeZoneController extends JitsiAdminController
             'time_zone/index.html.twig',
             [
                 'form' => $form->createView(),
-                'title' => $translator->trans('Zeitzone einstellen')
+                'title' => $translator->trans('Configure timezone')
             ]
         );
     }
@@ -48,10 +48,10 @@ class TimeZoneController extends JitsiAdminController
             }
         } catch (\Exception $exception) {
             $logger->error($exception->getMessage());
-            $this->addFlash('danger', $translator->trans('Fehler'));
+            $this->addFlash('danger', $translator->trans('Error'));
             return $this->redirectToRoute('dashboard');
         }
-        $this->addFlash('success', $translator->trans('Zeitzone erfolgreich geändert auf: {timeZone}', ['{timeZone}' => $user->getTimeZone()]));
+        $this->addFlash('success', $translator->trans('Timezone changed to: {timeZone}', ['{timeZone}' => $user->getTimeZone()]));
         return $this->redirectToRoute('dashboard');
     }
 }

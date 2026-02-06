@@ -1,153 +1,941 @@
 <!DOCTYPE html>
-<html>
-{% set theme =  getThemeProperties() %}
-{{ include('base/__head.html.twig') }}
+<html lang="{{ app.request.locale }}" data-bs-theme="{% if app.request.cookies.get('DARK_MODE') is defined and app.request.cookies.get('DARK_MODE') == 1 %}dark{% else %}light{% endif %}">
+<head>
+    {% set theme = getThemeProperties() %}
+    {{ include('base/__head.html.twig') }}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ 'Debo Admin'|trans }}{% endblock %}</title>
+    
+    <!-- Common CSS -->
+    {% block stylesheets %}
+        <!-- Bootstrap 5 + Icons -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
-<script>
-    var importBBB = true
-</script>
+        <link rel="stylesheet" href="{{ asset('css/common-styles.css') }}">
+        {% block common_styles %}{% endblock %}
+    {% endblock %}
 
-{% if getApplicationProperties('laf_bbb') == 0 %}
-    <script>
-        var importBBB = false
-    </script>
-{% endif %}
+    {% block scripts_head %}
+        <script>
+            // Global error handler to catch undefined variables
+            window.addEventListener('error', function(e) {
+                if (e.error && e.error.message && e.error.message.includes('topic')) {
+                    console.warn('Topic variable error detected. This may be from external scripts.');
+                    e.preventDefault();
+                    return true;
+                }
+            });
 
+            // Safe variable initialization
+            var importBBB = {{ getApplicationProperties('laf_bbb') == 0 ? 'false' : 'true' }};
+            var urlNotification = '{{ path('notification') }}';
+            var urlMarkAsRead = '{{ path('notification_mark_as_read') }}';
+            var urlMarkAllAsRead = '{{ path('notification_mark_all_as_read') }}';
+            var moreFeatureUrl = '{{ path('more_features') }}';
+            var notificationUrl = "{{ laf_notificationUrl }}";
+            var bbbUrl = "{{ getApplicationProperties('laf_bbb_Url') }}";
+            var refreshDashboardTime = {{ laf_refreshTimeDashboard }};
+            var refreshDashboardUrl = '{{ path('dashboard') }}';
+            var searchApiUrl = '{{ path('api_search') }}';
+            var confirmTitle = "{{ 'confirm.title'|trans }}";
+            var confirmCancel = "{{ 'confirm.cancel'|trans }}";
+            var confirmOk = "{{ 'confirm.ok'|trans }}";
 
-<body {% if app.request.cookies.get('DARK_MODE') is defined and app.request.cookies.get('DARK_MODE') == 1 %}
-    class="blackMode"{% endif %}>
+            // Safe console logging
+            function safeLog(message, data = null) {
+                if (typeof console !== 'undefined' && console.log) {
+                    if (data) {
+                        console.log(message, data);
+                    } else {
+                        console.log(message);
+                    }
+                }
+            }
 
-<div id="mainContent" class="wrapper">
+            // Initialize topic variable safely
+            var topic = topic || null;
+        </script>
+    {% endblock %}
+</head>
 
-    <!-- Page Content  -->
-    <div class="window" id="window">
-        <div class="navigation fullwidth shadow-3 removeInIframe">
-            <div class="container d-flex justify-content-between align-items-center">
-                <div class="logo">
-                    <a href="{{ path('dashboard') }}">
-                        {% if theme %}
-                            <img class="d-none d-sm-block" src="{{ theme.logo }}" alt="Logo">
-                            <img class="d-block d-sm-none" src="{{ theme.logo }}" alt="Logo">
-                        {% else %}
-                            <img class="d-none d-sm-block" src="{{ asset('logo.png') }}" alt="Logo">
-                            <img class="d-block d-sm-none" src="{{ asset('logo_small.png') }}" alt="Logo">
-                        {% endif %}
-                    </a>
-                </div>
+<body>
+    <div class="app-container">
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        <!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+    <!-- Sidebar Header with Logo -->
+    <div class="sidebar-header">
+        <a href="{{ path('main_dashboard') }}" class="sidebar-brand">
+            {% if theme and theme.logo %}
+                <img src="{{ theme.logo }}" alt="Logo" class="sidebar-brand-img" style="height: 40px; max-width: 100%; object-fit: contain;">
+            {% else %}
+                <!-- Use default logo from public folder -->
+                <img src="{{ asset('logo_small.png') }}" alt="DEBO Logo" class="sidebar-brand-img" style="height: 40px; max-width: 100%; object-fit: contain;">
+            {% endif %}
+            
+        </a>
+        <button class="action-btn sidebarToggle" id="sidebarToggle">
+            <i class="bi bi-list" style="color: white;"></i>
+        </button>
+    </div>
 
-                {% if theme != false %}
-                    <p style="margin-bottom: 0; color:{{ theme.headerLineColor }}" class=" headerLine">
-                        {{ theme.headerLine }}
-                    </p>
+    <div class="sidebar-content">
+        <ul class="sidebar-nav">
+            {% set current_route = app.request.get('_route') %}
+            {% set current_url = app.request.requesturi %}
+            
+            <li class="nav-item">
+                <a href="{{ path('main_dashboard') }}" class="nav-link {% if current_route == 'main_dashboard' %}active{% endif %}" id="nav-dashboard" data-nav-route="main_dashboard">
+                    <i class="bi bi-house nav-icon"></i>
+                    <span class="nav-text">{% trans %}Dashboard{% endtrans %}</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ path('dashboard') }}" class="nav-link {% if current_route == 'dashboard' %}active{% endif %}" id="nav-conference" data-nav-route="dashboard">
+                    <i class="bi bi-camera-video nav-icon"></i>
+                    <span class="nav-text">{% trans %}Conference{% endtrans %}</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ path('servers_manage') }}" class="nav-link {% if current_route == 'servers_manage' %}active{% endif %}" id="nav-servers" data-nav-route="servers_manage">
+                    <i class="bi bi-hdd-stack nav-icon"></i>
+                    <span class="nav-text">{% trans %}Server{% endtrans %}</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ path('calendar') }}" class="nav-link {% if current_route == 'calendar' %}active{% endif %}" id="nav-calendar" data-nav-route="calendar">
+                    <i class="bi bi-calendar nav-icon"></i>
+                    <span class="nav-text">{% trans %}Calendar{% endtrans %}</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ path('app_report') }}" class="nav-link {% if current_route == 'app_report' %}active{% endif %}" id="nav-reports" data-nav-route="app_report">
+                    <i class="bi bi-bar-chart nav-icon"></i>
+                    <span class="nav-text">{% trans %}Report{% endtrans %}</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" data-mdb-toggle="modal" data-mdb-target="#modalAdressbook" id="toggleAdressbook" class="nav-link {% if current_route in ['address_book', 'contact'] %}active{% endif %}" id="nav-addressbook">
+                    <i class="bi bi-people nav-icon"></i>
+                    <span class="nav-text">{% trans %}Address Book{% endtrans %}</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+</aside>
 
-                {% endif %}
-                {% block CTA %}{% endblock %}
-                {{ include('base/__topnav.html.twig') }}
-
-
-            </div>
-        </div>
-        <div class="main">
-            <div class="w-100 overflow-auto">
-            <div class="container">
-                <div class="fullwidth w-100 d-flex justify-content-end">
-
-                    {% include('dashboard/widget/__profile_Dashboard.twig') %}
-
-
-                </div>
-                <div class="content">
-                    <div class="sidebarToggle d-none">
-                        <i class="fa fa-times fa-2x"></i>
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="app-header">
+                <div class="header-content">
+                    <button class="action-btn sidebarToggle d-xl-none me-3" id="mobileSidebarToggle">
+                        <i class="bi bi-list" style="color: white;"></i>
+                    </button>
+                    <span class="sidebar-brand-text" style="color: white; text-shadow: 0 2px 4px rgba(0,0,0,0.2);">{% trans %}Debo Admin{% endtrans %}</span>
+                    
+                    <!-- Search -->
+                  
+                    <div class="search-container position-relative" id="globalSearchContainer">
+                        <i class="bi bi-search search-icon"></i>
+                        <input type="text" class="search-box" id="globalSearchInput" placeholder="{{ 'Search conferences, users...'|trans }}">
+                        <div id="globalSearchResults" class="search-results-dropdown shadow-lg" style="display: none;"></div>
                     </div>
-                    <div class="sidebarToggle">
-                        <i class="far fa-star fa-2x"></i>
-                    </div>
-                    <div class="sidebar" id="sidebar">
 
-                        <div class="sidebarContent">
-                            {% block sidebar %}{% endblock %}
+                    <!-- Actions -->
+                    <div class="header-actions">
+                        {% block CTA %}{% endblock %}
+
+                        <button class="action-btn" id="themeToggle" title="Toggle theme">
+                            <i class="bi bi-sun"></i>
+                        </button>
+
+                        <!-- Notification Bell -->
+                        <div class="position-relative me-3">
+                            <button class="action-btn position-relative" id="notificationToggle" title="{{ 'Notifications'|trans }}">
+                                <i class="bi bi-bell fs-5"></i>
+                                <span id="notificationBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger notification-badge" style="display:none;">
+                                    0
+                                </span>
+                            </button>
+
+                            <!-- Notification Dropdown -->
+                            <div id="notificationDropdown" class="dropdown-menu notification-dropdown p-0 shadow-lg border-0 mt-2" style="display:none;">
+                                <div class="p-3 border-bottom d-flex justify-content-between align-items-center" style="background:var(--grey-100);">
+                                    <h6 class="mb-0 fw-bold">{{ 'Notifications'|trans }}</h6>
+                                    <small><a href="#" id="markAllRead" class="text-primary text-decoration-none">{{ 'Mark all as read'|trans }}</a></small>
+                                </div>
+                                <ul class="list-group list-group-flush" id="notificationList" style="max-height: 480px; overflow-y: auto;">
+                                    <li class="list-group-item text-center text-muted py-4">{{ 'Loading notifications...'|trans }}</li>
+                                </ul>
+                            </div>
                         </div>
 
+                        {{ include('base/__topnav.html.twig') }}
+                        {% include('dashboard/widget/__profile_Dashboard.twig') %}
                     </div>
+                </div>
+            </header>
 
-                    <div class="body">
-
+            <!-- Page Content -->
+            <main class="page-content">
+                <div class="content">
+                    <!-- Main Body Content -->
+                    <div class="body-content">
                         {% block body %}{% endblock %}
                     </div>
-
-
                 </div>
+            </main>
 
-            </div>
+            <!-- Footer -->
+            <footer class="app-footer">
+                <div class="footer-content">
+                    <div class="footer-text">
+                        &copy; {{ "now"|date("Y") }} Debo Admin. {% trans %}All rights reserved.{% endtrans %}
+                    </div>
+                    
+                    <div class="footer-links">
+                        <a href="#" class="footer-link">{% trans %}Privacy Policy{% endtrans %}</a>
+                        <a href="#" class="footer-link">{% trans %}Terms of Service{% endtrans %}</a>
+                        <a href="#" class="footer-link">{% trans %}Support{% endtrans %}</a>
+                    </div>
+                    
+                    <div class="footer-actions">
+                        <button class="footer-btn">
+                            <i class="fas fa-question-circle"></i>
+                            {% trans %}Help{% endtrans %}
+                        </button>
+                        <button class="footer-btn">
+                            <i class="fas fa-bug"></i>
+                            {% trans %}Report Issue{% endtrans %}
+                        </button>
+                    </div>
+                </div>
+            </footer>
         </div>
-            {{ include('base/__proTips.html.twig') }}
     </div>
 
-        <div class="footer shadow-3 removeInIframe">
-            {{ include('base/__footer.html.twig') }}
-
-        </div>
-
-    </div>
-
-
+    <!-- All Your Existing Modals and Includes -->
     {{ include('servers/__serverModal.html.twig') }}
     {{ include('base/__addressBookModal.html.twig') }}
     {{ include('base/__profileModal.html.twig') }}
     {{ include('base/__snack.html.twig') }}
     {{ include('base/__matomoOptOut.html.twig') }}
-</div>
-
-
-<div class="modal fade" id="loadContentModal" data-mdb-backdrop="static" tabindex="-1" role="dialog"
-     aria-labelledby="loadContentModal"
-     aria-hidden="true">
-</div>
-<div class="modal fade" id="helpModal" data-mdb-backdrop="static" tabindex="-1" role="dialog"
-     aria-labelledby="helpModal"
-     aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header  light-blue darken-3 white-text">
-                <h5 class="modal-title" id="exampleModalLabel">{{ 'Hilfe'|trans }}</h5>
-                <button type="button" class="btn-close" data-mdb-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                {{ getApplicationProperties('helpText')|raw }}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary"
-                        data-mdb-dismiss="modal">{{ 'Schließen'|trans }}</button>
-
+    
+    <div class="modal fade" id="loadContentModal" data-bs-backdrop="static" tabindex="-1" role="dialog"
+         aria-labelledby="loadContentModal"
+         aria-hidden="true">
+    </div>
+    
+    <div class="modal fade" id="helpModal" data-bs-backdrop="static" tabindex="-1" role="dialog"
+         aria-labelledby="helpModal"
+         aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header" style="background: var(--accent-500); color: white;">
+                    <h5 class="modal-title" id="exampleModalLabel">{{ 'Help'|trans }}</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    {{ getApplicationProperties('helpText')|raw }}
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary"
+                            data-bs-dismiss="modal">{{ 'Close'|trans }}</button>
+                </div>
             </div>
         </div>
     </div>
-</div>
-<!-- Dark Overlay element -->
 
-<script>
-    var urlNotification = '{{ path('notification') }}';
-    var moreFeatureUrl = '{{ path('more_features') }}';
-    var notificationUrl = "{{ laf_notificationUrl }}";
-    var bbbUrl = "{{ getApplicationProperties('laf_bbb_Url') }}";
-    var refreshDashboardTime = {{ laf_refreshTimeDashboard }};
-    var refreshDashboardUrl = '{{ path('dashboard') }}';
-    var confirmTitle = "{{ 'confirm.title'|trans }}";
-    var confirmCancel = "{{ 'confirm.cancel'|trans }}";
-    var confirmOk = "{{ 'confirm.ok'|trans }}";
-</script>
-{% if theme and theme.extrahtml is defined %}
-    {{ include(template_from_string(theme.extrahtml|raw)) }}
-{% endif %}
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-{% block javascripts %}{% endblock %}
-{{ include('base/__script.html.twig') }}
-<style type="text/css">
-    .woot-widget-bubble {
-        z-index: 5 !important;
-    }
-</style>
+    {% block javascripts %}
+        <script>
+            // ============================================
+            // Enhanced Active State Detection
+            // ============================================
+            function enhanceActiveStates() {
+                try {
+                    const currentPath = window.location.pathname;
+                    const currentRoute = '{{ app.request.get('_route') }}';
+                    const navLinks = document.querySelectorAll('.sidebar-nav .nav-link');
+                    
+                    // Reset all active states
+                    navLinks.forEach(link => link.classList.remove('active'));
+                    
+                    // First check by route (most accurate)
+                    const routeToNavMap = {
+                        '': 'nav-dashboard',
+                        'main_dashboard': 'nav-dashboard',
+                        'dashboard': 'nav-conference',
+                        'servers_manage': 'nav-servers',
+                        'calendar': 'nav-calendar',
+                        'app_report': 'nav-reports',
+                        'address_book': 'nav-addressbook',
+                        'contact': 'nav-addressbook'
+                    };
+                    
+                    if (currentRoute && routeToNavMap[currentRoute]) {
+                        const navId = routeToNavMap[currentRoute];
+                        const navElement = document.getElementById(navId);
+                        if (navElement) {
+                            navElement.classList.add('active');
+                            return;
+                        }
+                    }
+                    
+                    // Fallback to path-based detection if route not found
+                    if (currentPath.includes('/main_dashboard') || currentPath.includes('/room/main_dashboard') || 
+                        currentPath === '/' ) {
+                        const navDashboard = document.getElementById('nav-dashboard');
+                        if (navDashboard) navDashboard.classList.add('active');
+                    } 
+                    else if ((currentPath.includes('/dashboard') || currentPath.includes('/room/dashboard')) && 
+                            !currentPath.includes('main_dashboard')) {
+                        const navConference = document.getElementById('nav-conference');
+                        if (navConference) navConference.classList.add('active');
+                    }
+                    else if (currentPath.includes('/servers_manage') || currentPath.includes('/servers-manage') || 
+                            currentPath.includes('/server/manage')) {
+                        const navServers = document.getElementById('nav-servers');
+                        if (navServers) navServers.classList.add('active');
+                    }
+                    else if (currentPath.includes('/calendar')) {
+                        const navCalendar = document.getElementById('nav-calendar');
+                        if (navCalendar) navCalendar.classList.add('active');
+                    }
+                    else if (currentPath.includes('/app_report') || currentPath.includes('/report') || 
+                            currentPath.includes('/room/report')) {
+                        const navReports = document.getElementById('nav-reports');
+                        if (navReports) navReports.classList.add('active');
+                    }
+                       else if (currentPath.includes('/address') || currentPath.includes('/contact')) {
+                            const navAddressbook = document.getElementById('nav-addressbook');
+                            if (navAddressbook) navAddressbook.classList.add('active');
+                        }
+                    
+                } catch (error) {
+                    console.error('Error in active state detection:', error);
+                }
+            }
+            
+            // ============================================
+            // Enhanced Theme Toggle Functionality
+            // ============================================
+            document.addEventListener('DOMContentLoaded', function() {
+                // Run active state detection first
+                enhanceActiveStates();
+                
+                // Theme toggle
+                const themeToggle = document.getElementById('themeToggle');
+                const themeIcon = themeToggle?.querySelector('i');
+                
+                if (themeToggle && themeIcon) {
+                    // Set initial icon based on current theme
+                    updateThemeIcon();
+                    
+                    // Toggle theme on click
+                    themeToggle.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        
+                        try {
+                            const currentTheme = document.documentElement.getAttribute('data-bs-theme');
+                            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                            
+                            // Apply new theme
+                            document.documentElement.setAttribute('data-bs-theme', newTheme);
+                            
+                            // Save preference to cookie
+                            document.cookie = `DARK_MODE=${newTheme === 'dark' ? 1 : 0}; path=/; max-age=31536000; samesite=strict`;
+                            
+                            // Update icon
+                            updateThemeIcon();
+                            
+                            // Show feedback
+                            showThemeFeedback(newTheme);
+                            
+                        } catch (error) {
+                            console.error('Error toggling theme:', error);
+                            // Fallback to default light theme
+                            document.documentElement.setAttribute('data-bs-theme', 'light');
+                            document.cookie = 'DARK_MODE=0; path=/; max-age=31536000';
+                            updateThemeIcon();
+                        }
+                    });
+                }
+                
+                function updateThemeIcon() {
+                    const themeToggle = document.getElementById('themeToggle');
+                    const themeIcon = themeToggle?.querySelector('i');
+                    
+                    if (themeToggle && themeIcon) {
+                        const isDark = document.documentElement.getAttribute('data-bs-theme') === 'dark';
+                        
+                        // Update icon and tooltip
+                        themeIcon.className = isDark ? 'bi bi-moon-fill' : 'bi bi-sun-fill';
+                        themeToggle.title = isDark ? '{% trans %}Switch to light mode{% endtrans %}' : '{% trans %}Switch to dark mode{% endtrans %}';
+                        themeToggle.setAttribute('aria-label', themeToggle.title);
+                        
+                        // Optional: Add animation
+                        themeIcon.style.transition = 'transform 0.3s ease';
+                        themeIcon.style.transform = 'scale(1.2)';
+                        setTimeout(() => {
+                            themeIcon.style.transform = 'scale(1)';
+                        }, 300);
+                    }
+                }
+                
+                function showThemeFeedback(theme) {
+                    // Create or get snackbar
+                    let snackbar = document.getElementById('themeSnackbar');
+                    if (!snackbar) {
+                        snackbar = document.createElement('div');
+                        snackbar.id = 'themeSnackbar';
+                        snackbar.style.cssText = `
+                            position: fixed;
+                            bottom: 20px;
+                            right: 20px;
+                            background: ${theme === 'dark' ? 'var(--grey-800)' : 'var(--grey-100)'};
+                            color: ${theme === 'dark' ? 'var(--white)' : 'var(--grey-900)'};
+                            padding: 12px 20px;
+                            border-radius: var(--border-radius);
+                            font-size: 14px;
+                            font-weight: 500;
+                            box-shadow: var(--xtra-shadow);
+                            border: 1px solid var(--xtra-border);
+                            z-index: 9999;
+                            opacity: 0;
+                            transform: translateY(20px);
+                            transition: opacity 0.3s, transform 0.3s;
+                            pointer-events: none;
+                        `;
+                        document.body.appendChild(snackbar);
+                    }
+                    
+                    snackbar.textContent = theme === 'dark' ? '{% trans %}Switched to dark mode{% endtrans %}' : '{% trans %}Switched to light mode{% endtrans %}';
+                    snackbar.style.opacity = '1';
+                    snackbar.style.transform = 'translateY(0)';
+                    
+                    setTimeout(() => {
+                        snackbar.style.opacity = '0';
+                        snackbar.style.transform = 'translateY(20px)';
+                    }, 2000);
+                }
+                
+                // Detect system preference and apply if no cookie is set
+                function detectSystemTheme() {
+                    const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+                    const hasThemeCookie = document.cookie.includes('DARK_MODE=');
+                    
+                    if (!hasThemeCookie) {
+                        // Apply system preference
+                        const systemTheme = prefersDarkScheme.matches ? 'dark' : 'light';
+                        document.documentElement.setAttribute('data-bs-theme', systemTheme);
+                        updateThemeIcon();
+                    }
+                    
+                    // Listen for system theme changes
+                    prefersDarkScheme.addEventListener('change', (e) => {
+                        if (!document.cookie.includes('DARK_MODE=')) {
+                            const newTheme = e.matches ? 'dark' : 'light';
+                            document.documentElement.setAttribute('data-bs-theme', newTheme);
+                            updateThemeIcon();
+                        }
+                    });
+                }
+                
+                // Run system theme detection
+                detectSystemTheme();
+                
+                // Sidebar toggle handled in main init script below
+
+                
+                // Close all dropdowns when clicking outside (including theme toggle)
+                document.addEventListener('click', function(e) {
+                    // Close any open menus
+                    if (window.currentMenu) {
+                        window.currentMenu.classList.remove('show');
+                        window.currentMenu = null;
+                    }
+                    
+                    // Close notification dropdown
+                    const notificationDropdown = document.getElementById('notificationDropdown');
+                    if (notificationDropdown && notificationDropdown.style.display === 'block' && 
+                        !e.target.closest('#notificationToggle') && !e.target.closest('#notificationDropdown')) {
+                        notificationDropdown.style.display = 'none';
+                    }
+                });
+
+                // Keyboard shortcuts for theme toggle
+                document.addEventListener('keydown', function(e) {
+                    // Ctrl/Cmd + T to toggle theme
+                    if ((e.ctrlKey || e.metaKey) && e.key === 't') {
+                        e.preventDefault();
+                        const themeToggle = document.getElementById('themeToggle');
+                        if (themeToggle) themeToggle.click();
+                    }
+                });
+                
+                // Address book modal handler
+                const addressBookBtn = document.getElementById('toggleAdressbook');
+                if (addressBookBtn) {
+                    addressBookBtn.addEventListener('click', function() {
+                        document.querySelectorAll('.sidebar-nav .nav-link').forEach(link => {
+                            link.classList.remove('active');
+                        });
+                        this.classList.add('active');
+                    });
+                }
+                
+                // Re-run active state detection on URL changes (for single-page applications)
+                if (typeof(history.pushState) != 'undefined') {
+                    const originalPushState = history.pushState;
+                    history.pushState = function() {
+                        originalPushState.apply(this, arguments);
+                        setTimeout(enhanceActiveStates, 100);
+                    };
+                    
+                    window.addEventListener('popstate', function() {
+                        setTimeout(enhanceActiveStates, 100);
+                    });
+                }
+            });
+
+            // ============================================
+            // Notification System
+            // ============================================
+            document.addEventListener('DOMContentLoaded', function() {
+                const badge = document.getElementById('notificationBadge');
+                const dropdown = document.getElementById('notificationDropdown');
+                const list = document.getElementById('notificationList');
+                const toggle = document.getElementById('notificationToggle');
+                const markAllReadBtn = document.getElementById('markAllRead');
+
+                let currentNotifications = [];
+
+                // Load notifications
+                function loadNotifications() {
+                    fetch(urlNotification, { 
+                        credentials: 'include',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        }
+                    })
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error('Network response was not ok');
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        currentNotifications = data.notifications || [];
+                        console.log('Notifications API response:', data);
+                        
+                        // Update badge - show unread count
+                        const unreadCount = currentNotifications.filter(n => !n.read).length;
+                        console.log('Unread count:', unreadCount);
+                        badge.textContent = unreadCount > 99 ? '99+' : unreadCount;
+                        badge.style.display = unreadCount > 0 ? 'block' : 'none';
+
+                        // Update notification list
+                        if (!currentNotifications.length) {
+                            console.log('No notifications found');
+                            list.innerHTML = `<li class="list-group-item text-center py-4 text-muted">{{ 'No notifications'|trans }}</li>`;
+                            return;
+                        }
+
+                        console.log(`Rendering ${currentNotifications.length} notifications`);
+                        list.innerHTML = currentNotifications.map(notification => {
+                            const isUnread = !notification.read;
+                            const bgClass = isUnread ? 'bg-light' : '';
+                            const borderStyle = isUnread ? 'border-left: 4px solid var(--primary-500);' : '';
+                            const titleWeight = isUnread ? 'fw-bold' : 'fw-normal';
+                            const msgColor = isUnread ? 'text-dark' : 'text-muted';
+                            
+                            return `
+                                <li class="list-group-item notification-item px-3 py-3 ${bgClass}" 
+                                    data-notification-id="${notification.id}"
+                                    style="${borderStyle}">
+                                    <div class="d-flex align-items-start gap-3">
+                                        <div class="flex-shrink-0">
+                                            <i class="bi ${notification.icon || 'bi-bell'} ${isUnread ? 'text-primary' : 'text-muted'} fs-4 mt-1"></i>
+                                        </div>
+                                        <div class="flex-grow-1 overflow-hidden">
+                                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                                <div class="notification-title ${titleWeight} text-truncate">${notification.title}</div>
+                                                ${isUnread ? '<span class="badge rounded-pill bg-primary" style="font-size: 0.6rem;">{{ 'New'|trans }}</span>' : ''}
+                                            </div>
+                                            <div class="notification-message small ${msgColor} text-wrap mb-2">${notification.message}</div>
+                                            <div class="d-flex justify-content-between align-items-center mt-1">
+                                                <div class="notification-time small text-muted" style="font-size: 0.75rem;">
+                                                    <i class="bi bi-clock me-1"></i>${timeAgo(new Date(notification.createdAt))}
+                                                </div>
+                                                ${notification.url ? `<a href="${notification.url}" class="btn btn-sm btn-link p-0 text-primary" style="font-size: 0.75rem; text-decoration: none;">{{ 'View'|trans }} <i class="bi bi-arrow-right"></i></a>` : ''}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                            `;
+                        }).join('');
+
+                        // Add click handlers for notification items
+                        document.querySelectorAll('.notification-item').forEach(item => {
+                            item.addEventListener('click', function(e) {
+                                // If it's a link click, let the link handle it
+                                if (e.target.closest('a')) return;
+                                
+                                const notificationId = this.getAttribute('data-notification-id');
+                                if (notificationId) {
+                                    fetch(urlMarkAsRead, {
+                                        method: 'POST',
+                                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                                        body: 'id=' + notificationId
+                                    }).then(() => {
+                                        // Update UI locally if needed, or reload
+                                        loadNotifications();
+                                    });
+                                }
+                                dropdown.classList.remove('show');
+                                dropdown.style.display = 'none';
+                            });
+                        });
+
+                    })
+                    .catch(error => {
+                        console.error('Error loading notifications:', error);
+                        list.innerHTML = `<li class="list-group-item text-center py-4 text-danger">{{ 'Error loading notifications'|trans }}</li>`;
+                    });
+                }
+
+                // Mark all as read
+                function markAllAsRead() {
+                    fetch(urlMarkAllAsRead)
+                    .then(response => {
+                        if (response.ok) {
+                            // Close dropdown
+                            dropdown.classList.remove('show');
+                            dropdown.style.display = 'none';
+                            
+                            // Show success message
+                            const snack = document.getElementById('snackbar');
+                            if (snack) {
+                                snack.innerHTML = '{{ 'All notifications marked as read'|trans }}';
+                                snack.classList.add('show');
+                                setTimeout(() => snack.classList.remove('show'), 3000);
+                            }
+                            
+                            // Reload to update list
+                            loadNotifications();
+                        }
+                    });
+                }
+
+                // Time ago function
+                function timeAgo(date) {
+                    const diff = new Date() - date;
+                    const seconds = Math.max(0, Math.floor(diff / 1000));
+                    
+                    if (seconds < 60) return '{{ 'Just now'|trans }}';
+                    if (seconds < 3600) return Math.floor(seconds/60) + ' {{ 'min ago'|trans }}';
+                    if (seconds < 86400) return Math.floor(seconds/3600) + ' {{ 'hours ago'|trans }}';
+                    return date.toLocaleDateString();
+                }
+
+                // Toggle dropdown
+                toggle.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const isVisible = dropdown.classList.contains('show') || dropdown.style.display === 'block';
+                    
+                    if (isVisible) {
+                        dropdown.classList.remove('show');
+                        dropdown.style.display = 'none';
+                    } else {
+                        dropdown.classList.add('show');
+                        dropdown.style.display = 'block';
+                        loadNotifications();
+                    }
+                });
+
+                // Close dropdown when clicking outside
+                document.addEventListener('click', function() {
+                    dropdown.style.display = 'none';
+                });
+
+                // Prevent dropdown from closing when clicking inside
+                dropdown.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                });
+
+                // Mark all as read functionality
+                markAllReadBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    markAllAsRead();
+                });
+
+                // Auto-refresh notifications every 30 seconds
+                setInterval(() => {
+                    if (dropdown.classList.contains('show') || dropdown.style.display === 'block') {
+                        loadNotifications();
+                    }
+                }, 30000);
+
+                // Initial load to check for notifications
+                loadNotifications();
+
+                // --- Global Search Implementation ---
+                const searchInput = document.getElementById('globalSearchInput');
+                const searchResults = document.getElementById('globalSearchResults');
+                const searchContainer = document.getElementById('globalSearchContainer');
+                let searchTimeout;
+                let currentSelectedIndex = -1;
+                let currentResults = [];
+
+                if (searchInput && searchResults) {
+                    searchInput.addEventListener('input', function() {
+                        clearTimeout(searchTimeout);
+                        const query = this.value.trim();
+
+                        if (query.length < 2) {
+                            searchResults.style.display = 'none';
+                            currentResults = [];
+                            currentSelectedIndex = -1;
+                            return;
+                        }
+
+                        // Show loading state
+                        searchResults.innerHTML = `
+                            <div class="p-3 text-center">
+                                <div class="spinner-border spinner-border-sm text-primary me-2" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                                <span class="text-muted small">{{ 'Searching...'|trans }}</span>
+                            </div>
+                        `;
+                        searchResults.style.display = 'block';
+
+                        searchTimeout = setTimeout(() => {
+                            const url = `${searchApiUrl}?q=${encodeURIComponent(query)}`;
+                            console.log('Fetching search results from:', url);
+                            fetch(url)
+                                .then(response => {
+                                    console.log('Response status:', response.status);
+                                    console.log('Response ok:', response.ok);
+                                    console.log('Response headers:', response.headers);
+                                    
+                                    if (!response.ok) {
+                                        return response.text().then(text => {
+                                            console.error('Error response body:', text);
+                                            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                                        });
+                                    }
+                                    return response.json();
+                                })
+                                .then(data => {
+                                    currentResults = data.results || [];
+                                    currentSelectedIndex = -1;
+                                    
+                                    if (data.error) {
+                                        // Show error message
+                                        searchResults.innerHTML = `
+                                            <div class="p-3 text-center text-danger small">
+                                                <i class="bi bi-exclamation-triangle me-1"></i>
+                                                ${data.error}
+                                            </div>
+                                        `;
+                                        searchResults.style.display = 'block';
+                                    } else if (currentResults.length > 0) {
+                                        // Render results
+                                        searchResults.innerHTML = currentResults.map((item, index) => `
+                                            <a href="${item.url}" 
+                                               class="search-result-item" 
+                                               data-index="${index}"
+                                               data-type="${item.type}"
+                                               data-user-id="${item.userId || ''}"
+                                               ${item.type === 'user' ? 'data-bs-toggle="modal" data-bs-target="#modalAdressbook"' : ''}>
+                                                <div class="search-result-icon">
+                                                    <i class="bi ${item.icon}"></i>
+                                                </div>
+                                                <div class="search-result-info">
+                                                    <div class="search-result-name">${item.name}</div>
+                                                    <div class="search-result-subtext">${item.type === 'user' ? item.email : '{{ 'Conference'|trans }}'}</div>
+                                                </div>
+                                            </a>
+                                        `).join('');
+                                        searchResults.style.display = 'block';
+                                        
+                                        // Add click handlers for user results
+                                        document.querySelectorAll('.search-result-item[data-type="user"]').forEach(item => {
+                                            item.addEventListener('click', function(e) {
+                                                e.preventDefault();
+                                                const userId = this.getAttribute('data-user-id');
+                                                
+                                                // Close search dropdown
+                                                searchResults.style.display = 'none';
+                                                searchInput.value = '';
+                                                
+                                                // Trigger addressbook modal
+                                                const addressbookBtn = document.getElementById('toggleAdressbook');
+                                                if (addressbookBtn) {
+                                                    addressbookBtn.click();
+                                                }
+                                            });
+                                        });
+                                        
+                                        // Add click handlers for conference results
+                                        document.querySelectorAll('.search-result-item[data-type="conference"]').forEach(item => {
+                                            item.addEventListener('click', function() {
+                                                // Close search dropdown
+                                                searchResults.style.display = 'none';
+                                                searchInput.value = '';
+                                            });
+                                        });
+                                    } else {
+                                        // No results found
+                                        searchResults.innerHTML = `
+                                            <div class="p-3 text-center text-muted small">
+                                                <i class="bi bi-search me-1"></i>
+                                                {{ 'No results found'|trans }}
+                                            </div>
+                                        `;
+                                        searchResults.style.display = 'block';
+                                    }
+                                })
+                                .catch(error => {
+                                    console.error('Search error:', error);
+                                    console.error('Error details:', {
+                                        message: error.message,
+                                        stack: error.stack
+                                    });
+                                    searchResults.innerHTML = `
+                                        <div class="p-3 text-center text-danger small">
+                                            <i class="bi bi-exclamation-circle me-1"></i>
+                                            {{ 'Error loading search results. Please try again.'|trans }}
+                                            <div class="mt-1" style="font-size: 0.75rem;">${error.message}</div>
+                                        </div>
+                                    `;
+                                    searchResults.style.display = 'block';
+                                });
+                        }, 300);
+                    });
+
+                    // Keyboard navigation
+                    searchInput.addEventListener('keydown', function(e) {
+                        const items = searchResults.querySelectorAll('.search-result-item');
+                        
+                        if (items.length === 0) return;
+
+                        switch(e.key) {
+                            case 'ArrowDown':
+                                e.preventDefault();
+                                currentSelectedIndex = Math.min(currentSelectedIndex + 1, items.length - 1);
+                                updateSelectedItem(items);
+                                break;
+                            case 'ArrowUp':
+                                e.preventDefault();
+                                currentSelectedIndex = Math.max(currentSelectedIndex - 1, -1);
+                                updateSelectedItem(items);
+                                break;
+                            case 'Enter':
+                                e.preventDefault();
+                                if (currentSelectedIndex >= 0 && items[currentSelectedIndex]) {
+                                    items[currentSelectedIndex].click();
+                                }
+                                break;
+                            case 'Escape':
+                                searchResults.style.display = 'none';
+                                searchInput.blur();
+                                currentSelectedIndex = -1;
+                                break;
+                        }
+                    });
+
+                    function updateSelectedItem(items) {
+                        items.forEach((item, index) => {
+                            if (index === currentSelectedIndex) {
+                                item.style.backgroundColor = 'var(--primary-100)';
+                                item.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+                            } else {
+                                item.style.backgroundColor = '';
+                            }
+                        });
+                    }
+
+                    // Close search results when clicking outside
+                    document.addEventListener('click', function(e) {
+                        if (searchContainer && !searchContainer.contains(e.target)) {
+                            searchResults.style.display = 'none';
+                            currentSelectedIndex = -1;
+                        }
+                    });
+
+                    // Consolidated Sidebar Toggle Logic
+                    const sidebarToggles = document.querySelectorAll('.sidebarToggle');
+                    const sidebar = document.getElementById('sidebar');
+                    const overlay = document.getElementById('sidebarOverlay');
+
+                    if (sidebarToggles.length > 0 && sidebar) {
+                        sidebarToggles.forEach(toggle => {
+                            toggle.addEventListener('click', function(e) {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                sidebar.classList.toggle('showSidebar');
+                                sidebar.classList.toggle('mobile-open');
+                                sidebar.classList.toggle('collapsed');
+                                
+                                // Legacy selector support (replaces :has() on older engines)
+                                document.body.classList.toggle('is-sidebar-collapsed', sidebar.classList.contains('collapsed'));
+                                document.body.classList.toggle('is-sidebar-open', sidebar.classList.contains('mobile-open'));
+                                
+                                if (overlay) overlay.classList.toggle('show');
+                            });
+                        });
+                    }
+
+                    if (overlay) {
+                        overlay.addEventListener('click', function() {
+                            sidebar.classList.remove('showSidebar');
+                            sidebar.classList.remove('mobile-open');
+                            sidebar.classList.remove('collapsed');
+                            document.body.classList.remove('is-sidebar-open');
+                            document.body.classList.remove('is-sidebar-collapsed');
+                            overlay.classList.remove('show');
+                        });
+                    }
+
+                    // Prevent dropdown from closing when clicking inside
+                    searchResults.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                    });
+                }
+            });
+            
+        </script>
+
+    <script>
+        var topic ={{ mercure(['personal/'~app.user.uid])|json_encode(constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_HEX_TAG'))|raw }};
+        var websocketTopics = "{{ getJwtforWebsocket(['personal/'~app.user.uid],app.user) }}";
+        var websocketUrl = "{{ getUrlforWebsocket() }}";
+    </script>
+
+    {% endblock %}
+
+    {% if theme and theme.extrahtml is defined %}
+        {{ include(template_from_string(theme.extrahtml|raw)) }}
+    {% endif %}
+    
+    {{ include('base/__script.html.twig') }}
+    
+    <!-- Overrides moved to external CSS (`public/css/common-styles.css`) -->
+
+    <style type="text/css">
+        .woot-widget-bubble {
+            z-index: 5 !important;
+        }
+    </style>
+    <script src="{{ asset('js/dropdown-portal.js') }}"></script>
 </body>
-
 </html>

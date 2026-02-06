@@ -34,13 +34,13 @@
 
     </span>
     <span class="noBreak d-flex align-items-center icon">
-                {% if servers|length == 1 %}
+                {% if servers is defined and servers|length == 1 %}
                     <a class="text-success adhocConfirm me-2 "
-                       data-text="{{ 'Wollen Sie mit diesem Teilnehmer eine Konferenz starten'|trans }}"
+                       data-text="{{ 'Want to start a conference with this contact'|trans }}"
                        href="{{ path('add_hoc_confirm',{'serverId':servers[0].id,'userId':u.id}) }}">
                        <i class="fa-solid fa-phone-volume"></i>
                              </a>
-                {% else %}
+                {% elseif servers is defined and servers|length > 1 %}
                     <a class="caretdown dropdown-toggle text-success" data-mdb-toggle="dropdown"
                        aria-haspopup="true" aria-expanded="false">
                                         <i class="fa-solid fa-phone-volume"></i>
@@ -48,11 +48,15 @@
                     <div class="dropdown-menu">
             {% for s in servers %}
                 <a class="dropdown-item adhocConfirm"
-                   data-text="{{ 'Wollen Sie mit diesem Teilnehmer eine Konferenz starten'|trans }}"
+                   data-text="{{ 'Want to start a conference with this contact'|trans }}"
                    href="{{ path('add_hoc_confirm',{'serverId':s.id,'userId':u.id}) }}">{{ s.serverName }}</a>
             {% endfor %}
 
         </div>
+                {% else %}
+                    <span class="text-muted me-2" title="{% trans %}No servers available{% endtrans %}">
+                        <i class="fa-solid fa-phone-volume"></i>
+                    </span>
                 {% endif %}
                 <a class="dropdown-toggle ms-3" type="button" data-mdb-toggle="dropdown"
                    aria-haspopup="true" aria-expanded="false"
@@ -85,7 +89,7 @@
                         <li>
                            <a class=" dropdown-item confirmHref" href="{{ path('adressbook_remove_user',{'id':u.id}) }}"
                               data-text="{{ 'confirm.delete.adressbookUser'|trans }}">
-                                     <i class="fa fa-trash text-danger"></i>{{ 'Löschen'|trans }}
+                                     <i class="fa fa-trash text-danger"></i>{{ 'Delete'|trans }}
                     </a>
                        </li>
                     {% endif %}

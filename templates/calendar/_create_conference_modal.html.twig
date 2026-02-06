@@ -1,0 +1,56 @@
+<form id="conferenceForm" method="POST">
+    {{ form_start(form) }}
+    
+    <div class="row">
+        <div class="col-md-6">
+            <div class="mb-3">
+                {{ form_label(form.name, 'Conference Name'|trans) }}
+                {{ form_widget(form.name, {'attr': {'class': 'form-control', 'placeholder': 'Enter conference name'|trans}}) }}
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="mb-3">
+                {{ form_label(form.start, 'Start Date & Time'|trans) }}
+                {{ form_widget(form.start, {'attr': {'class': 'form-control'}}) }}
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="mb-3">
+                {{ form_label(form.duration, 'Duration'|trans) }}
+                {{ form_widget(form.duration, {'attr': {'class': 'form-control'}}) }}
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="mb-3">
+                {{ form_label(form.server, 'Server'|trans) }}
+                {{ form_widget(form.server, {'attr': {'class': 'form-control'}}) }}
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        {{ form_label(form.agenda, 'Agenda'|trans) }}
+        {{ form_widget(form.agenda, {'attr': {'class': 'form-control', 'rows': 3, 'placeholder': 'Enter conference agenda...'|trans}}) }}
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">{% trans %}Cancel{% endtrans %}</button>
+        <button type="submit" class="btn btn-primary">
+            <i class="bi bi-plus-circle me-2"></i>
+            {% trans %}Plan a conference{% endtrans %}
+        </button>
+    </div>
+
+    {{ form_end(form) }}
+</form>
+
+<script>
+// Initialize any date pickers or custom form functionality
+document.addEventListener('DOMContentLoaded', function() {
+    // You can add custom form initialization here
+    console.log('Conference form loaded');
+});
+</script>

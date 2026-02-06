@@ -35,7 +35,7 @@ class JoinPublicLobbyTest extends WebTestCase
         $manager->persist($wu);
         $manager->flush();
         $userRepo = $this->getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local3.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local3.com']);
         $permissionService = self::getContainer()->get(PermissionChangeService::class);
         $permissionService->toggleLobbyModerator($room->getModerator(), $user, $room);
 
@@ -46,10 +46,10 @@ class JoinPublicLobbyTest extends WebTestCase
 
         $crawler = $client->request('GET', '/join');
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('.joinPageHeader', 'Konferenz beitreten');
+        $this->assertSelectorTextContains('.joinPageHeader', 'Join conference');
 
 
-        $buttonCrawlerNode = $crawler->selectButton('Beitreten');
+        $buttonCrawlerNode = $crawler->selectButton('Join with browser');
         $form = $buttonCrawlerNode->form();
         $form['join_view[uid]'] = $room->getUid();
         $form['join_view[email]'] = $user->getEmail();
@@ -92,7 +92,7 @@ class JoinPublicLobbyTest extends WebTestCase
         $manager->persist($wu);
         $manager->flush();
         $userRepo = $this->getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local3.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local3.com']);
         $permissionService = self::getContainer()->get(PermissionChangeService::class);
         $permissionService->toggleLobbyModerator($room->getModerator(), $user, $room);
 
@@ -103,10 +103,10 @@ class JoinPublicLobbyTest extends WebTestCase
 
         $crawler = $client->request('GET', '/join');
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('.joinPageHeader', 'Konferenz beitreten');
+        $this->assertSelectorTextContains('.joinPageHeader', 'Join conference');
 
 
-        $buttonCrawlerNode = $crawler->selectButton('Beitreten');
+        $buttonCrawlerNode = $crawler->selectButton('Join with browser');
         $form = $buttonCrawlerNode->form();
         $form['join_view[uid]'] = $room->getUid();
         $form['join_view[email]'] = $user->getEmail();
@@ -141,7 +141,7 @@ class JoinPublicLobbyTest extends WebTestCase
         $manager->persist($room);
         $manager->flush();
         $userRepo = $this->getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local3.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local3.com']);
         $permissionService = self::getContainer()->get(PermissionChangeService::class);
         $permissionService->toggleLobbyModerator($room->getModerator(), $user, $room);
 
@@ -152,10 +152,10 @@ class JoinPublicLobbyTest extends WebTestCase
 
         $crawler = $client->request('GET', '/join');
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('.joinPageHeader', 'Konferenz beitreten');
+        $this->assertSelectorTextContains('.joinPageHeader', 'Join conference');
 
 
-        $buttonCrawlerNode = $crawler->selectButton('Beitreten');
+        $buttonCrawlerNode = $crawler->selectButton('Join with browser');
         $form = $buttonCrawlerNode->form();
         $form['join_view[uid]'] = $room->getUid();
         $form['join_view[email]'] = $user->getEmail();

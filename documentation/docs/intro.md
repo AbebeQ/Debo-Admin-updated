@@ -4,11 +4,11 @@ sidebar_position: 0
 
 # Tutorial Intro
 
-We want to show you how to install the Jitsi-Admin in some few steps.
+We want to show you how to install the debo-Admin in some few steps.
 
 ## Getting Started
 
-First of all got to the Github page  and clone the project. With this startingpoint you can choose if you want to install the jitsi-admin on a 
+First of all got to the Github page  and clone the project. With this startingpoint you can choose if you want to install the debo-admin on a 
 
 ### What you'll need
 

@@ -28,7 +28,7 @@ class ConferenceMapperControllerCallerIdTest extends WebTestCase
         $status = new RoomStatus();
         $status->setRoom($callerRoom->getRoom())
             ->setCreatedAt(new \DateTime())
-            ->setJitsiRoomId('test')
+            ->setdeboRoomId('test')
             ->setCreated(true)
             ->setRoomCreatedAt(new \DateTime())
             ->setUpdatedAt(new \DateTime());
@@ -72,7 +72,7 @@ class ConferenceMapperControllerCallerIdTest extends WebTestCase
         $status = new RoomStatus();
         $status->setRoom($callerRoom->getRoom())
             ->setCreatedAt(new \DateTime())
-            ->setJitsiRoomId('test')
+            ->setdeboRoomId('test')
             ->setCreated(true)
             ->setRoomCreatedAt(new \DateTime())
             ->setUpdatedAt(new \DateTime());

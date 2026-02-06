@@ -20,8 +20,8 @@ class DbConfig implements ConvertToEnvironmentInterface
         private string $host,
         private int    $port,
         private string $database,
-        private string $username = 'jitsiadmin',
-        private string $password = 'jitsiadmin',
+        private string $username = 'deboadmin',
+        private string $password = 'deboadmin',
     )
     {
     }
@@ -54,9 +54,9 @@ class DbConfig implements ConvertToEnvironmentInterface
             serverVersion: '5.7',
             host: 'localhost',
             port: 3306,
-            database: 'jitsi-admin',
-            username: 'jitsiadmin',
-            password: 'jitsiadmin',
+            database: 'debo-admin',
+            username: 'deboadmin',
+            password: 'deboadmin',
         );
     }
 

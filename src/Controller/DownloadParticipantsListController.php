@@ -3,7 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\Rooms;
-use App\Helper\JitsiAdminController;
+use App\Helper\deboAdminController;
 use App\UtilsHelper;
 use Dompdf\Dompdf;
 use Dompdf\Options;
@@ -11,7 +11,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Annotation\Route;
 
-class DownloadParticipantsListController extends JitsiAdminController
+class DownloadParticipantsListController extends deboAdminController
 {
     #[Route('room/download/participants/list', name: 'app_download_participants_list')]
     public function index(Request $request)

@@ -3,7 +3,7 @@
 namespace App\Controller\api;
 
 use App\Entity\CallerRoom;
-use App\Helper\JitsiAdminController;
+use App\Helper\deboAdminController;
 use App\Service\api\ConferenceMapperService;
 use Doctrine\Persistence\ManagerRegistry;
 use Psr\Log\LoggerInterface;
@@ -14,7 +14,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-class ConferenceMapperController extends JitsiAdminController
+class ConferenceMapperController extends deboAdminController
 {
     public function __construct(
         ManagerRegistry                 $managerRegistry,

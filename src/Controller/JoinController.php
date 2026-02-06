@@ -6,7 +6,7 @@ use App\Entity\Rooms;
 use App\Entity\Server;
 use App\Entity\User;
 use App\Form\Type\JoinViewType;
-use App\Helper\JitsiAdminController;
+use App\Helper\deboAdminController;
 use App\Service\JoinService;
 use App\Service\RoomService;
 use Doctrine\Persistence\ManagerRegistry;
@@ -16,7 +16,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-class JoinController extends JitsiAdminController
+class JoinController extends deboAdminController
 {
     private $joinService;
 
@@ -63,7 +63,7 @@ class JoinController extends JitsiAdminController
                 return $this->redirectToRoute('room_join', ['room' => $room->getId(), 't' => 'b']);
             }
         } else {
-            $snack = $translator->trans('Zugangsdaten in das Formular eingeben');
+            $snack = $translator->trans('Please enter credentials');
         }
 
         if ($this->parameterBag->get('laF_onlyRegisteredParticipents') == 1) {
@@ -93,7 +93,7 @@ class JoinController extends JitsiAdminController
      * function onlyWithUserAccount
      * Return if only users with account can join the conference
      * @return boolean
-     * @author Andreas Holzmann
+     * @author Team Debo
      */
     function onlyWithUserAccount(?Rooms $room)
     {
@@ -108,7 +108,7 @@ class JoinController extends JitsiAdminController
      * function userAccountLogin
      * Return boolean if account must login to join the conference
      * @return boolean
-     * @author Andreas Holzmann
+     * @author Team Debo
      */
     function userAccountLogin(?Rooms $room, ?User $user)
     {

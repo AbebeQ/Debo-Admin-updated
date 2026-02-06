@@ -46,11 +46,11 @@ class AdressbookFavoriteTest extends KernelTestCase
         $adresbookService = self::getContainer()->get(AdressbookFavoriteService::class);
         $userRepo = self::getContainer()->get(UserRepository::class);
 
-        $user1 = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user1 = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $user2 = $userRepo->findOneBy(['email' => 'test@local2.de']);
 
         self::assertTrue($adresbookService->addFavorite($user1, $user2));
-        $user1 = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user1 = $userRepo->findOneBy(['email' => 'debo@local.com']);
         self::assertEquals(1, sizeof($user1->getAdressbookFavorites()));
         self::assertEquals($user2, $user1->getAdressbookFavorites()[0]);
     }
@@ -62,10 +62,10 @@ class AdressbookFavoriteTest extends KernelTestCase
         $adresbookService = self::getContainer()->get(AdressbookFavoriteService::class);
         $userRepo = self::getContainer()->get(UserRepository::class);
 
-        $user1 = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user1 = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $user2 = $userRepo->findOneBy(['email' => 'test@local2.de']);
         $user1->addAdressbookFavorite($user2);
-        $user1 = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user1 = $userRepo->findOneBy(['email' => 'debo@local.com']);
         assertTrue($adresbookService->removeFavorite($user1, $user2));
         self::assertEquals(0, sizeof($user1->getAdressbookFavorites()));
     }
@@ -78,7 +78,7 @@ class AdressbookFavoriteTest extends KernelTestCase
         $adresbookService = self::getContainer()->get(AdressbookFavoriteService::class);
         $userRepo = self::getContainer()->get(UserRepository::class);
 
-        $user1 = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user1 = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $user2 = $userRepo->findOneBy(['email' => 'test@local2.de']);
         assertFalse($adresbookService->removeFavorite($user1, $user2));
         self::assertEquals(0, sizeof($user1->getAdressbookFavorites()));
@@ -92,10 +92,10 @@ class AdressbookFavoriteTest extends KernelTestCase
         $adresbookService = self::getContainer()->get(AdressbookFavoriteService::class);
         $userRepo = self::getContainer()->get(UserRepository::class);
 
-        $user1 = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user1 = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $user2 = $userRepo->findOneBy(['email' => 'test@local2.de']);
         $res = $adresbookService->userFavorite($user1, $user2);
-        self::assertEquals(['success', 'Sie haben Test2, 1234, User2, Test2 erfolgreich als Favorit hinzugefügt.'], $res);
+        self::assertEquals(['success', 'You have successfully added Test2, 1234, User2, Test2 as a favorite.'], $res);
     }
     public function testAddUserFavoriteIIFail(): void
     {
@@ -105,11 +105,11 @@ class AdressbookFavoriteTest extends KernelTestCase
         $adresbookService = self::getContainer()->get(AdressbookFavoriteService::class);
         $userRepo = self::getContainer()->get(UserRepository::class);
 
-        $user1 = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user1 = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $user2 = $userRepo->findOneBy(['email' => 'test@local2.de']);
         $user1->removeAddressbook($user2);
         $res = $adresbookService->userFavorite($user1, $user2);
-        self::assertEquals(['danger', 'Der Kontakt konnte nicht als Favorit hinzugefügt werden.'], $res);
+        self::assertEquals(['danger', 'Contact could not be added as favorite.'], $res);
     }
     public function testRemoveUserFavoriteIISuccessfully(): void
     {
@@ -119,14 +119,14 @@ class AdressbookFavoriteTest extends KernelTestCase
         $adresbookService = self::getContainer()->get(AdressbookFavoriteService::class);
         $userRepo = self::getContainer()->get(UserRepository::class);
 
-        $user1 = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user1 = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $user2 = $userRepo->findOneBy(['email' => 'test@local2.de']);
         $user1->addAdressbookFavorite($user2);
-        $user1 = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user1 = $userRepo->findOneBy(['email' => 'debo@local.com']);
         self::assertEquals($user2, $user1->getAdressbookFavorites()[0]);
         self::assertEquals(1, sizeof($user1->getAdressbookFavorites()));
         $res = $adresbookService->userFavorite($user1, $user2);
-        self::assertEquals(['success', 'Sie haben Test2, 1234, User2, Test2 als Favorit entfernt.'], $res);
+        self::assertEquals(['success', 'You have removed Test2, 1234, User2, Test2 as favorite.'], $res);
         self::assertEquals(0, sizeof($user1->getAdressbookFavorites()));
     }
 }

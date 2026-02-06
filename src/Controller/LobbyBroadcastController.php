@@ -2,12 +2,12 @@
 
 namespace App\Controller;
 
-use App\Helper\JitsiAdminController;
+use App\Helper\deboAdminController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 
-class LobbyBroadcastController extends JitsiAdminController
+class LobbyBroadcastController extends deboAdminController
 {
     /**
      * @Route("/lobby/broadcast/{roomUid}", name="lobby_broadcast_websocket")

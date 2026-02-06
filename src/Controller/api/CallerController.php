@@ -2,7 +2,7 @@
 
 namespace App\Controller\api;
 
-use App\Helper\JitsiAdminController;
+use App\Helper\deboAdminController;
 use App\Service\api\CheckAuthorizationService;
 use App\Service\caller\CallerFindRoomService;
 use App\Service\caller\CallerLeftService;
@@ -17,7 +17,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-class CallerController extends JitsiAdminController
+class CallerController extends deboAdminController
 {
     private $token;
     private $callerRoomService;

@@ -8,7 +8,7 @@ const FeatureList = [
     Svg: require('@site/static/img/undraw_installation.svg').default,
     description: (
       <>
-       Here we guide you to install your own Jitsi-Admin
+       Here we guide you to install your own debo-Admin
       </>
     ),
   },
@@ -17,7 +17,7 @@ const FeatureList = [
     Svg: require('@site/static/img/undraw_functions.svg').default,
     description: (
       <>
- Find out alle Function the Jitsi-Admin nrings to you.
+ Find out alle Function the debo-Admin nrings to you.
       </>
     ),
   },

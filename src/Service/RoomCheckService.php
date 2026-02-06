@@ -23,10 +23,10 @@ class RoomCheckService
 
         $error = [];
         if (!$room->getStart() && !$room->getPersistantRoom()) {
-            $error[] = $this->translator->trans('Fehler, das Startdatum darf nicht leer sein');
+            $error[] = $this->translator->trans('Error, please enter start date');
         }
         if (!$room->getName()) {
-            $error[] = $this->translator->trans('Fehler, der Name darf nicht leer sein');
+            $error[] = $this->translator->trans('Error, please enter start name');
         }
 
         $room = $this->setRoomProps($room);
@@ -35,7 +35,7 @@ class RoomCheckService
             $start = (new \DateTime($room->getStart()->format('Y-m-d H:i:s'), $room->getTimeZone() ? new \DateTimeZone($room->getTimeZone()) : null))->getTimestamp();
             $end = (new \DateTime((clone $room->getStart())->modify('+' . $room->getDuration() . 'min')->format('Y-m-d H:i:s'), $room->getTimeZone() ? new \DateTimeZone($room->getTimeZone()) : null))->getTimestamp();
             if (($start < $now && $end < $now) && !$room->getPersistantRoom()) {
-                $error[] = $this->translator->trans('Fehler, das Startdatum und das Enddatum liegen in der Vergangenheit');
+                $error[] = $this->translator->trans('Error, start and end date are in the past');
             }
         }
         return $room;

@@ -1,24 +1,24 @@
-{% if dropdown_settings_series_type == 1 %}
+{% if dropdown_settings_Seriess_type == 1 %}
     <li><a class="dropdown-item loadContent"
            href="{{ path('repeater_edit_repeater',{'repeat':room.repeater.id}) }}">
             <i class="fa fa-edit"></i>
             <i class="fa fa-repeat"></i>
-            {{ 'Serienart bearbeiten'|trans }}</a></li>
+            {{ 'Edit type of Series'|trans }}</a></li>
 {% endif %}
-{% if dropdown_settings_series_edit_one == 1 %}
+{% if dropdown_settings_Seriess_edit_one == 1 %}
     {% if room.endTimestamp > date().timestamp %}
         <li><a href="{{ path('repeater_edit_room',{'id':room.id,'type':'single'}) }}"
                class="loadContent dropdown-item">
                 <i class="fa fa-edit"></i>
-                {{ 'Einzelnes Serienelement bearbeiten'|trans }}</a></li>
+                {{ 'Edit contact group'|trans }}</a></li>
     {% endif %}
 {% endif %}
-{% if dropdown_settings_series_edit_all == 1 %}
+{% if dropdown_settings_Seriess_edit_all == 1 %}
     <li><a href="{{ path('repeater_edit_room',{'id':room.id,'type':'all'}) }}"
            class="loadContent dropdown-item">
             <i class="fa fa-edit"></i>
             <i class="fa fa-repeat"></i>
-            {{ 'Alle Serienelemente bearbeiten'|trans }}</a></li>
+            {{ 'Edit all Series elements'|trans }}</a></li>
 {% endif %}
 
 {% include('optionsWidget/optionsExtraApps.html.twig') with {'room':room} %}
@@ -34,7 +34,7 @@
     <li><a class="dropdown-item"
            href="mailto:?bcc={% for u in room.user %}{{ u.email }}{% if not loop.last %};{% endif %}{% endfor %}">
             <i class="fa fa-envelope"></i>
-            {{ 'Mail an die Teilnehmer'|trans }}</a></li>
+            {{ 'Mail to participants'|trans }}</a></li>
 {% endif %}
 
 {% if dropdown_settings_generate_report == 1 %}
@@ -47,19 +47,19 @@
   {% if getApplicationProperties('DROPDOWN_SETTINGS_SEND_PROTOCOLL') == 1 %}
       <li>
           <a href="{{ path('app_send_summary',{'id':room.id}) }}"
-             class=" dropdown-item confirmHref" data-text="{{ 'room.option.sendProtokoll.question'|trans }}">
-              <i class="fas fa-solid fa-paper-plane"></i>{{ 'room.option.sendProtokoll.button'|trans }}
+             class=" dropdown-item confirmHref" data-text="{{ 'room.option.sendProtocol.question'|trans }}">
+              <i class="fas fa-solid fa-paper-plane"></i>{{ 'room.option.sendProtocol.button'|trans }}
           </a>
       </li>
   {% endif %}
-{% if dropdown_settings_series_delete_one == 1 %}
+{% if dropdown_settings_Seriess_delete_one == 1 %}
     {% include('dashboard/widget/__room_delete_menu.html.twig') with {'room':room} %}
 {% endif %}
-{% if dropdown_settings_series_delete == 1 %}
+{% if dropdown_settings_Seriess_delete == 1 %}
     <li><a class="dropdown-item confirmHref"
            href="{{ path('repeater_remove',{'repeat':room.repeater.id}) }}"
-           data-text="{{ 'confirm.delete.series'|trans }}">
+           data-text="{{ 'confirm.delete.Seriess'|trans }}">
             <i class="fa fa-trash"></i>
             <i class="fa fa-repeat"></i>
-            {{ 'Serie löschen'|trans }}</a></li>
+            {{ 'Delete Series'|trans }}</a></li>
 {% endif %}

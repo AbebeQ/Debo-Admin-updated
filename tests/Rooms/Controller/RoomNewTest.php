@@ -19,12 +19,12 @@ class RoomNewTest extends WebTestCase
         $client = static::createClient();
         $userRepository = static::getContainer()->get(UserRepository::class);
         // retrieve the test user
-        $testUser = $userRepository->findOneByUsername('test@local.de');
+        $testUser = $userRepository->findOneByUsername('debo@local.com');
         $client->loginUser($testUser);
         $server = $testUser->getServers()->toArray()[0];
 
         $crawler = $client->request('GET', '/room/new');
-        $buttonCrawlerNode = $crawler->selectButton('Speichern');
+        $buttonCrawlerNode = $crawler->selectButton('Save');
         $form = $buttonCrawlerNode->form();
         $form['room[server]'] = $server->getId();
         $form['room[name]'] = '';
@@ -34,19 +34,19 @@ class RoomNewTest extends WebTestCase
         $client->submit($form);
 
         $this->assertResponseIsSuccessful();
-        $this->assertJsonStringEqualsJsonString(json_encode(['error' => true, 'messages' => ['Fehler, bitte das Startdatum eingeben.', 'Fehler, bitte den Namen angeben.']]), $client->getResponse()->getContent());
+        $this->assertJsonStringEqualsJsonString(json_encode(['error' => true, 'messages' => ['Error, please enter the StartDate.', 'Error, please enter start name.']]), $client->getResponse()->getContent());
         $form['room[server]'] = $server->getId();
         $form['room[name]'] = '198273987321';
         $form['room[start]'] = '';
         $form['room[duration]'] = "60";
         $client->submit($form);
-        $this->assertJsonStringEqualsJsonString(json_encode(['error' => true, 'messages' => ['Fehler, bitte das Startdatum eingeben.']]), $client->getResponse()->getContent());
+        $this->assertJsonStringEqualsJsonString(json_encode(['error' => true, 'messages' => ['Error, please enter the start date.']]), $client->getResponse()->getContent());
         $form['room[server]'] = $server->getId();
         $form['room[name]'] = '198273987321';
         $form['room[start]'] = '2020-01-01T20:00:00';
         $form['room[duration]'] = "60";
         $client->submit($form);
-        $this->assertJsonStringEqualsJsonString(json_encode(['error' => true, 'messages' => ['Fehler, das Startdatum und das Enddatum liegen in der Vergangenheit.']]), $client->getResponse()->getContent());
+        $this->assertJsonStringEqualsJsonString(json_encode(['error' => true, 'messages' => ['Error, start and end date are in the past.']]), $client->getResponse()->getContent());
         $form['room[server]'] = $server->getId();
         $form['room[name]'] = '198273987321';
         $form['room[start]'] = (new \DateTime())->format('Y-m-d H:i:s');
@@ -75,7 +75,7 @@ class RoomNewTest extends WebTestCase
         $crawler = $client->request('GET', '/room/dashboard');
         self::assertResponseIsSuccessful();
         $flashMessage = $crawler->filter('.snackbar .bg-success')->text();
-        self::assertEquals($flashMessage, 'Die Konferenz wurde erfolgreich erstellt.');
+        self::assertEquals($flashMessage, 'Conference created successfully.');
         self::assertStringContainsString(' var modalUrl = \'' . $modalUrl, $client->getResponse()->getContent() . '\'');
     }
     public function testNoServer(): void
@@ -83,13 +83,13 @@ class RoomNewTest extends WebTestCase
         $client = static::createClient();
         $userRepository = static::getContainer()->get(UserRepository::class);
         // retrieve the test user
-        $testUser = $userRepository->findOneByUsername('test2@local.de');
+        $testUser = $userRepository->findOneByUsername('debo2@local.com');
         $client->loginUser($testUser);
         $server = $testUser->getServers();
 
         $crawler = $client->request('GET', '/room/new');
         $this->assertStringContainsString(
-            'Sie haben keinen Server angelegt oder es wurde Ihnen noch kein Server zugewiesen. Bitte legen Sie einen Server durch klicken auf das Zahnradsymbol in der Navigation an.',
+            'You have not added a server or no server was assigned to you. Please add a server by clicking the gear in the navigation.',
             $client->getResponse()->getContent()
         );
     }
@@ -99,12 +99,12 @@ class RoomNewTest extends WebTestCase
         $client = static::createClient();
         $userRepository = static::getContainer()->get(UserRepository::class);
         // retrieve the test user
-        $testUser = $userRepository->findOneByUsername('test@local.de');
+        $testUser = $userRepository->findOneByUsername('debo@local.com');
         $client->loginUser($testUser);
         $server = $testUser->getServers()->toArray()[0];
 
         $crawler = $client->request('GET', '/room/new');
-        $buttonCrawlerNode = $crawler->selectButton('Speichern');
+        $buttonCrawlerNode = $crawler->selectButton('Save');
         $form = $buttonCrawlerNode->form();
         $form['room[server]'] = $server->getId();
         $form['room[name]'] = '198273987321';
@@ -131,7 +131,7 @@ class RoomNewTest extends WebTestCase
         $crawler = $client->request('GET', '/room/dashboard');
         self::assertResponseIsSuccessful();
         $flashMessage = $crawler->filter('.snackbar .bg-success')->text();
-        self::assertEquals($flashMessage, 'Die Konferenz wurde erfolgreich erstellt.');
+        self::assertEquals($flashMessage, 'Conference created successfully.');
         self::assertStringContainsString(' var modalUrl = \'' . $modalUrl, $client->getResponse()->getContent() . '\'');
 
 
@@ -149,7 +149,7 @@ class RoomNewTest extends WebTestCase
         $crawler = $client->request('GET', '/room/dashboard');
         self::assertResponseIsSuccessful();
         $flashMessage = $crawler->filter('.snackbar .bg-success')->text();
-        self::assertEquals($flashMessage, 'Konferenz gelöscht');
+        self::assertEquals($flashMessage, 'Conference deleted');
 
         self::assertEquals(0, $client->request('GET', $urlGenerator->generate('dashboard'))->filter('.favoriteTitle:contains("198273987321")')->count());
     }
@@ -159,12 +159,12 @@ class RoomNewTest extends WebTestCase
         $client = static::createClient();
         $userRepository = static::getContainer()->get(UserRepository::class);
         // retrieve the test user
-        $testUser = $userRepository->findOneByUsername('test@local.de');
+        $testUser = $userRepository->findOneByUsername('debo@local.com');
         $client->loginUser($testUser);
         $server = $testUser->getServers()->toArray()[0];
 
         $crawler = $client->request('GET', '/room/new');
-        $buttonCrawlerNode = $crawler->selectButton('Speichern');
+        $buttonCrawlerNode = $crawler->selectButton('Save');
         $form = $buttonCrawlerNode->form();
         $form['room[server]'] = $server->getId();
         $form['room[name]'] = '198273987321';
@@ -192,39 +192,39 @@ class RoomNewTest extends WebTestCase
         $crawler = $client->request('GET', '/room/dashboard');
         self::assertResponseIsSuccessful();
         $flashMessage = $crawler->filter('.snackbar .bg-success')->text();
-        self::assertEquals($flashMessage, 'Die Konferenz wurde erfolgreich erstellt.');
+        self::assertEquals($flashMessage, 'Conference created successfully.');
         self::assertStringContainsString(' var modalUrl = \'' . $modalUrl, $client->getResponse()->getContent() . '\'');
 
         $client->request('GET', '/room/dashboard');
         self::assertResponseIsSuccessful();
 
         $crawler = $client->request('GET', $urlGenerator->generate('room_new', ['id' => $room->getId()]));
-        $buttonCrawlerNode = $crawler->selectButton('Speichern');
+        $buttonCrawlerNode = $crawler->selectButton('Save');
         $form = $buttonCrawlerNode->form();
         $form['room[server]'] = $server->getId();
         $form['room[name]'] = '';
         $form['room[start]'] = (new \DateTime())->modify('+2hours')->format('Y-m-d H:i:s');
         $form['room[duration]'] = "60";
         $client->submit($form);
-        $this->assertJsonStringEqualsJsonString(json_encode(['error' => true, 'messages' => ['Fehler, bitte den Namen angeben.']]), $client->getResponse()->getContent());
+        $this->assertJsonStringEqualsJsonString(json_encode(['error' => true, 'messages' => ['Error, please enter start name.']]), $client->getResponse()->getContent());
         $form['room[server]'] = $server->getId();
         $form['room[name]'] = '765456654456';
         $form['room[start]'] = '';
         $form['room[duration]'] = "60";
         $client->submit($form);
-        $this->assertJsonStringEqualsJsonString(json_encode(['error' => true, 'messages' => ['Fehler, bitte das Startdatum eingeben.']]), $client->getResponse()->getContent());
+        $this->assertJsonStringEqualsJsonString(json_encode(['error' => true, 'messages' => ['Error, please enter the start date.']]), $client->getResponse()->getContent());
         $form['room[server]'] = $server->getId();
         $form['room[name]'] = '';
         $form['room[start]'] = '';
         $form['room[duration]'] = "60";
         $client->submit($form);
-        $this->assertJsonStringEqualsJsonString(json_encode(['error' => true, 'messages' => ['Fehler, bitte das Startdatum eingeben.', 'Fehler, bitte den Namen angeben.']]), $client->getResponse()->getContent());
+        $this->assertJsonStringEqualsJsonString(json_encode(['error' => true, 'messages' => ['Error, please enter the StartDate.', 'Error, please enter start name.']]), $client->getResponse()->getContent());
         $form['room[server]'] = $server->getId();
         $form['room[name]'] = 'test';
         $form['room[start]'] = '2020-01-01T20:00:00';
         $form['room[duration]'] = "60";
         $client->submit($form);
-        $this->assertJsonStringEqualsJsonString(json_encode(['error' => true, 'messages' => ['Fehler, das Startdatum und das Enddatum liegen in der Vergangenheit.']]), $client->getResponse()->getContent());
+        $this->assertJsonStringEqualsJsonString(json_encode(['error' => true, 'messages' => ['Error, start and end date are in the past.']]), $client->getResponse()->getContent());
 
         $form['room[server]'] = $server->getId();
         $form['room[name]'] = '765456654456';
@@ -254,7 +254,7 @@ class RoomNewTest extends WebTestCase
         $crawler = $client->request('GET', '/room/dashboard');
         self::assertResponseIsSuccessful();
         $flashMessage = $crawler->filter('.snackbar .bg-success')->text();
-        self::assertEquals($flashMessage, 'Die Konferenz wurde erfolgreich bearbeitet.');
+        self::assertEquals($flashMessage, 'Conference edited successfully.');
         self::assertStringContainsString(' var modalUrl = \'' . $modalUrl, $client->getResponse()->getContent() . '\'');
     }
 
@@ -263,12 +263,12 @@ class RoomNewTest extends WebTestCase
         $client = static::createClient();
         $userRepository = static::getContainer()->get(UserRepository::class);
         // retrieve the test user
-        $testUser = $userRepository->findOneByUsername('test@local.de');
+        $testUser = $userRepository->findOneByUsername('debo@local.com');
         $client->loginUser($testUser);
         $server = $testUser->getServers()->toArray()[0];
 
         $crawler = $client->request('GET', '/room/new');
-        $buttonCrawlerNode = $crawler->selectButton('Speichern');
+        $buttonCrawlerNode = $crawler->selectButton('Save');
         $form = $buttonCrawlerNode->form();
         $form['room[server]'] = $server->getId();
         $form['room[name]'] = '198273987321';
@@ -296,7 +296,7 @@ class RoomNewTest extends WebTestCase
         $crawler = $client->request('GET', '/room/dashboard');
         self::assertResponseIsSuccessful();
         $flashMessage = $crawler->filter('.snackbar .bg-success')->text();
-        self::assertEquals($flashMessage, 'Die Konferenz wurde erfolgreich erstellt.');
+        self::assertEquals($flashMessage, 'Conference created successfully.');
         self::assertStringContainsString(' var modalUrl = \'' . $modalUrl, $client->getResponse()->getContent() . '\'');
 
         $client->request('GET', '/room/dashboard');
@@ -304,7 +304,7 @@ class RoomNewTest extends WebTestCase
 
         $crawler = $client->request('GET', $urlGenerator->generate('room_clone', ['room' => $room->getId()]));
         self::assertResponseIsSuccessful();
-        $buttonCrawlerNode = $crawler->selectButton('Speichern');
+        $buttonCrawlerNode = $crawler->selectButton('Save');
         $form = $buttonCrawlerNode->form();
         $form['room[name]'] = 'Roome Clone';
         $form['room[start]'] = (new \DateTime())->modify('+2hours')->format('Y-m-d H:i:s');
@@ -330,7 +330,7 @@ class RoomNewTest extends WebTestCase
         $crawler = $client->request('GET', '/room/dashboard');
         self::assertResponseIsSuccessful();
         $flashMessage = $crawler->filter('.snackbar .bg-success')->text();
-        self::assertEquals($flashMessage, 'Die Konferenz wurde erfolgreich erstellt.');
+        self::assertEquals($flashMessage, 'Conference created successfully.');
         self::assertStringContainsString(' var modalUrl = \'' . $modalUrl, $client->getResponse()->getContent() . '\'');
     }
 
@@ -339,12 +339,12 @@ class RoomNewTest extends WebTestCase
         $client = static::createClient();
         $userRepository = static::getContainer()->get(UserRepository::class);
         // retrieve the test user
-        $testUser = $userRepository->findOneByUsername('test@local.de');
+        $testUser = $userRepository->findOneByUsername('debo@local.com');
         $client->loginUser($testUser);
         $server = $testUser->getServers()->toArray()[0];
 
         $crawler = $client->request('GET', '/room/new');
-        $buttonCrawlerNode = $crawler->selectButton('Speichern');
+        $buttonCrawlerNode = $crawler->selectButton('Save');
         $form = $buttonCrawlerNode->form();
         $form['room[server]'] = $server->getId();
         $form['room[name]'] = '198273987321';
@@ -376,7 +376,7 @@ class RoomNewTest extends WebTestCase
         $crawler = $client->request('GET', '/room/dashboard');
         self::assertResponseIsSuccessful();
         $flashMessage = $crawler->filter('.snackbar .bg-success')->text();
-        self::assertEquals($flashMessage, 'Die Konferenz wurde erfolgreich erstellt.');
+        self::assertEquals($flashMessage, 'Conference created successfully.');
         self::assertStringContainsString(' var modalUrl = \'' . $modalUrl, $client->getResponse()->getContent() . '\'');
 
         $client->request('GET', '/room/dashboard');
@@ -393,7 +393,7 @@ class RoomNewTest extends WebTestCase
         self::assertEquals('room_agenda', $disabled[1]->getAttribute('id'));
 
 
-        $buttonCrawlerNode = $crawler->selectButton('Speichern');
+        $buttonCrawlerNode = $crawler->selectButton('Save');
         $form = $buttonCrawlerNode->form();
         $form['room[name]'] = '';
         $form['room[agenda]'] = '';

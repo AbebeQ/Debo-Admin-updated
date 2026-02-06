@@ -79,9 +79,9 @@ class CalloutApiPoolTest extends KernelTestCase
                 'call_number' => '987654321012',
                 'sip_room_number' => '12340',
                 'sip_pin' => '987654321',
-                'display_name' => 'Sie wurden von Test1, 1234, User, Test eingeladen',
+                'display_name' => 'You were invited by Test1, 1234, User, Test',
                 'tag' => null,
-                'organisator' => 'Test1, 1234, User, Test',
+                'Organizer' => 'Test1, 1234, User, Test',
                 'title' => 'TestMeeting: 0',
                 'links' => ['dial' => '/api/v1/call/out/dial/ksdlfjlkfds']
             ],
@@ -118,9 +118,9 @@ class CalloutApiPoolTest extends KernelTestCase
                         'call_number' => '987654321012',
                         'sip_room_number' => '12340',
                         'sip_pin' => '987654321',
-                        'display_name' => 'Sie wurden von Test1, 1234, User, Test eingeladen',
+                        'display_name' => 'You were invited by Test1, 1234, User, Test',
                         'tag' => null,
-                        'organisator' => 'Test1, 1234, User, Test',
+                        'Organizer' => 'Test1, 1234, User, Test',
                         'title' => 'TestMeeting: 0',
                         'links' => ['dial' => '/api/v1/call/out/dial/ksdlfjlkfds']
                     ]
@@ -142,9 +142,9 @@ class CalloutApiPoolTest extends KernelTestCase
                         'call_number' => '987654321012',
                         'sip_room_number' => '12340',
                         'sip_pin' => '987654321',
-                        'display_name' => 'Sie wurden von Test1, 1234, User, Test eingeladen',
+                        'display_name' => 'You were invited by Test1, 1234, User, Test',
                         'tag' => null,
-                        'organisator' => 'Test1, 1234, User, Test',
+                        'Organizer' => 'Test1, 1234, User, Test',
                         'title' => 'TestMeeting: 0',
                         'links' => ['dial' => '/api/v1/call/out/dial/ksdlfjlkfdfgsdds']
                     ]
@@ -166,9 +166,9 @@ class CalloutApiPoolTest extends KernelTestCase
                         'call_number' => '987654321012',
                         'sip_room_number' => '12340',
                         'sip_pin' => '987654321',
-                        'display_name' => 'Sie wurden von Test1, 1234, User, Test eingeladen',
+                        'display_name' => 'You were invited by Test1, 1234, User, Test',
                         'tag' => null,
-                        'organisator' => 'Test1, 1234, User, Test',
+                        'Organizer' => 'Test1, 1234, User, Test',
                         'title' => 'TestMeeting: 0',
                         'links' => ['dial' => '/api/v1/call/out/dial/ksddfglfjlkfds']
                     ]

@@ -15,12 +15,12 @@ class AdressBookUITest extends WebTestCase
 
         $userRepository = static::getContainer()->get(UserRepository::class);
         // retrieve the test user
-        $testUser = $userRepository->findOneByUsername('test@local.de');
+        $testUser = $userRepository->findOneByUsername('debo@local.com');
         $client->loginUser($testUser);
         $crawler = $client->request('GET', '/room/dashboard');
         $this->assertEquals(200, $client->getResponse()->getStatusCode());
         $this->assertResponseIsSuccessful();
-        self::assertEquals(1, $crawler->filter('#profile:contains("Testgruppe (2)")')->count());
+        self::assertEquals(1, $crawler->filter('#profile:contains("testgroup (2)")')->count());
         $this->assertEquals(
             1,
             $crawler->filter('.breakWord:contains("Test2, 1234, User2, Test2")')->count()
@@ -37,7 +37,7 @@ class AdressBookUITest extends WebTestCase
         $crawler = $client->request('GET', '/');
         $userRepository = static::getContainer()->get(UserRepository::class);
         // retrieve the test user
-        $testUser = $userRepository->findOneByUsername('test@local.de');
+        $testUser = $userRepository->findOneByUsername('debo@local.com');
         $urlGenerator = $this->getContainer()->get(UrlGeneratorInterface::class);
         $client->loginUser($testUser);
 
@@ -46,7 +46,7 @@ class AdressBookUITest extends WebTestCase
         self::assertEquals(
             ['user' => [
                 [
-                    'name' => '<i class="fa fa-phone" title="9876543210" data-toggle="tooltip"></i> Test2, 1234, User2, Test2', 'nameNoIcon' => 'Test2, 1234, User2, Test2', 'id' => 'test2@local.de', 'uid' => 'kljlsdkjflkjddfgslfjsdlkjsdflkj', 'roles' => ['participant', 'moderator']
+                    'name' => '<i class="fa fa-phone" title="9876543210" data-toggle="tooltip"></i> Test2, 1234, User2, Test2', 'nameNoIcon' => 'Test2, 1234, User2, Test2', 'id' => 'debo2@local.com', 'uid' => 'mnopqrstuvwxyzabcdefghijklmnop', 'roles' => ['participant', 'moderator']
                 ]
             ], 'group' => []
             ],
@@ -57,7 +57,7 @@ class AdressBookUITest extends WebTestCase
         self::assertEquals(
             ['user' => [
                 [
-                    'name' => '<i class="fa fa-phone" title="9876543210" data-toggle="tooltip"></i> Test2, 1234, User2, Test2', 'nameNoIcon' => 'Test2, 1234, User2, Test2', 'id' => 'test2@local.de', 'uid' => 'kljlsdkjflkjddfgslfjsdlkjsdflkj', 'roles' => ['participant', 'moderator']
+                    'name' => '<i class="fa fa-phone" title="9876543210" data-toggle="tooltip"></i> Test2, 1234, User2, Test2', 'nameNoIcon' => 'Test2, 1234, User2, Test2', 'id' => 'debo2@local.com', 'uid' => 'mnopqrstuvwxyzabcdefghijklmnop', 'roles' => ['participant', 'moderator']
                 ]
             ], 'group' => []
             ],
@@ -68,16 +68,16 @@ class AdressBookUITest extends WebTestCase
         self::assertEquals(
             [
                 'user' => [
-                    ['name' => '<i class="fa fa-phone" title="9876543210" data-toggle="tooltip"></i> Test2, 1234, User2, Test2', 'nameNoIcon' => 'Test2, 1234, User2, Test2', 'id' => 'test2@local.de', 'uid' => 'kljlsdkjflkjddfgslfjsdlkjsdflkj', 'roles' => ['participant', 'moderator']],
-                    ['name' => 'test@local3.de', 'nameNoIcon' => 'test@local3.de', 'id' => 'test@local3.de', 'uid' => 'kjsdfhkjds', 'roles' => ['participant', 'moderator']]
+                    ['name' => '<i class="fa fa-phone" title="9876543210" data-toggle="tooltip"></i> Test2, 1234, User2, Test2', 'nameNoIcon' => 'Test2, 1234, User2, Test2', 'id' => 'debo2@local.com', 'uid' => 'mnopqrstuvwxyzabcdefghijklmnop', 'roles' => ['participant', 'moderator']],
+                    ['name' => 'debo@local3.com', 'nameNoIcon' => 'debo@local3.com', 'id' => 'debo@local3.com', 'uid' => 'opqrstuvw', 'roles' => ['participant', 'moderator']]
                 ],
                 'group' => [
-                    ['name' => 'Testgruppe', 'user' => "test2@local.de\ntest@local3.de"]
+                    ['name' => 'testgroup', 'user' => "debo2@local.com\ndebo@local3.com"]
                 ]
             ],
             json_decode($client->getResponse()->getContent(), true)
         );
-        $url = $urlGenerator->generate('search_participant', ['search' => 'Testgruppe']);
+        $url = $urlGenerator->generate('search_participant', ['search' => 'testgroup']);
         $crawler = $client->request('GET', $url);
         $parameterBag = $this->getContainer()->get(ParameterBagInterface::class);
 
@@ -85,10 +85,10 @@ class AdressBookUITest extends WebTestCase
             json_encode(
                 [
                     'user' => [
-                        ['name' => 'testgruppe', 'id' => 'testgruppe', "nameNoIcon" => "testgruppe", 'roles' => ['participant', 'moderator']]
+                        ['name' => 'testgroup', 'id' => 'testgroup', "nameNoIcon" => "testgroup", 'roles' => ['participant', 'moderator']]
                     ],
                     'group' => [
-                        ['name' => 'Testgruppe', 'user' => "test2@local.de\ntest@local3.de"]
+                        ['name' => 'testgroup', 'user' => "debo2@local.com\ndebo@local3.com"]
                     ]
                 ]
             ),
@@ -102,11 +102,11 @@ class AdressBookUITest extends WebTestCase
         self::assertEquals(
             [
                 'user' => [
-                    ['name' => '<i class="fa fa-phone" title="9876543210" data-toggle="tooltip"></i> Test2, 1234, User2, Test2', 'nameNoIcon' => 'Test2, 1234, User2, Test2', 'id' => 'test2@local.de', 'uid' => 'kljlsdkjflkjddfgslfjsdlkjsdflkj', 'roles' => ['participant', 'moderator']],
-                    ['name' => 'test@local3.de', 'nameNoIcon' => 'test@local3.de', 'id' => 'test@local3.de', 'uid' => 'kjsdfhkjds', 'roles' => ['participant', 'moderator']]
+                    ['name' => '<i class="fa fa-phone" title="9876543210" data-toggle="tooltip"></i> Test2, 1234, User2, Test2', 'nameNoIcon' => 'Test2, 1234, User2, Test2', 'id' => 'debo2@local.com', 'uid' => 'mnopqrstuvwxyzabcdefghijklmnop', 'roles' => ['participant', 'moderator']],
+                    ['name' => 'debo@local3.com', 'nameNoIcon' => 'debo@local3.com', 'id' => 'debo@local3.com', 'uid' => 'opqrstuvw', 'roles' => ['participant', 'moderator']]
                 ],
                 'group' => [
-                    ['name' => 'Testgruppe', 'user' => "test2@local.de\ntest@local3.de"]
+                    ['name' => 'testgroup', 'user' => "debo2@local.com\ndebo@local3.com"]
                 ]
             ],
             json_decode($client->getResponse()->getContent(), true)
@@ -118,11 +118,11 @@ class AdressBookUITest extends WebTestCase
         self::assertEquals(
             [
                 'user' => [
-                    ['name' => '<i class="fa fa-phone" title="9876543210" data-toggle="tooltip"></i> Test2, 1234, User2, Test2', 'nameNoIcon' => 'Test2, 1234, User2, Test2', 'id' => 'test2@local.de', 'uid' => 'kljlsdkjflkjddfgslfjsdlkjsdflkj', 'roles' => ['participant', 'moderator']],
-                    ['name' => 'test@local3.de', 'nameNoIcon' => 'test@local3.de', 'id' => 'test@local3.de', 'uid' => 'kjsdfhkjds', 'roles' => ['participant', 'moderator']]
+                    ['name' => '<i class="fa fa-phone" title="9876543210" data-toggle="tooltip"></i> Test2, 1234, User2, Test2', 'nameNoIcon' => 'Test2, 1234, User2, Test2', 'id' => 'debo2@local.com', 'uid' => 'mnopqrstuvwxyzabcdefghijklmnop', 'roles' => ['participant', 'moderator']],
+                    ['name' => 'debo@local3.com', 'nameNoIcon' => 'debo@local3.com', 'id' => 'debo@local3.com', 'uid' => 'opqrstuvw', 'roles' => ['participant', 'moderator']]
                 ],
                 'group' => [
-                    ['name' => 'Testgruppe', 'user' => "test2@local.de\ntest@local3.de"]
+                    ['name' => 'testgroup', 'user' => "debo2@local.com\ndebo@local3.com"]
                 ]
             ],
             json_decode($client->getResponse()->getContent(), true)
@@ -134,7 +134,7 @@ class AdressBookUITest extends WebTestCase
         self::assertEquals(
             [
                 'user' => [
-                    ['name' => '<i class="fa fa-phone" title="9876543210" data-toggle="tooltip"></i> Test2, 1234, User2, Test2', 'nameNoIcon' => 'Test2, 1234, User2, Test2', 'uid' => 'kljlsdkjflkjddfgslfjsdlkjsdflkj', 'id' => 'test2@local.de', 'roles' => ['participant', 'moderator']]
+                    ['name' => '<i class="fa fa-phone" title="9876543210" data-toggle="tooltip"></i> Test2, 1234, User2, Test2', 'nameNoIcon' => 'Test2, 1234, User2, Test2', 'uid' => 'mnopqrstuvwxyzabcdefghijklmnop', 'id' => 'debo2@local.com', 'roles' => ['participant', 'moderator']]
                 ],
                 'group' => []
             ],

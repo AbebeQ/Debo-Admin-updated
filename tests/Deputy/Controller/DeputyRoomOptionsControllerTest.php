@@ -21,7 +21,7 @@ class DeputyRoomOptionsControllerTest extends WebTestCase
         $this->client = static::createClient();
         $userRepo = self::getContainer()->get(UserRepository::class);
         $this->em = self::getContainer()->get(EntityManagerInterface::class);
-        $this->deputy = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $this->deputy = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $this->manager = $userRepo->findOneBy(['email' => 'test@local2.de']);
         $this->manager->addAddressbook($this->deputy);
         $this->em->persist($this->manager);
@@ -32,13 +32,13 @@ class DeputyRoomOptionsControllerTest extends WebTestCase
         $this->client->request('GET', '/room/dashboard');
 
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $deputy = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $deputy = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $manager = $userRepo->findOneBy(['email' => 'test@local2.de']);
         $this->client->loginUser($deputy);
         $server = $deputy->getServers()->toArray()[0];
 
         $crawler = $this->client->request('GET', '/room/new');
-        $buttonCrawlerNode = $crawler->selectButton('Speichern');
+        $buttonCrawlerNode = $crawler->selectButton('Save');
         $form = $buttonCrawlerNode->form();
         $form['room[server]'] = $server->getId();
         $form['room[moderator]'] = $manager->getId();
@@ -54,14 +54,14 @@ class DeputyRoomOptionsControllerTest extends WebTestCase
         $room = $roomRepo->findOneBy(['name' => 'test for the supervisor']);
 
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $deputy = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $deputy = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $manager = $userRepo->findOneBy(['email' => 'test@local2.de']);
 
         $this->client->loginUser($manager);
 
 
         $crawler = $this->client->request('GET', '/room/new?id=' . $room->getId());
-        $buttonCrawlerNode = $crawler->selectButton('Speichern');
+        $buttonCrawlerNode = $crawler->selectButton('Save');
         $form = $buttonCrawlerNode->form();
         self::assertFalse($form->has('room[moderator]'));
         self::assertFalse($form->has('room[server]'));
@@ -71,9 +71,9 @@ class DeputyRoomOptionsControllerTest extends WebTestCase
         self::assertResponseIsSuccessful();
         $crawler = $this->client->request('GET', '/room/dashboard');
 
-        self::assertEquals(1, $crawler->filter('.snackbar:contains("Die Konferenz wurde erfolgreich bearbeitet")')->count());
+        self::assertEquals(1, $crawler->filter('.snackbar:contains("Conference edited successfully")')->count());
         $room = $roomRepo->find($room->getId());
-        $deputy = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $deputy = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $manager = $userRepo->findOneBy(['email' => 'test@local2.de']);
 
         self::assertEquals($deputy, $room->getCreator());
@@ -89,14 +89,14 @@ class DeputyRoomOptionsControllerTest extends WebTestCase
         $room = $roomRepo->findOneBy(['name' => 'test for the supervisor']);
 
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $deputy = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $deputy = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $manager = $userRepo->findOneBy(['email' => 'test@local2.de']);
 
         $this->client->loginUser($deputy);
 
 
         $crawler = $this->client->request('GET', '/room/new?id=' . $room->getId());
-        $buttonCrawlerNode = $crawler->selectButton('Speichern');
+        $buttonCrawlerNode = $crawler->selectButton('Save');
         $form = $buttonCrawlerNode->form();
         self::assertFalse($form->has('room[moderator]'));
         self::assertTrue($form->has('room[server]'));
@@ -106,9 +106,9 @@ class DeputyRoomOptionsControllerTest extends WebTestCase
         self::assertResponseIsSuccessful();
         $crawler = $this->client->request('GET', '/room/dashboard');
 
-        self::assertEquals(1, $crawler->filter('.snackbar:contains("Die Konferenz wurde erfolgreich bearbeitet")')->count());
+        self::assertEquals(1, $crawler->filter('.snackbar:contains("Conference edited successfully")')->count());
         $room = $roomRepo->find($room->getId());
-        $deputy = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $deputy = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $manager = $userRepo->findOneBy(['email' => 'test@local2.de']);
 
         self::assertEquals($deputy, $room->getCreator());
@@ -124,7 +124,7 @@ class DeputyRoomOptionsControllerTest extends WebTestCase
         $room = $roomRepo->findOneBy(['name' => 'test for the supervisor']);
 
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $deputy = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $deputy = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $manager = $userRepo->findOneBy(['email' => 'test@local2.de']);
 
         $this->client->loginUser($deputy);

@@ -45,7 +45,7 @@ class LobbyParticipantsControllerTest extends WebTestCase
         self::assertFalse($lobbyUser->isWebsocketReady());
         $this->assertEquals(
             1,
-            $crawler->filter('.overlay:contains("Bitte warten Sie. Der Moderator wurde informiert und lässt Sie eintreten.")')->count()
+            $crawler->filter('.overlay:contains("Please stand-by. The moderator has been informed and will let you in.")')->count()
         );
         $this->assertEquals(
             3,
@@ -84,7 +84,7 @@ class LobbyParticipantsControllerTest extends WebTestCase
         $urlGenerator = self::getContainer()->get(UrlGeneratorInterface::class);
         $urlRenew = $urlGenerator->generate('lobby_participants_renew', ['userUid' => 'test']);
         $crawler = $client->request('GET', $urlRenew);
-        self::assertEquals('{"error":true,"message":"Fehler"}', $client->getResponse()->getContent());
+        self::assertEquals('{"error":true,"message":"Error"}', $client->getResponse()->getContent());
         self::assertNull($lobbyUSerRepo->findOneBy(['user' => $user2, 'room' => $room]));
         $url = $urlGenerator->generate('lobby_participants_wait', ['roomUid' => $room->getUidReal(), 'userUid' => $user2->getUid()]);
 
@@ -94,7 +94,7 @@ class LobbyParticipantsControllerTest extends WebTestCase
         $this->assertStringContainsString('href="' . $urlRenew, $client->getResponse()->getContent());
         self::assertNotNull($lobbyUser);
         $crawler = $client->request('GET', $urlRenew);
-        self::assertEquals('{"error":false,"message":"Sie haben Ihren Beitritt erfolgreich angefordert.","color":"success"}', $client->getResponse()->getContent());
+        self::assertEquals('{"error":false,"message":"You have successfully requested to join.","color":"success"}', $client->getResponse()->getContent());
     }
 
     public function testLeave(): void

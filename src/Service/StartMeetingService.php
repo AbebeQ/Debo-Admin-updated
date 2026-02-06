@@ -254,7 +254,7 @@ class StartMeetingService
      */
     private function roomNotFound()
     {
-        $this->flashBag->getSession()->getBag('flashes')->add('danger', $this->translator->trans('Konferenz nicht gefunden. Zugangsdaten erneut eingeben'));
+        $this->flashBag->getSession()->getBag('flashes')->add('danger', $this->translator->trans('Conference not found. Enter credentials again'));
         return new RedirectResponse($this->urlGen->generate('dashboard'));
     }
 
@@ -263,7 +263,7 @@ class StartMeetingService
      * @throws \Twig\Error\LoaderError
      * @throws \Twig\Error\RuntimeError
      * @throws \Twig\Error\SyntaxError
-     * this function genereats a redirect to the meeting app or generate an iframe to load the jitsi window
+     * this function genereats a redirect to the meeting app or generate an iframe to load the debo window
      */
     public function roomDefault()
     {
@@ -298,7 +298,7 @@ class StartMeetingService
     public function buildClosedString(Rooms $rooms)
     {
         return $this->translator->trans(
-            'Der Beitritt ist nur von {from} bis {to} möglich',
+            'Entry possible from {from} to {to}',
             [
                 '{from}' => $rooms->getStartwithTimeZone($this->user)->modify('-30min')->format('d.m.Y H:i'),
                 '{to}' => $rooms->getEndwithTimeZone($this->user)->format('d.m.Y H:i')

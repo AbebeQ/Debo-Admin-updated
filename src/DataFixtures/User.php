@@ -14,7 +14,7 @@ class User extends Fixture
 
         // USer mit Keycloak ID
         $user = new \App\Entity\User();
-        $user->setEmail('test@local123.de');
+        $user->setEmail('debo@local123.com');
         $user->setCreatedAt(new \DateTime());
         $user->setKeycloakId(123456);
         $user->setFirstName('Test');
@@ -22,14 +22,14 @@ class User extends Fixture
         $user->setRegisterId(123456);
         $user->setSpezialProperties(['ou' => 'Test1', 'departmentNumber' => '1234',]);
         $user->setTimeZone('Europe/Berlin');
-        $user->setUuid('lksdhflkjdsljflkjds');
-        $user->setUsername('test@local123.de');
+        $user->setUuid('abcdefghijklmnop');
+        $user->setUsername('debo@local123.com');
         $user->setCreatedAt(new \DateTime());
         $manager->persist($user);
 
         // USer ohne Keycloak ID, also einfach eingeladen
         $user = new \App\Entity\User();
-        $user->setEmail('testNoId@local.de');
+        $user->setEmail('deboNoId@local.com');
         $user->setCreatedAt(new \DateTime());
         $user->setFirstName('Test');
         $user->setLastName('User No ID');

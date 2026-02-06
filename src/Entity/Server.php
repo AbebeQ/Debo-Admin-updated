@@ -113,7 +113,7 @@ class Server
     private ?string $dynamicBrandingUrl = null;
 
     #[ORM\Column(length: 255, nullable: true)]
-    private ?string $jitsiEventSyncUrl = null;
+    private ?string $deboEventSyncUrl = null;
 
     #[ORM\Column(nullable: true)]
     private ?bool $disableFilmstripe = null;
@@ -129,6 +129,8 @@ class Server
 
     #[ORM\Column(nullable: true)]
     private ?bool $prefixRoomUidWithHash = null;
+    #[ORM\Column(type: 'datetime')]
+    private \DateTimeInterface $createdAt;
     public function __construct()
     {
         $this->user = new ArrayCollection();
@@ -137,6 +139,7 @@ class Server
         $this->OwnRoomUSer = new ArrayCollection();
         $this->stars = new ArrayCollection();
         $this->tag = new ArrayCollection();
+        $this->createdAt = new \DateTimeImmutable();
     }
     public function getId(): ?int
     {
@@ -595,6 +598,16 @@ class Server
         return $this->starServerId;
     }
 
+    public function getStatus(): string
+    {
+        return 'Active';
+    }
+
+    public function getName(): ?string
+    {
+        return $this->getServerName();
+    }
+
     public function setStarServerId(?int $starServerId): self
     {
         $this->starServerId = $starServerId;
@@ -648,9 +661,9 @@ class Server
             return $a->getPriority()> $b->getPriority();
         });
         $res = [];
-        foreach ($data as $datum){
-            if (!$datum->getDisabled()){
-                $res[]=$datum;
+        foreach ($data as $Date){
+            if (!$Date->getDisabled()){
+                $res[]=$Date;
             }
         }
         return new ArrayCollection($res);
@@ -684,14 +697,14 @@ class Server
         return $this;
     }
 
-    public function getJitsiEventSyncUrl(): ?string
+    public function getdeboEventSyncUrl(): ?string
     {
-        return $this->jitsiEventSyncUrl;
+        return $this->deboEventSyncUrl;
     }
 
-    public function setJitsiEventSyncUrl(?string $jitsiEventSyncUrl): static
+    public function setdeboEventSyncUrl(?string $deboEventSyncUrl): static
     {
-        $this->jitsiEventSyncUrl = $jitsiEventSyncUrl;
+        $this->deboEventSyncUrl = $deboEventSyncUrl;
 
         return $this;
     }
@@ -752,6 +765,16 @@ class Server
     public function setPrefixRoomUidWithHash(?bool $prefixRoomUidWithHash): static
     {
         $this->prefixRoomUidWithHash = $prefixRoomUidWithHash;
+
+        return $this;
+    }
+    public function getCreatedAt(): \DateTimeInterface
+    {
+        return $this->createdAt;
+    }
+    public function setCreatedAt(\DateTimeInterface $createdAt): self
+    {
+        $this->createdAt = $createdAt;
 
         return $this;
     }

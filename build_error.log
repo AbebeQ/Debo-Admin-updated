@@ -1,0 +1,41 @@
+
+> dev
+> encore dev
+
+Running webpack ...
+
+[webpack-cli] HookWebpackError: EACCES: permission denied, open '/var/www/Debo-Admin/public/build/manifest.json'
+    at makeWebpackError (/var/www/Debo-Admin/node_modules/webpack/lib/HookWebpackError.js:48:9)
+    at /var/www/Debo-Admin/node_modules/webpack/lib/Compilation.js:3060:12
+    at eval (eval at create (/var/www/Debo-Admin/node_modules/tapable/lib/HookCodeFactory.js:33:10), <anonymous>:13:1)
+    at fn (/var/www/Debo-Admin/node_modules/webpack/lib/Compilation.js:480:17)
+    at _next2 (eval at create (/var/www/Debo-Admin/node_modules/tapable/lib/HookCodeFactory.js:33:10), <anonymous>:11:1)
+    at eval (eval at create (/var/www/Debo-Admin/node_modules/tapable/lib/HookCodeFactory.js:33:10), <anonymous>:25:1)
+    at /var/www/Debo-Admin/node_modules/webpack/lib/Compilation.js:521:10
+    at /var/www/Debo-Admin/node_modules/webpack/lib/SourceMapDevToolPlugin.js:573:10
+    at /var/www/Debo-Admin/node_modules/neo-async/async.js:2830:7
+    at done (/var/www/Debo-Admin/node_modules/neo-async/async.js:2865:11)
+-- inner error --
+Error: EACCES: permission denied, open '/var/www/Debo-Admin/public/build/manifest.json'
+    at Object.openSync (node:fs:596:3)
+    at writeFileSync (node:fs:2322:35)
+    at WebpackManifestPlugin.emit (/var/www/Debo-Admin/node_modules/@symfony/webpack-encore/lib/webpack-manifest-plugin/hooks.js:121:7)
+    at /var/www/Debo-Admin/node_modules/@symfony/webpack-encore/lib/webpack-manifest-plugin/index.js:64:64
+    at fn (/var/www/Debo-Admin/node_modules/webpack/lib/Compilation.js:478:10)
+    at _next2 (eval at create (/var/www/Debo-Admin/node_modules/tapable/lib/HookCodeFactory.js:33:10), <anonymous>:11:1)
+    at eval (eval at create (/var/www/Debo-Admin/node_modules/tapable/lib/HookCodeFactory.js:33:10), <anonymous>:25:1)
+    at /var/www/Debo-Admin/node_modules/webpack/lib/Compilation.js:521:10
+    at /var/www/Debo-Admin/node_modules/webpack/lib/SourceMapDevToolPlugin.js:573:10
+    at /var/www/Debo-Admin/node_modules/neo-async/async.js:2830:7
+caused by plugins in Compilation.hooks.processAssets
+Error: EACCES: permission denied, open '/var/www/Debo-Admin/public/build/manifest.json'
+    at Object.openSync (node:fs:596:3)
+    at writeFileSync (node:fs:2322:35)
+    at WebpackManifestPlugin.emit (/var/www/Debo-Admin/node_modules/@symfony/webpack-encore/lib/webpack-manifest-plugin/hooks.js:121:7)
+    at /var/www/Debo-Admin/node_modules/@symfony/webpack-encore/lib/webpack-manifest-plugin/index.js:64:64
+    at fn (/var/www/Debo-Admin/node_modules/webpack/lib/Compilation.js:478:10)
+    at _next2 (eval at create (/var/www/Debo-Admin/node_modules/tapable/lib/HookCodeFactory.js:33:10), <anonymous>:11:1)
+    at eval (eval at create (/var/www/Debo-Admin/node_modules/tapable/lib/HookCodeFactory.js:33:10), <anonymous>:25:1)
+    at /var/www/Debo-Admin/node_modules/webpack/lib/Compilation.js:521:10
+    at /var/www/Debo-Admin/node_modules/webpack/lib/SourceMapDevToolPlugin.js:573:10
+    at /var/www/Debo-Admin/node_modules/neo-async/async.js:2830:7

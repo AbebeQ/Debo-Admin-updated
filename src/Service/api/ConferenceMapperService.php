@@ -80,8 +80,8 @@ class ConferenceMapperService
 
     public function findRoomStatusFromOtherServer(Rooms $room, string $token): bool
     {
-        if ($room->getServer()->getJitsiEventSyncUrl()) {
-            $url = $room->getServer()->getJitsiEventSyncUrl() . '/api/v1/event/sync/?room_uid=' . $room->getUid();
+        if ($room->getServer()->getdeboEventSyncUrl()) {
+            $url = $room->getServer()->getdeboEventSyncUrl() . '/api/v1/event/sync/?room_uid=' . $room->getUid();
             $response = $this->httpClient->request(method: 'GET', url: $url, options: [
                 'headers' => [
                     'Authorization' => $token

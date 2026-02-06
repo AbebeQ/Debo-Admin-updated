@@ -21,7 +21,7 @@ class StatisticServiceTest extends KernelTestCase
         $this->assertSame('test', $kernel->getEnvironment());
         $adminService = self::getContainer()->get(AdminService::class);
         $serverRepo = self::getContainer()->get(ServerRepository::class);
-        $server = $serverRepo->findOneBy(['url' => 'meet.jit.si2']);
+        $server = $serverRepo->findOneBy(['url' => 'debo.com2']);
         $chart = $adminService->createChart($server);
         self::assertEquals(61, sizeof($chart));
         $rooms = 0;
@@ -57,7 +57,7 @@ class StatisticServiceTest extends KernelTestCase
         $this->assertSame('test', $kernel->getEnvironment());
         $adminService = self::getContainer()->get(AdminService::class);
         $serverRepo = self::getContainer()->get(ServerRepository::class);
-        $server = $serverRepo->findOneBy(['url' => 'meet.jit.si']);
+        $server = $serverRepo->findOneBy(['url' => 'debo.com']);
         $chart = $adminService->createChart($server);
     }
 

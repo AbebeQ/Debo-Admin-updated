@@ -12,7 +12,7 @@ class TransferOwnershipControllerTest extends WebTestCase
     {
         $client = static::createClient();
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email'=>'test@local.de']);
+        $user = $userRepo->findOneBy(['email'=>'debo@local.com']);
         $newOwner = $userRepo->findOneBy(['email'=>'test@local2.de']);
         $client->loginUser($user);
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
@@ -25,7 +25,7 @@ class TransferOwnershipControllerTest extends WebTestCase
     {
         $client = static::createClient();
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email'=>'test@local.de']);
+        $user = $userRepo->findOneBy(['email'=>'debo@local.com']);
         $newOwner = $userRepo->findOneBy(['email'=>'test@local2.de']);
         $client->loginUser($user);
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
@@ -38,8 +38,8 @@ class TransferOwnershipControllerTest extends WebTestCase
     {
         $client = static::createClient();
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email'=>'test@local.de']);
-        $newOwner = $userRepo->findOneBy(['email'=>'test@local3.de']);
+        $user = $userRepo->findOneBy(['email'=>'debo@local.com']);
+        $newOwner = $userRepo->findOneBy(['email'=>'debo@local3.com']);
         $client->loginUser($user);
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
         $room = $roomRepo->findOneBy(['name'=>'TestMeeting: 0']);
@@ -51,7 +51,7 @@ class TransferOwnershipControllerTest extends WebTestCase
     {
         $client = static::createClient();
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email'=>'test@local.de']);
+        $user = $userRepo->findOneBy(['email'=>'debo@local.com']);
         $newOwner = $userRepo->findOneBy(['email'=>'test@local2.de']);
         $client->loginUser($user);
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
@@ -59,46 +59,46 @@ class TransferOwnershipControllerTest extends WebTestCase
         $crawler = $client->request('GET', '/room/addModerator?room='.$room->getId().'&user='.$newOwner->getId());
         $crawler = $client->request('GET', '/room/ownership/'.$newOwner->getId().'/'.$room->getId());
         $crawler = $client->request('GET', '/room/dashboard');
-        self::assertSelectorTextContains('.innerOnce','Konferenz erfolgreich übertragen');
+        self::assertSelectorTextContains('.innerOnce','Conference transferred successfully');
     }
     public function testNewOwnerIsNotMOderatorTransform(): void
     {
         $client = static::createClient();
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email'=>'test@local.de']);
+        $user = $userRepo->findOneBy(['email'=>'debo@local.com']);
         $newOwner = $userRepo->findOneBy(['email'=>'test@local2.de']);
         $client->loginUser($user);
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
         $room = $roomRepo->findOneBy(['name'=>'TestMeeting: 0']);
         $crawler = $client->request('GET', '/room/ownership/'.$newOwner->getId().'/'.$room->getId());
         $crawler = $client->request('GET', '/room/dashboard');
-        self::assertSelectorTextContains('.innerOnce','Fehler. Die Konfernz konnte nicht übertragen werden.');
+        self::assertSelectorTextContains('.innerOnce','Error. The conference could not be broadcast.');
     }
     public function testNewOwnerIsNotOwnerOfRoom(): void
     {
         $client = static::createClient();
         $userRepo = self::getContainer()->get(UserRepository::class);
         $user = $userRepo->findOneBy(['email'=>'test@local2.de']);
-        $newOwner = $userRepo->findOneBy(['email'=>'test@local3.de']);
+        $newOwner = $userRepo->findOneBy(['email'=>'debo@local3.com']);
         $client->loginUser($user);
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
         $room = $roomRepo->findOneBy(['name'=>'TestMeeting: 0']);
         $crawler = $client->request('GET', '/room/ownership/'.$newOwner->getId().'/'.$room->getId());
         $crawler = $client->request('GET', '/room/dashboard');
-        self::assertSelectorTextContains('.innerOnce','Fehler. Die Konfernz konnte nicht übertragen werden.');
+        self::assertSelectorTextContains('.innerOnce','Error. The conference could not be broadcast.');
     }
     public function testNewOwnerIsNotKeycloakUserButBAckend(): void
     {
         $client = static::createClient();
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email'=>'test@local.de']);
-        $newOwner = $userRepo->findOneBy(['email'=>'test@local3.de']);
+        $user = $userRepo->findOneBy(['email'=>'debo@local.com']);
+        $newOwner = $userRepo->findOneBy(['email'=>'debo@local3.com']);
         $client->loginUser($user);
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
         $room = $roomRepo->findOneBy(['name'=>'TestMeeting: 0']);
         $crawler = $client->request('GET', '/room/addModerator?room='.$room->getId().'&user='.$newOwner->getId());
         $crawler = $client->request('GET', '/room/ownership/'.$newOwner->getId().'/'.$room->getId());
         $crawler = $client->request('GET', '/room/dashboard');
-        self::assertSelectorTextContains('.innerOnce','Fehler. Die Konfernz konnte nicht übertragen werden.');
+        self::assertSelectorTextContains('.innerOnce','Error. The conference could not be broadcast.');
     }
 }

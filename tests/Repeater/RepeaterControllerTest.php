@@ -12,14 +12,14 @@ class RepeaterControllerTest extends WebTestCase
     {
         $client = static::createClient();
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $client->loginUser($user);
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
         $room = $roomRepo->findOneBy(['name' => 'TestMeeting: 0']);
         $crawler = $client->request('GET', '/room/repeater/new?room=' . $room->getId());
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('h5', 'Serientermin festlegen');
-        $buttonCrawlerNode = $crawler->selectButton('Speichern');
+        $this->assertSelectorTextContains('h5', 'Seriesntermin festlegen');
+        $buttonCrawlerNode = $crawler->selectButton('Save');
         $form = $buttonCrawlerNode->form();
         $form['repeater[repeatType]'] = 0;
         $form['repeater[repeaterDays]'] = 1;
@@ -32,7 +32,7 @@ class RepeaterControllerTest extends WebTestCase
         $crawler = $client->request('GET', '/room/dashboard');
         self::assertResponseIsSuccessful();
         $flashMessage = $crawler->filter('.snackbar .bg-success')->text();
-        self::assertEquals($flashMessage, 'Sie haben erfolgreich einen Serientermin erstellt.');
+        self::assertEquals($flashMessage, 'You have successfully created a repeating appointment.');
 
 
         $rooms = $roomRepo->findBy(['name' => 'TestMeeting: 0']);
@@ -54,12 +54,12 @@ class RepeaterControllerTest extends WebTestCase
         $crawler = $client->request('GET', '/room/repeater/edit/room?id=' . $rooms[5]->getId() . '&type=all');
 
 
-        $buttonCrawlerNode = $crawler->selectButton('Speichern');
+        $buttonCrawlerNode = $crawler->selectButton('Save');
         $form = $buttonCrawlerNode->form();
         $form['room[start]'] = '2022-04-10T12:00:00';
         $client->submit($form);
 
-        self::assertEquals('{"error":false,"redirectUrl":"\/room\/dashboard?snack=Sie%20haben%20erfolgreich%20einen%20Serientermin%20bearbeitet.\u0026color=success"}', $client->getResponse()->getContent());
+        self::assertEquals('{"error":false,"redirectUrl":"\/room\/dashboard?snack=Sie%20haben%20erfolgreich%20einen%20Seriesntermin%20bearbeitet.\u0026color=success"}', $client->getResponse()->getContent());
 
         $rooms = $roomRepo->findBy(['name' => 'TestMeeting: 0']);
         self::assertEquals(11, sizeof($rooms));
@@ -77,7 +77,7 @@ class RepeaterControllerTest extends WebTestCase
         $crawler = $client->request('GET', '/room/repeater/edit/repeat?repeat=' . $rooms[5]->getRepeater()->getId());
 
 
-        $buttonCrawlerNode = $crawler->selectButton('Speichern');
+        $buttonCrawlerNode = $crawler->selectButton('Save');
         $form = $buttonCrawlerNode->form();
         $form['repeater[repetation]'] = 3;
         $form['repeater[repeaterDays]'] = 3;
@@ -89,7 +89,7 @@ class RepeaterControllerTest extends WebTestCase
         $crawler = $client->request('GET', '/room/dashboard');
         self::assertResponseIsSuccessful();
         $flashMessage = $crawler->filter('.snackbar .bg-success')->text();
-        self::assertEquals($flashMessage, 'Sie haben erfolgreich einen Serientermin bearbeitet.');
+        self::assertEquals($flashMessage, 'You have successfully edited a repeating appointment.');
 
         $rooms = $roomRepo->findBy(['name' => 'TestMeeting: 0']);
         self::assertEquals(4, sizeof($rooms));

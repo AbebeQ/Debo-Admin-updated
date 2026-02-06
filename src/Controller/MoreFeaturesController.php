@@ -3,13 +3,13 @@
 namespace App\Controller;
 
 use App\Entity\Server;
-use App\Helper\JitsiAdminController;
+use App\Helper\deboAdminController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 
-class MoreFeaturesController extends JitsiAdminController
+class MoreFeaturesController extends deboAdminController
 {
     /**
      * @Route("/room/features/more", name="more_features",methods={"GET"})

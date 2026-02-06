@@ -1,71 +1,105 @@
-#!/bin/bash
-cat << "EOF"
-     _ _ _      _      _      _       _        ___         _        _ _
-  _ | (_) |_ __(_)___ /_\  __| |_ __ (_)_ _   |_ _|_ _  __| |_ __ _| | |___ _ _
- | || | |  _(_-< |___/ _ \/ _` | '  \| | ' \   | || ' \(_-<  _/ _` | | / -_) '_|
-  \__/|_|\__/__/_|  /_/ \_\__,_|_|_|_|_|_||_| |___|_||_/__/\__\__,_|_|_\___|_|
+echo Welcome to the installer:
+apt install composer
 
 
-EOF
-BRANCH=${1:-master}
-sudo mkdir -p /var/www
+echo ------------ install latest packages-------------
+php composer.phar install
+cp .env.sample .env.local
+echo --------------------------------------------------------------------------
+echo ----------------Create Database-------------------------------------------
+echo --------------------------------------------------------------------------
+read -p "Want to enter Database DSN directly or should we ask you for your mysql-credentials? Type dsn or hit enter: " dsnOrCreds
 
-echo ""
-echo ******INSTALLING DEPENDENCIES******
-echo ""
-sudo apt update
-sudo service apache2 stop
-sudo apt-get purge apache2 apache2-utils apache2.2-bin apache2-common php php-*
-sudo apt-get autoremove
-sudo apt install -y lsb-release gnupg2 ca-certificates apt-transport-https software-properties-common
-sudo add-apt-repository ppa:ondrej/php
+if [[ "$dsnOrCreds" == "dsn" ]]
+then
+    echo Example DSN: sqlite3:////opt/debo/debo.sqlite3?mode=0666
+    echo See here for documentation: https://www.doctrine-project.org/projects/doctrine1/en/latest/manual/introduction-to-connections.html
+    echo Please ensure, you installed and activated needed php-modules!!!
+    read -p "Enter Database DSN: " DatabaseDSN
+    sed -i "s%^DATABASE_URL=.*%DATABASE_URL=${DatabaseDSN}%g" .env.local
+else
+    read -p "Enter the database Host: " databaseHost
+    read -p "Enter the database port[3306]: " databasePort
+    read -p "Enter the database name: " databaseName
+    read -p "Enter the database username: " databaseUsername
+    read -p"Enter the database password: " databasePassword
+    databasePort=${databasePort:-3306}
+    sed -i "s%^DATABASE_URL=.*%DATABASE_URL=mysql://$databaseUsername:$databasePassword@$databaseHost:$databasePort/$databaseName%g" .env.local
+fi
 
-sudo apt install -y \
-    git curl lsb-release ca-certificates apt-transport-https software-properties-common gnupg2 mysql-server \
-    nginx nginx-extras\
-    php8.2 php8.2-{bcmath,fpm,xml,mysql,zip,intl,ldap,gd,cli,bz2,curl,mbstring,opcache,soap,cgi,dom,simplexml}
-curl -sL https://deb.nodesource.com/setup_18.x | sudo bash -
-sudo apt -y install nodejs
-
-clear
-
-echo ""
-echo ******INSTALLING JITSI-ADMIN*******
-echo ""
-
-pushd /var/www
-[ ! -d "/var/www/jitsi-admin" ] && git clone https://github.com/H2-invent/jitsi-admin.git
-
-popd
-
-pushd /var/www/jitsi-admin
-git -C /var/www/jitsi-admin checkout $BRANCH
-git -C /var/www/jitsi-admin reset --hard
-git -C /var/www/jitsi-admin pull
-
-export COMPOSER_ALLOW_SUPERUSER=1
-php composer.phar install --no-interaction
-php composer.phar dump-autoload
-cp -n .env.sample .env.local
-
-sudo mysql -e "CREATE USER 'jitsiadmin'@'localhost' IDENTIFIED  BY 'jitsiadmin';"
-sudo mysql -e "GRANT ALL PRIVILEGES ON jitsi_admin.* TO 'jitsiadmin'@'localhost';"
-sudo mysql -e "FLUSH PRIVILEGES;"
-
-php bin/console app:install
-
+php bin/console doctrine:mig:mig --no-interaction
 php bin/console cache:clear
+crontab -l > cron_bkp
+echo "* * * * * php /var/www/Debo-Admin-v4/bin/console cron:run 1>> /dev/null 2>&1" > cron_bkp
+crontab cron_bkp
+rm cron_bkp
+echo --------------------------------------------------------------------------
+echo -----------------We looking for all the other parameters-------------------
+echo --------------------------------------------------------------------------
+echo -------------------------------------------------------------
+echo -----------------Mailer--------------------------------------
+echo -------------------------------------------------------------
+read -p "Enter smtp host: " smtpHost
+read -p "Enter smtp port: " smtpPort
+read -p "Enter smtp username: " smtpUsername
+read -p "Enter smtp password: " smtpPassword
 
-php bin/console doctrine:database:create --if-not-exists --no-interaction
+sed -i "s/<smtpHost>/$smtpHost/" .env.local
+sed -i "s/<smtpPort>/$smtpPort/" .env.local
+sed -i "s/<smtpUsername>/$smtpUsername/" .env.local
+sed -i "s/<smtpPassword>/$smtpPassword/" .env.local
 
-php bin/console doctrine:migrations:migrate --no-interaction
+echo -------------------------------------------------------------
+echo -----------------Keycloak--------------------------------------
+echo -------------------------------------------------------------
+read -p "Enter the base url of the debo: " baseUrl
+read -p "Enter the URL to keycloak with /auth at the end: " keycloakServer
+read -p "Keycloak realm: " keycloakRealm
+read -p "Keycloak Client Id: " keycloakClientId
+read -p "Keycloak Client Secret: " keycloakClientSecret
 
+sed -i "s%<baseUrl>%$baseUrl%" .env.local
+
+sed -i "s%<keycloakServer>%$keycloakServer%" .env.local
+sed -i "s/<keycloakRealm>/$keycloakRealm/" .env.local
+sed -i "s/<keycloakClientId>/$keycloakClientId/" .env.local
+sed -i "s/<keycloakClientSecret>/$keycloakClientSecret/" .env.local
+echo --------------------------------------------------------------------------
+echo -----------------They are many more parameters explore them by yourself---
+echo --------------------------------------------------------------------------
+
+echo --------------------------------------------------------------------------
+echo -----------------Clear Cache----------------------------------------------
+echo --------------------------------------------------------------------------
 php bin/console cache:clear
-
 php bin/console cache:warmup
-php bin/console app:system:repair
-
-clear
+echo --------------------------------------------------------------------------
+echo ----------------Setting Permissin-----------------------------------------
+echo --------------------------------------------------------------------------
+chown -R www-data:www-data var/cache
+chmod -R 775 var/cache
+echo --------------------------------------------------------------------------
+echo ----------------Create Upload Folder and Set permissions------------------
+echo --------------------------------------------------------------------------
+chown -R www-data:www-data public/uploads/images
+chmod -R 775 public/uploads/images
+echo --------------------------------------------------------------------------
+echo -----------------------Install NPM and Assets----------------------------
+echo --------------------------------------------------------------------------
+npm install
+npm run build
+rm -rf node_modules/
+echo --------------------------------------------------------------------------
+echo -----------------------Install Worker for Async Work----------------------
+echo --------------------------------------------------------------------------
+cp debo_messenger.service /etc/systemd/system/debo_messenger.service
+systemctl daemon-reload
+service start debo_messenger
+restart start debo_messenger
+service enable debo_messenger
+echo --------------------------------------------------------------------------
+echo -----------------------Installed the debo correct------------------
+echo --------------------------------------------------------------------------
 echo ""
 echo *******Build JS and CSS********
 echo ""
@@ -73,24 +107,23 @@ npm install
 npm run build
 rm -rf node_modules/
 
-clear
+# clear
 echo ""
 echo *******Build Webesocket********
 echo ""
 popd
-pushd /var/www/jitsi-admin/nodejs
+pushd /var/www/Debo-Admin-v4/nodejs
 npm install
 popd
 
-clear
 
-pushd /var/www/jitsi-admin
+pushd /var/www/Debo-Admin-v4
 echo ""
 echo *******CONFIGURING SERVICES********
 echo ""
 
 crontab -l > cron_bkp
-echo "* * * * * php /var/www/jitsi-admin/bin/console cron:run 1>> /dev/null 2>&1" > cron_bkp
+echo "* * * * * php /var/www/Debo-Admin-v4/bin/console cron:run 1>> /dev/null 2>&1" > cron_bkp
 crontab cron_bkp
 rm cron_bkp
 
@@ -100,41 +133,32 @@ chown -R www-data:www-data theme/
 
 
 
-cp installer/nginx.conf /etc/nginx/sites-enabled/jitsi-admin.conf
-rm /etc/nginx/sites-enabled/default
-cp installer/jitsi-admin_messenger.service /etc/systemd/system/jitsi-admin_messenger.service
-cp installer/jitsi-admin.conf /etc/systemd/system/jitsi-admin.conf
+# cp installer/nginx.conf /etc/nginx/sites-enabled/debo-admin.conf
+# rm /etc/nginx/sites-enabled/default
+# cp installer/debo-admin_messenger.service /etc/systemd/system/debo-admin_messenger.service
+# cp installer/debo-admin.conf /etc/systemd/system/debo-admin.conf
 
 cp -r nodejs /usr/local/bin/websocket
-cp installer/jitsi-admin_websocket.service /etc/systemd/system/jitsi-admin_websocket.service
+cp installer/debo-admin_websocket.service /etc/systemd/system/debo-admin_websocket.service
 mkdir /var/log/websocket/
 
 
 service php*-fpm restart
-service nginx restart
+# service nginx restart
 
 systemctl daemon-reload
-service  jitsi-admin* stop
+service  debo-admin* stop
 
-service  jitsi-admin_messenger start
-service  jitsi-admin_messenger restart
+service  debo-admin_messenger start
+service  debo-admin_messenger restart
 
-systemctl enable jitsi-admin_messenger
+systemctl enable debo-admin_messenger
 
 systemctl daemon-reload
 
-service  jitsi-admin_websocket start
-service  jitsi-admin_websocket restart
+service  debo-admin_websocket start
+service  debo-admin_websocket restart
 
-systemctl enable jitsi-admin_websocket
+systemctl enable debo-admin_websocket
 
-
-popd
-
-cat << "EOF"
-  ___         _        _ _        _                            __      _
- |_ _|_ _  __| |_ __ _| | |___ __| |  ____  _ __ __ ___ ______/ _|_  _| |
-  | || ' \(_-|  _/ _` | | / -_/ _` | (_-| || / _/ _/ -_(_-(_-|  _| || | |
- |___|_||_/__/\__\__,_|_|_\___\__,_| /__/\_,_\__\__\___/__/__|_|  \_,_|_|
-EOF
 

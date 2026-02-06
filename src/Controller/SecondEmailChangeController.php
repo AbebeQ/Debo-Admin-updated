@@ -5,7 +5,7 @@ namespace App\Controller;
 use App\Entity\User;
 use App\Form\Type\SecondEmailType;
 use App\Form\Type\TimeZoneType;
-use App\Helper\JitsiAdminController;
+use App\Helper\deboAdminController;
 use http\Exception\InvalidArgumentException;
 use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -15,7 +15,7 @@ use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-class SecondEmailChangeController extends JitsiAdminController
+class SecondEmailChangeController extends deboAdminController
 {
     /**
      * @Route("/room/secondEmail/change", name="second_email_change")
@@ -77,14 +77,14 @@ class SecondEmailChangeController extends JitsiAdminController
             }
         } catch (\InvalidArgumentException $exception) {
             $logger->error($exception->getMessage());
-            $this->addFlash('danger', $translator->trans('Ungültige Email. Bitte überprüfen Sie ihre Emailadresse.'));
+            $this->addFlash('danger', $translator->trans('Invalid email. Please check your email address.'));
             return $this->redirectToRoute('dashboard');
         } catch (\Exception $exception) {
             $logger->error($exception->getMessage());
-            $this->addFlash('danger', $translator->trans('Fehler'));
+            $this->addFlash('danger', $translator->trans('Error'));
             return $this->redirectToRoute('dashboard');
         }
-        $this->addFlash('success', $translator->trans('CC-E-Mails erfolgreich geändert auf: {secondEmails}', ['{secondEmails}' => $user->getSecondEmail()]));
+        $this->addFlash('success', $translator->trans('Personal settings changed successfully', ['{secondEmails}' => $user->getSecondEmail()]));
         return $this->redirectToRoute('dashboard');
     }
 }

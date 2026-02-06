@@ -86,7 +86,7 @@ class RoomWebhookService
             if ($room){
                 $roomStatus = $this->em->getRepository(RoomStatus::class)->findCreatedRooms($room);
             }else{
-                $roomStatus = $this->em->getRepository(RoomStatus::class)->findCreatedRoomsbyJitsiId($data['room_jid']);
+                $roomStatus = $this->em->getRepository(RoomStatus::class)->findCreatedRoomsbydeboId($data['room_jid']);
             }
 
 
@@ -99,7 +99,7 @@ class RoomWebhookService
             if (!$roomStatus) {
                 $roomStatus = new RoomStatus();
                 $roomStatus->setCreatedAt(new \DateTime())
-                    ->setJitsiRoomId($data['room_jid'])
+                    ->setdeboRoomId($data['room_jid'])
                     ->setRoom($room);
             }
 
@@ -127,14 +127,14 @@ class RoomWebhookService
                 $this->logger->debug('This is a breakoutRoom', ['breakout_room_id ' => $data['breakout_room_id'], 'room_jid' => $data['room_jid']]);
                 return 'Room is a breakout room we don`t remove the main room';
             }
-            $roomStatus = $this->em->getRepository(RoomStatus::class)->findCreatedRoomsbyJitsiId($data['room_jid']);
+            $roomStatus = $this->em->getRepository(RoomStatus::class)->findCreatedRoomsbydeboId($data['room_jid']);
             if (!$roomStatus) {
-                $text = 'Room Jitsi ID not found';
-                $this->logger->error($text, ['jitsiID' => $data['room_jid']]);
+                $text = 'Room debo ID not found';
+                $this->logger->error($text, ['deboID' => $data['room_jid']]);
                 return $text;
             }
-            if ($this->paramterBag->get('JITSI_EVENTS_HISTORY') == 0) {
-                $statusOld = $this->em->getRepository(RoomStatus::class)->findBy(['jitsiRoomId' => $data['room_jid']]);
+            if ($this->paramterBag->get('debo_EVENTS_HISTORY') == 0) {
+                $statusOld = $this->em->getRepository(RoomStatus::class)->findBy(['deboRoomId' => $data['room_jid']]);
                 foreach ($statusOld as $data) {
                     $this->em->remove($data);
                     $this->em->flush();
@@ -181,10 +181,10 @@ class RoomWebhookService
                 $this->logger->debug('This is a breakoutRoom', ['breakout_room_id ' => $data['breakout_room_id'], 'room_jid' => $data['room_jid']]);
                 return 'Room is a breakout room we don`t join the participant';
             }
-            $roomStatus = $this->em->getRepository(RoomStatus::class)->findCreatedRoomsbyJitsiId($data['room_jid']);
+            $roomStatus = $this->em->getRepository(RoomStatus::class)->findCreatedRoomsbydeboId($data['room_jid']);
             if (!$roomStatus) {
-                $text = 'Room Jitsi ID not found';
-                $this->logger->error($text, ['jitsiID' => $data['room_jid']]);
+                $text = 'Room debo ID not found';
+                $this->logger->error($text, ['deboID' => $data['room_jid']]);
                 return $text;
             }
 

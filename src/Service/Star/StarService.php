@@ -25,7 +25,7 @@ class StarService
             if ($comment !== '') {
                 $star->setComment($comment);
             }
-            $this->logger->debug($starInt, ['this ist the star!!!']);
+            $this->logger->debug($starInt, ['this is the star!!!']);
             $star->setStar($starInt);
             if ($os) {
                 $star->setOs($os);

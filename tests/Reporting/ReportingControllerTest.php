@@ -15,7 +15,7 @@ class ReportingControllerTest extends WebTestCase
         $client = static::createClient();
         $userRepository = static::getContainer()->get(UserRepository::class);
         // retrieve the test user
-        $testUser = $userRepository->findOneByUsername('test@local.de');
+        $testUser = $userRepository->findOneByUsername('debo@local.com');
         // simulate $testUser being logged in
         $client->loginUser($testUser);
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
@@ -24,7 +24,7 @@ class ReportingControllerTest extends WebTestCase
         $crawler = $client->request('GET', '/room/report/' . $room->getId());
 
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('.modal-header', 'Protokoll');
+        $this->assertSelectorTextContains('.modal-header', 'Protocol');
     }
 
     public function testModalContent(): void
@@ -32,7 +32,7 @@ class ReportingControllerTest extends WebTestCase
         $client = static::createClient();
         $userRepository = static::getContainer()->get(UserRepository::class);
         // retrieve the test user
-        $testUser = $userRepository->findOneByUsername('test@local.de');
+        $testUser = $userRepository->findOneByUsername('debo@local.com');
         // simulate $testUser being logged in
         $client->loginUser($testUser);
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
@@ -62,15 +62,15 @@ class ReportingControllerTest extends WebTestCase
 
         $this->assertEquals(
             1,
-            $crawler->filter('.partname:contains("in der Konferenz")')->count()
+            $crawler->filter('.partname:contains("In the conference")')->count()
         );
         $this->assertEquals(
             1,
-            $crawler->filter('.partname:contains("aus der Konferenz 1 Stunde")')->count()
+            $crawler->filter('.partname:contains("from the conference 1 hour")')->count()
         );
         $this->assertEquals(
             1,
-            $crawler->filter('.partname:contains("aus der Konferenz 1 Tag")')->count()
+            $crawler->filter('.partname:contains("aus der Conference 1 Tag")')->count()
         );
         $this->assertEquals(
             2,
@@ -102,11 +102,11 @@ class ReportingControllerTest extends WebTestCase
 
         $this->assertEquals(
             1,
-            $crawler->filter('.speakerTime:contains("Aktive Sprechzeit")')->count()
+            $crawler->filter('.speakerTime:contains("Active speaking time")')->count()
         );
 
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('.modal-header', 'Protokoll');
+        $this->assertSelectorTextContains('.modal-header', 'Protocol');
     }
 
     public function testModalContentNoReport(): void
@@ -114,7 +114,7 @@ class ReportingControllerTest extends WebTestCase
         $client = static::createClient();
         $userRepository = static::getContainer()->get(UserRepository::class);
         // retrieve the test user
-        $testUser = $userRepository->findOneByUsername('test@local.de');
+        $testUser = $userRepository->findOneByUsername('debo@local.com');
         // simulate $testUser being logged in
         $client->loginUser($testUser);
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
@@ -127,11 +127,11 @@ class ReportingControllerTest extends WebTestCase
         );
         $this->assertEquals(
             1,
-            $crawler->filter('h4:contains("Diese Konferenz hat bisher keine Reports zum Anzeigen.")')->count()
+            $crawler->filter('h4:contains("No reports available.")')->count()
         );
 
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('.modal-header', 'Protokoll');
+        $this->assertSelectorTextContains('.modal-header', 'Protocol');
     }
 
     public function testModalContentAustralia(): void
@@ -139,7 +139,7 @@ class ReportingControllerTest extends WebTestCase
         $client = static::createClient();
         $userRepository = static::getContainer()->get(UserRepository::class);
         // retrieve the test user
-        $testUser = $userRepository->findOneByUsername('test@australia.de');
+        $testUser = $userRepository->findOneByUsername('debo@foreign.com');
         // simulate $testUser being logged in
         $client->loginUser($testUser);
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
@@ -175,15 +175,15 @@ class ReportingControllerTest extends WebTestCase
 
         $this->assertEquals(
             1,
-            $crawler->filter('.partname:contains("in der Konferenz")')->count()
+            $crawler->filter('.partname:contains("In the conference")')->count()
         );
         $this->assertEquals(
             1,
-            $crawler->filter('.partname:contains("aus der Konferenz 1 Stunde")')->count()
+            $crawler->filter('.partname:contains("from the conference 1 hour")')->count()
         );
         $this->assertEquals(
             1,
-            $crawler->filter('.partname:contains("aus der Konferenz 1 Tag")')->count()
+            $crawler->filter('.partname:contains("aus der Conference 1 Tag")')->count()
         );
 
         $status = $room->getRoomstatuses()->toArray()[0];
@@ -213,7 +213,7 @@ class ReportingControllerTest extends WebTestCase
         );
 
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('.modal-header', 'Protokoll');
+        $this->assertSelectorTextContains('.modal-header', 'Protocol');
     }
 
     public function testModalContentNoTimeZone(): void
@@ -221,7 +221,7 @@ class ReportingControllerTest extends WebTestCase
         $client = static::createClient();
         $userRepository = static::getContainer()->get(UserRepository::class);
         // retrieve the test user
-        $testUser = $userRepository->findOneByUsername('test@noTimeZone.de');
+        $testUser = $userRepository->findOneByUsername('debo@noTimeZone.com');
         // simulate $testUser being logged in
         $client->loginUser($testUser);
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
@@ -257,15 +257,15 @@ class ReportingControllerTest extends WebTestCase
 
         $this->assertEquals(
             1,
-            $crawler->filter('.partname:contains("in der Konferenz")')->count()
+            $crawler->filter('.partname:contains("In the conference")')->count()
         );
         $this->assertEquals(
             1,
-            $crawler->filter('.partname:contains("aus der Konferenz 1 Stunde")')->count()
+            $crawler->filter('.partname:contains("from the conference 1 hour")')->count()
         );
         $this->assertEquals(
             1,
-            $crawler->filter('.partname:contains("aus der Konferenz 1 Tag")')->count()
+            $crawler->filter('.partname:contains("aus der Conference 1 Tag")')->count()
         );
 
         $status = $room->getRoomstatuses()->toArray()[0];
@@ -296,6 +296,6 @@ class ReportingControllerTest extends WebTestCase
         );
 
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('.modal-header', 'Protokoll');
+        $this->assertSelectorTextContains('.modal-header', 'Protocol');
     }
 }

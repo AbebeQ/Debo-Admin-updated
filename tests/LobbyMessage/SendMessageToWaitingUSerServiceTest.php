@@ -18,8 +18,8 @@ class SendMessageToWaitingUSerServiceTest extends KernelTestCase
     {
         $kernel = self::bootKernel();
         $sendMessage = self::getContainer()->get(SendMessageToWaitingUser::class);
-        self::assertEquals('test nachricht', $sendMessage->createMessageFromString('test nachricht', 1));
-        self::assertNull($sendMessage->createMessageFromString('test nachricht', 0));
+        self::assertEquals('test message', $sendMessage->createMessageFromString('test message', 1));
+        self::assertNull($sendMessage->createMessageFromString('test message', 0));
     }
 
     public function testfromId(): void
@@ -44,7 +44,7 @@ class SendMessageToWaitingUSerServiceTest extends KernelTestCase
             'http://localhost:3000/.well-known/mercure',
             new StaticTokenProvider('test'),
             function (Update $update): string {
-                self::assertEquals('{"type":"message","message":"test Nachricht","from":"Test1, 1234, User, Test"}', $update->getData());
+                self::assertEquals('{"type":"message","message":"test message","from":"Test1, 1234, User, Test"}', $update->getData());
                 self::assertEquals(['lobby_WaitingUser_websocket/c4ca4238a0b923820dcc509a6f75849b'], $update->getTopics());
                 return 'id';
             }
@@ -52,8 +52,8 @@ class SendMessageToWaitingUSerServiceTest extends KernelTestCase
         $directSend->setMercurePublisher($hub);
         $sendMessage = self::getContainer()->get(SendMessageToWaitingUser::class);
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
-        self::assertEquals(true, $sendMessage->sendMessage(md5(1), 'test Nachricht', $user));
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
+        self::assertEquals(true, $sendMessage->sendMessage(md5(1), 'test message', $user));
     }
 
     public function testfromIdWIthSocket(): void
@@ -66,7 +66,7 @@ class SendMessageToWaitingUSerServiceTest extends KernelTestCase
             'http://localhost:3000/.well-known/mercure',
             new StaticTokenProvider('test'),
             function (Update $update): string {
-                self::assertEquals('{"type":"message","message":"Bitte warten!","from":"Test1, 1234, User, Test"}', $update->getData());
+                self::assertEquals('{"type":"message","message":"Please wait!","from":"Test1, 1234, User, Test"}', $update->getData());
                 self::assertEquals(['lobby_WaitingUser_websocket/c4ca4238a0b923820dcc509a6f75849b'], $update->getTopics());
                 return 'id';
             }
@@ -76,7 +76,7 @@ class SendMessageToWaitingUSerServiceTest extends KernelTestCase
         $message = $messageRepo->findAll();
         $sendMessage = self::getContainer()->get(SendMessageToWaitingUser::class);
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         self::assertEquals(true, $sendMessage->sendMessage(md5(1), $message[0]->getId(), $user));
     }
 
@@ -100,7 +100,7 @@ class SendMessageToWaitingUSerServiceTest extends KernelTestCase
         $message = $messageRepo->findAll();
         $sendMessage = self::getContainer()->get(SendMessageToWaitingUser::class);
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         self::assertEquals(false, $sendMessage->sendMessage(md5(1), $message[1]->getId(), $user));
     }
 
@@ -124,7 +124,7 @@ class SendMessageToWaitingUSerServiceTest extends KernelTestCase
         $message = $messageRepo->findAll();
         $sendMessage = self::getContainer()->get(SendMessageToWaitingUser::class);
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         self::assertEquals(false, $sendMessage->sendMessage('invalid', $message[0]->getId(), $user));
     }
     public function testfromIdINvalidUSerSocket(): void
@@ -147,7 +147,7 @@ class SendMessageToWaitingUSerServiceTest extends KernelTestCase
         $message = $messageRepo->findAll();
         $sendMessage = self::getContainer()->get(SendMessageToWaitingUser::class);
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local3.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local3.com']);
         self::assertEquals(false, $sendMessage->sendMessage(md5(1), $message[0]->getId(), $user));
     }
     public function testSendToAllInLobby(): void
@@ -158,7 +158,7 @@ class SendMessageToWaitingUSerServiceTest extends KernelTestCase
             'http://localhost:3000/.well-known/mercure',
             new StaticTokenProvider('test'),
             function (Update $update): string {
-                self::assertEquals('{"type":"message","message":"Bitte warten!","from":"Test1, 1234, User, Test"}', $update->getData());
+                self::assertEquals('{"type":"message","message":"Please wait!","from":"Test1, 1234, User, Test"}', $update->getData());
                 return 'id';
             }
         );
@@ -167,7 +167,7 @@ class SendMessageToWaitingUSerServiceTest extends KernelTestCase
         $message = $messageRepo->findAll();
         $sendMessage = self::getContainer()->get(SendMessageToWaitingUser::class);
         $userRepo = self::getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local.com']);
         $roomRepo = self::getContainer()->get(RoomsRepository::class);
         $room = $roomRepo->findOneBy(['name' => 'Room with Start and no Participants list and Lobby Activated']);
         self::assertEquals(['counter' => 10, 'success' => true], $sendMessage->sendMessageToAllWaitingUser($message[0]->getId(), $user, $room));

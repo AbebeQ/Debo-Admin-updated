@@ -5,7 +5,7 @@ namespace App\Controller;
 use App\Entity\Server;
 use App\Entity\Tag;
 use App\Entity\User;
-use App\Helper\JitsiAdminController;
+use App\Helper\deboAdminController;
 use App\Service\adhocmeeting\AdhocMeetingService;
 use App\Service\CreateHttpsUrl;
 use App\Service\ServerUserManagment;
@@ -22,7 +22,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 /**
  * @Route("/room/adhoc/", name="add_hoc")
  */
-class AdHocMeetingController extends JitsiAdminController
+class AdHocMeetingController extends deboAdminController
 {
     public function __construct(
         ManagerRegistry $managerRegistry,
@@ -63,14 +63,14 @@ class AdHocMeetingController extends JitsiAdminController
     {
 
         if (!in_array($user, $this->getUser()->getAddressbook()->toArray())) {
-            $this->addFlash('danger', $translator->trans('Fehler, Der User wurde nicht gefunden'));
+            $this->addFlash('danger', $translator->trans('Error. User not found'));
             return new JsonResponse(['redirectUrl' => $this->generateUrl('dashboard')]);
         }
 
         $servers = $serverUserManagment->getServersFromUser($this->getUser());
 
         if (!in_array($server, $servers)) {
-            $this->addFlash('danger', $translator->trans('Fehler, Der Server wurde nicht gefunden'));
+            $this->addFlash('danger', $translator->trans('Error. Server not found'));
             return new JsonResponse(['redirectUrl' => $this->generateUrl('dashboard')]);
         }
         try {
@@ -84,7 +84,7 @@ class AdHocMeetingController extends JitsiAdminController
                 ]
             );
         } catch (\Exception $exception) {
-            $this->addFlash('danger', $translator->trans('Fehler'));
+            $this->addFlash('danger', $translator->trans('Error'));
             return new JsonResponse(['redirectUrl' => $this->generateUrl('dashboard')]);
         }
     }

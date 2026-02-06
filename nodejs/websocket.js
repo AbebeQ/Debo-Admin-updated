@@ -13,7 +13,7 @@ import jwt from 'jsonwebtoken'
 
 import {getOnlineUSer, loginUser} from './login.mjs'
 import {websocketState} from './websocketState.mjs';
-import {MERCURE_INTERNAL_URL, PORT, WEBSOCKET_SECRET, KEY_FILE, CERT_FILE} from "./config.mjs";
+import {MERCURE_Internal_URL, PORT, WEBSOCKET_SECRET, KEY_FILE, CERT_FILE} from "./config.mjs";
 
 
 const keyPath = KEY_FILE;
@@ -87,7 +87,7 @@ io.on("connection", async (socket) => {
 })
 app.use(bodyParser.urlencoded({extended: false}));
 app.use(bodyParser.json());
-router.post(MERCURE_INTERNAL_URL, (request, response) => {
+router.post(MERCURE_Internal_URL, (request, response) => {
 //code to perform particular action.
 //To access POST variable use req.body()methods.
     console.log('Receive new Backend Request');
@@ -114,7 +114,7 @@ router.post(MERCURE_INTERNAL_URL, (request, response) => {
         response.end('OK');
     }
 });
-router.get(MERCURE_INTERNAL_URL, (request, response) => {
+router.get(MERCURE_Internal_URL, (request, response) => {
 //code to perform particular action.
 //To access POST variable use req.body()methods.
     return response.sendStatus(200);

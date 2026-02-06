@@ -17,12 +17,12 @@ class CreateHeaderServiceTest extends KernelTestCase
     </tr>
     <tr>
         <td style=\"width: 250px; padding: 16px; vertical-align:top\"><p>Testagenda:0</p></td>
-        <td style=\"width: 250px; vertical-align:top\"><h3>Organisator</h3>Test1, 1234, User, Test</td>
+        <td style=\"width: 250px; vertical-align:top\"><h3>Organizer</h3>Test1, 1234, User, Test</td>
     </tr>
     <tr>        
 <td colspan=\"2\" style=\"vertical-align:top\">
             <p>
-                <small>Alle Zeitangaben sind in der Zeitzone Europe/Berlin</small>   
+                <small>Alle Zeitangaben sind in der Timezone Europe/Berlin</small>   
          </p></td>
     </tr>
     <tr>
@@ -31,11 +31,11 @@ class CreateHeaderServiceTest extends KernelTestCase
                 <tbody>
                 <tr>
                     <td style=\"padding: 16px; width: 125px; vertical-align: top\">
-                        <h2>Geplant:</h2> <p>%s</p>
+                        <h2>Scheduled:</h2> <p>%s</p>
                         <p>%s - %s</p>
                     </td>
                     <td style=\"padding: 16px; width: 125px; vertical-align: top\">
-                        <h2>Durchgeführt:</h2>
+                        <h2>Done:</h2>
                         <table>
                             <tbody>
                                                         </tbody>
@@ -51,7 +51,7 @@ class CreateHeaderServiceTest extends KernelTestCase
                 <tbody>
                 <tr>
                     <td style=\"padding: 16px; width: 125px; vertical-align: top\">
-                        <h2>Teilnehmendenliste</h2>
+                        <h2>List of participants</h2>
                     </td>
                 </tr>
                                     <tr>
@@ -61,7 +61,7 @@ class CreateHeaderServiceTest extends KernelTestCase
                         <td style=\"padding: 8px\">Test2, 1234, User2, Test2</td>
                     </tr>
                                     <tr>
-                        <td style=\"padding: 8px\">test@local3.de</td>
+                        <td style=\"padding: 8px\">debo@local3.com</td>
                     </tr>
                                 </tbody>
             </table>

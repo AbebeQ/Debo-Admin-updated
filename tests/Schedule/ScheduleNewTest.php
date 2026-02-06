@@ -20,12 +20,12 @@ class ScheduleNewTest extends WebTestCase
 
         $userRepository = static::getContainer()->get(UserRepository::class);
         // retrieve the test user
-        $testUser = $userRepository->findOneByUsername('test@local.de');
+        $testUser = $userRepository->findOneByUsername('debo@local.com');
         $client->loginUser($testUser);
         $server = $testUser->getServers()->toArray()[0];
 
         $crawler = $client->request('GET', '/room/schedule/new');
-        $buttonCrawlerNode = $crawler->selectButton('Speichern');
+        $buttonCrawlerNode = $crawler->selectButton('Save');
         $form = $buttonCrawlerNode->form();
         $form['scheduler[server]'] = $server->getId();
         $form['scheduler[name]'] = '';
@@ -39,7 +39,7 @@ class ScheduleNewTest extends WebTestCase
                 [
                     'error' => true,
                     'messages' => [
-                        'Fehler, bitte den Namen angeben.'
+                        'Error, please enter start name.'
                     ]
                 ]
             ),
@@ -70,7 +70,7 @@ class ScheduleNewTest extends WebTestCase
         $crawler = $client->request('GET', '/room/dashboard');
         self::assertResponseIsSuccessful();
         $flashMessage = $crawler->filter('.snackbar .bg-success')->text();
-        self::assertEquals($flashMessage, 'Terminplanung erfolgreich erstellt');
+        self::assertEquals($flashMessage, 'Appointment poll successfully created');
         self::assertStringContainsString(' var modalUrl = \'' . $modalUrl, $client->getResponse()->getContent() . '\'');
     }
 
@@ -79,12 +79,12 @@ class ScheduleNewTest extends WebTestCase
         $client = static::createClient();
         $userRepository = static::getContainer()->get(UserRepository::class);
         // retrieve the test user
-        $testUser = $userRepository->findOneByUsername('test@local.de');
+        $testUser = $userRepository->findOneByUsername('debo@local.com');
         $client->loginUser($testUser);
         $server = $testUser->getServers()->toArray()[0];
 
         $crawler = $client->request('GET', '/room/schedule/new');
-        $buttonCrawlerNode = $crawler->selectButton('Speichern');
+        $buttonCrawlerNode = $crawler->selectButton('Save');
         $form = $buttonCrawlerNode->form();
         $form['scheduler[server]'] = $server->getId();
         $form['scheduler[name]'] = '198273987321';
@@ -112,7 +112,7 @@ class ScheduleNewTest extends WebTestCase
         $crawler = $client->request('GET', '/room/dashboard');
         self::assertResponseIsSuccessful();
         $flashMessage = $crawler->filter('.snackbar .bg-success')->text();
-        self::assertEquals($flashMessage, 'Terminplanung erfolgreich erstellt');
+        self::assertEquals($flashMessage, 'Appointment poll successfully created');
         self::assertStringContainsString(' var modalUrl = \'' . $modalUrl, $client->getResponse()->getContent() . '\'');
 
         $client->request('GET', '/room/dashboard');
@@ -124,7 +124,7 @@ class ScheduleNewTest extends WebTestCase
         $crawler = $client->request('GET', '/room/dashboard');
         self::assertResponseIsSuccessful();
         $flashMessage = $crawler->filter('.snackbar .bg-success')->text();
-        self::assertEquals($flashMessage, 'Konferenz gelöscht');
+        self::assertEquals($flashMessage, 'Conference deleted');
 
 
         $room = $roomRepo->findOneBy(['name' => '198273987321']);
@@ -137,12 +137,12 @@ class ScheduleNewTest extends WebTestCase
         $client = static::createClient();
         $userRepository = static::getContainer()->get(UserRepository::class);
         // retrieve the test user
-        $testUser = $userRepository->findOneByUsername('test@local.de');
+        $testUser = $userRepository->findOneByUsername('debo@local.com');
         $client->loginUser($testUser);
         $server = $testUser->getServers()->toArray()[0];
 
         $crawler = $client->request('GET', '/room/schedule/new');
-        $buttonCrawlerNode = $crawler->selectButton('Speichern');
+        $buttonCrawlerNode = $crawler->selectButton('Save');
         $form = $buttonCrawlerNode->form();
         $form['scheduler[server]'] = $server->getId();
         $form['scheduler[name]'] = '198273987321';
@@ -170,18 +170,18 @@ class ScheduleNewTest extends WebTestCase
         $crawler = $client->request('GET', '/room/dashboard');
         self::assertResponseIsSuccessful();
         $flashMessage = $crawler->filter('.snackbar .bg-success')->text();
-        self::assertEquals($flashMessage, 'Terminplanung erfolgreich erstellt');
+        self::assertEquals($flashMessage, 'Appointment poll successfully created');
         self::assertStringContainsString(' var modalUrl = \'' . $modalUrl, $client->getResponse()->getContent() . '\'');
 
         $client->request('GET', '/room/dashboard');
         $crawler = $client->request('GET', $urlGenerator->generate('schedule_admin_new', ['id' => $room->getId()]));
-        $buttonCrawlerNode = $crawler->selectButton('Speichern');
+        $buttonCrawlerNode = $crawler->selectButton('Save');
         $form = $buttonCrawlerNode->form();
         $form['scheduler[server]'] = $server->getId();
         $form['scheduler[name]'] = '';
         $form['scheduler[duration]'] = "60";
         $client->submit($form);
-        $this->assertJsonStringEqualsJsonString(json_encode(['error' => true, 'messages' => ['Fehler, bitte den Namen angeben.']]), $client->getResponse()->getContent());
+        $this->assertJsonStringEqualsJsonString(json_encode(['error' => true, 'messages' => ['Error, please enter start name.']]), $client->getResponse()->getContent());
 
         $form['scheduler[server]'] = $server->getId();
         $form['scheduler[name]'] = '765456654456';
@@ -208,7 +208,7 @@ class ScheduleNewTest extends WebTestCase
         $crawler = $client->request('GET', '/room/dashboard');
         self::assertResponseIsSuccessful();
         $flashMessage = $crawler->filter('.snackbar .bg-success')->text();
-        self::assertEquals($flashMessage, 'Terminplanung erfolgreich bearbeitet');
+        self::assertEquals($flashMessage, 'Appointment poll successfully processed');
         self::assertStringContainsString(' var modalUrl = \'' . $modalUrl, $client->getResponse()->getContent() . '\'');
     }
 }

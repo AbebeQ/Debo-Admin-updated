@@ -2,7 +2,7 @@
 
 namespace App\Controller;
 
-use App\Helper\JitsiAdminController;
+use App\Helper\deboAdminController;
 use App\Service\CreateHttpsUrl;
 use App\Service\ThemeService;
 use KnpU\OAuth2ClientBundle\Client\ClientRegistry;
@@ -13,7 +13,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 
-class LoginController extends JitsiAdminController
+class LoginController extends deboAdminController
 {
     /**
      * @Route("/login/auth0_login", name="login_auth0")

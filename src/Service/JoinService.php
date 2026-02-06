@@ -86,7 +86,7 @@ class JoinService
 
             } else {
                 try {
-                    $snack = $this->translator->trans('Der Beitritt ist nur von {from} bis {to} möglich',
+                    $snack = $this->translator->trans('Entry possible from {from} to {to}',
                         array(
                             '{from}' => $startPrint->format('d.m.Y H:i T'),
                             '{to}' => $endPrint->format('d.m.Y H:i T')
@@ -98,7 +98,7 @@ class JoinService
                 }
             }
         }else{
-            $snack = $this->translator->trans('Fehler: Ihre E-Mail-Adresse ist nicht in der Teilnehmendenliste! Bitte kontaktieren Sie den Moderator, damit dieser Sie zu der Konferenz einlädt.');
+            $snack = $this->translator->trans('Error: Your email address is not in participants list. Please contact the moderator so you can be invited to the conference.');
             $color = 'danger';
         }
 
@@ -109,7 +109,7 @@ class JoinService
      * function onlyWithUserAccount
      * Return if only users with account can join the conference
      * @return boolean
-     * @author Andreas Holzmann
+     * @author Team Debo
      */
     function onlyWithUserAccount(?Rooms $room)
     {
@@ -124,7 +124,7 @@ class JoinService
      * function userAccountLogin
      * Return boolean if account must login to join the conference
      * @return boolean
-     * @author Andreas Holzmann
+     * @author Team Debo
      */
     function userAccountLogin(?Rooms $room, ?User $user)
     {

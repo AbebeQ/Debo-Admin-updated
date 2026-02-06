@@ -1,17 +1,13 @@
 <?php
 
-/**
- * Created by PhpStorm.
- * User: andreas.holzmann
- * Date: 15.05.2020
- * Time: 09:15
- */
+
 
 namespace App\Controller;
 
 use App\Entity\Rooms;
+use App\Repository\RoomsRepository;
 use App\Form\Type\SecondEmailType;
-use App\Helper\JitsiAdminController;
+use App\Helper\deboAdminController;
 use App\Service\analytics\AnalyticsService;
 use App\Service\FavoriteService;
 use App\Service\ServerUserManagment;
@@ -34,7 +30,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  * Class DashboardController
  * @package App\Controller
  */
-class DashboardController extends JitsiAdminController
+class DashboardController extends deboAdminController
 {
     public function __construct(ManagerRegistry $managerRegistry, TranslatorInterface $translator, LoggerInterface $logger, ParameterBagInterface $parameterBag, private ThemeService $themeService)
     {
@@ -170,6 +166,154 @@ class DashboardController extends JitsiAdminController
         }
         return $res;
     }
+  
+   /**
+ * @Route("/room/main_dashboard", name="main_dashboard")
+ */
+public function dashboard2(
+    Request                   $request,
+    ServerUserManagment       $serverUserManagment,
+    TermsAndConditionsService $termsAndConditionsService,
+    RoomsRepository           $roomsRepository,
+): Response
+{
+    if (!$termsAndConditionsService->hasAcceptedTerms($this->getUser())) {
+        return $this->redirectToRoute('app_terms_and_conditions');
+    }
+
+    $em = $this->doctrine->getManager();
+    
+    // Get basic data for the React dashboard
+    $servers = $serverUserManagment->getServersFromUser($this->getUser());
+    $roomsNow = $this->doctrine->getRepository(Rooms::class)->findRuningRooms($this->getUser());
+    $roomsToday = $this->doctrine->getRepository(Rooms::class)->findTodayRooms($this->getUser());
+    $roomsPast = $this->doctrine->getRepository(Rooms::class)->findRoomsInPast($this->getUser(), 0);
+    $persistantRooms = $this->doctrine->getRepository(Rooms::class)->getMyPersistantRooms($this->getUser(), 0);
+    
+    // Get future rooms for stats
+    $roomsFuture = $this->doctrine->getRepository(Rooms::class)->findRoomsInFuture($this->getUser());
+    $future = [];
+    foreach ($roomsFuture as $data) {
+        $future[$data->getStartwithTimeZone($this->getUser())->format('Ymd')][] = $data;
+    }
+
+    // Get ALL rooms for chart data using existing repository methods
+    $mergedRooms = array_merge(
+        $roomsNow,
+        $roomsToday,
+        $persistantRooms,
+        $roomsPast,
+        $roomsFuture
+    );
+
+    // Deduplicate rooms to ensure real data accuracy (remove overlaps between lists)
+    $allRooms = [];
+    foreach ($mergedRooms as $room) {
+        $allRooms[$room->getId()] = $room;
+    }
+    // Convert back to indexed array
+    $allRooms = array_values($allRooms);
+
+    // Calculate total conferences
+    $totalConferences = count($roomsNow) + count($roomsToday) + count($persistantRooms);
+    foreach ($future as $dayRooms) {
+        $totalConferences += count($dayRooms);
+    }
+
+    // Calculate total participants using the repository method to match Report Overview
+    $totalParticipants = $roomsRepository->countTotalParticipants($this->getUser());
+    if ($totalParticipants === null) {
+        $totalParticipants = 0;
+    }
+
+    // Serialized servers for charts
+    $serversJson = [];
+    foreach ($servers as $server) {
+        $administrator = $server->getAdministrator();
+        $moderatorName = $administrator->getFirstName() && $administrator->getLastName() 
+            ? $administrator->getFirstName() . ' ' . $administrator->getLastName()
+            : ($administrator->getUsername() ?: $administrator->getEmail());
+        
+        $createdAt = null;
+        if (method_exists($server, 'getCreatedAt') && $server->getCreatedAt()) {
+            $createdAt = $server->getCreatedAt();
+        }
+
+        $serversJson[] = [
+            'id' => $server->getId(),
+            'name' => $server->getServerName(),
+            'serverName' => $server->getServerName(),
+            'url' => $server->getUrl(),
+            'status' => $this->translator->trans('Active'),
+            'stars' => count($server->getStars()),
+            'moderator' => $moderatorName,
+            'created_at' => $createdAt ? $createdAt->format('c') : null,
+        ];
+    }
+
+    $roomToJson = function($room) {
+        $createdStr = null;
+        if (method_exists($room, 'getCreatedAt') && $room->getCreatedAt()) {
+                $createdStr = $room->getCreatedAt()->format('c');
+        }
+
+        $participantsInfo = [];
+        foreach ($room->getUser() as $u) {
+            $name = $u->getFirstName() . ' ' . $u->getLastName();
+            $displayName = trim($name) ?: ($u->getUsername() ?: $u->getEmail());
+            $participantsInfo[] = [
+                'name' => $displayName,
+                'room' => $room->getName() ?: 'Unnamed Room'
+            ];
+        }
+
+        return [
+            'id' => $room->getId(),
+            'name' => $room->getName(),
+            'created_at' => $createdStr,
+            'start' => $room->getStart() ? $room->getStart()->getTimestamp() : null,
+            'server' => $room->getServer() ? ['id' => $room->getServer()->getId()] : null,
+            'server_id' => $room->getServer() ? $room->getServer()->getId() : null,
+            'server_name' => $room->getServer() ? $room->getServer()->getServerName() : 'N/A',
+            'server_url' => $room->getServer() ? $room->getServer()->getUrl() : 'N/A',
+            'participantCount' => count($participantsInfo),
+            'participantsInfo' => $participantsInfo,
+        ];
+    };
+
+    $allRoomsJson = array_map($roomToJson, $allRooms);
+    $runningRoomsJson = array_map($roomToJson, $roomsNow);
+    $todayRoomsJson = array_map($roomToJson, $roomsToday);
+    $persistantRoomsJson = array_map($roomToJson, $persistantRooms);
+    
+    // Future rooms is a categorized array, we need a special handling if we really need it in JS
+    // But for now let's just pass the flat lists
+    $futureRoomsJson = [];
+    foreach ($roomsFuture as $room) {
+        $futureRoomsJson[] = $roomToJson($room);
+    }
+    
+    return $this->render('dashboard/index2.html.twig', [
+        'servers' => $servers,
+        'serversJson' => $serversJson,
+        'runningRooms' => $roomsNow,
+        'runningRoomsJson' => $runningRoomsJson,
+        'todayRooms' => $roomsToday,
+        'todayRoomsJson' => $todayRoomsJson,
+        'roomsPast' => $roomsPast,
+        'pastConferences' => count($roomsPast),
+        'persistantRooms' => $persistantRooms,
+        'persistantRoomsJson' => $persistantRoomsJson,
+        'roomsFuture' => $future,
+        'futureRoomsJson' => $futureRoomsJson,
+        'totalConferences' => $totalConferences,
+        'totalParticipants' => $totalParticipants,
+        'allRooms' => $allRooms,
+        'allRoomsJson' => $allRoomsJson,
+        'user' => $this->getUser(),
+    ]);
+}
+
 
     /**
      * @Route("/room/dashboard/lazy/{type}/{offset}", name="dashboard_lazy")

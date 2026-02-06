@@ -1,11 +1,6 @@
 <?php
 
-/**
- * Created by PhpStorm.
- * User: Emanuel
- * Date: 03.10.2019
- * Time: 19:01
- */
+
 
 namespace App\Service;
 
@@ -43,7 +38,7 @@ class UserServiceRemoveRoom
 
         $url = $this->urlGenerator->generateUrl($room, $user);
         $content = $this->twig->render('email/removeRoom.html.twig', ['user' => $user, 'room' => $room,]);
-        $subject = $this->translator->trans('[Videokonferenz] Videokonferenz {name} abgesagt', ['{name}' => $room->getName()]);
+        $subject = $this->translator->trans('[Videoconference] The videoconference {name} was cancelled', ['{name}' => $room->getName()]);
         $ics = $this->notificationService->createIcs($room, $user, $url, 'CANCEL');
         $attachement[] = ['type' => 'text/calendar', 'filename' => substr(UtilsHelper::slugify($room->getName()), 0, 10) . '.ics', 'body' => $ics];
         $this->notificationService->sendNotification($content, $subject, $user, $room->getServer(), $room, $attachement);
@@ -51,7 +46,7 @@ class UserServiceRemoveRoom
             $this->pushService->generatePushNotification(
                 $subject,
                 $this->translator->trans(
-                    'Die Videokonferenz {name} wurde von {organizer} abgesagt.',
+                    'The videoconference {name} was cancelled by {organizer}.',
                     ['{organizer}' => $room->getModerator()->getFirstName() . ' ' . $room->getModerator()->getLastName(),
                         '{name}' => $room->getName()]
                 ),
@@ -65,13 +60,13 @@ class UserServiceRemoveRoom
     function removePersistantRoom(User $user, Rooms $room)
     {
         $content = $this->twig->render('email/removeRoom.html.twig', ['user' => $user, 'room' => $room,]);
-        $subject = $this->translator->trans('[Videokonferenz] Videokonferenz abgesagt');
+        $subject = $this->translator->trans('[VideoConference] Video conference has been cancelled');
         $this->notificationService->sendNotification($content, $subject, $user, $room->getServer(), $room);
         if (!UtilsHelper::isAllowedToOrganizeRoom($user, $room)) {
             $this->pushService->generatePushNotification(
                 $subject,
                 $this->translator->trans(
-                    'Die Videokonferenz {name} wurde von {organizer} abgesagt.',
+                    'The videoconference {name} was cancelled by {organizer}.',
                     ['{organizer}' => $room->getModerator()->getFirstName() . ' ' . $room->getModerator()->getLastName(),
                         '{name}' => $room->getName()]
                 ),
@@ -86,7 +81,7 @@ class UserServiceRemoveRoom
     {
 
         $content = $this->twig->render('email/removeSchedule.html.twig', ['user' => $user, 'room' => $room,]);
-        $subject = $this->translator->trans('[Terminplanung] Terminplanung abgesagt');
+        $subject = $this->translator->trans('[Click here to go to the poll] Appointment poll cancelled');
         $this->notificationService->sendNotification($content, $subject, $user, $room->getServer(), $room);
         return true;
     }

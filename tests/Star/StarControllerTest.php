@@ -14,7 +14,7 @@ class StarControllerTest extends WebTestCase
     {
         $client = static::createClient();
         $serverRepo = self::getContainer()->get(ServerRepository::class);
-        $server = $serverRepo->findOneBy(['url' => 'meet.jit.si']);
+        $server = $serverRepo->findOneBy(['url' => 'debo.com']);
         $crawler = $client->request('GET', '/star/submit?server=' . $server->getId() . '&star=3&comment=test123&browser=opera&os=windows');
         self::assertResponseIsSuccessful();
         self::assertEquals(['error' => false], json_decode($client->getResponse()->getContent(), true));
@@ -29,7 +29,7 @@ class StarControllerTest extends WebTestCase
     {
         $client = static::createClient();
         $serverRepo = self::getContainer()->get(ServerRepository::class);
-        $server = $serverRepo->findOneBy(['url' => 'meet.jit.si']);
+        $server = $serverRepo->findOneBy(['url' => 'debo.com']);
         $crawler = $client->request('GET', '/star/submit?server=' . $server->getId() . '&star=5&comment=test123&browser=opera&os=windows');
         $crawler = $client->request('GET', '/star/submit?server=' . $server->getId() . '&star=4&comment=test123');
         $crawler = $client->request('GET', '/star/submit?server=' . $server->getId() . '&star=3&comment=test123&os=windows');
@@ -41,7 +41,7 @@ class StarControllerTest extends WebTestCase
         self::assertEquals(5, sizeof($stars));
         $userRepository = static::getContainer()->get(UserRepository::class);
         // retrieve the test user
-        $testUser = $userRepository->findOneByUsername('test@local.de');
+        $testUser = $userRepository->findOneByUsername('debo@local.com');
         $client->loginUser($testUser);
         $crawler = $client->request('GET', '/admin/server/' . $server->getId());
         self::assertResponseIsSuccessful();
@@ -84,7 +84,7 @@ class StarControllerTest extends WebTestCase
     {
         $client = static::createClient();
         $serverRepo = self::getContainer()->get(ServerRepository::class);
-        $server = $serverRepo->findOneBy(['url' => 'meet.jit.si']);
+        $server = $serverRepo->findOneBy(['url' => 'debo.com']);
         $crawler = $client->request('GET', '/star/submit?server=' . $server->getId() . '&star=1&comment=test123');
         $crawler = $client->request('GET', '/star/submit?server=' . $server->getId() . '&star=1&comment=test123');
         $crawler = $client->request('GET', '/star/submit?server=' . $server->getId() . '&star=1&comment=test123');
@@ -95,7 +95,7 @@ class StarControllerTest extends WebTestCase
         self::assertEquals(3, sizeof($stars));
         $userRepository = static::getContainer()->get(UserRepository::class);
         // retrieve the test user
-        $testUser = $userRepository->findOneByUsername('test@local.de');
+        $testUser = $userRepository->findOneByUsername('debo@local.com');
         $client->loginUser($testUser);
         $crawler = $client->request('GET', '/admin/server/' . $server->getId());
         self::assertResponseIsSuccessful();

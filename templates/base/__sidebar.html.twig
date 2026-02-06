@@ -1,0 +1,54 @@
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <a href="{{ path('dashboard2') }}" class="sidebar-brand">
+            <div class="sidebar-brand-text">{% trans %}DEBO{% endtrans %}</div>
+        </a>
+        <button class="action-btn" id="sidebarToggle">
+            <i class="bi bi-list"></i>
+        </button>
+    </div>
+
+    <div class="sidebar-content">
+        <ul class="sidebar-nav">
+            {% set current_route = app.request.get('_route') %}
+            {% set current_url = app.request.requesturi %}
+
+            <li class="nav-item">
+                <a href="{{ path('dashboard2') }}" class="nav-link {% if current_route == 'dashboard2' %}active{% endif %}" id="nav-dashboard">
+                    <i class="bi bi-house nav-icon"></i>
+                    <span class="nav-text">{% trans %}Dashboard{% endtrans %}</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ path('app_public_form') }}" class="nav-link {% if current_route in ['app_public_form', 'room_join', 'room_dashboard', 'room_edit', 'room_new'] %}active{% endif %}" id="nav-conference">
+                    <i class="bi bi-camera-video nav-icon"></i>
+                    <span class="nav-text">{% trans %}Conference{% endtrans %}</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ path('servers_manage') }}" class="nav-link {% if current_route starts with 'servers_' %}active{% endif %}" id="nav-servers">
+                    <i class="bi bi-hdd-stack nav-icon"></i>
+                    <span class="nav-text">{% trans %}Server{% endtrans %}</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ path('calendar') }}" class="nav-link {% if current_route == 'calendar' %}active{% endif %}" id="nav-calendar">
+                    <i class="bi bi-calendar nav-icon"></i>
+                    <span class="nav-text">{% trans %}Calendar{% endtrans %}</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ path('app_report') }}" class="nav-link {% if current_route == 'app_report' %}active{% endif %}" id="nav-reports">
+                    <i class="bi bi-bar-chart nav-icon"></i>
+                    <span class="nav-text">{% trans %}Report{% endtrans %}</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" data-mdb-toggle="modal" data-mdb-target="#modalAdressbook" id="toggleAdressbook" class="nav-link {% if current_route in ['address_book', 'contact'] %}active{% endif %}" id="nav-addressbook">
+                    <i class="bi bi-people nav-icon"></i>
+                    <span class="nav-text">{% trans %}Address Book{% endtrans %}</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+</aside>

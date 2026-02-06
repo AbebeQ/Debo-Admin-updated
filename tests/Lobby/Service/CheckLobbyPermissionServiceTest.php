@@ -30,7 +30,7 @@ class CheckLobbyPermissionServiceTest extends KernelTestCase
 
 
         $userRepo = $this->getContainer()->get(UserRepository::class);
-        $user = $userRepo->findOneBy(['email' => 'test@local3.de']);
+        $user = $userRepo->findOneBy(['email' => 'debo@local3.com']);
 
         $permissionCheckService = self::getContainer()->get(CheckLobbyPermissionService::class);
         self::assertFalse($permissionCheckService->checkPermissions($room, $user));

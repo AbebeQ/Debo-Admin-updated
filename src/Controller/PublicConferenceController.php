@@ -5,7 +5,7 @@ namespace App\Controller;
 use App\Entity\Rooms;
 use App\Entity\Server;
 use App\Form\Type\PublicConferenceType;
-use App\Helper\JitsiAdminController;
+use App\Helper\deboAdminController;
 use App\Service\PublicConference\PublicConferenceService;
 use App\Service\ThemeService;
 use App\Service\webhook\RoomStatusFrontendService;
@@ -22,7 +22,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-class PublicConferenceController extends JitsiAdminController
+class PublicConferenceController extends deboAdminController
 {
     private ?Server $server;
 
@@ -76,7 +76,7 @@ class PublicConferenceController extends JitsiAdminController
             [
                 'room' => $room,
                 'user' => null,
-                'name' => $this->getUser()?$this->getUser()->getFormatedName($this->parameterBag->get('laf_showNameFrontend')):'Meetling',
+                'name' => $this->getUser()?$this->getUser()->getFormatedName($this->parameterBag->get('laf_showNameFrontend')):'debo',
                 'moderator' => !$firstUser,
                 'server'=>$this->server,
             ]
